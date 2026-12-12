@@ -20,6 +20,11 @@ jobs:
         run: |
           set -o pipefail
           python3 research/test_delegate_rules.py 2>&1 | tee evidence/delegate-rules-tests.log
+      - name: Test reconstructed field resolver
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 research/test_delegate_solver.py 2>&1 | tee evidence/delegate-solver-tests.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:

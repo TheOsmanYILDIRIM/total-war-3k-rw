@@ -1,0 +1,11 @@
+# Delegate reference solver v0.1
+
+User approved filling undocumented gaps with explicit, intelligent approximations. This version supports field battles; original 2019 tables are unchanged. Python reference only (not native Rusted Warfare).
+
+Run after the historical extraction: `python3 research/delegate_solver.py scenario.json --data evidence`. Scenario: battle_id, attacker and defender arrays, initial_distance (optional), each regiment id, type_id, max_soldiers, soldiers (optional), ammo (optional, per entity), speed/range (optional). Stable IDs globally unique. AI-only campaigns call this without spawning any tactical units. Output is a deterministic per-regiment result; campaign ownership, character death, retreat destinations and exactly-once commit belong to campaign integration, not this solver.
+
+Source-backed: starting CCP and directional deltas with -1 override sentinel; CP values; ammo; reference 4-minute battle length, reference attack rate and missile range; timestep, KPS limits, excess melee cap/scales, retreat time/threshold/count, wipe-out thresholds and pursuit caps/scales. Force-melee uses the available directed matrix, base otherwise. Explicitly reject missing base matchups rather than fabricating a value.
+
+Reconstructed (NOT documented vanilla): normalized residual CCP factor, 5% floor, CP ratio to expected casualties/second, full-soldier strength proxy, greedy one-to-one matching and excess targets, simultaneous losses, opening range closure, 3/6 speed defaults in absence of input, reference attack rate ammo consumption, collective withdrawal when all active regiments are weak, pursuit combination, whole-soldier rounding, round cap 120 and draw on stalemate/timeout. Use actual range/speed from unit catalog when available. No randomness; stable sorted IDs. No CP delta is treated as direct HP damage.
+
+Not yet supported: terrain modifiers, player/AI difficulty and other context modifier stacking, siege/pusu/fortify battles, reinforcements, duels/ability impact, rank/equipment adjustments, post-battle damage transfer, campaign HP vs men, commander lifecycle, vanilla engine calibration, native RW and multiplayer parity. Reject non-field battle rather than silently treating it as field. Versioned outputs must not be labeled 1:1 original Delegate. 
