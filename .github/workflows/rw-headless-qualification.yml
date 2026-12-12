@@ -26,6 +26,12 @@ jobs:
           else
             python3 tests/headless/scenario_runner.py
           fi
+      - name: Include the exact tested source
+        if: always()
+        run: |
+          mkdir -p evidence/source
+          cp tests/headless/{ScenarioProbe.java,scenario_runner.py,fixture.py,scenario.json,probe.py} evidence/source/
+          (cd evidence/source && sha256sum * > SHA256SUMS)
       - name: Preserve raw runtime evidence
         if: always()
         uses: actions/upload-artifact@v4
