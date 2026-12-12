@@ -114,21 +114,26 @@ def report():
   try:s.profile(k);eligible.append(k)
   except (KeyError,ValueError) as e:unsupported[k]=str(e)
  rng=random.Random(2027);pairs=[(a,b) for a in eligible for b in eligible if (a,b) in s.matrix and (b,a) in s.matrix and (a,a) in s.matrix and (b,b) in s.matrix]
- count=0;fails=[];draws=0
- for a,b in rng.sample(pairs,min(800,len(pairs))):
+ count=0;fails=[];draws=0;reasons={};outliers=[];matrix_outcomes={}
+ for a,b in pairs:
   try:
    r=s.resolve(scene([row("a",a)],[row("d",b)],200))
    for u in r["regiment_deltas"]:
     assert 0<=u["after"]<=u["before"] and 0<=u["hp_after"]<=u["hp_before"]+1e-5
    draws+=r["winner"]=="draw";count+=1
+   reasons[r["reason"]]=reasons.get(r["reason"],0)+1
+   if r["reason"]!="no_active_regiments" and len(outliers)<30:outliers.append({"a":a,"b":b,**compact(r),"reason":r["reason"]})
+   matrix_outcomes[a+"|"+b]={"winner":r["winner"],"reason":r["reason"],"a":r["regiment_deltas"][0]["after"],"b":r["regiment_deltas"][1]["after"]}
   except Exception as e:fails.append([a,b,str(e)])
  assert not fails,fails[:10]
  big=scene([row("a"+str(i),TYPES[i%4]) for i in range(18)],[row("d"+str(i),TYPES[(i+1)%4]) for i in range(18)],200,"big")
  start=time.perf_counter()
  for _ in range(100):s.resolve(big)
  duration=time.perf_counter()-start
- result=dict(status="PHYSICAL_RECONSTRUCTION_NOT_VANILLA_CALIBRATED",cases=cases,original_outcome_cases=0,eligible_types=len(eligible),excluded_types=unsupported,random_pilot_battles=1200,mirrored_pilot_battles=120,wide_pair_battles=count,wide_pair_draws=draws,wide_failures=fails,benchmark={"battles":100,"regiments_per_side":18,"seconds":duration})
+ result=dict(status="PHYSICAL_RECONSTRUCTION_NOT_VANILLA_CALIBRATED",cases=cases,original_outcome_cases=0,eligible_types=len(eligible),excluded_types=unsupported,random_pilot_battles=1200,mirrored_pilot_battles=120,wide_pair_battles=count,wide_pair_draws=draws,wide_failures=fails,wide_pair_reasons=reasons,wide_outliers=outliers,benchmark={"battles":100,"regiments_per_side":18,"seconds":duration})
  pathlib.Path("evidence/solver-v2-results.json").write_text(json.dumps(result,indent=2))
+ pathlib.Path("evidence/solver-v2-matrix.json").write_text(json.dumps(matrix_outcomes,separators=(",",":")))
+ assert count==len(pairs)
  print(json.dumps({**{k:v for k,v in result.items() if k not in ("cases","excluded_types")},"cases":{k:{i:v[i] for i in ("v01","v02")} for k,v in cases.items()}},indent=2))
 if __name__=="__main__":
  r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Test))
