@@ -1,5 +1,5 @@
 # Total War 3K — Ana geliştirme planı
-Durum: **Tasarım / veri araştırması**. Revizyon 3 — eş zamanlı stratejik turlar ve Three Kingdoms vanilla Delegate uyumluluğu (kullanıcı onaylı). Kaynak baz: `f5169264779b67e324cf979605d6535e6efff6a0`.
+Durum: **Tasarım / veri araştırması**. Revizyon 4 — tarihsel CP/CCP veri edinimi doğrulandı; eş zamanlı stratejik turlar ve Three Kingdoms vanilla Delegate uyumluluğu (kullanıcı onaylı). Kaynak baz: `f5169264779b67e324cf979605d6535e6efff6a0`.
 Hedef: Rusted Warfare 1.15 üzerinde Total War: Three Kingdoms tarzı **tur bazlı stratejik sefer + gerçek zamanlı taktik savaş**. Modifiye APK veya özel motor zorunlu olmayacak. CNKD yalnız otomatik davranış testi için kullanılacak.
 
 ## 1. Mevcut temel ve kaynaklar
@@ -53,6 +53,13 @@ STRATEGY_PLAN (tüm fraksiyonlar eş zamanlı emir verir)
 - Çok oyunculu kabul kapısı: AI-only savaş gerçek arena açmamalı, aynı ordunun iki savaşta kullanılması engellenmeli, strateji aşaması bütün insanlar hazır olmadan kapanmamalı, savaş aşamasında tüm stratejik ilerleme sıfır olmalı, bütün sonuçlar tek kez uygulanmalı. 10/50/100 AI savaşı için tur sonu işlem maliyeti ve gecikme ölçülür; hedef hızlı sonuçtur, henüz süre garantisi yok.
 - Native INI/memory/mesaj yüzeyinde bu sayısal çözümün ve eş zamanlı emir/sonuç koordinasyonunun uygulanabilirliği test edilecek. Özel motor veya dış sunucu gerektiren yöntem sessizce zorunlu hale getirilmeyecek.
 
+### Tarihsel vanilla veri edinimi — doğrulanmış (2019)
+- [Kaynak: ZadesSC/tt3k_dw9_dave](https://github.com/ZadesSC/tt3k_dw9_dave/tree/ec51ef441d6645b0e3fff499dee4e0f19ebda477/db). README master dalını vanilla Assembly Kit raw_data olarak tanımlar; resmî yayın/son oyun sürümü doğrulaması değildir. XML export tarihleri 2017–27 Temmuz 2019; ana CCP eşleşmeleri 27 Temmuz 2019.
+- [Tekrarlanabilir çekme ve çıkarma kodu](https://github.com/TheOsmanYILDIRIM/total-war-3k-rw/tree/10f7127624be0c40e6fb4b13f9cb752a0e0b8ed8/research), [başarılı Actions](https://github.com/TheOsmanYILDIRIM/total-war-3k-rw/actions/runs/49027569010), [TSV ve manifest](https://github.com/TheOsmanYILDIRIM/total-war-3k-rw/actions/runs/49027569010/artifacts/16639034276) (geçici artifact; yeniden üretilebilir). Git blob SHA1 ve dosya SHA256 doğrulandı, indirilen ZIP içindeki 15 tablonun TSV SHA256 ve satır sayısı tekrar doğrulandı.
+- 272 başlangıç CCP, 68.984 yönlü eşleşme, 28.710 force-melee eşleşme, 576 override, 100 durum deltası, 29 flanking satırı, 50 dengeleme değeri, 85 autoresolver parametresi. 281 land/main unit ve 151 ability kaydından seçili alanlar da çıktı. Toplam 99.816 satır (15 tablo; campaign override tablosu kaynağında boş). Ham XML kamu reposuna eklenmedi.
+- Örnek gerçek parametreler: `autoresolver_battle_timestep=10`, `autoresolver_battle_excess_melee_damage_multiplier=0.4`, `autoresolver_battle_excess_melee_damage_received_from_target_multiplier=0.2`. Zaman birimi ve uygulama sırası henüz doğrulanmadı. 2019 land_units çıkışında melee_cp/missile_cp ve ability CP alanları bulunmadı; sonraki sürümdeki alanlar veya farklı tablolarla karıştırma. Ham kaynaktaki ilgili alanlar ve şemalar ayrıca incelenecek.
+- Bu veri edinimi tarihsel sürüm için tamamlandı. 1.7.x kapsamı, ek DLC verileri ve kapalı muharebe algoritması hâlâ eksik; önceki 167.584 satırlık daha yeni sürüm iddiasıyla tarihsel matrisi eşitleme. Önce tarihsel verilerle pilot eşleşme analizi; eksik alanlar tahminle doldurulmayacak.
+ 
 ### Veri şeması (mantıksal, henüz native temsile dönüşmedi)
 Faction: id, treasury, food, prestige, research, relations, turn, ready, reservedResources, orderRevision.
 Region: id, owner, neighbors, settlementTier, population, food, buildings, recruitmentQueue.
@@ -85,4 +92,4 @@ Native 1.15 referansında doğrulanan yapı taşları: `setUnitMemory`, `sendMes
 - Alternatif karar noktası: native tek harita gerçek istemcide kabul edilebilir geçiş/izolasyon veya save/load sağlayamazsa, harici campaign companion + RW savaş senaryosu ve sonuç köprüsü fizibilitesi ayrı değerlendirilir. Otomatik harita geçişi ve dış dosya erişimi varsayılmaz.
 
 ## 5. Sonraki iş
-01 veri kataloğu ve 02 küçük kampanya-savaş prototipi için gereken native yetenekler doğrulanacak. Bu belge kanonik geliştirme planıdır; her aşamada gerçek çıktı/kanıt bağlantısı ve durum güncellenir. Eş zamanlı stratejik planlama, savaşta global strateji kilidi ve AI-only otomatik sonuç zorunlu tasarım kararlarıdır. Auto-resolve için vanilla Three Kingdoms CP/CCP uyumluluğu zorunlu tasarım hedefi. Ham oyun verileri ve kapalı çözücü formülü henüz elde edilmedi. Henüz hiçbir yeni oyun mekaniği uygulanmadı.
+01 veri kataloğu ve 02 küçük kampanya-savaş prototipi için gereken native yetenekler doğrulanacak. Bu belge kanonik geliştirme planıdır; her aşamada gerçek çıktı/kanıt bağlantısı ve durum güncellenir. Eş zamanlı stratejik planlama, savaşta global strateji kilidi ve AI-only otomatik sonuç zorunlu tasarım kararlarıdır. Auto-resolve için vanilla Three Kingdoms CP/CCP uyumluluğu zorunlu tasarım hedefi. 2019 tarihsel CP/CCP tabloları elde edildi; son sürüm verileri ve kapalı çözücü formülü henüz elde edilmedi. Henüz hiçbir yeni oyun mekaniği uygulanmadı.
