@@ -102,8 +102,8 @@ def main():
   s=log.read_text(errors="replace"); print(s[-60000:])
   rows={}
   for l in s.splitlines():
-   m=re.search(r"RWTEST SAMPLE (\d+) (rw_runtime_\w+) id=(\d+) (.*)",l)
-   if m:rows.setdefault(m[2],[]).append((int(m[1]),m[3],{k:float(v) for k,v in re.findall(r"(\S+)=(-?\d+(?:\.\d+)?(?:E[+-]?\d+)?)",m[4])}))
+   m=re.search(r"RWTEST SAMPLE (\d+) ([A-Za-z_][A-Za-z0-9_]*) id=(\d+) (.*)",l)
+   if m:rows.setdefault(m[2],[]).append((int(m[1]),m[3],{k:float(v) for k,v in re.findall(r"(\S+)=(-?\d+(?:\.\d+)?(?:[Ee][+-]?\d+)?)",m[4])}))
   complete,checks=evaluate(spec,rows,s)
   failures=[c["id"] for c in checks if not c["passed"]]
   ok=complete and (set(failures)=={"memory_final","resource_final"} if args.negative_control else not failures)
