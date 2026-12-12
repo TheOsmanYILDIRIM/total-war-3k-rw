@@ -18,6 +18,29 @@ FILES={
   "main_units": "1b5e06107ee569d61ac8f42e0b512a6173bcd0f7",
   "unit_abilities": "e7e1337ff4b75c48c8d94dca9f4e09860715b6ea"
 }
+FILES.update({
+  "TWaD_ccp_delta_overrides": "6d5d1b8bf5b276d4c201445f710a1f799aaf0eee",
+  "TWaD_ccp_unit_vs_unit_deltas": "598ca768bcf6bd21ea6127ae3ae7d3aa692e6818",
+  "TWaD_land_units": "7f60749f0b8ded98f3f8ba0278be0c99e28b47f6",
+  "TWaD_main_units": "270d65f4c71c42692d59168f607d7bd833f417d7",
+  "TWaD_unit_abilities": "4d77079b7e640fcefad4f91c96edecf0c449b006",
+  "autoresolver_battle_types": "ce32c98a5b55c3c265184781d825ef4148f80db9",
+  "autoresolver_difficulty_level_enums": "ebb9ce8a29ee7717c44acf2de92c003fae3d5e75",
+  "autoresolver_modifier_bonus_types": "fb88ba3fa8c9a7cc7493f536a37f5de84211908e",
+  "autoresolver_modifier_group_keys": "43e679aad153b954669a8d7231d3b747c5b184f8",
+  "autoresolver_modifier_group_lookups": "9d258cffea8cccb6d6951bd817ce9528c0c6d0ee",
+  "autoresolver_modifier_group_to_modifiers": "b80bc77ad1e73e245f77b368227330f19966e54a",
+  "autoresolver_modifier_multiplier_mechanic_enums": "a58d2a0b6be0f06f319b36f5c4028999ab10bc59",
+  "autoresolver_modifier_targets": "f48eee14cf861b67d209fa3a9f8298fd8c9361e5",
+  "autoresolver_optional_bool_enums": "7d0b112de06d78b335b6a903747f3edb18e2fee4",
+  "autoresolver_player_types": "fa272b38e94dd08d717de8c7d186885b35bef9a6",
+  "campaign_autoresolver_skirmish_effectiveness_relative_to_speeds": "f8bcb282392935f6244bf3a865669ce28dd9d110",
+  "combat_potentials_adjustment_types": "03c093d956151aa60408aa665b6522e0a100e1d6",
+  "combat_potentials_adjustments_for_banners_junctions": "3ad41016f77a4c484683cb2926dd11ef77b5274a",
+  "combat_potentials_types": "6ce7eaab861ff57fa5f36e6fb9a189a29d298756",
+  "land_units_to_unit_abilites_junctions": "e6d67cb1d0487cd3e2fb4a7fd94863e66e647fb2",
+  "unit_stats_land_experience_bonuses": "5a405f0d33605e901cd6dec5eb8f409aea5babbf"
+})
 OUT=pathlib.Path("evidence");OUT.mkdir(exist_ok=True)
 def fetch(item):
  name,sha=item
@@ -26,20 +49,22 @@ def fetch(item):
  actual=hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
  assert actual==sha,(name,actual,sha)
  root=ET.fromstring(data)
- rows=[{v.tag:v.text or "" for v in c} for c in root if c.tag==name]
+ if name.startswith("TWaD_"):
+  rows=[{v.tag:v.text or "" for v in c if v.tag in ("name","field_type","primary_key","field_description","default_value","column_source_column","column_source_table")} for c in root if c.tag=="field"]
+ else:rows=[{v.tag:v.text or "" for v in c} for c in root if c.tag==name]
  if name=="campaign_variables":rows=[r for r in rows if r.get("variable_key","").startswith("autoresolver_")]
  if name=="land_units":
-  keys=set("key melee_cp missile_cp category class soldier num_men morale armour accuracy reload melee_attack melee_defence charge_bonus ammo primary_melee_weapon primary_missile_weapon".split())
+  keys=set("key category class soldier num_men morale armour accuracy reload melee_attack melee_defence charge_bonus primary_ammo secondary_ammo primary_melee_weapon primary_missile_weapon".split())
   rows=[{k:v for k,v in r.items() if k in keys} for r in rows]
  if name=="main_units":
-  keys=set("unit land_unit num_men num_mounts num_engines multiplayer_cost recruitment_cost upkeep_cost".split())
+  keys=set("unit land_unit num_men num_mounts num_engines multiplayer_cost recruitment_cost upkeep_cost melee_cp missile_cp min_health_fraction spawning_health_fraction mount".split())
   rows=[{k:v for k,v in r.items() if k in keys} for r in rows]
  if name=="unit_abilities":rows=[{k:v for k,v in r.items() if k=="key" or "cp" in k.lower()} for r in rows]
- rows=[{k:v for k,v in r.items() if not any(x in k.lower() for x in ("description","tooltip","localised","localized","comment"))} for r in rows]
+ rows=[{k:v for k,v in r.items() if not any(x in k.lower() for x in ("tooltip","localised","localized","comment")) and ("description" not in k.lower() or name.startswith("TWaD_") or name in ("campaign_variables","ccp_balance_values","autoresolver_modifier_bonus_types"))} for r in rows]
  cols=sorted(set().union(*(r.keys() for r in rows))) if rows else []
- if name=="campaigns_campaign_variables_junctions" and not rows:
+ if name in ("campaigns_campaign_variables_junctions","combat_potentials_adjustments_for_banners_junctions") and not rows:
   assert not any(c.tag==name for c in root)
-  cols=["campaign","variable","value"]
+  cols=[]  # empty source table; no invented schema
  else:assert rows and cols,(name,"no data")
  path=OUT/(name+".tsv")
  with path.open("w",encoding="utf-8",newline="") as f:

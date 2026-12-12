@@ -14,6 +14,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 research/extract_3k_ccp.py
+      - run: python3 research/inspect_3k_ccp.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
