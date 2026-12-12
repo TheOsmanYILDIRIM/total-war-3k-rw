@@ -1,0 +1,281 @@
+[core]
+copyFrom: ROOT:data/templates/building.template, ROOT:data/templates/UnitsDamageMulti.template, ROOT:data/templates/Evasion.template, ROOT:data/templates/Fatigue.template,   ROOT:data/templates/ActionRun.template, ROOT:data/templates/UnitProduceTag.template, ROOT:data/templates/Morale.template, ROOT:data/templates/DecalHealtyBar.template,
+
+maxHp:${HitPoints}
+isBio: true
+isBuilding: false
+radius: 65
+displayRadius: 0
+tags: unit, ${core.name},
+buildSpeed: 1
+energyMax:15
+borrowResourcesWhileAlive: Fatigue=0, Morale=-40
+price:1
+mass:100
+#/|/|/|/|/|/|/|/|/¦/¦/|//¦/|/|\|\|\|\|\|\|\|\|\|\|\|\|\|\|\||||\\\
+#-----------{Values}---------------
+
+@memory ChargeBonus= float 
+updateUnitMemory: ChargeBonus= ${ChargeBonus}
+@memory FatigueChargeBonus= float
+@memory MeleeEvasion= float
+updateUnitMemory: MeleeEvasion=${MeleeEvasion}
+@memory FatigueMeleeEvasion=float
+
+
+
+#---------------\Entity/-----------------------
+@global HitPoints=10000
+@global Speed=19
+@global Acceleration=5.5
+#----------------\Melee/---------------------
+@global MeleeAttackRate=3
+@global ChargeBonus=154
+@global AttackDamage=13
+@global MeleeArmourPiercing=0
+#----------------\Bonus/----------------------
+@global BonusCavalry=0
+@global BonusInfantry=0
+@global BonusLarge=0
+#-----------------\Evasion/---------------------
+@global MeleeEvasion:-1
+#------Shield.ini--------------
+@global ShieldEvasion:-1
+@global ShieldBlock=-1
+#--------printStat
+@global ShieldBlockStats=0
+@global ShieldEvasionStats=0
+#--------------------------------------
+#ArmourBase=UnitsDamageMulti
+@global Armour=4
+#ShieldArmour= UnitsDamageMulti
+@global ShieldArmour=0
+#-----------------\Missile/---------------------
+@global MissileDamage=40
+@global MissileArmourPiercing=10
+@global Range=200
+@global ReloadTime=7
+@global RangedAttackRate:8,6
+@global Ammunition=9
+
+
+
+[attack]
+
+isMelee:true
+canAttack: true
+canAttackFlyingUnits: false
+canAttackLandUnits:   true
+canAttackUnderwaterUnits: false
+maxAttackRange:${6+Range}
+isFixedFiring:false
+turretRotateWithBody: false
+
+#----------{Template Turrets}----------
+
+[template_Meleeturret]
+delay: ${3600/MeleeAttackRate}
+x:0
+y:0
+onShoot_freezeBodyMovementFor:0.1
+
+[template_MeleeProjectile]
+instant:false
+life:1
+
+[template_Rangedturret]
+delay: ${ReloadTime*60}
+x:0
+y:0
+resourceUsage: Ammo:1
+
+[template_RangedProjectile]
+instant:false 
+life:60
+speed: 3
+image:ROOT:/images/Arrow.png
+drawSize: 0.4
+largeHitEffect: true
+targetGround: true
+drawType:2
+
+#-------------{Base Melee Turrets}-------------
+
+[turret_MeleeMain]
+@copyFromSection: template_Meleeturret
+projectile: MeleeMain
+altProjectile: charge
+altProjectileCondition:if not self.isEnergyEmpty()
+
+[projectile_MeleeMain]
+@copyFromSection:projectile_ArmourMultiplier
+@copyFromSection: template_MeleeProjectile
+directDamage: ${AttackDamage}
+retargetingInFlight:true
+retargetingInFlightSearchDelay:0
+retargetingInFlightSearchLead:15
+retargetingInFlightSearchRange:15
+retargetingInFlightSearchOnlyTags:Shield
+tags: Melee
+
+
+#-------------{Charge Projectile}-------------
+[projectile_charge]
+@copyFromSection:projectile_ArmourMultiplier
+@copyFromSection: template_MeleeProjectile
+directDamage: ${ChargeBonus+AttackDamage}
+tags: Charge
+
+#-------------{Base Melee ArmourPiercing}-------------
+[turret_ArmourPiercing]
+@copyFromSection: template_Meleeturret
+projectile: ArmourPiercing
+
+[projectile_ArmourPiercing]
+directDamage: ${MeleeArmourPiercing}
+@copyFromSection: template_MeleeProjectile
+retargetingInFlight:true
+retargetingInFlightSearchDelay:0
+retargetingInFlightSearchLead:15
+retargetingInFlightSearchRange:15
+retargetingInFlightSearchOnlyTags:Shield
+tags: ArmourPiercing
+
+
+#-------------{Bonus Turrets and Projectiles}-------------
+[turret_BonusCavalry]
+
+@copyFromSection:template_Meleeturret
+canOnlyAttackUnitsWithTags:cavalry
+projectile:BonusCavalry
+
+[projectile_BonusCavalry]
+@copyFromSection: template_MeleeProjectile
+retargetingInFlight:true
+retargetingInFlightSearchDelay:0
+retargetingInFlightSearchLead:15
+retargetingInFlightSearchRange:15
+retargetingInFlightSearchOnlyTags:Shield
+tags: Bonus
+directDamage:${BonusCavalry}
+
+#-------------{Base Missile Turret and Proj.}-------------
+
+[turret_MissileMain]
+@copyFromSection:template_Rangedturret
+projectile: Missile
+
+
+[projectile_Missile]
+@copyFromSection:projectile_ArmourMultiplier
+@copyFromSection: template_RangedProjectile
+directDamage: ${MissileDamage}
+retargetingInFlight:true
+retargetingInFlightSearchDelay:0
+retargetingInFlightSearchLead:15
+retargetingInFlightSearchRange:15
+retargetingInFlightSearchOnlyTags:Shield
+tags: Missile
+
+
+
+
+
+#-------------{Base Missile ArmourPiercing}-------------
+[turret_MissileArmourPiercing]
+@copyFromSection: template_Rangedturret
+projectile: MissileArmourPiercing
+
+
+[projectile_MissileArmourPiercing]
+directDamage: ${MissileArmourPiercing}
+@copyFromSection: template_RangedProjectile
+retargetingInFlight:true
+retargetingInFlightSearchDelay:0
+retargetingInFlightSearchLead:15
+retargetingInFlightSearchRange:15
+retargetingInFlightSearchOnlyTags:Shield
+tags: ArmourPiercing
+
+
+[graphics]
+ 
+imageScale: 0.15
+rotate_with_direction:true
+image: ${core.name}.png
+showHealthBar:false
+showEnergyBar:false
+rotate_with_direction:true
+icon_build:ROOT:/images/UnitIcons/${core.name}.png
+image_shadow:AUTO
+
+image_turret: NONE
+animation_idle_start: 0
+animation_idle_end: 1
+animation_idle_speed: 100
+animation_moving_start: 2
+animation_moving_end: 3
+animation_moving_speed: 16
+animation_attack_start: 4
+animation_attack_end: 6
+animation_attack_speed: 14
+total_frames:7
+
+#�����{ChargeBonus}��������
+[hiddenAction_charge]
+autoTrigger:if self.isMoving()
+addResources: energy=+1
+[hiddenAction_nocharge]
+autoTrigger:if not self.isMoving()
+addResources: energy=-1
+
+[action_NoAmmo]
+text:Melee attack
+description:They make melee attacks
+convertTo:Archer_Militia_Melee
+isVisible:if self.tags(includes='Archer')
+
+[action_NoAmmo2]
+text:Ranged attack
+description:They make Ranged attacks
+convertTo:Archer_Militia
+isVisible:if self.tags(includes='Archer_Melee')
+[action_GiveAmmo]
+text:give Ammo
+description:Debug 
+addResources: Ammo=2000
+isVisible:if self.tags(includes='Archer')
+
+[hiddenAction_Ammo]
+autoTriggerOnEvent:created
+addResources: Ammo=${Ammunition}
+
+[movement]
+movementType: LAND
+reverseSpeedPercentage: 0.003
+#in Fatigue for movespeed
+moveSpeed:${Speed/SpeedConvertMultip}
+moveAccelerationSpeed: ${Acceleration/SpeedConvertMultip}
+moveDecelerationSpeed: ${Acceleration/SpeedConvertMultip}
+
+#landOnGround: onlyIdle
+
+
+#note: joinsGroupFormations=false could case slowdowns for groups of non-flying units
+
+joinsGroupFormations: true
+
+maxTurnSpeed: ${Speed/(SpeedConvertMultip*3)}
+turnAcceleration: ${Acceleration/(SpeedConvertMultip)}
+moveSlidingMode :true
+moveIgnoringBody:true
+moveSlidingDir: 400
+
+slowDeathFall: true
+
+
+
+
+
+
+

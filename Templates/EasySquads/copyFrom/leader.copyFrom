@@ -1,0 +1,128 @@
+[core]
+copyFrom: ROOT:Templates\EasySquads\features.leader.enabled
+@memory UnitLastCommunique: unit
+@memory EZSQ_CurrentOrder: unit
+@memory EZSQ_lastHP: float
+@memory EZSQ_Units: unit[]
+@memory EZSQ_OrderOrder: unit[]
+@memory EZSQ_tempIndex: float
+@memory EZSQ_tempPosition: unit[]
+@memory EZSQ_tempDir: float
+@memory EZSQ_SquadHP: float
+@memory EZSQ_SquadHPMax: float
+
+autoTriggerCooldownTime: 5
+autoTriggerCooldownTime_allowDangerousHighCPU: true
+
+updateUnitMemory: EZSQ_SquadHP=memory.EZSQ_Units[ 0].hp()+memory.EZSQ_Units[ 1].hp()+memory.EZSQ_Units[ 2].hp()+memory.EZSQ_Units[ 3].hp()+memory.EZSQ_Units[ 4].hp()+memory.EZSQ_Units[ 5].hp()+memory.EZSQ_Units[ 6].hp()+memory.EZSQ_Units[ 7].hp()+memory.EZSQ_Units[ 8].hp()+memory.EZSQ_Units[ 9].hp()+memory.EZSQ_Units[10].hp()+memory.EZSQ_Units[11].hp()+memory.EZSQ_Units[12].hp()+memory.EZSQ_Units[13].hp()+memory.EZSQ_Units[14].hp()+memory.EZSQ_Units[15].hp()+memory.EZSQ_Units[16].hp()+memory.EZSQ_Units[17].hp()+memory.EZSQ_Units[18].hp()+memory.EZSQ_Units[19].hp()+memory.EZSQ_Units[20].hp()+memory.EZSQ_Units[21].hp()+memory.EZSQ_Units[22].hp()+memory.EZSQ_Units[23].hp()+memory.EZSQ_Units[24].hp()+memory.EZSQ_Units[25].hp()+memory.EZSQ_Units[26].hp()+memory.EZSQ_Units[27].hp()+memory.EZSQ_Units[28].hp()+memory.EZSQ_Units[29].hp()+memory.EZSQ_Units[30].hp()+memory.EZSQ_Units[31].hp()+memory.EZSQ_Units[32].hp()+memory.EZSQ_Units[33].hp()+memory.EZSQ_Units[34].hp()+memory.EZSQ_Units[35].hp()+memory.EZSQ_Units[36].hp()+memory.EZSQ_Units[37].hp()+memory.EZSQ_Units[38].hp()+memory.EZSQ_Units[39].hp()+memory.EZSQ_Units[40].hp()+memory.EZSQ_Units[41].hp()+memory.EZSQ_Units[42].hp()+memory.EZSQ_Units[43].hp()+memory.EZSQ_Units[44].hp()+memory.EZSQ_Units[45].hp()+memory.EZSQ_Units[46].hp()+memory.EZSQ_Units[47].hp()+memory.EZSQ_Units[48].hp()+memory.EZSQ_Units[49].hp()
+
+[graphics]
+showHealthBar: false
+showEnergyBar: false
+showShotDelayBar: false
+
+[hiddenAction_EZSQ_ISpawned]
+autoTriggerOnEvent: created
+spawnUnits: ${EZSQ_Minion}*${EZSQ_MaxUnits-1}
+setUnitMemory: EZSQ_lastHP=self.hp()
+
+[template_waypointType]
+requireConditional: if self.hasActiveWaypoint(type="${order}")
+alsoTriggerAction: EZSQ_waypointType${order}Repeat
+alsoTriggerActionRepeat: memory.EZSQ_Units.size
+alsoTriggerOrQueueActionWithTarget: activeWaypointTarget()
+
+[hiddenAction_EZSQ_OrderThemMofos]
+autoTrigger: if activeWaypointTarget.x != memory.EZSQ_CurrentOrder.x and activeWaypointTarget.y != memory.EZSQ_CurrentOrder.y
+#autoTriggerOnEvent: newWaypointGivenByPlayer
+alsoTriggerAction: EZSQ_initiateOrder
+setUnitMemory: EZSQ_CurrentOrder=activeWaypointTarget()
+
+[hiddenAction_EZSQ_initiateOrder]
+alsoTriggerAction: EZSQ_waypointTypeMove, EZSQ_waypointTypeAttack, EZSQ_waypointTypeAttackMove
+
+### Move ###
+[hiddenAction_EZSQ_waypointTypeMove]
+@copyFromSection: template_waypointType
+@define order: move
+
+### Attack ###
+[hiddenAction_EZSQ_waypointTypeAttack]
+@copyFromSection: template_waypointType
+@define order: attack
+
+### AttackMove ###
+[hiddenAction_EZSQ_waypointTypeAttackMove]
+@copyFromSection: template_waypointType
+@define order: attackMove
+
+[hiddenAction_EZSQ_waypointTypeMoveRepeat]
+alsoTriggerAction: EZSQ_SortThemInit
+
+[hiddenAction_EZSQ_SortThemInit]
+setUnitMemory: EZSQ_OrderOrder=null, EZSQ_tempPosition=null, EZSQ_tempDir=directionBetween(self,activeWaypointTarget)
+alsoTriggerAction: EZSQ_SortThemA, EZSQ_moveThem
+alsoTriggerActionRepeat: memory.EZSQ_Units.size
+
+[hiddenAction_EZSQ_SortThemA]
+alsoTriggerAction: EZSQ_SortThemB
+alsoTriggerActionRepeat: memory.EZSQ_Units.size
+setUnitMemory: """
+EZSQ_tempIndex=index,
+EZSQ_tempPosition[index]=createMarker(x=activeWaypointTarget.x,y=activeWaypointTarget.y,dir=memory.EZSQ_tempDir).
+getOffsetRelative(
+	x=int((((index+1)%${EZSQ_RowMaxWidth})+1)/2)*${EZSQ_RowSpread}*select(((index+1)%${EZSQ_RowMaxWidth}) % 2 == 0, 1, -1),
+	y=0-(int((index+1)/${EZSQ_RowMaxWidth})*${EZSQ_ColumnSpread})
+)
+"""
+
+[hiddenAction_EZSQ_SortThemB]
+setUnitMemory: EZSQ_OrderOrder[memory.EZSQ_tempIndex]=memory.EZSQ_Units[index]
+requireConditional: if not memory.EZSQ_OrderOrder.contains(memory.EZSQ_Units[index]) and (memory.EZSQ_OrderOrder[int(memory.EZSQ_tempIndex)] == null or (distanceBetween(memory.EZSQ_tempPosition[memory.EZSQ_tempIndex],memory.EZSQ_Units[index]) < distanceBetween(memory.EZSQ_tempPosition[memory.EZSQ_tempIndex],memory.EZSQ_OrderOrder[int(memory.EZSQ_tempIndex)])))
+
+[hiddenAction_EZSQ_moveThem]
+sendMessageTo: memory.EZSQ_OrderOrder[index]
+sendMessageWithTags: move
+sendMessageWithData: target=memory.EZSQ_tempPosition.get(index)
+
+[hiddenAction_EZSQ_waypointTypeAttackRepeat]
+sendMessageTo: memory.EZSQ_Units[index]
+sendMessageWithTags: Attack
+sendMessageWithData: target=activeWaypointTarget()
+
+[hiddenAction_EZSQ_waypointTypeAttackMoveRepeat]
+sendMessageTo: memory.EZSQ_Units[index]
+sendMessageWithTags: attackMove
+sendMessageWithData: target=activeWaypointTarget(), dir=directionBetween(self, activeWaypointTarget())
+
+[hiddenAction_EZSQ_addUnit]
+autoTriggerOnEvent: newMessage(withTag="AddMe")
+autoTriggerOnEventRecursionLimit: 50
+setUnitMemory: EZSQ_Units[memory.EZSQ_Units.size]=eventData(name="unit", type="unit"), EZSQ_SquadHPMax=memory.EZSQ_Units[ 0].maxHp()+memory.EZSQ_Units[ 1].maxHp()+memory.EZSQ_Units[ 2].maxHp()+memory.EZSQ_Units[ 3].maxHp()+memory.EZSQ_Units[ 4].maxHp()+memory.EZSQ_Units[ 5].maxHp()+memory.EZSQ_Units[ 6].maxHp()+memory.EZSQ_Units[ 7].maxHp()+memory.EZSQ_Units[ 8].maxHp()+memory.EZSQ_Units[ 9].maxHp()+memory.EZSQ_Units[10].maxHp()+memory.EZSQ_Units[11].maxHp()+memory.EZSQ_Units[12].maxHp()+memory.EZSQ_Units[13].maxHp()+memory.EZSQ_Units[14].maxHp()+memory.EZSQ_Units[15].maxHp()+memory.EZSQ_Units[16].maxHp()+memory.EZSQ_Units[17].maxHp()+memory.EZSQ_Units[18].maxHp()+memory.EZSQ_Units[19].maxHp()+memory.EZSQ_Units[20].maxHp()+memory.EZSQ_Units[21].maxHp()+memory.EZSQ_Units[22].maxHp()+memory.EZSQ_Units[23].maxHp()+memory.EZSQ_Units[24].maxHp()+memory.EZSQ_Units[25].maxHp()+memory.EZSQ_Units[26].maxHp()+memory.EZSQ_Units[27].maxHp()+memory.EZSQ_Units[28].maxHp()+memory.EZSQ_Units[29].maxHp()+memory.EZSQ_Units[30].maxHp()+memory.EZSQ_Units[31].maxHp()+memory.EZSQ_Units[32].maxHp()+memory.EZSQ_Units[33].maxHp()+memory.EZSQ_Units[34].maxHp()+memory.EZSQ_Units[35].maxHp()+memory.EZSQ_Units[36].maxHp()+memory.EZSQ_Units[37].maxHp()+memory.EZSQ_Units[38].maxHp()+memory.EZSQ_Units[39].maxHp()+memory.EZSQ_Units[40].maxHp()+memory.EZSQ_Units[41].maxHp()+memory.EZSQ_Units[42].maxHp()+memory.EZSQ_Units[43].maxHp()+memory.EZSQ_Units[44].maxHp()+memory.EZSQ_Units[45].maxHp()+memory.EZSQ_Units[46].maxHp()+memory.EZSQ_Units[47].maxHp()+memory.EZSQ_Units[48].maxHp()+memory.EZSQ_Units[49].maxHp()
+
+[hiddenAction_EZSQ_removeUnit]
+autoTriggerOnEvent: newMessage(withTag="IDied")
+autoTriggerOnEventRecursionLimit: 50
+shrinkArrays: EZSQ_Units
+
+[hiddenAction_EZSQ_receivedDamage]
+autoTriggerOnEvent: tookDamage
+autoTriggerOnEventRecursionLimit: 50
+requireConditional: if memory.EZSQ_Units.size > 0
+sendMessageTo: memory.EZSQ_Units[rnd(0,memory.EZSQ_Units.size)]
+sendMessageWithData: damage=(memory.EZSQ_lastHP-self.hp())
+sendMessageWithTags: DirectDamage
+alsoTriggerAction: EZSQ_receivedDamageHeal
+
+[hiddenAction_EZSQ_receivedDamageHeal]
+setResourcesWithLogic: hp=self.maxHp()
+
+[hiddenAction_EZSQ_Destroyed_A]
+autoTriggerOnEvent: destroyed
+alsoTriggerAction: EZSQ_Destroyed_B
+alsoTriggerActionRepeat: memory.EZSQ_Units.size
+
+[hiddenAction_EZSQ_Destroyed_B]
+sendMessageTo: memory.EZSQ_Units[thisActionIndex]
+sendMessageWithData: damage=99999
+sendMessageWithTags: DirectDamage

@@ -1,0 +1,17 @@
+#This is in the dummy attachment
+#
+#[action_currentHP]
+#text: %{memory.squadName}\n%{memory.squadHP} / %{memory.squadHPMax} (%{memory.UnitsAlive})\n%{self.energy()} / ${core.energyMax}
+#isVisible: true
+#isActive: false
+#displayType: infoOnly
+#buildSpeed: 0s
+
+[attachment_healthAction]
+x: 0
+y: 0
+canBeAttackedAndDamaged: false
+isUnselectable: false
+canAttack: false
+onCreateSpawnUnitOf: SquadHealthActionBar
+showAllActionsFrom: true

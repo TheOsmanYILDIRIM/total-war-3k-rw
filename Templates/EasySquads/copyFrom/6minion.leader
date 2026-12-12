@@ -1,0 +1,196 @@
+### Flag 31 used.
+### Flag 30 used.
+### Do not use those in your unit.
+
+[core]
+copyFrom: ROOT:Templates\SquadSystem\Ignore\leader.base
+@memory Unit1: unit
+@memory Unit2: unit
+@memory Unit3: unit
+@memory Unit4: unit
+@memory Unit5: unit
+@global MaxUnits: 6
+
+[hiddenAction_Destroyed1]
+@copyFromSection: template_Destroyed
+@define Nr: 1
+[hiddenAction_Destroyed2]
+@copyFromSection: template_Destroyed
+@define Nr: 2
+[hiddenAction_Destroyed3]
+@copyFromSection: template_Destroyed
+@define Nr: 3
+[hiddenAction_Destroyed4]
+@copyFromSection: template_Destroyed
+@define Nr: 4
+[hiddenAction_Destroyed5]
+@copyFromSection: template_Destroyed
+@define Nr: 5
+
+[hiddenAction_UnitDied]
+@copyFromSection: template_UnitDied
+alsoTriggerAction: unitDied1, unitDied2, unitDied3, unitDied4, unitDied5
+
+[hiddenAction_unitDied1]
+@copyFromSection: template_unitDiedX
+@define Nr: 1
+
+[hiddenAction_unitDied2]
+@copyFromSection: template_unitDiedX
+@define Nr: 2
+
+[hiddenAction_unitDied3]
+@copyFromSection: template_unitDiedX
+@define Nr: 3
+
+[hiddenAction_unitDied4]
+@copyFromSection: template_unitDiedX
+@define Nr: 4
+
+[hiddenAction_unitDied5]
+@copyFromSection: template_unitDiedX
+@define Nr: 5
+alsoTriggerAction: IGNORE
+
+[hiddenAction_MoveUnitUp1]
+@copyFromSection: template_moveUnitUp
+@define Nr: 1
+
+[hiddenAction_MoveUnitUp2]
+@copyFromSection: template_moveUnitUp
+@define Nr: 2
+
+[hiddenAction_MoveUnitUp3]
+@copyFromSection: template_moveUnitUp
+@define Nr: 3
+
+[hiddenAction_MoveUnitUp4]
+@copyFromSection: template_moveUnitUpLast
+@define Nr: 4
+
+### Need to make a way to rearrange the slots when a Unit Dies so it only has to deal with the "alive" slots, all alive is at the top.
+[hiddenAction_receivedDamage]
+@copyFromSection: template_receivedDamage
+alsoTriggerAction: redirectDamage1, redirectDamage2, redirectDamage3, redirectDamage4, redirectDamage5, redirectDamageFallback, updateSquadHP
+
+[hiddenAction_redirectDamage1]
+@copyFromSection: template_redirectDamage
+@define Nr: 1
+
+[hiddenAction_redirectDamage2]
+@copyFromSection: template_redirectDamage
+@define Nr: 2
+
+[hiddenAction_redirectDamage3]
+@copyFromSection: template_redirectDamage
+@define Nr: 3
+
+[hiddenAction_redirectDamage4]
+@copyFromSection: template_redirectDamage
+@define Nr: 4
+
+[hiddenAction_redirectDamage5]
+@copyFromSection: template_redirectDamage
+@define Nr: 5
+
+##### This is leader code, should be made into a template later.
+[template_waypointType]
+requireConditional: if self.hasActiveWaypoint(type="${order}")
+alsoTriggerAction: waypointType${order}1, waypointType${order}2, waypointType${order}3, waypointType${order}4, waypointType${order}5
+alsoTriggerOrQueueActionWithTarget: activeWaypointTarget()
+
+[hiddenAction_waypointTypeMove1]
+@copyFromSection: template_waypointTypeMove
+@define Nr: 1
+
+[hiddenAction_waypointTypeMove2]
+@copyFromSection: template_waypointTypeMove
+@define Nr: 2
+
+[hiddenAction_waypointTypeMove3]
+@copyFromSection: template_waypointTypeMove
+@define Nr: 3
+
+[hiddenAction_waypointTypeMove4]
+@copyFromSection: template_waypointTypeMove
+@define Nr: 4
+
+[hiddenAction_waypointTypeMove5]
+@copyFromSection: template_waypointTypeMove
+@define Nr: 5
+
+[hiddenAction_waypointTypeAttack1]
+@copyFromSection: template_waypointTypeAttack
+@define Nr: 1
+
+[hiddenAction_waypointTypeAttack2]
+@copyFromSection: template_waypointTypeAttack
+@define Nr: 2
+
+[hiddenAction_waypointTypeAttack3]
+@copyFromSection: template_waypointTypeAttack
+@define Nr: 3
+
+[hiddenAction_waypointTypeAttack4]
+@copyFromSection: template_waypointTypeAttack
+@define Nr: 4
+
+[hiddenAction_waypointTypeAttack5]
+@copyFromSection: template_waypointTypeAttack
+@define Nr: 5
+
+[hiddenAction_waypointTypeAttackMove1]
+@copyFromSection: template_waypointTypeAttackMove
+@define Nr: 1
+
+[hiddenAction_waypointTypeAttackMove2]
+@copyFromSection: template_waypointTypeAttackMove
+@define Nr: 2
+
+[hiddenAction_waypointTypeAttackMove3]
+@copyFromSection: template_waypointTypeAttackMove
+@define Nr: 3
+
+[hiddenAction_waypointTypeAttackMove4]
+@copyFromSection: template_waypointTypeAttackMove
+@define Nr: 4
+
+[hiddenAction_waypointTypeAttackMove5]
+@copyFromSection: template_waypointTypeAttackMove
+@define Nr: 5
+
+[hiddenAction_addUnit]
+@copyFromSection: template_addUnit
+alsoTriggerAction: addSlot1, addSlot2, addSlot3, addSlot4, addSlot5
+
+[hiddenAction_addSlot1]
+@copyFromSection: template_addSlot
+@define Nr: 1
+sendMessageWithData: X=-${orderOffset}, Y=0, pos=${Nr}
+
+[hiddenAction_addSlot2]
+@copyFromSection: template_addSlot
+@define Nr: 2
+sendMessageWithData: X=${orderOffset}, Y=0, pos=${Nr}
+
+[hiddenAction_addSlot3]
+@copyFromSection: template_addSlot
+@define Nr: 3
+sendMessageWithData: X=-${orderOffset}, Y=-${orderOffset}, pos=${Nr}
+
+[hiddenAction_addSlot4]
+@copyFromSection: template_addSlot
+@define Nr: 4
+sendMessageWithData: X=0, Y=-${orderOffset}, pos=${Nr}
+
+[hiddenAction_addSlot5]
+@copyFromSection: template_addSlot, template_addSlotLast
+@define Nr: 5
+sendMessageWithData: X=${orderOffset}, Y=-${orderOffset}, pos=${Nr}
+
+[hiddenAction_updateSquadHP]
+autoTriggerOnEvent: newMessage(withTag="tookDamage")
+setUnitMemory: squadHP=memory.Unit1.hp()+memory.Unit2.hp()+memory.Unit3.hp()+memory.Unit4.hp()+memory.Unit5.hp()+self.hp
+
+[hiddenAction_updateSquadHPMax]
+setUnitMemory: squadHPMax=memory.Unit1.maxHp()+memory.Unit2.maxHp()+memory.Unit3.maxHp()+memory.Unit4.maxHp()+memory.Unit5.maxHp()+self.maxHp

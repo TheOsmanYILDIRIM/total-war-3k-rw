@@ -1,0 +1,34 @@
+[core]
+
+[hiddenAction_Produce]
+autoTriggerOnEvent : enteredTransport
+temporarilyRemoveTags: Cao_caoUnits
+alsoTriggerAction:Produce2
+alsoTriggerOrQueueActionConditional: if self.hasParent(withTag='Cao_Cao')
+[hiddenAction_Produce2]
+temporarilyAddTags:Cao_CaoUnits
+
+
+
+
+[resource_Cao_CaoUnitsValue]
+displayName: Cao Cao Units 
+displayNameShort: CaoCaoUnit
+
+priority: 1
+displayColor: #03f4fc
+
+[hiddenAction_TagAdder]
+@define parent=Cao_Cao 
+autoTrigger: if self.tags(includes='${parent}Units')
+setResourcesWithLogic: ${parent}UnitsValue=1
+
+
+[hiddenAction_TagRemover]
+@define parent=Cao_Cao 
+autoTrigger: if not self.tags(includes='${parent}Units')
+setResourcesWithLogic: ${parent}UnitsValue=0
+
+
+
+

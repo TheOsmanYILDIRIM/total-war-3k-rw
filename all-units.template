@@ -1,0 +1,83 @@
+[core]
+strictLevel: 0
+@global SpeedConvertMultip= 20
+
+## Remove this, I have no idea what this does or if it's performat freindly ##
+autoTriggerCheckRate:every8Frames 
+
+
+[global_resource_Population]
+
+displayName: Population
+hidden:true
+priority: 1
+displayColor: #DE7500
+displayNameShort: P
+displayWhenZero: true
+iconImageUseInText: true
+displayRoundedDown: true
+
+[resource_localPopulation]
+displayName: Population 
+displayNameShort: Population
+
+priority: 5
+displayColor: #03f4fc
+
+[resource_localPopulationLimit]
+displayName: PopulationLimit 
+displayNameShort: PopulationLimit
+hidden:true
+priority: 5
+displayColor: #03f4fc
+
+[resource_LocalFood]
+displayName: Food
+displayNameShort: Food
+
+priority: 5
+displayColor: #03f4fc
+
+
+[resource_LocalFoodLimit]
+displayName: Foodlimit
+displayNameShort: Foodlt
+priority: 0
+displayColor: #03f4fc
+
+
+[resource_Ammo]
+displayName: Ammo
+displayNameShort: Ammo
+priority: 0
+displayColor: #03f4fc
+hidden:false
+
+[resource_Armour]
+displayName: Armour
+displayNameShort: Armour
+priority: 0
+displayColor: #03f4fc
+
+[resource_Fatigue]
+
+displayName: Fatigue
+displayNameShort: Fatigue
+priority: 0
+displayColor: #03f4fc
+
+
+[resource_Morale]
+
+displayName: Morale
+displayNameShort: Morale
+priority: 0
+displayColor: #03f4fc
+hidden=false
+
+[global_resource_Prestige]
+displayName: Prestige
+displayNameShort: Prestige
+priority: 0
+displayColor: #03f4fc
+hidden=false

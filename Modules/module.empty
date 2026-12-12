@@ -1,0 +1,99 @@
+[core]
+###Ignore this file!!!
+name: modular_${SlotSize}Slot
+displayText: ${SlotSize} Slot
+displayDescription: Click to select this ${SlotSize} slot.
+class: CustomUnitMetadata
+#price: 2
+price: 1000
+
+showInEditor: false
+
+maxHp: 1000
+mass: 90000
+
+techLevel: 1
+
+buildSpeed: 0.0002
+
+radius: 20
+
+fogOfWarSightRange:5
+
+transportSlotsNeeded: 1
+
+softCollisionOnAll: 3
+
+canNotBeDirectlyAttacked: true
+canNotBeDamaged: true
+isUnrepairableUnit: true
+
+showOnMinimap: false
+ignoreInUnitCapCalculation: true
+
+isUnselectable: true
+
+disableDeathOnZeroHp: true
+
+[template_buildAction]
+text: Add
+textAddUnitName: ${section.convertTo}
+descriptionAddFromUnit: ${section.convertTo}
+descriptionAddUnitStats: ${section.convertTo}
+isVisible: if parent.readUnitMemory('CurrentSlot',type='unit') == self
+setBuilt:0
+buildSpeed: 0s
+alwaysSinglePress: false
+canPlayerCancel: false
+
+[graphics]
+image: ROOT:images\moduleSizes\${SlotSize}.png
+rotate_with_direction: false
+drawLayer: experimentals
+
+total_frames: 1
+isVisible: if self.hp() == 0
+image_wreak:  NONE
+image_turret: NONE
+
+image_shadow: NONE
+shadowOffsetX:3
+shadowOffsetY:3
+icon_zoomed_out_neverShow: true
+
+
+[attack]
+canAttack: false
+canAttackFlyingUnits: true
+canAttackLandUnits:   true
+canAttackUnderwaterUnits: false
+
+turretSize: 30
+turretTurnSpeed: 2
+maxAttackRange: 290
+shootDelay: 85
+
+[movement]
+movementType: OVER_CLIFF_WATER
+moveSpeed: 0
+moveAccelerationSpeed: 0
+moveDecelerationSpeed: 0
+
+targetHeight: 0
+targetHeightDrift: 0
+
+reverseSpeedPercentage:1
+
+maxTurnSpeed: 0.6
+turnAcceleration: 0.2
+
+moveSlidingMode :false
+moveIgnoringBody:false
+moveSlidingDir:  45
+
+
+slowDeathFall: true
+
+
+[ai]
+ai_upgradePriority: 0.2

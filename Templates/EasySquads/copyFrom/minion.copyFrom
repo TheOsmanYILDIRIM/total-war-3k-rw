@@ -1,0 +1,41 @@
+##### This is minion code, should be made into a template later.
+[core]
+@memory EZSQ_leader: unit
+canNotBeGivenOrdersByPlayer: true
+showInEditor: false
+
+[hiddenAction_EZSQ_ISpawned]
+autoTriggerOnEvent: created
+setUnitMemory: EZSQ_leader=customTarget1
+sendMessageTo: customTarget1
+sendMessageWithTags: AddMe
+sendMessageWithData: unit=self
+
+[hiddenAction_EZSQ_destroyed]
+autoTriggerOnEvent: destroyed
+sendMessageTo: memory.EZSQ_leader
+sendMessageWithTags: IDied
+
+[hiddenAction_EZSQ_OrderMove]
+autoTriggerOnEvent: newMessage(withTag="move")
+clearAllWaypoints: true
+addWaypoint_type: move
+addWaypoint_target_fromReference: eventData(name="target",type="unit")
+
+[hiddenAction_EZSQ_OrderAttack]
+autoTriggerOnEvent: newMessage(withTag="attack")
+clearAllWaypoints: true
+addWaypoint_type: attack
+addWaypoint_target_fromReference: eventData(name="target",type="unit")
+
+
+[hiddenAction_EZSQ_OrderAttackMove]
+autoTriggerOnEvent: newMessage(withTag="attackMove")
+clearAllWaypoints: true
+addWaypoint_type: attackMove
+addWaypoint_target_fromReference: eventData(name="target",type="unit")
+
+[hiddenAction_EZSQ_receiveDamage]
+autoTriggerOnEvent: newMessage(withTag="DirectDamage")
+autoTriggerOnEventRecursionLimit: 50
+addResourcesWithLogic: hp=-eventData(name="damage",type="float")

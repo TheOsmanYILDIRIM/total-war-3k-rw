@@ -1,0 +1,151 @@
+#---------soldier Decal -------
+[core]
+@memory chargeOffset= float
+@memory BattleDecal=float
+[hiddenAction_chargeOffset]
+autoTrigger:if self.tags(includes='charging')
+setUnitMemory: chargeOffset=2
+
+[hiddenAction_chargeOffset2]
+autoTrigger:if not self.tags(includes='charging')
+setUnitMemory: chargeOffset=1
+
+
+[hiddenAction_battleDecal]
+autoTrigger:if self.isAttacking
+setUnitMemory: BattleDecal=-5
+
+
+[core]
+
+
+@memory flaganim= float
+updateUnitMemory: flaganim=(memory.flaganim+1)
+updateUnitMemoryRate: 20
+
+[decal_SoldierMain]
+@define degree=6
+image:${core.name}.png
+layer:beforeBody
+imageScale:${graphics.imageScale}
+frame:0
+teamColors:false
+alwaysStartDirAtZero : false
+isVisible=true
+total_frames:7
+basePosition:self
+dirOffset:0
+xOffsetRelative:0
+yOffsetRelative:0
+xOffsetAbsolute:0
+yOffsetAbsolute: 0
+addBodyFrameMultipliedBy:1
+order:3
+
+[decal_SoldierMainValues]
+@copyFromSection: decal_SoldierMain
+xOffsetRelative: ${location*13+absolute*0.02}
+yOffsetRelative:${-13*4+row*13+absolute*0.024}
+xOffsetAbsolute:(0.5*self.speed*${location+absolute*0.05})
+
+yOffsetAbsolute:(0.5*self.speed*${location+absolute*0.1})
+
+@define location=1
+@define row=0
+@define absolute=13
+
+isVisible=if (self.hp()/self.maxHp()) *100>${absolute*0.945} and (self.hp()/self.maxHp()) *(-100)<${absolute*0.875} 
+
+
+[core]
+copyFrom:ROOT:data/templates/DecalSelectedSoldier.template, ROOT:data/templates/DecalSoldierCopyFrom.template, ROOT:data/templates/decalSoldierSelectorCopyFrom.template
+
+
+
+#------Flags 
+[core]
+
+
+[hiddenAction_flagAnim]
+autoTrigger:if memory.flaganim>=14
+autoTriggerCheckRate:every8Frames
+ 
+setUnitMemory: flaganim=0
+
+
+[decal_flag1]
+@copyFromSection: decal_SoldierMainValues
+@define location=1
+@define row=3
+@define absolute=13
+image:ROOT:/images/flags/wei.png
+total_frames:16
+imageScale:0.5
+order:4
+addBodyFrameMultipliedBy:0
+dirOffset:0
+alwaysStartDirAtZero : true
+hOffset:10
+frame: memory.flaganim
+
+
+
+[decal_flag1denemee]
+image:ROOT:/images/flags/wei.png
+total_frames:16
+imageScale:0.5
+order:4
+addBodyFrameMultipliedBy:0
+dirOffset:0
+alwaysStartDirAtZero : true
+hOffset:10
+frame: memory.flaganim
+
+xOffsetRelative: 0
+yOffsetRelative:0
+xOffsetAbsolute:${core.radius+100}*cos(self.dir-90)
+yOffsetAbsolute:${core.radius+100}*sin(self.dir-90)
+
+
+
+[decal_flag2]
+@copyFromSection: decal_flag1
+@define location=2
+@define row=5
+
+[decal_flag3]
+@copyFromSection: decal_flag1
+@define location=2
+@define row=5
+
+
+[decal_flag4]
+@copyFromSection: decal_flag1
+@define location=5
+@define row=5
+
+
+[decal_flag5]
+@copyFromSection: decal_flag1
+@define location=-4
+@define row=7
+
+
+[decal_flag6]
+@copyFromSection: decal_flag1
+@define location=-1
+@define row=4
+
+
+[decal_flag7]
+@copyFromSection: decal_flag1
+@define location=3
+@define row=3
+
+
+
+
+[decal_flag8]
+@copyFromSection: decal_flag1
+@define location=-8
+@define row=4

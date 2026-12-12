@@ -1,0 +1,43 @@
+[core]
+
+@memory Running= float
+
+[action_Run]
+text:Running
+description:Units Running. İts move 2x as fast 
+ai_isDisabled:true
+
+setUnitMemory: Running=${Speed} + memory.Fatigue
+
+addResources: setFlag=21, unsetFlag=22
+
+isVisible:if not self.hasFlag(id=21)
+temporarilyAddTags: Running
+buildSpeed:0s
+pos:1
+
+
+[action_NonRun]
+text:Walking
+description:Units Walking. İts move Normal speed
+ai_isDisabled:true
+addResources: setFlag=22,  unsetFlag=21
+isVisible:if not self.hasFlag(id=22) and self.hasFlag(id=21)
+temporarilyRemoveTags: Running
+buildSpeed:0s
+pos:1
+
+setUnitMemory: Running=0
+
+#--------chargeRun-----------
+
+[hiddenAction_ChargingRun]
+autoTrigger= if self.isAttacking() and not self.isEnergyEmpty()
+alsoTriggerAction:Run
+temporarilyAddTags: charging
+addResources: Fatigue=15
+
+[hiddenAction_noChargingRun]
+autoTrigger= if self.attacking == nullUnit and self.tags(includes='charging')
+temporarilyRemoveTags: charging
+alsoTriggerAction:NonRun

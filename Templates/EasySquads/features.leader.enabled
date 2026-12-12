@@ -1,0 +1,8 @@
+#You can remove or add the features you don't want here.
+[core]
+copyFrom: """
+ROOT:SioxEditables\EasySquads\leader.decal,
+ROOT:SioxEditables\EasySquads\squad.selection,
+ROOT:Templates\EasySquads\Ignore\squadHealth.actionBar
+"""
+## Simply comma away the features you don't want.

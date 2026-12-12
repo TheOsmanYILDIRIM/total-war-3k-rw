@@ -1,0 +1,1023 @@
+﻿[decal_Selector0001	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	0
+@define row=	 	1
+@define absolute=-40
+
+[decal_Selector0002	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	0
+@define row=	 	2
+@define absolute=-20
+
+[decal_Selector0003	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	0
+@define row=	 	3
+@define absolute=30
+
+[decal_Selector0004	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	0
+@define row=	 	4
+@define absolute=83
+
+[decal_Selector0005	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	0
+@define row=	 	5
+@define absolute=-65
+
+[decal_Selector0006	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	0
+@define row=	 	6
+@define absolute=77
+
+
+[decal_Selector0007	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	0
+@define row=	 	7
+@define absolute=-40
+
+[decal_Selector0008	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	0
+@define row=	 	8
+@define absolute=-40
+
+[decal_Selector0009	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	0
+@define row=	 	9
+@define absolute=-40
+
+
+[decal_Selector001	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	1	 
+@define row=	 	0
+@define absolute=-40	 	 
+ 	 	  
+[decal_Selector002	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	2	 
+@define row=	 	0
+@define absolute=18	 	 
+ 	 	 
+[decal_Selector003	]	  
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	3	 
+@define row=	 	0
+@define absolute=83	 	 
+ 	 	 
+[decal_Selector004	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	4	 
+@define row=	 	0
+@define absolute=20	 	 
+ 	 	 
+[decal_Selector005	]	
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	5	 
+@define row=	 	0
+@define absolute=42	 	 
+ 	 	 
+[decal_Selector006	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	6	 
+@define row=	 	0
+@define absolute=-6	 	 
+ 	 	 
+[decal_Selector007	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	7	 
+@define row=	 	0
+@define absolute=-87	 	 
+ 	 	 
+[decal_Selector008	]	 
+@copyFromSection=decal_SelectorSoldierMainValues
+
+@define location=	8	 
+@define row=	 	0
+@define absolute=-31	 	 
+ 	 	 
+[decal_Selector009	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-1	 
+@define row=	 	0
+@define absolute=16	 	 
+ 	 	 
+[decal_Selector010	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-2	 
+@define row=	 	0
+@define absolute=-11	 	 
+ 	 	 
+[decal_Selector011	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-3	 
+@define row=	 	0
+@define absolute=60	 	 
+ 	 	 
+[decal_Selector012	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-4	 
+@define row=	 	0
+@define absolute=16	 	 
+ 	 	 
+[decal_Selector013	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-5	 
+@define row=	 	0
+@define absolute=-99	 	 
+ 	 	 
+[decal_Selector014	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-6	 
+@define row=	 	0
+@define absolute=74	 	 
+ 	 	 
+[decal_Selector015	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-7	 
+@define row=	 	0
+@define absolute=3	 	 
+ 	 	 
+[decal_Selector016	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-8	 
+@define row=	 	0
+@define absolute=46	 	 
+ 	 	 
+[decal_Selector017	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	1	 
+@define row=	 	1
+@define absolute=-8	 	 
+ 	 	  
+[decal_Selector018	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	2	 
+@define row=	 	1
+@define absolute=-10	 	 
+ 	 	 
+[decal_Selector019	]	  
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	3	 
+@define row=	 	1
+@define absolute=-28	 	 
+ 	 	 
+[decal_Selector020	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	4	 
+@define row=	 	1
+@define absolute=47	 	 
+ 	 	 
+[decal_Selector021	]	
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	5	 
+@define row=	 	1
+@define absolute=55	 	 
+ 	 	 
+[decal_Selector022	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	6	 
+@define row=	 	1
+@define absolute=79	 	 
+ 	 	 
+[decal_Selector023	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	7	 
+@define row=	 	1
+@define absolute=11	 	 
+image:ROOT:/images/İmageBack/SelectorGreen.png
+
+[decal_Selector024	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	8	 
+@define row=	 	1
+@define absolute=40	 	 
+ 	 	 
+[decal_Selector025	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-1	 
+@define row=	 	1
+@define absolute=-98	 	 
+ 	 	 
+[decal_Selector026	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-2	 
+@define row=	 	1
+@define absolute=-12	 	 
+ 	 	 
+[decal_Selector027	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-3	 
+@define row=	 	1
+@define absolute=62	 	 
+ 	 	 
+[decal_Selector028	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-4	 
+@define row=	 	1
+@define absolute=71	 	 
+ 	 	 
+[decal_Selector029	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-5	 
+@define row=	 	1
+@define absolute=-62	 	 
+ 	 	 
+[decal_Selector030	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-6	 
+@define row=	 	1
+@define absolute=17	 	 
+ 	 	 
+[decal_Selector031	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-7	 
+@define row=	 	1
+@define absolute=-89	 	 
+ 	 	 
+[decal_Selector032	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-8	 
+@define row=	 	1
+@define absolute=-72	 	 
+ 	 	 
+[decal_Selector033	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	1	 
+@define row=	 	2
+@define absolute=-56	 	 
+ 	 	  
+[decal_Selector034	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	2	 
+@define row=	 	2
+@define absolute=-11	 	 
+ 	 	 
+[decal_Selector035	]	  
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	3	 
+@define row=	 	2
+@define absolute=-26	 	 
+ 	 	 
+[decal_Selector036	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	4	 
+@define row=	 	2
+@define absolute=100	 	 
+ 	 	 
+[decal_Selector037	]	
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	5	 
+@define row=	 	2
+@define absolute=91	 	 
+ 	 	 
+[decal_Selector038	]
+
+@copyFromSection=decal_SelectorSoldierMainValues
+
+image:ROOT:/images/İmageBack/SelectorGreen.png
+isVisible:true
+@define location=	6	
+@define row=	 	2
+@define absolute=4
+ 	 	 
+[decal_Selector039	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	7	 
+@define row=	 	2
+@define absolute=-38	 	 
+ 	 	 
+[decal_Selector040	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	8	 
+@define row=	 	2
+@define absolute=40	 	 
+ 	 	 
+[decal_Selector041	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-1	 
+@define row=	 	2
+@define absolute=34	 	 
+ 	 	 
+[decal_Selector042	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-2	 
+@define row=	 	2
+@define absolute=9	 	 
+ 	 	 
+[decal_Selector043	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-3	 
+@define row=	 	2
+@define absolute=91	 	 
+ 	 	 
+[decal_Selector044	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-4	 
+@define row=	 	2
+@define absolute=-44	 	 
+ 	 	 
+[decal_Selector045	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=-5	 
+@define row=2
+@define absolute= 56	 	 
+ 	 	 
+image:ROOT:/images/İmageBack/SelectorGreen.png
+[decal_Selector046	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-6	 
+@define row=	 	2
+@define absolute=67	 	 
+ 	 	 
+[decal_Selector047	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-7	 
+@define row=	 	2
+@define absolute=93	 	 
+ 	 	 
+[decal_Selector048	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-8	 
+@define row=	 	2
+@define absolute=12	 	 
+ 	 	 
+[decal_Selector049	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	1	 
+@define row=	 	3
+@define absolute=-66	 	 
+ 	 	  
+[decal_Selector050	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	2	 
+@define row=	 	3
+@define absolute=-27	 	 
+ 	 	 
+[decal_Selector051	]	  
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	3	 
+@define row=	 	3
+@define absolute=-24	 	 
+ 	 	 
+[decal_Selector052	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	4	 
+@define row=	 	3
+@define absolute=84	 	 
+ 	 	 
+[decal_Selector053	]	
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	5	 
+@define row=	 	3
+@define absolute=-75	 	 
+ 	 	 
+[decal_Selector054	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	6	 
+@define row=	 	3
+@define absolute=73	 	 
+ 	 	 
+[decal_Selector055	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	7	 
+@define row=	 	3
+@define absolute=74	 	 
+ 	 	 
+[decal_Selector056	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	8	 
+@define row=	 	3
+@define absolute=9	 	 
+ 	 	 
+[decal_Selector057	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-1	 
+@define row=	 	3
+@define absolute=-26	 	 
+ 	 	 
+[decal_Selector058	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-2	 
+@define row=	 	3
+@define absolute=60	 	 
+ 	 	 
+[decal_Selector059	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-3	 
+@define row=	 	3
+@define absolute=-7	 	 
+ 	 	 
+[decal_Selector060	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-4	 
+@define row=	 	3
+@define absolute=27	 	 
+ 	 	 
+[decal_Selector061	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-5	 
+@define row=	 	3
+@define absolute=-25	 	 
+ 	 	 
+[decal_Selector062	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-6	 
+@define row=	 	3
+@define absolute=58	 	 
+ 	 	 
+[decal_Selector063	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-7	 
+@define row=	 	3
+@define absolute=-55	 	 
+ 	 	 
+[decal_Selector064	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-8	 
+@define row=	 	3
+@define absolute=23	 	 
+ 	 	 
+[decal_Selector065	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	1	 
+@define row=	 	4
+@define absolute=71	 	 
+ 	 	  
+[decal_Selector066	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	2	 
+@define row=	 	4
+@define absolute=16	 	 
+ 	 	 
+[decal_Selector067	]	  
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	3	 
+@define row=	 	4
+@define absolute=-43	 	 
+ 	 	 
+[decal_Selector068	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	4	 
+@define row=	 	4
+@define absolute=42	 	 
+ 	 	 
+[decal_Selector069	]	
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	5	 
+@define row=	 	4
+@define absolute=83	 	 
+ 	 	 
+[decal_Selector070	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	6	 
+@define row=	 	4
+@define absolute=0	 	 
+ 	 	 
+[decal_Selector071	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	7	 
+@define row=	 	4
+@define absolute=-11	 	 
+ 	 	 
+[decal_Selector072	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	8	 
+@define row=	 	4
+@define absolute=-16	 	 
+ 	 	 
+[decal_Selector073	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-1	 
+@define row=	 	4
+@define absolute=-59	 	 
+ 	 	 
+[decal_Selector074	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-2	 
+@define row=	 	4
+@define absolute=90	 	 
+ 	 	 
+[decal_Selector075	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-3	 
+@define row=	 	4
+@define absolute=-15	 	 
+ 	 	 
+[decal_Selector076	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-4	 
+@define row=	 	4
+@define absolute=-30	 	 
+ 	 	 
+[decal_Selector077	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-5	 
+@define row=	 	4
+@define absolute=99	 	 
+ 	 	 
+[decal_Selector078	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-6	 
+@define row=	 	4
+@define absolute=74	 	 
+ 	 	 
+[decal_Selector079	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-7	 
+@define row=	 	4
+@define absolute=44	 	 
+ 	 	 
+[decal_Selector080	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-8	 
+@define row=	 	4
+@define absolute=-13	 	 
+ 	 	 
+[decal_Selector081	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	1	 
+@define row=	 	5
+@define absolute=-81	 	 
+ 	 	  
+[decal_Selector082	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	2	 
+@define row=	 	5
+@define absolute=1	 	 
+ 	 	 
+[decal_Selector083	]	  
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	3	 
+@define row=	 	5
+@define absolute=-89	 	 
+ 	 	 
+[decal_Selector084	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	4	 
+@define row=	 	5
+@define absolute=-61	 	 
+ 	 	 
+[decal_Selector085	]	
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	5	 
+@define row=	 	5
+@define absolute=-52	 	 
+ 	 	 
+[decal_Selector086	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	6	 
+@define row=	 	5
+@define absolute=-15	 	 
+ 	 	 
+[decal_Selector087	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	7	 
+@define row=	 	5
+@define absolute=-59	 	 
+ 	 	 
+[decal_Selector088	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	8	 
+@define row=	 	5
+@define absolute=67	 	 
+ 	 	 
+[decal_Selector089	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-1	 
+@define row=	 	5
+@define absolute=-30	 	 
+ 	 	 
+[decal_Selector090	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-2	 
+@define row=	 	5
+@define absolute=90	 	 
+ 	 	 
+[decal_Selector091	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-3	 
+@define row=	 	5
+@define absolute=-74	 	 
+ 	 	 
+[decal_Selector092	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-4	 
+@define row=	 	5
+@define absolute=-94	 	 
+ 	 	 
+[decal_Selector093	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-5	 
+@define row=	 	5
+@define absolute=-66	 	 
+ 	 	 
+[decal_Selector094	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-6	 
+@define row=	 	5
+@define absolute=-46	 	 
+ 	 	 
+[decal_Selector095	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-7	 
+@define row=	 	5
+@define absolute=-45	 	 
+ 	 	 
+[decal_Selector096	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-8	 
+@define row=	 	5
+@define absolute=-69	 	 
+ 	 	 
+[decal_Selector097	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	1	 
+@define row=	 	6
+@define absolute=-5	 	 
+ 	 	  
+[decal_Selector098	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	2	 
+@define row=	 	6
+@define absolute=-35	 	 
+ 	 	 
+[decal_Selector099	]	  
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	3	 
+@define row=	 	6
+@define absolute=-94	 	 
+ 	 	 
+[decal_Selector100	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	4	 
+@define row=	 	6
+@define absolute=-82	 	 
+ 	 	 
+[decal_Selector101	]	
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	5	 
+@define row=	 	6
+@define absolute=-73	 	 
+ 	 	 
+[decal_Selector102	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	6	 
+@define row=	 	6
+@define absolute=-95	 	 
+ 	 	 
+[decal_Selector103	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	7	 
+@define row=	 	6
+@define absolute=-40	 	 
+ 	 	 
+[decal_Selector104	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	8	 
+@define row=	 	6
+@define absolute=-20	 	 
+ 	 	 
+[decal_Selector105	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-1	 
+@define row=	 	6
+@define absolute=-49	 	 
+ 	 	 
+[decal_Selector106	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-2	 
+@define row=	 	6
+@define absolute=-100	 	 
+ 	 	 
+[decal_Selector107	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-3	 
+@define row=	 	6
+@define absolute=-9	 	 
+ 	 	 
+[decal_Selector108	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-4	 
+@define row=	 	6
+@define absolute=12	 	 
+ 	 	 
+[decal_Selector109	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-5	 
+@define row=	 	6
+@define absolute=9	 	 
+ 	 	 
+[decal_Selector110	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-6	 
+@define row=	 	6
+@define absolute=-91	 	 
+ 	 	 
+[decal_Selector111	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-7	 
+@define row=	 	6
+@define absolute=65	 	 
+ 	 	 
+[decal_Selector112	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-8	 
+@define row=	 	6
+@define absolute=-78	 	 
+ 	 	 
+[decal_Selector113	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	1	 
+@define row=	 	7
+@define absolute=-39	 	 
+ 	 	  
+[decal_Selector114	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	2	 
+@define row=	 	7
+@define absolute=-8	 	 
+ 	 	 
+[decal_Selector115	]	  
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	3	 
+@define row=	 	7
+@define absolute=-21	 	 
+ 	 	 
+[decal_Selector116	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	4	 
+@define row=	 	7
+@define absolute=-89	 	 
+ 	 	 
+[decal_Selector117	]	
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	5	 
+@define row=	 	7
+@define absolute=-51	 	 
+ 	 	 
+[decal_Selector118	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	6	 
+@define row=	 	7
+@define absolute=-48	 	 
+ 	 	 
+[decal_Selector119	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	7	 
+@define row=	 	7
+@define absolute=-60	 	 
+ 	 	 
+[decal_Selector120	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	8	 
+@define row=	 	7
+@define absolute=15	 	 
+ 	 	 
+[decal_Selector121	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-1	 
+@define row=	 	7
+@define absolute=31	 	 
+ 	 	 
+[decal_Selector122	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-2	 
+@define row=	 	7
+@define absolute=22	 	 
+ 	 	 
+[decal_Selector123	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-3	 
+@define row=	 	7
+@define absolute=6	 	 
+ 	 	 
+[decal_Selector124	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-4	 
+@define row=	 	7
+@define absolute=-46	 	 
+ 	 	 
+[decal_Selector125	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-5	 
+@define row=	 	7
+@define absolute=-12	 	 
+ 	 	 
+[decal_Selector126	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-6	 
+@define row=	 	7
+@define absolute=-30	 	 
+ 	 	 
+[decal_Selector127	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-7	 
+@define row=	 	7
+@define absolute=-98	 	 
+ 	 	 
+[decal_Selector128	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-8	 
+@define row=	 	7
+@define absolute=-55	 	 
+ 	 	 
+[decal_Selector129	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	1	 
+@define row=	 	8
+@define absolute=64	 	 
+ 	 	  
+[decal_Selector130	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	2	 
+@define row=	 	8
+@define absolute=-42	 	 
+ 	 	 
+[decal_Selector131	]	  
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	3	 
+@define row=	 	8
+@define absolute=-45	 	 
+ 	 	 
+[decal_Selector132	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	4	 
+@define row=	 	8
+@define absolute=-86	 	 
+ 	 	 
+[decal_Selector133	]	
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	5	 
+@define row=	 	8
+@define absolute=11	 	 
+ 	 	 
+[decal_Selector134	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	6	 
+@define row=	 	8
+@define absolute=-75	 	 
+ 	 	 
+[decal_Selector135	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	7	 
+@define row=	 	8
+@define absolute=60	 	 
+ 	 	 
+[decal_Selector136	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	8	 
+@define row=	 	8
+@define absolute=65	 	 
+ 	 	 
+[decal_Selector137	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-1	 
+@define row=	 	8
+@define absolute=88	 	 
+ 	 	 
+[decal_Selector138	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-2	 
+@define row=	 	8
+@define absolute=-83	 	 
+ 	 	 
+[decal_Selector139	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-3	 
+@define row=	 	8
+@define absolute=-17	 	 
+ 	 	 
+[decal_Selector140	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-4	 
+@define row=	 	8
+@define absolute=32	 	 
+ 	 	 
+[decal_Selector141	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-5	 
+@define row=	 	8
+@define absolute=75	 	 
+ 	 	 
+[decal_Selector142	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-6	 
+@define row=	 	8
+@define absolute=-39	 	 
+ 	 	 
+[decal_Selector143	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-7	 
+@define row=	 	8
+@define absolute=88	 	 
+ 	 	 
+[decal_Selector144	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-8	 
+@define row=	 	8
+@define absolute=-85	 	 
+ 	 	 
+[decal_Selector145	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	1	 
+@define row=	 	9
+@define absolute=73	 	 
+ 	 	  
+[decal_Selector146	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	2	 
+@define row=	 	9
+@define absolute=29	 	 
+ 	 	 
+[decal_Selector147	]	  
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	3	 
+@define row=	 	9
+@define absolute=-94	 	 
+ 	 	 
+[decal_Selector148	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	4	 
+@define row=	 	9
+@define absolute=32	 	 
+ 	 	 
+[decal_Selector149	]	
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	5	 
+@define row=	 	9
+@define absolute=73	 	 
+ 	 	 
+[decal_Selector150	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	6	 
+@define row=	 	9
+@define absolute=-89	 	 
+ 	 	 
+[decal_Selector151	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	7	 
+@define row=	 	9
+@define absolute=58	 	 
+ 	 	 
+[decal_Selector152	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	8	 
+@define row=	 	9
+@define absolute=42	 	 
+ 	 	 
+[decal_Selector153	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-1	 
+@define row=	 	9
+@define absolute=-28	 	 
+ 	 	 
+[decal_Selector154	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-2	 
+@define row=	 	9
+@define absolute=-76	 	 
+ 	 	 
+[decal_Selector155	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-3	 
+@define row=	 	9
+@define absolute=-76	 	 
+ 	 	 
+[decal_Selector156	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-4	 
+@define row=	 	9
+@define absolute=-59	 	 
+ 	 	 
+[decal_Selector157	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-5	 
+@define row=	 	9
+@define absolute=14	 	 
+ 	 	 
+[decal_Selector158	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-6	 
+@define row=	 	9
+@define absolute=-96	 	 
+ 	 	 
+[decal_Selector159	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-7	 
+@define row=	 	9
+@define absolute=-34	 	 
+ 	 	 
+[decal_Selector160	]	 
+@copyFromSection=decal_SelectorSoldierMainValues	 	 
+@define location=	-8	 
+@define row=	 	9
+@define absolute=-66	 	 
+ 	 	 

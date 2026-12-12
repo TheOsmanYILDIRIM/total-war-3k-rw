@@ -1,0 +1,58 @@
+
+[core]
+@memory MeleeDamage= float 
+@memory FatigueMeleeDamage= float
+@memory FatigueArmour= float
+
+[projectile_ArmourMultiplier]
+directDamage:0
+life:1
+
+#-----------{fatigued}--------
+
+mutatorFatigueVeryTired_ifUnitWithTags:  Verytired
+mutatorFatigueVeryTired_directDamageMultiplier:1.1
+
+mutatorFatigueExhausted_ifUnitWithTags: Exhausted
+mutatorFatigueExhausted_directDamageMultiplier:1.25
+
+
+#-----------------{Hero}---------------------
+
+mutatorCaoCao_ifUnitWithTags:Cao_Cao
+mutatorCaoCao_directDamageMultiplier:0.45
+
+#------------------{Unit}---------------------
+#ARCHER MİLİTİA
+
+mutatorArcherMilitia_ifUnitWithTags:Archer_Militia
+mutatorArcherMilitia_directDamageMultiplier: 0.93
+
+
+#Ji MİLİTİA
+
+mutatorJiMilitia_ifUnitWithTags:Ji_Militia
+mutatorJiMilitia_directDamageMultiplier:0.80
+
+
+#Sabre Militia
+mutatorSabreMilitia_ifUnitWithTags:Sabre_Militia
+mutatorSabreMilitia_directDamageMultiplier:0.80
+
+
+
+
+
+
+mutatorSabreMilitiaShield_ifUnitWithTags:Sabre_Militia_Shield
+mutatorSabreMilitiaShield_directDamageMultiplier:0.98
+
+
+mutatorCaoCao_ifUnitWithTags:Cao_Cao
+mutatorCaoCao_directDamageMultiplier:0.45
+
+mutatorCaoCao_ifUnitWithTags:Cao_Cao
+mutatorCaoCao_directDamageMultiplier:0.45
+
+
+

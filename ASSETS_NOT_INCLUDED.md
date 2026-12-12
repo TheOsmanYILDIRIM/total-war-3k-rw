@@ -1,0 +1,97 @@
+# Eksik görsel varlıklar
+
+Orijinal Total War 3K.zip arşivindeki 91 PNG dosyası kullanıcı isteğiyle dahil edilmedi. Aşağıdaki yollar orijinal arşive aittir; INI ve şablon referansları değiştirilmedi. Görseller geri eklenmeden veya uygun lisanslı karşılıkları oluşturulmadan mod oynanabilir değildir.
+
+## Dahil edilmeyen dosyalar
+
+- `Buildings/ECONOMY/Laboor/Laboor.png`
+- `Buildings/OverGrown/Overgrown.png`
+- `Buildings/Slot/emptySlot.png`
+- `Buildings/Town/City.png`
+- `Buildings/Town/Desert.png`
+- `Buildings/Town/Large_Town.png`
+- `Buildings/Town/Small_City.png`
+- `Buildings/Town/Small_Town.png`
+- `Buildings/Town/Town.png`
+- `Buildings/car/car.png`
+- `Buildings/car/null.png`
+- `Generals/Cao_Cao/Cao_Cao.png`
+- `Modules/Medium/Fabricator/fabricatorT1.png`
+- `Templates/Easy Text/fontSet/DinPro/dinpro.png`
+- `Templates/Easy Text/fontSet/russel/russel.png`
+- `Templates/Easy Text/fontSet/russel/russelw.png`
+- `Units/Archer Militia/Archer_Militia.png`
+- `Units/Ji Militia/Ji_Militia.png`
+- `Units/Morale/Archer_Militia.png`
+- `Units/Morale/morale_detector_Flank.png`
+- `Units/Morale/null.png`
+- `Units/Sabre Militia/Sabre_Militia.png`
+- `common/invisible.png`
+- `common/null.png`
+- `experimental_spider/body.png`
+- `experimental_spider/body_dead.png`
+- `experimental_spider/experimental_tank_turret2.png`
+- `experimental_spider/foot.png`
+- `experimental_spider/leg.png`
+- `experimental_spider/spider_turret_base.png`
+- `factions/picker.png`
+- `images/Arrow.png`
+- `images/CityMain.png`
+- `images/City_Level/3k_main_ui_building_group_city_level6_map.png`
+- `images/City_Level/3k_main_ui_building_group_city_level8_map.png`
+- `images/City_Level/3k_main_ui_building_group_city_level9_map.png`
+- `images/City_Level/City.png`
+- `images/City_Level/Large_Town.png`
+- `images/City_Level/Small_City.png`
+- `images/City_Level/Small_Town.png`
+- `images/City_Level/Town.png`
+- `images/City_Level/cityLevel0.png`
+- `images/City_Level/cityLevel10.png`
+- `images/City_Level/cityLevel7.png`
+- `images/Icon bilmiyorum/3k_main_settlement_panel_display_craftsmen_mounts_map.png`
+- `images/Icon bilmiyorum/3k_main_settlement_panel_display_farms_map.png`
+- `images/Icon bilmiyorum/3k_main_settlement_panel_display_fish_map.png`
+- `images/Icon bilmiyorum/3k_main_settlement_panel_display_horses_map.png`
+- `images/Icon bilmiyorum/3k_main_settlement_panel_display_iron_map.png`
+- `images/Icon bilmiyorum/3k_main_settlement_panel_display_jade_map.png`
+- `images/Icon bilmiyorum/3k_main_settlement_panel_display_livestock_map.png`
+- `images/Icon bilmiyorum/3k_main_settlement_panel_display_lumber_map.png`
+- `images/Icon bilmiyorum/3k_main_settlement_panel_display_salt_map.png`
+- `images/Icon bilmiyorum/3k_main_settlement_panel_display_silk_map.png`
+- `images/Icon bilmiyorum/3k_main_settlement_panel_display_tea_map.png`
+- `images/Icon bilmiyorum/3k_main_settlement_panel_display_temple_map.png`
+- `images/ImageBattleIcon/Archer_Militia_Melee_battleicon.png`
+- `images/ImageBattleIcon/Archer_Militia_battleicon.png`
+- `images/ImageBattleIcon/Commander_battleicon.png`
+- `images/ImageBattleIcon/Ji_Militia_battleicon.png`
+- `images/ImageBattleIcon/Sabre_Militia_battleicon.png`
+- `images/ModuleSizes/Building.png`
+- `images/ModuleSizes/Medium.png`
+- `images/ModuleSizes/Small.png`
+- `images/ModuleSizes/null.png`
+- `images/Shield.png`
+- `images/UnitIcons/Archer_Militia.png`
+- `images/UnitIcons/Archer_Militia_Melee.png`
+- `images/UnitIcons/Cao_Cao.png`
+- `images/UnitIcons/Ji_Militia.png`
+- `images/UnitIcons/Mounted_Lancer_Militia.png`
+- `images/UnitIcons/Mounted_Sabre_Militia.png`
+- `images/UnitIcons/Sabre_Militia.png`
+- `images/back.png`
+- `images/flags/wei.png`
+- `images/flags/weirral.png`
+- `images/horse.png`
+- `images/info/blackground.png`
+- `images/info/icons/Archer_Militia.png`
+- `images/info/icons/Archer_Militia_Melee.png`
+- `images/info/icons/Cao_Cao.png`
+- `images/info/icons/Ji_Militia.png`
+- `images/info/icons/Null.png`
+- `images/info/icons/Sabre_Militia.png`
+- `images/info/inkWater.png`
+- `images/info/statbar.png`
+- `images/info/staticons.png`
+- `images/├ä┬░mageBack/SelectorGreen.png`
+- `images/├ä┬░mageBack/SelectorGreenWhite.png`
+- `images/├ä┬░mageBack/back_All.png`
+- `images/├ä┬░mageBack/selector_white.png`

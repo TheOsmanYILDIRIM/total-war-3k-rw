@@ -1,0 +1,36 @@
+
+
+#---------soldier Decal -------
+
+
+[decal_MainSelectorGreen]
+image:ROOT:/images/İmageBack/SelectorGreen.png
+layer:beforeBody
+order:1
+imageScale=0.1
+frame: 0
+teamColors:true
+isVisible=true
+total_frames:1
+basePosition:self
+alpha:1
+onlyWhenSelectedByAnyPlayer:true
+
+
+[decal_SelectorSoldierMainValues]
+
+@copyFromSection: decal_MainSelectorGreen
+xOffsetRelative: ${location*13+absolute*0.02}
+yOffsetRelative:${-13*4+row*13+absolute*0.024-4}
+xOffsetAbsolute:0.5*self.speed*${location+absolute*0.05}
+
+yOffsetAbsolute:0.5*self.speed*${location+absolute*0.1}
+
+@define location=1
+@define row=0
+@define absolute=13
+
+isVisible=if (self.hp()/self.maxHp()) *100>${absolute*0.945} and (self.hp()/self.maxHp()) *(-100)<${absolute*0.875} 
+#---------------------
+[core]
+copyFrom: ROOT:data/templates/decalSoldierSelectorCopyFrom.template

@@ -1,0 +1,128 @@
+### Flag 31 used.
+### Flag 30 used.
+
+[core]
+copyFrom: ROOT:Templates\EasySquads\features.leader.enabled
+@memory UnitLastCommunique: unit
+@memory UnitsAlive: float
+@memory CurrentOrders: unit
+@memory lastHP: float
+
+autoTriggerCooldownTime: 5
+autoTriggerCooldownTime_allowDangerousHighCPU: true
+
+[graphics]
+showHealthBar: false
+showEnergyBar: false
+showShotDelayBar: false
+
+[hiddenAction_ISpawned]
+autoTriggerOnEvent: created
+spawnUnits: ${minion}*${MaxUnits-1}
+setUnitMemory: lastHP=self.hp()
+setUnitMemory: UnitsAlive=1
+
+[template_Destroyed]
+autoTriggerOnEvent: destroyed
+sendMessageTo: memory.Unit${Nr}
+sendMessageWithData: damage=999999
+sendMessageWithTags: DirectDamage
+
+[template_UnitDied]
+autoTriggerOnEvent: newMessage(withTag="IDied")
+setUnitMemory: UnitsAlive=memory.UnitsAlive-1
+
+[template_unitDiedX]
+requireConditional: if eventData(name="pos",type="float") == ${Nr}
+alsoTriggerAction: MoveUnitUp${Nr}
+setUnitMemory: Unit${Nr}=nullUnit
+
+[template_moveUnitUpLast]
+setUnitMemory: Unit${Nr}=memory.Unit${Nr+1}, Unit${Nr+1}=nullUnit
+
+[template_moveUnitUp]
+alsoTriggerAction: MoveUnitUp${Nr+1}
+setUnitMemory: Unit${Nr}=memory.Unit${Nr+1}
+
+
+[hiddenAction_receiveDamage]
+autoTriggerOnEvent: newMessage(withTag="DirectDamage")
+addResourcesWithLogic: hp=-eventData(name="damage",type="float")
+alsoTriggerAction: updateLastHP, updateSquadHP
+setUnitMemory: UnitLastCommunique=eventData(name="unit",type="unit")
+
+[hiddenAction_updateLastHP]
+setUnitMemory: lastHP=self.hp()
+
+[template_receivedDamage]
+autoTriggerOnEvent: tookDamage
+setResourcesWithLogic: ammo=int(rnd(1,memory.UnitsAlive+1))
+addResources: unsetFlag=30
+requireConditional: if memory.UnitsAlive > 0
+
+[template_redirectDamage]
+sendMessageTo: memory.Unit${Nr}
+sendMessageWithData: damage=memory.lastHP-self.hp()
+sendMessageWithTags: DirectDamage
+
+addResources: setFlag=30
+requireConditional: if not self.hasFlag(id=30) and self.ammo() == ${Nr} and memory.Unit${Nr}.hp() > 0
+alsoTriggerAction: updateLastHP
+
+
+[hiddenAction_redirectDamageFallback]
+requireConditional: if not self.hasFlag(id=30)
+alsoTriggerAction: redirectDamage1, redirectDamage2, redirectDamage3, redirectDamage4, redirectDamage5, redirectDamageFallback
+setResourcesWithLogic: ammo=int(rnd(1,6))
+
+[hiddenAction_OrderThemMofos]
+autoTrigger: if memory.CurrentOrders != activeWaypointTarget()
+autoTriggerOnEvent: newWaypointGivenByPlayer
+alsoTriggerAction: initiateOrder
+setUnitMemory: CurrentOrders= activeWaypointTarget()
+
+
+### Move ###
+[hiddenAction_waypointTypeMove]
+@copyFromSection: template_waypointType
+@define order: move
+
+[template_waypointTypeMove]
+sendMessageTo: memory.Unit${Nr}
+sendMessageWithTags: move
+sendMessageWithData: target=thisActionTarget(), dir=directionBetween(self, thisActionTarget())
+
+### Attack ###
+[hiddenAction_waypointTypeAttack]
+@copyFromSection: template_waypointType
+@define order: attack
+
+[template_waypointTypeAttack]
+sendMessageTo: memory.Unit${Nr}
+sendMessageWithTags: Attack
+sendMessageWithData: target=thisActionTarget()
+
+### AttackMove ###
+[hiddenAction_waypointTypeAttackMove]
+@copyFromSection: template_waypointType
+@define order: attackMove
+
+[template_waypointTypeAttackMove]
+sendMessageTo: memory.Unit${Nr}
+sendMessageWithTags: attackMove
+sendMessageWithData: target=thisActionTarget(), dir=directionBetween(self, thisActionTarget())
+
+[template_addUnit]
+autoTriggerOnEvent: newMessage(withTag="AddMe")
+addResources: unsetFlag=31
+alsoTriggerOrQueueActionWithTarget: eventData(name="unit", type="unit")
+
+[template_addSlot]
+requireConditional: if not self.hasFlag(id=31) and memory.Unit${Nr}==nullUnit
+setUnitMemory: Unit${Nr}=thisActionTarget(), UnitLastCommunique=thisActionTarget(), UnitsAlive=memory.UnitsAlive+1
+addResources: setFlag=31
+sendMessageTo: thisActionTarget()
+sendMessageWithTags: YourPos
+
+[template_addSlotLast]
+alsoTriggerAction: updateSquadHP, updateSquadHPMax

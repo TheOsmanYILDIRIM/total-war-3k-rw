@@ -1,0 +1,94 @@
+
+[core]
+copyFrom: ROOT:data/templates/building.template, ROOT:\templates\unit.modular,ROOT:\data\templates\CityDecals.template
+
+price: 2100
+maxHp: 1000
+mass: 90000
+radius:70
+displayRadius:30
+isBuilding: true
+unitsSpawnedOnDeath: Desert
+tags: Town
+generation_resources: LocalPopulation:1000
+@global SlotCount=0
+
+
+#footprint used for collisions with units (left, up, right, down)
+footprint: -3,-1,2,1
+
+buildingToFootprintOffsetX:0
+buildingToFootprintOffsetY:7
+
+#used for placement, and placement of other buildings
+constructionFootprint: -3,-1,2,1
+
+
+techLevel: 1
+buildSpeed: 1
+buildingSelectionOffset: -8
+nanoRange: 200
+experimental:true
+isBuilder: true
+
+
+radius: 39
+displayRadius: 39
+fogOfWarSightRange:19
+transportSlotsNeeded: 8
+
+
+### This is the modular stuff
+[core]
+@global SlotAmount: 2
+
+## Below just add the attachments named from 0-11 as seen below. Only need to add X/Y and the slot size
+[attachment_Slot0]
+@define SlotSize: Building
+x: 20
+y: 10
+[attachment_Slot1]
+@define SlotSize: Building
+x: -20
+y: 10
+[attachment_Slot2]
+@define SlotSize: Building
+x: 20
+y: -10
+[attachment_Slot3]
+@define SlotSize: Building
+x: -20
+y: -10
+
+[attachment_Slot4]
+@define SlotSize: Building
+x: -20
+y: -10
+
+[attachment_Slot5]
+@define SlotSize: Building 
+x: -20
+y: -10
+
+
+### Below this we need to edit the actions slightly.
+
+
+
+### This is the end of the modular stuff
+
+
+
+
+
+[movement]
+movementType: BUILDING
+
+[attack]
+canAttack: false
+canAttackFlyingUnits: false
+canAttackLandUnits:   false
+canAttackUnderwaterUnits: false
+maxAttackRange: 0
+
+

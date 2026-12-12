@@ -1,0 +1,66 @@
+[core]
+copyFrom: ROOT:data/templates/building.template, ROOT:data/templates/Evasion.template
+maxHp:10000
+isBio: true
+isBuilding: false
+radius: 1
+displayRadius: 0
+tags: unit, NonArcher
+buildSpeed: 1
+energyMax:1
+
+price:0
+
+
+@global ShieldBlock=60
+@global ShieldEvasion=4
+
+[attack]
+isMelee:true
+canAttack: false
+canAttackFlyingUnits: false
+canAttackLandUnits:   true
+canAttackUnderwaterUnits: false
+
+turretSize: 5
+turretTurnSpeed: 3
+maxAttackRange: 20
+
+[graphics]
+image: ROOT:/images/Shield.png
+imageScale: 0.2
+rotate_with_direction:false
+
+#�����{ChargeBonus}��������
+[hiddenAction_charge]
+autoTrigger:if self.isMoving()
+addResources: energy=+1
+[hiddenAction_nocharge]
+autoTrigger:if not self.isMoving()
+addResources: energy=-1
+
+#�����{CommanderNecessity}��������
+
+[hiddenAction_ComNec]
+autoTrigger:if not numberOfUnitsInTeam(withTag='com',greaterThan=0, withinRange=500)
+addResources: hp=-3
+
+[movement]
+movementType: LAND
+reverseSpeedPercentage: 0.003
+moveSpeed: 1.5
+moveAccelerationSpeed: 0.008
+moveDecelerationSpeed: 0.015
+
+#landOnGround: onlyIdle
+#note: joinsGroupFormations=false could case slowdowns for groups of non-flying units
+joinsGroupFormations: false
+
+maxTurnSpeed: 1
+turnAcceleration: 1
+
+moveSlidingMode :true
+moveIgnoringBody:false
+moveSlidingDir: 6
+
+slowDeathFall: true

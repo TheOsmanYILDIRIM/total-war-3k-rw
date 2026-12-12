@@ -1,0 +1,6 @@
+
+#�����{CommanderNecessity}��������
+
+[hiddenAction_ComNec]
+autoTrigger:if not numberOfUnitsInTeam(withTag='com',greaterThan=0, withinRange=500)
+addResources: hp=-0.001

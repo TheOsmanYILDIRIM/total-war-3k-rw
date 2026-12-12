@@ -1,0 +1,18 @@
+[decal_CityMain]
+image:ROOT:/images/CityMain.png
+layer:beforeUI
+imageScale:0.6
+frame:0
+teamColors:false
+alwaysStartDirAtZero : false
+isVisible=true
+total_frames:1
+basePosition:self
+dirOffset:0
+xOffsetRelative:-30
+yOffsetRelative:-50
+xOffsetAbsolute:0
+yOffsetAbsolute: 0
+addBodyFrameMultipliedBy:0
+order:30
+

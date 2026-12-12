@@ -1,0 +1,46 @@
+#Building Template by Essential Strategy
+
+[core]
+mass: 10000
+isBio: false
+isBuilding: true
+fogOfWarSightRangeWhileNotBuilt: 2
+explodeOnDeath: false
+explodeOnDeathGroundCollision: false
+
+techLevel: 1
+buildSpeed: 0.001
+#availableInDemo: true
+
+radius: 35
+#displayRadius: 25
+isBio: false
+isBuilding: true
+
+explodeTypeOnDeath: building
+
+[resource_Laboor] 
+displayName: Laboor 
+displayNameShort: Custom Res
+ hidden:false 
+priority:1 
+displayColor:#FFA500
+
+
+
+[attack]
+canAttack: false
+canAttackFlyingUnits: false
+canAttackLandUnits:   false
+canAttackUnderwaterUnits: false
+maxAttackRange: 0
+
+[movement]
+movementType: BUILDING
+moveSpeed: 0
+moveAccelerationSpeed: 0
+moveDecelerationSpeed: 0
+maxTurnSpeed: 0
+turnAcceleration: 0
+
+#Building Template by Essential Strategy

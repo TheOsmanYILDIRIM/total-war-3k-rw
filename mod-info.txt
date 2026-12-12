@@ -1,0 +1,12 @@
+#Age of Warfare II by Essential Strategy
+
+[mod]
+title: Total War 3K
+description: -Age of Empires II - The Age of Kings (1999) Remake in Rusted Warfare. All Age of Kings civilizations included: Britons, Celts, Franks, Goths, Teutons, Vikings, Byzantines, Persians, Saracens, Turks, Chinese, Japanese and Mongols. 3 game modes included: Skirmish, Regicide, Total Combat.\n -Created by Essential Strategy.
+tags: total conversion, starting-units, units, factions, Age of Empires, AoE, AoE 2, AoE II, AoW, age, ages, medieval, castle, castles, arrow, sword, melee, spanish, español, classics, RTS, strategy
+thumbnail: mod-icon.png
+minVersion: 1.15
+
+
+
+#Do you like this project? https://discord.gg/nwHnwJtWKe

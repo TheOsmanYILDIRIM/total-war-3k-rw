@@ -1,0 +1,113 @@
+[action_TakeFatigueAdd]
+text:Fatigue add
+addResources: Fatigue:1000
+buildSpeed:0s
+
+[action_TakeFatigue]
+addResources: Fatigue:-1000 
+text: Fatigue del
+buildSpeed:0s
+
+#[hiddenAction_Fatigue_Charging]
+#autoTrigger:if self.isAttacking() and #self.tags(includes='charging')
+#addResources: Fatigue=15
+
+[hiddenAction_Fatigue_Combat]
+autoTrigger:if self.isAttacking()
+addResources: Fatigue=19
+
+[hiddenAction_Fatigue_Walking]
+autoTrigger:if  self.isMoving() and not self.tags(includes='Running') and self.resource(type='Fatigue') >= 0
+addResources: Fatigue=-1
+
+[hiddenAction_Fatigue_Running]
+autoTrigger:if  self.tags(includes='Running') and self.isMoving()
+addResources: Fatigue=4
+
+[hiddenAction_Fatigue_Idle]
+autoTrigger:if not self.isAttacking() and not self.isMoving() and self.resource(type='Fatigue') >= 0 
+addResources: Fatigue=-18
+
+#/////////////////////////////////
+#----------{Levels}-----------
+
+
+[hiddenAction_FatigueLevelFresh]
+autoTrigger:if self.resource(type='Fatigue')>=0 and self.resource(type='Fatigue')<= 2800
+temporarilyAddTags: Fresh
+temporarilyRemoveTags: Active 
+
+
+setUnitMemory: Fatigue=0, FatigueShootDelay=0, FatigueMeleeEvasion=0, FatigueMeleeDamage=0, FatigueArmour=0, FatigueChargeBonus=0
+
+[hiddenAction_FatigueLevelActive]
+autoTrigger:if self.resource(type='Fatigue')>=2800 and self.resource(type='Fatigue')<=6600
+temporarilyAddTags: Active
+temporarilyRemoveTags: Fresh, Winded
+
+
+setUnitMemory: Fatigue=0, FatigueShootDelay=0.05, FatigueMeleeEvasion=0, FatigueMeleeDamage=0, FatigueArmour=0,  FatigueChargeBonus=0
+
+[hiddenAction_FatigueLevelWinded]
+autoTrigger:if self.resource(type='Fatigue')>=6600 and self.resource(type='Fatigue')<=12600
+temporarilyAddTags: Winded 
+temporarilyRemoveTags: Active, Tired
+
+
+setUnitMemory: Fatigue=${-Speed*0.05}, FatigueShootDelay=0.05, FatigueMeleeEvasion=0, FatigueMeleeDamage=-0.1, FatigueArmour=0, FatigueChargeBonus=0.1
+
+[hiddenAction_FatigueLevelTired]
+autoTrigger:if self.resource(type='Fatigue')>=12600 and self.resource(type='Fatigue')<=18000
+temporarilyAddTags: Tired
+temporarilyRemoveTags: Winded, VeryTired
+
+
+setUnitMemory: Fatigue=${-Speed*0.10}, FatigueShootDelay=0.15, FatigueMeleeEvasion=0, FatigueMeleeDamage=-0.1, FatigueArmour=0, FatigueChargeBonus=0
+
+[hiddenAction_FatigueLevelVeryTired]
+autoTrigger:if self.resource(type='Fatigue')>=18000 and self.resource(type='Fatigue')<= 27000
+temporarilyAddTags: VeryTired
+temporarilyRemoveTags: Tired,Exhausted
+
+setUnitMemory: Fatigue=${-Speed*0.15}, FatigueShootDelay=0.25, FatigueMeleeEvasion=0, FatigueMeleeDamage=-0.1, FatigueChargeBonus=-0.15
+
+[hiddenAction_FatigueLevelExhausted]
+autoTrigger:if self.resource(type='Fatigue')>=27000
+temporarilyAddTags: Exhausted
+temporarilyRemoveTags: VeryTired
+
+setUnitMemory: Fatigue=${-Speed*0.15}, FatigueShootDelay=0.30
+setUnitMemory: FatigueMeleeEvasion= -memory.MeleeEvasion*0.1, FatigueMeleeDamage=-0.1,  FatigueChargeBonus=-0.2
+
+#----------//\\\AllMemories\\\///--------
+
+[core]
+#@memory Running= float
+@memory Fatigue= float
+@memory FatigueShootDelay=float 
+#@memory MeleeEvasion= float
+#@memory ShieldEvasion=float
+#@memory MeleeEvasion= float
+#@memory FatigueMeleeEvasion=float 
+#|///////////////////\\\\\\\\\\\\\\\\|
+#---------{Totals}--------
+
+[hiddenAction_allMoveSpeed]
+autoTrigger:true
+setUnitStats: moveSpeed=(${Speed} + memory.running + memory.Fatigue)/${SpeedConvertMultip}
+
+[hiddenAction_allShootDelay]
+autoTrigger: true 
+setUnitStats: shootDelayMultiplier=1+ memory.FatigueShootDelay
+
+[hiddenAction_allDamageNonCharge]
+autoTrigger:if self.isEnergyEmpty()
+setUnitStats: shootDamageMultiplier=1+ memory.FatigueMeleeDamage
+
+[hiddenAction_allDamageCharge]
+autoTrigger:if not self.isEnergyEmpty() and     ${ChargeBonus}> 0
+setUnitStats: shootDamageMultiplier=1+ memory.FatigueMeleeDamage+ memory.FatigueChargeBonus
+
+
+
+

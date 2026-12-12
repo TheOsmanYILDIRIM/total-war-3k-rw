@@ -1,0 +1,151 @@
+[core]
+@memory CurrentSlot: unit
+## Only supports up to 12 slots.
+## You could probably easily extend it if you want.
+## If you don't know how, don't touch this at all!
+@global SlotCount=0
+[hiddenAction_true]
+autoTrigger: true
+
+[attachment_Slot0]
+@copyFromSection: template_ModAttach
+@define SlotSize: null
+@define Slot: 0
+
+[attachment_Slot1]
+@copyFromSection: template_ModAttach
+@define SlotSize: null
+@define Slot: 1
+
+[attachment_Slot2]
+@copyFromSection: template_ModAttach
+@define SlotSize: null
+@define Slot: 2
+
+[attachment_Slot3]
+@copyFromSection: template_ModAttach
+@define SlotSize: null
+@define Slot: 3
+
+[attachment_Slot4]
+@copyFromSection: template_ModAttach
+@define SlotSize: null
+@define Slot: 4
+
+[attachment_Slot5]
+@copyFromSection: template_ModAttach
+@define SlotSize: null
+@define Slot: 5
+
+[attachment_Slot6]
+@copyFromSection: template_ModAttach
+@define SlotSize: null
+@define Slot: 6
+
+[attachment_Slot7]
+@copyFromSection: template_ModAttach
+@define SlotSize: null
+@define Slot: 7
+
+[attachment_Slot8]
+@copyFromSection: template_ModAttach
+@define SlotSize: null
+@define Slot: 8
+
+[attachment_Slot9]
+@copyFromSection: template_ModAttach
+@define SlotSize: null
+@define Slot: 9
+
+[attachment_Slot10]
+@copyFromSection: template_ModAttach
+@define SlotSize: null
+@define Slot: 10
+
+[attachment_Slot11]
+@copyFromSection: template_ModAttach
+@define SlotSize: null
+@define Slot: 11
+
+[template_ModAttach]
+#Required Defines
+#@define Slot
+#@define SlotSize
+x: 0
+y: 0
+isVisible: false
+isUnselectable: true
+canAttack: false
+canBeAttackedAndDamaged: false
+lockRotation: true
+rotateWithParent: true
+prioritizeParentsMainTarget: true
+showAllActionsFrom: true
+onCreateSpawnUnitOf: modular_${SlotSize}Slot
+
+[template_SlotSelect]
+#Required Defines
+#@define Slot
+isVisible: if self.attachment(slot='Slot${Slot}').maxHp() != 1 and memory.CurrentSlot == nullUnit and ${SlotCount}>${Slot}
+textAddUnitName: unitref self.attachment(slot='Slot${Slot}')
+descriptionAddFromUnit: unitref self.attachment(slot='Slot${Slot}')
+unitShownInUI: unitref self.attachment(slot='Slot${Slot}')
+#unitShownInUIWithHpBar: true
+#Uncomment the above if you want to make them targetable.
+unitShownInUIWithProgressBar: true
+buildSpeed: 0s
+alwaysSinglePress: true
+canPlayerCancel: false
+allowMultipleInQueue: false
+pos: ${Slot}
+setUnitMemory: CurrentSlot=self.attachment(slot='Slot${Slot}')
+
+[action_Slot0]
+@copyFromSection: template_SlotSelect
+@define Slot: 0
+[action_Slot1]
+@copyFromSection: template_SlotSelect
+@define Slot: 1
+[action_Slot2]
+@copyFromSection: template_SlotSelect
+@define Slot: 2
+[action_Slot3]
+@copyFromSection: template_SlotSelect
+@define Slot: 3
+[action_Slot4]
+@copyFromSection: template_SlotSelect
+@define Slot: 4
+[action_Slot5]
+@copyFromSection: template_SlotSelect
+@define Slot: 5
+[action_Slot6]
+@copyFromSection: template_SlotSelect
+@define Slot: 6
+[action_Slot7]
+@copyFromSection: template_SlotSelect
+@define Slot: 7
+[action_Slot8]
+@copyFromSection: template_SlotSelect
+@define Slot: 8
+[action_Slot9]
+@copyFromSection: template_SlotSelect
+@define Slot: 9
+[action_Slot10]
+@copyFromSection: template_SlotSelect
+@define Slot: 10
+[action_Slot11]
+@copyFromSection: template_SlotSelect
+@define Slot: 11
+
+[action_Back]
+isVisible: if memory.CurrentSlot != nullUnit
+
+iconExtraImage: ROOT:images\back.png
+alwaysSinglePress: true
+canPlayerCancel: false
+allowMultipleInQueue: false
+buildSpeed: 0s
+text: Go Back
+description: Go back to main menu
+pos: 100
+setUnitMemory: CurrentSlot=nullUnit

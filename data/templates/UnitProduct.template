@@ -1,0 +1,54 @@
+
+
+
+[hiddenAction_GeneralUnits]
+
+
+[action_Units]
+text:Units 
+isVisible:if not self.hasFlag(id=30)
+buildSpeed:0s
+addResources: setFlag=30
+pos:20
+
+[action_Unitsclose]
+text:close
+isVisible:if self.hasFlag(id=30)
+buildSpeed:0s
+addResources: unsetFlag=30
+pos:20
+
+[action_Units2]
+@define unit: Sabre_Militia
+
+text:${unit}
+isVisible:if self.hasFlag(id=30) 
+buildSpeed:0s
+alsoTriggerAction:${unit}_Product
+alsoTriggerOrQueueActionConditional: if self.numberOfUnitsInTeam(withTag='${core.name}units', lessThan=10)
+iconImage:ROOT:/images/UnitIcons/${unit}.png
+pos:21
+
+
+[action_Units3]
+@copyFromSection: action_Units2
+@define unit: Ji_Militia
+pos:22
+
+
+[hiddenAction_Sabre_Militia_Product]
+text:Cao Cao Army
+buildSpeed:3s
+addUnitsIntoTransport:Sabre_Militia
+textAddUnitName: unitRef self.transporting(slot=0)
+
+[hiddenAction_Ji_Militia_Product]
+
+buildSpeed:3s
+addUnitsIntoTransport:Ji_Militia
+pos:22
+
+[hiddenAction_Unload]
+autoTriggerOnEvent:transportingNewUnit
+forceUnloadTransportNow:true
+ 

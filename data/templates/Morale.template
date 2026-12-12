@@ -1,0 +1,75 @@
+[core]
+@memory lastHp=float
+
+@memory MoraleFlankPozitif= float
+@memory MoraleFlankNegatif= float
+@memory MoraleRear= float
+@global Morale=40
+
+[hiddenAction_CollecMorale]
+autoTrigger: true
+setResourcesWithLogic: Morale=(${Morale}+memory.MoraleFlankPozitif+ memory.MoraleFlankNegatif + memory.MoraleRear)
+
+
+
+#------FlankAttacking
+
+
+
+
+#---------RecentDamageValues
+
+[hiddenAction_MoraleLastHpSpawn]
+autoTriggerOnEvent : created 
+setUnitMemory: lastHp=self.hp
+addResources: Morale=40
+
+[hiddenAction_MoraleLastHp]
+autoTriggerOnEvent : tookDamage
+alsoTriggerAction:MoraleSyncHp
+alsoTriggerOrQueueActionConditional: if memory.lastHp<(1.1*self.hp)
+
+[hiddenAction_MoraleSyncHp]
+setUnitMemory: lastHp=self.hp
+
+
+[hiddenAction_MoraleRecentDmg10]
+autoTrigger: if memory.lastHp>(1.1*self.hp)
+temporarilyAddTags: deneme
+setUnitMemory: lastHp=self.hp
+
+
+#-----------
+
+
+
+
+[attachment_MoraleDetectorRear]
+
+x: 0
+y: ${-core.radius*2}
+height: 0
+redirectDamageToParent:false
+keepAliveWhenParentDies: false
+unloadInCurrentPosition: false
+lockRotation: true
+isUnselectable: false
+rotateWithParent: true
+canBeAttackedAndDamaged: false 
+canAttack: false
+smoothlyBlendPositionWhenExistingUnitAdded:true
+onCreateSpawnUnitOf: Morale_Detector
+
+idleDir:100
+
+[attachment_MoraleDetectorRight]
+@copyFromSection: attachment_MoraleDetectorRear
+x:${core.radius*2}
+y:0
+onCreateSpawnUnitOf: morale_detector_Flank
+
+[attachment_MoraleDetectorLeft]
+@copyFromSection: attachment_MoraleDetectorRear
+x:${-core.radius*2}
+y:0 
+onCreateSpawnUnitOf: morale_detector_Flank

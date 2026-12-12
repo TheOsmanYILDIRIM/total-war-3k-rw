@@ -1,0 +1,16 @@
+[decal_horse]
+layer:beforeBody
+image:ROOT:/images/horse.png
+total_frames:7
+imageScale:0.70
+order:3
+addBodyFrameMultipliedBy:1
+dirOffset:0
+alwaysStartDirAtZero : false
+hOffset:0
+frame:0
+
+xOffsetRelative: 0
+yOffsetRelative:3
+xOffsetAbsolute:0
+yOffsetAbsolute:0

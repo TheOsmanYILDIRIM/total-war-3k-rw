@@ -1,0 +1,71 @@
+
+[core]
+@memory MeleeEvasion= float
+@memory FatigueMeleeEvasion=float
+@memory ShieldBlock= float 
+@memory ShieldEvasion= float
+
+updateUnitMemory: ShieldBlock= ${ShieldBlock}
+updateUnitMemory: ShieldEvasion= ${ShieldEvasion}
+@global ShieldBlock
+@global ShieldEvasion
+
+@/////////////\\\\\\\\\|||
+#---{Melee Evasion}------
+
+[hiddenAction_StartRandomizer]
+buildSpeed: 0s
+setUnitStats: armour=0
+autoTriggerOnEvent: tookDamage()    
+#Eğer If you don't want him to eat alone on the first NOT attack: autoTriggerOnEvent: tookDamage()     autoTrigger: if attacking.hp>0 ----------------
+
+alsoTriggerAction: Randomizer
+
+[hiddenAction_Randomizer]
+buildSpeed: 0s
+alsoTriggerAction: NoPenetration
+alsoTriggerOrQueueActionConditional: if rnd(0,100) <=memory.MeleeEvasion +memory.FatigueMeleeEvasion
+
+[hiddenAction_NoPenetration]
+setUnitStats: armour=999999999
+buildSpeed:0s
+
+
+#------Shield Evasion 
+[hiddenAction_StartRandomizerShield]
+buildSpeed: 0s
+setUnitStats: armour=0
+autoTriggerOnEvent: tookDamage(withTag="Melee")    
+#Eğer If you don't want him to eat alone on the first NOT attack: autoTriggerOnEvent: tookDamage(withTag="Melee")     autoTrigger: if attacking.hp>0 ----------------
+
+alsoTriggerAction: RandomizerShield
+
+[hiddenAction_RandomizerShield]
+buildSpeed: 0s
+alsoTriggerAction: NoPenetrationShield
+alsoTriggerOrQueueActionConditional: if rnd(0,100)<= memory.ShieldEvasion
+
+[hiddenAction_NoPenetrationShield]
+setUnitStats: armour=999999999
+buildSpeed:0s
+
+#-----------{Shield-MissileBlock}------------------
+
+[hiddenAction_StartRandomizerRangedBlock]
+buildSpeed: 0s
+setUnitStats: armour=0
+autoTriggerOnEvent: tookDamage(withTag="Missile")
+
+#Eğer If you don't want him to eat alone on the first NOT attack: autoTriggerOnEvent: tookDamage()     autoTrigger:  ----------------
+
+alsoTriggerAction: RangedBlock2
+
+[hiddenAction_RangedBlock2]
+buildSpeed: 0s
+alsoTriggerAction: NoPenetrationRangedBlock
+alsoTriggerOrQueueActionConditional: if rnd(0,100) <=memory.ShieldBlock
+
+[hiddenAction_NoPenetrationRangedBlock]
+setUnitStats: armour=999999999
+buildSpeed:0s
+
