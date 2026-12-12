@@ -70,7 +70,7 @@ instant: true
      time.sleep(1)
      if (dest/"probe-ai-ready").exists():break
      if proc.poll()!=None:break
-    send("players");send("gamestart start")
+    send("players");send("startmode diagnose")
     for i in range(75):
      time.sleep(1)
      s=log.read_text(errors="replace")
@@ -95,7 +95,7 @@ instant: true
    ticks=[v[0] for r in rows.values() for v in r]; keys=set.intersection(*(set(v[2]) for n in names for v in rows[n]))
    for k in sorted(keys):
     t=[v[2][k] for v in rows[names[1]]]; c=[v[2][k] for v in rows[names[2]]]; a=[v[2][k] for v in rows[names[0]]]; logic=[v[2][k] for v in rows[names[3]]]; false=[v[2][k] for v in rows[names[4]]]
-    if all(x==1000 for x in c+a) and t[-1]<t[0] and all(x<=1000 and x>=0 and abs((1000-x)/17-round((1000-x)/17))<1e-5 for x in t) and logic[-1]==137 and all(x==311 for x in false):
+    if k=="hp" and all(x==1000 for x in c+a) and t[0]==1000 and t[-1]<t[0] and all(x<=1000 and x>=0 and abs((1000-x)/17-round((1000-x)/17))<1e-5 for x in t) and logic[0]==311 and logic[-1]==137 and all(x==311 for x in false):
      candidates.append(dict(field=k,target=t,control=c,attacker=a,logic=logic,false=false))
   ok=len(candidates)==1 and max(ticks)>min(ticks) and "RWTEST END" in s and "RWTEST ERROR" not in s
   result=dict(engine="CNKD NEXT 2.3.2",commit=os.environ.get("GITHUB_SHA"),sample_counts={k:len(v) for k,v in rows.items()},ticks=[min(ticks),max(ticks)] if ticks else [],state_candidates=candidates,qualification="LIVE_BEHAVIOR_OBSERVED" if ok else "INCONCLUSIVE",raw_log_sha256=probe.sha(log))

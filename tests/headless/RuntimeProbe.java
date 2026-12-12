@@ -3,7 +3,7 @@ import java.lang.reflect.*;
 import java.nio.file.*;
 import java.util.*;
 public class RuntimeProbe {
- static Instrumentation inst; static Object module; static ClassLoader loader;
+ static Instrumentation inst; static Object module; static ClassLoader loader; static final Map<String,Object> units=new LinkedHashMap<>();
  static final String P="net.rwhps.server.";
  static Object call(Object o,String name,Object... args) throws Exception {
   Class<?> c=o instanceof Class?(Class<?>)o:o.getClass();
@@ -29,42 +29,52 @@ public class RuntimeProbe {
   if(module==null)throw new IllegalStateException("headless module not ready");
   loader=(ClassLoader)call(module,"getUseClassLoader");
   log("MODULE "+loader);
-  onGame(()->{try{Object mp=call(module,"getGameScriptMultiPlayer");call(mp,"addAi");call(mp,"addAi");log("AI_ADDED");}catch(Throwable e){err(e);}});
+  onGame(()->{try{Object mp=call(module,"getGameScriptMultiPlayer");call(mp,"addAi");call(mp,"addAi");log("AI_ADDED");call(mp,"multiplayerStart");log("DIRECT_START");}catch(Throwable e){err(e);}});
   Files.writeString(Path.of("probe-ai-ready"),"ready");
   Object h=call(module,"getGameHessData");Object room=call(module,"getRoom");
-  for(int i=0;i<40;i++){Thread.sleep(1000);int tick=((Number)call(h,"getTickHess")).intValue();if(tick>10){log("MATCH tick="+tick);break;}if(i==39)throw new IllegalStateException("match did not advance");}
+  for(int i=0;i<40;i++){Thread.sleep(1000);int tick=((Number)call(h,"getTickHess")).intValue();Object eng=engine();Object map=get(eng,"bL");if(tick>10&&map!=null&&Boolean.TRUE.equals(get(map,"W"))){log("MATCH tick="+tick+" mapReady=true");break;}if(i==39)throw new IllegalStateException("match did not advance");}
   onGame(()->{try{
    Class<?> n=cls("com.corrodinggames.rts.game.n");
    List<Integer> teams=new ArrayList<>();List<Integer> ids=new ArrayList<>();
    for(int j=0;j<12;j++){Object p=call(n,"k",j);if(p!=null){int team=((Number)get(p,"r")).intValue();log("PLAYER "+j+" team="+team);if(team>=0&&!teams.contains(team)){teams.add(team);ids.add(j);}}}
    if(ids.size()<2)throw new IllegalStateException("two teams required");
-   Object net=singleton(cls(P+"data.global.NetStaticData"));
-   Object rw=call(net,"getRwHps");Object packets=call(rw,"getAbstractNetPacket");
-   Object queue=call(call(module,"getGameData"),"getCommandPacketList");
-   spawn(packets,queue,ids.get(0),"rw_runtime_attacker",500f,500f);
-   spawn(packets,queue,ids.get(1),"rw_runtime_target",560f,500f);
-   spawn(packets,queue,ids.get(1),"rw_runtime_control",900f,900f);
-   spawn(packets,queue,ids.get(0),"rw_runtime_logic",400f,500f);
-   spawn(packets,queue,ids.get(0),"rw_runtime_false",400f,550f);
+   spawn(ids.get(0),"rw_runtime_attacker",500f,500f);
+   spawn(ids.get(1),"rw_runtime_target",560f,500f);
+   spawn(ids.get(1),"rw_runtime_control",900f,900f);
+   spawn(ids.get(0),"rw_runtime_logic",400f,500f);
+   spawn(ids.get(0),"rw_runtime_false",400f,550f);
+   sample(h);
   }catch(Throwable e){err(e);}});
   for(int i=0;i<16;i++){Thread.sleep(1000);onGame(()->{try{sample(h);}catch(Throwable e){err(e);}});}
   log("END");
  }
- static void spawn(Object packets,Object queue,int id,String name,float x,float y)throws Exception{
-  Object packet=call(packets,"gameSummonPacket",id,name,x,y,0);
-  call(queue,"add",call(packet,"getBytes"));log("QUEUED "+name+" "+id+" "+x+" "+y);
+ static Object engine()throws Exception{
+  return call(singleton(cls(P+"plugin.internal.headless.inject.core.GameEngine")),"getGameEngine");
+ }
+ static void spawn(int id,String name,float x,float y)throws Exception{
+  Class<?> n=cls("com.corrodinggames.rts.game.n"),meta=cls("com.corrodinggames.rts.game.units.custom.l");
+  Object md=null;
+  for(Object m:(Iterable<?>)field(meta,"c").get(null))if(name.equals(get(m,"M"))){md=m;break;}
+  if(md==null)throw new IllegalStateException("unit metadata missing "+name);
+  Object u=call(md,"a");
+  field(u.getClass(),"eo").setFloat(u,x);field(u.getClass(),"ep").setFloat(u,y);
+  Object team=call(n,"k",id);if(team==null)throw new IllegalStateException("missing team");
+  call(u,"f",team);call(n,"c",u);
+  units.put(name,u);log("CREATED "+name+" "+id+" "+x+" "+y);
  }
  static void sample(Object h)throws Exception{
   int tick=((Number)call(h,"getTickHess")).intValue();
-  Class<?> am=cls("com.corrodinggames.rts.game.units.am"),meta=cls("com.corrodinggames.rts.game.units.custom.l");
-  Object all=call(am,"bF"); Iterable<?> list=(Iterable<?>)all;
-  for(Object u:list){if(u==null||!am.isInstance(u))continue;
-   Object md=null;
-   for(Class<?> c=u.getClass();c!=null&&md==null;c=c.getSuperclass())for(Field f:c.getDeclaredFields())if(!Modifier.isStatic(f.getModifiers())&&meta.isAssignableFrom(f.getType())){f.setAccessible(true);Object v=f.get(u);if(v!=null){md=v;break;}}
-   if(md==null)continue;String name=String.valueOf(get(md,"M"));if(!name.startsWith("rw_runtime_"))continue;
-   StringBuilder sb=new StringBuilder("SAMPLE "+tick+" "+name+" id="+System.identityHashCode(u));
-   for(Class<?> c=u.getClass();c!=null;c=c.getSuperclass())for(Field f:c.getDeclaredFields())if(!Modifier.isStatic(f.getModifiers())&&(f.getType()==float.class||f.getType()==double.class)){f.setAccessible(true);double v=((Number)f.get(u)).doubleValue();if(Double.isFinite(v))sb.append(" ").append(c.getSimpleName()).append(".").append(f.getName()).append("=").append(v);}
-   log(sb.toString());
+  Class<?> am=cls("com.corrodinggames.rts.game.units.am");
+  Class<?> hpClass=cls("com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBooleanGameFunctions$HpBoolean");
+  Object hp=hpClass.getConstructor().newInstance();
+  Set<Object> live=Collections.newSetFromMap(new IdentityHashMap<>());
+  for(Object u:(Iterable<?>)call(am,"bF"))if(u!=null)live.add(u);
+  for(var entry:units.entrySet()){
+   Object u=entry.getValue();
+   if(!live.contains(u)||Boolean.TRUE.equals(get(u,"bV")))throw new IllegalStateException("unit no longer live "+entry.getKey());
+   float value=((Number)call(hp,"getValue",u)).floatValue(), max=((Number)call(hp,"getMaxValue",u)).floatValue();
+   if(value!=((Number)get(u,"cu")).floatValue()||max!=((Number)get(u,"cv")).floatValue())throw new IllegalStateException("HP field/API mismatch");
+   log("SAMPLE "+tick+" "+entry.getKey()+" id="+System.identityHashCode(u)+" hp="+value+" maxHp="+max+" x="+get(u,"eo")+" y="+get(u,"ep"));
   }
  }
 }
