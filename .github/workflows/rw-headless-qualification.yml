@@ -6,20 +6,20 @@ on:
 permissions:
   contents: read
 jobs:
-  probe:
+  runtime:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Run pinned CNKD release in isolated containers
-        run: python3 tests/headless/probe.py
-      - name: Preserve raw evidence even when qualification fails
+      - name: Run actual engine interaction probe
+        run: python3 tests/headless/runtime_probe.py
+      - name: Preserve raw runtime evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: rw-headless-evidence
+          name: rw-runtime-evidence
           path: evidence/
           if-no-files-found: error
           retention-days: 7
