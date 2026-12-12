@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "delegate": [
+    {
+      "source": "https://www.gamersky.com/handbook/201906/1193483.shtml",
+      "date": "2019-06-13",
+      "method": "same opening fight, campaign difficulty changed; legendary tactical difficulty fixed",
+      "legendary_losses": 82,
+      "very_hard_losses": 76,
+      "complete_roster": false,
+      "exact_build": null,
+      "calibration_eligible": false
+    }
+  ],
+  "manual": {
+    "source": "https://steamcommunity.com/sharedfiles/filedetails/?id=1756365678",
+    "posted": "2019-05-31",
+    "updated": "2021-03-26",
+    "method": "repeated tactical tests; last run survivors; exact build, unit size and difficulty unreported; NOT Delegate",
+    "cases": [
+      {
+        "a": "3k_main_unit_wood_azure_dragons",
+        "b": "3k_main_unit_wood_protectors_of_heaven",
+        "winner": "3k_main_unit_wood_azure_dragons",
+        "winner_remaining": 54,
+        "winner_hp": 29000,
+        "loser_remaining": 0,
+        "loser_hp": 0,
+        "initial_distance_assumption": 200
+      },
+      {
+        "a": "3k_main_unit_wood_azure_dragons",
+        "b": "3k_main_unit_metal_pearl_dragons",
+        "winner": "3k_main_unit_wood_azure_dragons",
+        "winner_remaining": 62,
+        "winner_hp": 36000,
+        "loser_remaining": null,
+        "loser_hp": null,
+        "initial_distance_assumption": 200
+      },
+      {
+        "a": "3k_main_unit_wood_protectors_of_heaven",
+        "b": "3k_main_unit_metal_pearl_dragons",
+        "winner": "3k_main_unit_wood_protectors_of_heaven",
+        "winner_remaining": 39,
+        "winner_hp": 20000,
+        "loser_remaining": 0,
+        "loser_hp": 0,
+        "initial_distance_assumption": 0
+      },
+      {
+        "a": "3k_main_unit_earth_yellow_dragons",
+        "b": "3k_main_unit_metal_pearl_dragons",
+        "winner": "3k_main_unit_metal_pearl_dragons",
+        "winner_remaining": 84,
+        "winner_hp": 45000,
+        "loser_remaining": 22,
+        "loser_hp": 5000,
+        "initial_distance_assumption": 0
+      },
+      {
+        "a": "3k_main_unit_earth_yellow_dragons",
+        "b": "3k_main_unit_wood_protectors_of_heaven",
+        "winner": "3k_main_unit_earth_yellow_dragons",
+        "winner_remaining": 29,
+        "winner_hp": 8600,
+        "loser_remaining": 0,
+        "loser_hp": 0,
+        "initial_distance_assumption": 0
+      },
+      {
+        "a": "3k_main_unit_earth_yellow_dragons",
+        "b": "3k_main_unit_wood_azure_dragons",
+        "winner": "3k_main_unit_earth_yellow_dragons",
+        "winner_remaining": 70,
+        "winner_hp": 38000,
+        "loser_remaining": 31,
+        "loser_hp": 4800,
+        "initial_distance_assumption": 200
+      },
+      {
+        "a": "3k_main_unit_fire_jade_dragons",
+        "b": "3k_main_unit_fire_heavy_tiger_and_leopard_cavalry",
+        "winner": "3k_main_unit_fire_jade_dragons",
+        "winner_remaining": 16,
+        "winner_hp": 26000,
+        "loser_remaining": 0,
+        "loser_hp": null,
+        "initial_distance_assumption": 0
+      },
+      {
+        "a": "3k_main_unit_fire_heavy_xiliang_cavalry",
+        "b": "3k_main_unit_fire_heavy_tiger_and_leopard_cavalry",
+        "winner": "3k_main_unit_fire_heavy_xiliang_cavalry",
+        "winner_remaining": 25,
+        "winner_hp": 39000,
+        "loser_remaining": 0,
+        "loser_hp": null,
+        "initial_distance_assumption": 0
+      }
+    ]
+  }
+}

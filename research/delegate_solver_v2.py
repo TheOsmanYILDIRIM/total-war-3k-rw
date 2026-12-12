@@ -8,8 +8,8 @@ from functools import lru_cache
 import argparse, json, math, pathlib, statistics
 from delegate_rules import Rules
 
-VERSION="2019-reconstructed-0.2.1"
-MAX_ROUNDS=120
+VERSION="2019-reconstructed-0.2.2"
+MAX_ROUNDS=600
 MAX_REGIMENTS=64
 def clip(x,a,b):return min(b,max(a,x))
 def f(row,key):return float(row[key])
@@ -27,6 +27,7 @@ class Profile:
     melee_base:float; melee_ap:float; melee_interval:float; anti_cav:float; anti_inf:float
     ranged_base:float; ranged_ap:float; reload:float; radius:float; ammo:int
     accuracy:float; block:float; melee_cp:float; missile_cp:float
+    rank_depth:float; mass:float
     @property
     def ranged(self):return self.ammo>0 and self.radius>0 and self.ranged_base+self.ranged_ap>0
     @property
@@ -62,6 +63,7 @@ class Solver:
         self.context_weight=real(context_weight,"context_weight",0,1)
         self.dt=self.param("battle_timestep")
         self.contact=self.balance["weight_fraction_of_men_in_melee"]
+        self.rank_ref=statistics.median([f(r,"rank_depth") for r in self.land.values() if r["class"].startswith("inf_") and f(r,"rank_depth")>0])
         self.morale_ref=statistics.median([f(r,"morale") for r in self.land.values() if r["class"].startswith(("inf_","cav_")) and f(r,"morale")>0])
     def param(self,key):return float(self.rules.p(key))
     @lru_cache(maxsize=None)
@@ -93,7 +95,7 @@ class Solver:
             f(l,"melee_attack"),f(l,"morale"),speed,f(l,"charge_bonus"),"charge_reflector_vs_large" in l["attribute_group"],
             f(w,"damage"),f(w,"ap_damage"),interval,f(w,"bonus_v_cavalry"),f(w,"bonus_v_infantry"),
             ranged_base,ranged_ap,reload,radius,ammo,clip(self.balance["balance_best_accuracy"]+f(l,"accuracy")/100,.05,1),
-            f(s,"missile_block_chance"),f(m,"melee_cp"),f(m,"missile_cp"))
+            f(s,"missile_block_chance"),f(m,"melee_cp"),f(m,"missile_cp"),max(1.,f(l,"rank_depth")),f(self.entities[entity],"mass"))
     @lru_cache(maxsize=131072)
     def residual(self,a,b,defending,melee):
         pair=(a,b);mode=melee and pair in self.close
@@ -122,13 +124,16 @@ class Solver:
         if hp<=0 or hp<=(men-1)*p.hp:raise ValueError("hp inconsistent with soldiers (aggregate health model)")
         ammo=integer(r.get("ammo",p.ammo),"ammo",0,p.ammo)
         return Unit(r["id"],side,p,n,men,hp,hp,ammo,float(ammo))
+    def frontage(self,u):
+        # Reconstructed formation geometry: shallower ranks expose more fighters.
+        return u.men*min(1.,self.contact*self.rank_ref/u.p.rank_depth)
     def melee_rate(self,a,b):
         # Approximate per-contact expected HP/s from source damage, AP, armour,
         # evasion, attack interval, weapon counter and occupied frontage.
         bonus=a.p.anti_cav if b.p.cavalry else a.p.anti_inf
         damage=(a.p.melee_base+bonus)*(1-clip((b.p.armour+b.p.shield)/100,0,1))+a.p.melee_ap
         hit=clip(1-(b.p.evasion-a.p.attack)/100,.05,1)
-        engaged=min(a.men*self.contact,b.men*self.contact*1.5)
+        engaged=min(self.frontage(a),self.frontage(b)*1.5*clip(math.sqrt(max(1.,b.p.mass)/max(1.,a.p.mass)),.5,2.))
         return max(0.,damage*hit*engaged/a.p.melee_interval*self.context(a.p.key,b.p.key,True))
     def missile_rate(self,a,b):
         # Source reference accuracy + unit accuracy, per-man reload, shield block.
@@ -148,7 +153,7 @@ class Solver:
         # A depleted archer can still join a melee line if no fresh melee unit.
         return [u for u in us if not u.p.ranged or u.ammo<=1e-9] or us
     def step(self,a,b,distance,elapsed):
-        dt=self.dt;damage=defaultdict(float)
+        dt=self.dt;damage=defaultdict(float);charged_before={u.id:u.charged for u in a+b}
         # Keep round-local accounting until the earliest withdrawal event.
         md=defaultdict(float);rd=defaultdict(float);shots_used=defaultdict(float)
         fronta,frontb=self.front(a),self.front(b)
@@ -215,6 +220,7 @@ class Solver:
         # the state changes, so the next iteration cannot repeat it.
         withdrawing={u.id for when,us in events if abs(when-fraction)<1e-9 for u in us}
         for u in a+b:
+            if fraction<=1e-12:u.charged=charged_before[u.id]
             u.hp=max(0.,u.hp-damage[u.id]*fraction)
             u.melee_damage+=md[u.id]*fraction;u.ranged_damage+=rd[u.id]*fraction
             u.ammo=max(0.,u.ammo-shots_used[u.id]*fraction)
@@ -250,9 +256,9 @@ class Solver:
             old=distance;distance,progress,used=self.step(aa,bb,distance,elapsed);elapsed+=used;rounds+=1
             if distance==old and not progress:reason="stalemate";break
         aa,bb=self.active(a),self.active(b)
-        winner="attacker" if aa and not bb else "defender" if bb and not aa else "draw"
+        winner="attacker" if aa and not bb else "defender" if bb and not aa else "draw" if not aa and not bb else None
         if not aa or not bb:reason="no_active_regiments"
-        if winner!="draw":
+        if winner in ("attacker","defender"):
             win,lose=(a,b) if winner=="attacker" else (b,a)
             alive=[u for u in win if u.hp>0];flee=[u for u in lose if u.hp>0]
             if alive and flee:
@@ -272,7 +278,7 @@ class Solver:
             result.append(dict(id=u.id,type_id=u.p.key,side=u.side,max_soldiers=u.maximum,before=u.before,after=men,casualties=u.before-men,
                 hp_before=u.hp_before,hp_after=round(hp,6),ammo_before=u.ammo_before,ammo_after=min(u.ammo_before,max(0,math.floor(u.ammo+1e-9))),
                 state="destroyed" if men==0 else u.state,melee_damage=round(u.melee_damage,6),ranged_damage=round(u.ranged_damage,6),support_shots=round(u.support_shots,6)))
-        return dict(battle_id=bid,resolver_version=VERSION,source_commit="ec51ef441d6645b0e3fff499dee4e0f19ebda477",mode="auto",status="reconstructed_field_result",winner=winner,reason=reason,rounds=rounds,simulated_time=elapsed,regiment_deltas=result)
+        return dict(battle_id=bid,resolver_version=VERSION,source_commit="ec51ef441d6645b0e3fff499dee4e0f19ebda477",mode="auto",status="unresolved_"+reason if winner is None else "reconstructed_field_result",apply_allowed=winner is not None,winner=winner,reason=reason,rounds=rounds,simulated_time=elapsed,regiment_deltas=result)
 def main():
     p=argparse.ArgumentParser();p.add_argument("scenario");p.add_argument("--data",default="evidence");p.add_argument("--output");a=p.parse_args()
     result=Solver(a.data).resolve(json.loads(pathlib.Path(a.scenario).read_text()))

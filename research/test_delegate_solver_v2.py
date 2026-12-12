@@ -21,7 +21,9 @@ class Test(unittest.TestCase):
    self.assertTrue(0<=u["after"]<=u["before"])
    self.assertTrue(0<=u["ammo_after"]<=u["ammo_before"])
    self.assertEqual(u["after"]==0,u["state"]=="destroyed")
-  if r["winner"]!="draw":
+  self.assertEqual(r["apply_allowed"],r["winner"] is not None)
+  if r["winner"] is None:self.assertIn(r["reason"],("round_limit","stalemate"))
+  if r["winner"] in ("attacker","defender"):
    other="defender" if r["winner"]=="attacker" else "attacker"
    self.assertFalse(any(u["side"]==other and u["state"]=="active" for u in r["regiment_deltas"]))
  def test_source_anchors(self):
@@ -38,6 +40,13 @@ class Test(unittest.TestCase):
    for u,v in zip(sorted(x["regiment_deltas"],key=lambda u:u["id"]),sorted(y["regiment_deltas"],key=lambda u:u["id"])):
     self.assertEqual(u["hp_after"],v["hp_after"])
    if a==b:self.assertEqual(total(x,"attacker"),total(x,"defender"))
+ def test_frontage_and_timeout(self):
+  from unittest.mock import patch
+  a=self.s.build(row("a",S),"attacker");c=self.s.build(row("c",C),"defender")
+  self.assertGreater(self.s.frontage(c)/c.men,self.s.frontage(a)/a.men)
+  with patch("delegate_solver_v2.MAX_ROUNDS",1):
+   r=self.s.resolve(scene([row("a")],[row("d")],200))
+   self.assertIsNone(r["winner"]);self.assertFalse(r["apply_allowed"]);self.assertEqual(r["reason"],"round_limit")
  def test_damage_and_shield(self):
   s=self.s.build(row("s",S),"attacker");j=self.s.build(row("j",J),"defender");a=self.s.build(row("a",A),"attacker")
   self.assertGreater(self.s.missile_rate(a,j),self.s.missile_rate(a,s))
@@ -107,6 +116,18 @@ def report():
  ("cav_ji",[row("a",C)],[row("d",J)],0),("cav_sabre",[row("a",C)],[row("d",S)],0),
  ("mixed_screen",[row("a"),row("r",A)],[row("d"),row("e")],200),("mixed_empty",[row("a"),row("r",A,ammo=0)],[row("d"),row("e")],200)]:
   sc=scene(a,b,d,name);cases[name]={"v01":compact(old.resolve(convert(sc))),"v02":compact(s.resolve(sc)),"details":s.resolve(sc)}
+ # Secondary manual battle checks: not training data and not Delegate validation.
+ observations=json.loads(pathlib.Path("research/external_observations.json").read_text())
+ external=[]
+ for case in observations["manual"]["cases"]:
+  a,b=case["a"],case["b"]
+  try:
+   pa,pb=s.profile(a),s.profile(b)
+   distance=pa.radius if "azure_dragons" in a else pb.radius if "azure_dragons" in b else 0
+   r=s.resolve(scene([row("a",a)],[row("d",b)],distance,"manual_secondary"))
+   win=a if r["winner"]=="attacker" else b if r["winner"]=="defender" else r["winner"]
+   external.append(dict(case,model=compact(r),model_winner=win,direction_match=win==case["winner"],assumed_max=[pa.n,pb.n],assumed_distance=distance))
+  except (ValueError,KeyError) as e:external.append(dict(case,unsupported=str(e)))
  # Widen coverage beyond four pilot units: all eligible original profiles; 
  # no silent skipping of unsupported units. Pair samples use known matrix.
  eligible=[];unsupported={}
@@ -130,7 +151,7 @@ def report():
  start=time.perf_counter()
  for _ in range(100):s.resolve(big)
  duration=time.perf_counter()-start
- result=dict(status="PHYSICAL_RECONSTRUCTION_NOT_VANILLA_CALIBRATED",cases=cases,original_outcome_cases=0,eligible_types=len(eligible),excluded_types=unsupported,random_pilot_battles=1200,mirrored_pilot_battles=120,wide_pair_battles=count,wide_pair_draws=draws,wide_failures=fails,wide_pair_reasons=reasons,wide_outliers=outliers,benchmark={"battles":100,"regiments_per_side":18,"seconds":duration})
+ result=dict(status="PHYSICAL_RECONSTRUCTION_NOT_VANILLA_CALIBRATED",cases=cases,original_outcome_cases=0,partial_delegate_observations=len(observations["delegate"]),manual_secondary_checks=external,eligible_types=len(eligible),excluded_types=unsupported,random_pilot_battles=1200,mirrored_pilot_battles=120,wide_pair_battles=count,wide_pair_draws=draws,wide_failures=fails,wide_pair_reasons=reasons,wide_outliers=outliers,benchmark={"battles":100,"regiments_per_side":18,"seconds":duration})
  pathlib.Path("evidence/solver-v2-results.json").write_text(json.dumps(result,indent=2))
  pathlib.Path("evidence/solver-v2-matrix.json").write_text(json.dumps(matrix_outcomes,separators=(",",":")))
  assert count==len(pairs)
