@@ -25,6 +25,11 @@ jobs:
         run: |
           set -o pipefail
           python3 research/test_delegate_solver.py 2>&1 | tee evidence/delegate-solver-tests.log
+      - name: Qualify improved physical reconstruction
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 research/test_delegate_solver_v2.py 2>&1 | tee evidence/delegate-solver-v2-tests.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
