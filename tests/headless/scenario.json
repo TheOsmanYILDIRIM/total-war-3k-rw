@@ -1,0 +1,137 @@
+{
+  "samples": 17,
+  "interval_ms": 1000,
+  "units": [
+    {
+      "id": "attacker",
+      "type": "rw_runtime_attacker",
+      "team": 0,
+      "x": 500,
+      "y": 500
+    },
+    {
+      "id": "target",
+      "type": "rw_runtime_target",
+      "team": 1,
+      "x": 560,
+      "y": 500
+    },
+    {
+      "id": "control",
+      "type": "rw_runtime_control",
+      "team": 1,
+      "x": 900,
+      "y": 900
+    },
+    {
+      "id": "logic",
+      "type": "rw_runtime_logic",
+      "team": 0,
+      "x": 400,
+      "y": 500
+    },
+    {
+      "id": "false",
+      "type": "rw_runtime_false",
+      "team": 0,
+      "x": 400,
+      "y": 550
+    },
+    {
+      "id": "counter",
+      "type": "rw_runtime_counter",
+      "team": 0,
+      "x": 400,
+      "y": 650,
+      "queries": {
+        "counter": "memory.counter",
+        "stock": "self.resource(type='probe_stock')"
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "id": "target_initial",
+      "unit": "target",
+      "field": "hp",
+      "op": "first_eq",
+      "value": 1000
+    },
+    {
+      "id": "target_hit",
+      "unit": "target",
+      "field": "hp",
+      "op": "decrease"
+    },
+    {
+      "id": "hit_step",
+      "unit": "target",
+      "field": "hp",
+      "op": "loss_multiple",
+      "value": 17
+    },
+    {
+      "id": "out_of_range",
+      "unit": "control",
+      "field": "hp",
+      "op": "all_eq",
+      "value": 1000
+    },
+    {
+      "id": "attacker_safe",
+      "unit": "attacker",
+      "field": "hp",
+      "op": "all_eq",
+      "value": 1000
+    },
+    {
+      "id": "logic_initial",
+      "unit": "logic",
+      "field": "hp",
+      "op": "first_eq",
+      "value": 311
+    },
+    {
+      "id": "logic_true",
+      "unit": "logic",
+      "field": "hp",
+      "op": "last_eq",
+      "value": 137
+    },
+    {
+      "id": "logic_false",
+      "unit": "false",
+      "field": "hp",
+      "op": "all_eq",
+      "value": 311
+    },
+    {
+      "id": "memory_initial",
+      "unit": "counter",
+      "field": "counter",
+      "op": "first_eq",
+      "value": 0
+    },
+    {
+      "id": "memory_final",
+      "unit": "counter",
+      "field": "counter",
+      "op": "last_eq",
+      "value": 3
+    },
+    {
+      "id": "resource_initial",
+      "unit": "counter",
+      "field": "stock",
+      "op": "first_eq",
+      "value": 0
+    },
+    {
+      "id": "resource_final",
+      "unit": "counter",
+      "field": "stock",
+      "op": "last_eq",
+      "value": 21
+    }
+  ]
+}

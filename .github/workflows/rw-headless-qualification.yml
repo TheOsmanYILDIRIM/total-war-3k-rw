@@ -6,20 +6,31 @@ on:
 permissions:
   contents: read
 jobs:
-  runtime:
+  scenario:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [positive, negative]
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Run actual engine interaction probe
-        run: python3 tests/headless/runtime_probe.py
+      - name: Run actual engine scenario
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          if [ "$MODE" = negative ]; then
+            python3 tests/headless/scenario_runner.py --negative-control
+          else
+            python3 tests/headless/scenario_runner.py
+          fi
       - name: Preserve raw runtime evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: rw-runtime-evidence
+          name: rw-scenario-${{ matrix.mode }}
           path: evidence/
           if-no-files-found: error
           retention-days: 7
