@@ -41,6 +41,16 @@ FILES.update({
   "land_units_to_unit_abilites_junctions": "e6d67cb1d0487cd3e2fb4a7fd94863e66e647fb2",
   "unit_stats_land_experience_bonuses": "5a405f0d33605e901cd6dec5eb8f409aea5babbf"
 })
+FILES.update({
+  "battle_entities": "3ddcc05b3419cf87885d50a923c7cc89b36a8d75",
+  "composed_entities": "5c33da1b60e495d1eaf2a393e0999766cd6083a3",
+  "land_units_templates": "fafc1ca9dafab05826d6f0baf201172eb191c7d9",
+  "melee_weapons": "ab0780db49f286a313a708c1d6b3c9442e7e2855",
+  "missile_weapons": "9eb6495406c1c64a8fc3d2b8770c9dc6b9cb6b8a",
+  "projectiles": "cd347613e80a63fa2e3b4a344bff4c86d3323c4b",
+  "unit_armour_types": "31a5f350a90457daa256e158b8f256f855bd4b51",
+  "unit_shield_types": "67121363df143a561085e6bdee4f863abb8ae9f1"
+})
 OUT=pathlib.Path("evidence");OUT.mkdir(exist_ok=True)
 def fetch(item):
  name,sha=item
@@ -54,12 +64,24 @@ def fetch(item):
  else:rows=[{v.tag:v.text or "" for v in c} for c in root if c.tag==name]
  if name=="campaign_variables":rows=[r for r in rows if r.get("variable_key","").startswith("autoresolver_")]
  if name=="land_units":
-  keys=set("key category class soldier num_men morale armour accuracy reload melee_attack melee_defence charge_bonus primary_ammo secondary_ammo primary_melee_weapon primary_missile_weapon".split())
+  keys=set("key category class soldier num_men morale armour accuracy reload melee_attack melee_defence charge_bonus primary_ammo secondary_ammo primary_melee_weapon primary_missile_weapon shield rank_depth attribute_group can_skirmish damage_mod_all damage_mod_physical damage_mod_missile melee_attack_interval_reduction_percentage reload_time_reduction_percentage".split())
   rows=[{k:v for k,v in r.items() if k in keys} for r in rows]
  if name=="main_units":
-  keys=set("unit land_unit num_men num_mounts num_engines multiplayer_cost recruitment_cost upkeep_cost melee_cp missile_cp min_health_fraction spawning_health_fraction mount".split())
+  keys=set("unit land_unit num_men num_mounts num_engines multiplayer_cost recruitment_cost upkeep_cost melee_cp missile_cp min_health_fraction spawning_health_fraction mount weight caste".split())
   rows=[{k:v for k,v in r.items() if k in keys} for r in rows]
  if name=="unit_abilities":rows=[{k:v for k,v in r.items() if k=="key" or "cp" in k.lower()} for r in rows]
+ fields={
+ "battle_entities":"key run_speed walk_speed charge_speed mass",
+ "composed_entities":"key num_men num_mounts num_engines num_animals num_ships",
+ "land_units_templates":"land_unit composed_entity hp_pool num_composed_entities scale_num_composed_entities",
+ "melee_weapons":"key damage ap_damage bonus_v_cavalry bonus_v_infantry bonus_v_large melee_attack_interval weapon_length splash_attack_max_attacks splash_attack_power_multiplier",
+ "missile_weapons":"key default_projectile use_secondary_ammo_pool",
+ "projectiles":"key damage ap_damage base_reload_time bonus_v_cavalry bonus_v_infantry bonus_v_large effective_range minimum_range projectile_number shots_per_volley explosion_type calibration_distance calibration_area",
+ "unit_armour_types":"key armour_value",
+ "unit_shield_types":"key shield_armour_value shield_defence_value missile_block_chance"
+ }
+ if name in fields:
+  keys=set(fields[name].split());rows=[{k:v for k,v in r.items() if k in keys} for r in rows]
  rows=[{k:v for k,v in r.items() if not any(x in k.lower() for x in ("tooltip","localised","localized","comment")) and ("description" not in k.lower() or name.startswith("TWaD_") or name in ("campaign_variables","ccp_balance_values","autoresolver_modifier_bonus_types"))} for r in rows]
  cols=sorted(set().union(*(r.keys() for r in rows))) if rows else []
  if name in ("campaigns_campaign_variables_junctions","combat_potentials_adjustments_for_banners_junctions") and not rows:
