@@ -8,7 +8,7 @@ from functools import lru_cache
 import argparse, json, math, pathlib, statistics
 from delegate_rules import Rules
 
-VERSION="2019-reconstructed-0.2"
+VERSION="2019-reconstructed-0.2.1"
 MAX_ROUNDS=120
 MAX_REGIMENTS=64
 def clip(x,a,b):return min(b,max(a,x))
@@ -108,12 +108,12 @@ class Solver:
         return clip((base-delta)/base,.05,1.)
     @lru_cache(maxsize=65536)
     def context(self,a,b,melee):
-        # Local strike roles, not campaign side. Normalize each role to its
-        # mirror matchup; then bound the CCP correction to limit double counting
-        # of armour/counters already represented by the physical stat model.
+        # Each active local striker uses its attacking residual relative to
+        # its own mirror matchup. The defending residual is retained in the
+        # catalogue, not divided into damage: its BCOP meaning is unknown.
+        # Physical armour and evasion already model target defence.
         attack=self.residual(a,b,False,melee)/self.residual(a,a,False,melee)
-        defence=self.residual(b,a,True,melee)/self.residual(b,b,True,melee)
-        return clip((attack/defence)**self.context_weight,.5,1.5)
+        return clip(attack**self.context_weight,.35,1.5)
     def build(self,r,side):
         if not isinstance(r["id"],str) or not r["id"] or len(r["id"])>128:raise ValueError("invalid regiment id")
         p=self.profile(r["type_id"]);n=integer(r.get("max_soldiers",p.n),"max soldiers",1,10000)
@@ -148,8 +148,9 @@ class Solver:
         # A depleted archer can still join a melee line if no fresh melee unit.
         return [u for u in us if not u.p.ranged or u.ammo<=1e-9] or us
     def step(self,a,b,distance,elapsed):
-        dt=self.dt;damage=defaultdict(float);direct=defaultdict(float)
-        for u in a+b:direct[u.id]=0
+        dt=self.dt;damage=defaultdict(float)
+        # Keep round-local accounting until the earliest withdrawal event.
+        md=defaultdict(float);rd=defaultdict(float);shots_used=defaultdict(float)
         fronta,frontb=self.front(a),self.front(b)
         engaged=set()
         if distance<=0:
@@ -165,7 +166,7 @@ class Solver:
                 hit=rate*dt*scale
                 charge,reflect=self.charge_hit(u,v)
                 damage[v.id]+=hit+charge*scale;damage[u.id]+=reflect*scale
-                u.melee_damage+=hit+charge*scale;v.melee_damage+=reflect*scale
+                md[u.id]+=hit+charge*scale;md[v.id]+=reflect*scale
             for u,v in pairs:
                 if u.id in engaged or v.id in engaged:continue
                 engaged.update((u.id,v.id));strike(u,v);strike(v,u)
@@ -187,19 +188,46 @@ class Solver:
                 v=max(candidates,key=lambda v:(min(v.hp-damage[v.id],self.missile_rate(u,v)*dt)/v.p.hp,v.id))
                 shots=min(u.ammo,dt/u.p.reload)
                 hit=self.missile_rate(u,v)*shots*u.p.reload
-                damage[v.id]+=hit;u.ranged_damage+=hit;u.ammo-=shots
-                if distance<=0:u.support_shots+=shots
-        # Simultaneous damage; no unit-order advantage within the round.
+                damage[v.id]+=hit;rd[u.id]+=hit;shots_used[u.id]+=shots
+        # Locate the earliest threshold crossing inside the discrete step.
+        # This event interpolation avoids integer-step overshoot rewarding
+        # a stronger attack with extra survivors. All damage, ammo and movement
+        # share the same elapsed fraction; recalculate the next event afresh.
+        events=[]
+        earliest_allowed=max(0.,(self.param("min_battle_time_before_retreat")-elapsed)/dt)
+        if earliest_allowed<=1:
+            for own,opp in ((a,b),(b,a)):
+                crossing=[]
+                for u in own:
+                    threshold=u.maximum_hp*clip(self.param("unit_base_retreat_threshold")*self.morale_ref/max(1.,u.p.morale),.05,.5)
+                    dealt=damage[u.id]
+                    if u.hp<threshold:when=0.
+                    elif dealt>0 and u.hp-dealt<threshold:when=(u.hp-threshold)/dealt
+                    else:continue
+                    crossing.append((max(earliest_allowed,when),u))
+                if len(own)*self.param("num_units_multiplier_vs_enemy_to_allow_retreat")>len(opp):
+                    events.extend((when,[u]) for when,u in crossing if when<=1)
+                elif crossing and len(crossing)==len(own):
+                    when=max(when for when,u in crossing)
+                    if when<=1:events.append((when,[u for _,u in crossing]))
+        fraction=min([1.]+[when for when,_ in events])
+        # A zero-time withdrawal is legal for already weakened regiments;
+        # the state changes, so the next iteration cannot repeat it.
+        withdrawing={u.id for when,us in events if abs(when-fraction)<1e-9 for u in us}
         for u in a+b:
-            u.hp=max(0.,u.hp-damage[u.id])
+            u.hp=max(0.,u.hp-damage[u.id]*fraction)
+            u.melee_damage+=md[u.id]*fraction;u.ranged_damage+=rd[u.id]*fraction
+            u.ammo=max(0.,u.ammo-shots_used[u.id]*fraction)
+            if distance<=0:u.support_shots+=shots_used[u.id]*fraction
             if u.strength<self.param("unit_wipe_out_threshold"):u.hp=0.;u.state="destroyed"
+            elif u.id in withdrawing:u.state="retreated"
         if distance>0:
             # Both sides move; an all-ranged army holds while a target is in range.
             def advance(own):
                 if all(u.p.ranged and u.ammo>0 and distance<=u.p.radius for u in own):return 0.
                 return min(u.p.speed for u in own)
-            distance=max(0.,distance-dt*(advance(fronta)+advance(frontb)))
-        return distance,any(d>0 for d in damage.values())
+            distance=max(0.,distance-dt*fraction*(advance(fronta)+advance(frontb)))
+        return distance,bool(withdrawing) or any(d*fraction>0 for d in damage.values()),dt*fraction
     def resolve(self,scenario):
         if scenario.get("battle_type","generic_battle")!="generic_battle":raise ValueError("field only")
         bid=scenario["battle_id"]
@@ -219,14 +247,8 @@ class Solver:
         for _ in range(MAX_ROUNDS):
             aa,bb=self.active(a),self.active(b)
             if not aa or not bb:reason="no_active_regiments";break
-            old=distance;distance,progress=self.step(aa,bb,distance,elapsed);elapsed+=self.dt;rounds+=1
+            old=distance;distance,progress,used=self.step(aa,bb,distance,elapsed);elapsed+=used;rounds+=1
             if distance==old and not progress:reason="stalemate";break
-            if elapsed>=self.param("min_battle_time_before_retreat"):
-                aa,bb=self.active(a),self.active(b)
-                for own,opp in ((aa,bb),(bb,aa)):
-                    weak=[u for u in own if u.strength<clip(self.param("unit_base_retreat_threshold")*self.morale_ref/max(1.,u.p.morale),.05,.5)]
-                    if len(own)*self.param("num_units_multiplier_vs_enemy_to_allow_retreat")>len(opp) or (weak and len(weak)==len(own)):
-                        for u in weak:u.state="retreated"
         aa,bb=self.active(a),self.active(b)
         winner="attacker" if aa and not bb else "defender" if bb and not aa else "draw"
         if not aa or not bb:reason="no_active_regiments"
