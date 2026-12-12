@@ -37,7 +37,10 @@ def fetch(item):
  if name=="unit_abilities":rows=[{k:v for k,v in r.items() if k=="key" or "cp" in k.lower()} for r in rows]
  rows=[{k:v for k,v in r.items() if not any(x in k.lower() for x in ("description","tooltip","localised","localized","comment"))} for r in rows]
  cols=sorted(set().union(*(r.keys() for r in rows))) if rows else []
- assert rows and cols,(name,"no data")
+ if name=="campaigns_campaign_variables_junctions" and not rows:
+  assert not any(c.tag==name for c in root)
+  cols=["campaign","variable","value"]
+ else:assert rows and cols,(name,"no data")
  path=OUT/(name+".tsv")
  with path.open("w",encoding="utf-8",newline="") as f:
   w=csv.DictWriter(f,fieldnames=cols,delimiter="\t");w.writeheader();w.writerows(rows)
