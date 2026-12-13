@@ -8,7 +8,7 @@ permissions:
 jobs:
   extract:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,6 +35,12 @@ jobs:
         run: |
           set -o pipefail
           python3 research/test_delegate_solver_v3.py 2>&1 | tee evidence/delegate-solver-v3-tests.log
+      - name: Independent soldier-level tactical comparison
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 -m pip install numpy==2.3.5 scipy==1.17.0
+          python3 research/test_tactical_reference.py 2>&1 | tee evidence/tactical-comparison.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
