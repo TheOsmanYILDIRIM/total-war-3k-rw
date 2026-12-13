@@ -1,0 +1,56 @@
+name: Import approved V47 map
+on:
+  push:
+    branches: ['transfer/v47-approved']
+    paths: ['.github/workflows/import-approved-v47.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Reassemble and verify approved bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p maps
+          cat .v47-transfer/part-* > maps/Three_Kingdoms_V47_Half_Full.tmx
+          echo '8763779635d2812a61a1cf0f16799e5a7ef0e35a31b44533059bb9b7327ae31c  maps/Three_Kingdoms_V47_Half_Full.tmx' | sha256sum -c -
+          test "$(git hash-object maps/Three_Kingdoms_V47_Half_Full.tmx)" = 529ee9edc028f3814417d3c19c496f8944a6530f
+          test "$(git hash-object research/settlements_v47.json)" = eb77a6f882fe7ddc151f78d6fd85f87224c06ce7
+          python3 - <<'PY'
+          import xml.etree.ElementTree as E, json, pathlib
+          p=pathlib.Path('maps/Three_Kingdoms_V47_Half_Full.tmx')
+          r=E.parse(p).getroot()
+          assert p.stat().st_size==18373736
+          assert (r.get('width'),r.get('height'),r.get('tilewidth'),r.get('tileheight'))==('892','702','20','20')
+          assert len(r.findall('layer'))==10
+          assert any(x.get('name','').lower()=='ground' for x in r.findall('layer'))
+          print('Approved V47 TMX verified')
+          PY
+      - name: Publish only final map and coordinate data
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=1761e23e312e9fe5cd42d988ae0dcd2ecd7c8603
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$base"
+          git rm -r .v47-transfer
+          git rm .github/workflows/import-approved-v47.yml
+          cat >> DEVELOPMENT_PLAN.md <<'EOF'
+
+          ### V47 — kullanıcı onayı ve kanonik harita
+          Kullanıcı V47 görselini onayladı. Kanonik harita: `maps/Three_Kingdoms_V47_Half_Full.tmx` (18.373.736 bayt; SHA256 8763779635d2812a61a1cf0f16799e5a7ef0e35a31b44533059bb9b7327ae31c). 201 yerleşim koordinatı: `research/settlements_v47.json`. Kaynak yedeği: https://drive.google.com/file/d/10ghhiqwfJ4artkyoV5mikLAHIn8AsGpo/view (SHA256 2004e02fe4afb2ebe443fa81857026efbe3c0a734bedc46e53e8948477815fe6). Gerçek RW/Android yüklemesi ve dış alan hareket engeli testi henüz yapılmadı; S00 açık.
+          EOF
+          git add maps/Three_Kingdoms_V47_Half_Full.tmx research/settlements_v47.json DEVELOPMENT_PLAN.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          final=$(git commit-tree "$(git write-tree)" -p "$base" -m "Add user-approved V47 campaign map and settlement coordinates")
+          git diff-tree --no-commit-id --name-status -r "$final"
+          git push origin "$final:refs/heads/main"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$final"
+          echo "Verified main commit: $final"
