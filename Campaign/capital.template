@@ -8,6 +8,7 @@
 @memory population: float
 @memory food: float
 @memory development: float
+canNotBeDirectlyAttacked: true
 class: CustomUnitMetadata
 price: 0
 maxHp: 1000

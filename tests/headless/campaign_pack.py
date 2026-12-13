@@ -66,5 +66,6 @@ for u in cities:
  for k,v in dict(applied=20,pending=0,pendingRevision=0,treasury=40 if a else 240,population=1200,food=60,development=20 if a else 0).items():add(u["id"],k,v)
 for u in factions:
  for k,v in dict(applied=20,ready=0,readyRevision=0,initialized=1).items():add(u["id"],k,v)
-assert len(cities)==count and len(spec["assertions"])<=128
+for u in spec["units"]:add(u["id"],"hp",1000,"all_eq")
+assert len(cities)==count and len(spec["assertions"])<=160
 (root/"campaign-generated.json").write_text(json.dumps(spec,indent=2))

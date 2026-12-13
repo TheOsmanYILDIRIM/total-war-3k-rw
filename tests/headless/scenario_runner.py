@@ -9,7 +9,7 @@ def validate(spec):
  ids=set(); fields={}
  def ident(s):return isinstance(s,str) and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,63}",s)
  def num(x):return type(x) in (int,float) and math.isfinite(x)
- assert 1<=len(spec["units"])<=32 and 1<=len(spec["assertions"])<=128
+ assert 1<=len(spec["units"])<=32 and 1<=len(spec["assertions"])<=160
  lines=[f'T\t{spec["samples"]}\t{spec["interval_ms"]}']
  for u in spec["units"]:
   n=u["id"];assert ident(n) and ident(u["type"]) and n not in ids
