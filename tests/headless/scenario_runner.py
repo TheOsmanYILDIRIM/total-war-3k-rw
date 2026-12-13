@@ -99,6 +99,8 @@ def main():
    finally:
     subprocess.run(["docker","rm","-f",cname],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     if proc.poll()==None:proc.kill();proc.wait()
+  for i,p in enumerate(sorted(dest.rglob("*.log"))):
+   if p.is_file() and not p.is_symlink() and p.stat().st_size<4000000:shutil.copyfile(p,E/("engine-file-"+str(i)+".log"))
   s=log.read_text(errors="replace"); print(s[-60000:])
   rows={}
   for l in s.splitlines():

@@ -38,8 +38,8 @@ resetCustomTimer: true
 [action_queueUpgrade]
 text: Reserve development (10)
 description: Costs 10 local test funds. Executes once at turn resolution.
-isActive: if memory.initialized == 1 and memory.ready == 0 and numberOfUnitsInGame(withTag='tw3k_resolving') == 0 and numberOfUnitsInGame(withTag='tw3k_controller') == 1 and numberOfUnitsInGame(withTag='tw3k_city') == 2 and numberOfUnitsInGame(withTag='tw3k_side_a') == 1 and numberOfUnitsInGame(withTag='tw3k_side_b') == 1 and memory.pending == 0 and memory.treasury >= 10
-requireConditional: if memory.initialized == 1 and memory.ready == 0 and numberOfUnitsInGame(withTag='tw3k_resolving') == 0 and numberOfUnitsInGame(withTag='tw3k_controller') == 1 and numberOfUnitsInGame(withTag='tw3k_city') == 2 and numberOfUnitsInGame(withTag='tw3k_side_a') == 1 and numberOfUnitsInGame(withTag='tw3k_side_b') == 1 and memory.pending == 0 and memory.treasury >= 10
+isActive: if memory.initialized == 1 and memory.ready == 0 and numberOfUnitsInAllTeams(withTag='tw3k_resolving') == 0 and numberOfUnitsInAllTeams(withTag='tw3k_controller') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_city') == 2 and numberOfUnitsInAllTeams(withTag='tw3k_side_a') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_side_b') == 1 and memory.pending == 0 and memory.treasury >= 10
+requireConditional: if memory.initialized == 1 and memory.ready == 0 and numberOfUnitsInAllTeams(withTag='tw3k_resolving') == 0 and numberOfUnitsInAllTeams(withTag='tw3k_controller') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_city') == 2 and numberOfUnitsInAllTeams(withTag='tw3k_side_a') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_side_b') == 1 and memory.pending == 0 and memory.treasury >= 10
 buildSpeed: 0s
 allowMultipleInQueue: false
 ai_isDisabled: true
@@ -47,8 +47,8 @@ setUnitMemory: pending=1, treasury=memory.treasury-10
 
 [action_cancelUpgrade]
 text: Cancel development
-isActive: if memory.initialized == 1 and memory.ready == 0 and numberOfUnitsInGame(withTag='tw3k_resolving') == 0 and numberOfUnitsInGame(withTag='tw3k_controller') == 1 and numberOfUnitsInGame(withTag='tw3k_city') == 2 and numberOfUnitsInGame(withTag='tw3k_side_a') == 1 and numberOfUnitsInGame(withTag='tw3k_side_b') == 1 and memory.pending == 1
-requireConditional: if memory.initialized == 1 and memory.ready == 0 and numberOfUnitsInGame(withTag='tw3k_resolving') == 0 and numberOfUnitsInGame(withTag='tw3k_controller') == 1 and numberOfUnitsInGame(withTag='tw3k_city') == 2 and numberOfUnitsInGame(withTag='tw3k_side_a') == 1 and numberOfUnitsInGame(withTag='tw3k_side_b') == 1 and memory.pending == 1
+isActive: if memory.initialized == 1 and memory.ready == 0 and numberOfUnitsInAllTeams(withTag='tw3k_resolving') == 0 and numberOfUnitsInAllTeams(withTag='tw3k_controller') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_city') == 2 and numberOfUnitsInAllTeams(withTag='tw3k_side_a') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_side_b') == 1 and memory.pending == 1
+requireConditional: if memory.initialized == 1 and memory.ready == 0 and numberOfUnitsInAllTeams(withTag='tw3k_resolving') == 0 and numberOfUnitsInAllTeams(withTag='tw3k_controller') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_city') == 2 and numberOfUnitsInAllTeams(withTag='tw3k_side_a') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_side_b') == 1 and memory.pending == 1
 buildSpeed: 0s
 allowMultipleInQueue: false
 ai_isDisabled: true
@@ -57,8 +57,8 @@ setUnitMemory: pending=0, treasury=memory.treasury+10
 [action_endTurn]
 text: End turn
 description: Lock orders until all factions have committed.
-isActive: if memory.initialized == 1 and memory.ready == 0 and numberOfUnitsInGame(withTag='tw3k_resolving') == 0 and numberOfUnitsInGame(withTag='tw3k_controller') == 1 and numberOfUnitsInGame(withTag='tw3k_city') == 2 and numberOfUnitsInGame(withTag='tw3k_side_a') == 1 and numberOfUnitsInGame(withTag='tw3k_side_b') == 1
-requireConditional: if memory.initialized == 1 and memory.ready == 0 and numberOfUnitsInGame(withTag='tw3k_resolving') == 0 and numberOfUnitsInGame(withTag='tw3k_controller') == 1 and numberOfUnitsInGame(withTag='tw3k_city') == 2 and numberOfUnitsInGame(withTag='tw3k_side_a') == 1 and numberOfUnitsInGame(withTag='tw3k_side_b') == 1
+isActive: if memory.initialized == 1 and memory.ready == 0 and numberOfUnitsInAllTeams(withTag='tw3k_resolving') == 0 and numberOfUnitsInAllTeams(withTag='tw3k_controller') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_city') == 2 and numberOfUnitsInAllTeams(withTag='tw3k_side_a') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_side_b') == 1
+requireConditional: if memory.initialized == 1 and memory.ready == 0 and numberOfUnitsInAllTeams(withTag='tw3k_resolving') == 0 and numberOfUnitsInAllTeams(withTag='tw3k_controller') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_city') == 2 and numberOfUnitsInAllTeams(withTag='tw3k_side_a') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_side_b') == 1
 buildSpeed: 0s
 allowMultipleInQueue: false
 ai_isDisabled: true
@@ -71,11 +71,11 @@ description: Population %{memory.population} | Food %{memory.food} | Development
 displayType: infoOnly
 
 [hiddenAction_applyUpgrade]
-autoTrigger: if memory.ready == 1 and memory.pending == 1 and numberOfUnitsInGame(withTag='tw3k_resolving') == 1 and numberOfUnitsInGame(withTag='tw3k_controller') == 1 and numberOfUnitsInGame(withTag='tw3k_city') == 2 and numberOfUnitsInGame(withTag='tw3k_side_a') == 1 and numberOfUnitsInGame(withTag='tw3k_side_b') == 1
+autoTrigger: if memory.ready == 1 and memory.pending == 1 and numberOfUnitsInAllTeams(withTag='tw3k_resolving') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_controller') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_city') == 2 and numberOfUnitsInAllTeams(withTag='tw3k_side_a') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_side_b') == 1
 setUnitMemory: ready=0, pending=0, applied=memory.applied+1, treasury=memory.treasury+7, population=memory.population+10, food=memory.food+2, development=memory.development+1
 temporarilyRemoveTags: tw3k_ready
 
 [hiddenAction_applyIdle]
-autoTrigger: if memory.ready == 1 and memory.pending == 0 and numberOfUnitsInGame(withTag='tw3k_resolving') == 1 and numberOfUnitsInGame(withTag='tw3k_controller') == 1 and numberOfUnitsInGame(withTag='tw3k_city') == 2 and numberOfUnitsInGame(withTag='tw3k_side_a') == 1 and numberOfUnitsInGame(withTag='tw3k_side_b') == 1
+autoTrigger: if memory.ready == 1 and memory.pending == 0 and numberOfUnitsInAllTeams(withTag='tw3k_resolving') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_controller') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_city') == 2 and numberOfUnitsInAllTeams(withTag='tw3k_side_a') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_side_b') == 1
 setUnitMemory: ready=0, applied=memory.applied+1, treasury=memory.treasury+7, population=memory.population+10, food=memory.food+2
 temporarilyRemoveTags: tw3k_ready

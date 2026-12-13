@@ -13,19 +13,19 @@ assert set(files)=={"controller.ini","capital.template","capital_a.ini","capital
 # An attempted second reserve/cancel while ready must have no effect.
 files["capital_a.ini"] += """
 [hiddenAction_testDrive]
-autoTrigger: if memory.initialized == 1 and memory.applied < 20 and memory.ready == 0 and numberOfUnitsInGame(withTag='tw3k_resolving') == 0
+autoTrigger: if memory.initialized == 1 and memory.applied < 20 and memory.ready == 0 and numberOfUnitsInAllTeams(withTag='tw3k_resolving') == 0
 alsoTriggerAction: queueUpgrade,queueUpgrade,endTurn,cancelUpgrade,queueUpgrade,endTurn
 """
 files["capital_b.ini"] += """
 [hiddenAction_testDrive]
-autoTrigger: if memory.initialized == 1 and memory.applied < 20 and memory.ready == 0 and self.customTimer(laterThanSeconds=4) and numberOfUnitsInGame(withTag='tw3k_resolving') == 0
+autoTrigger: if memory.initialized == 1 and memory.applied < 20 and memory.ready == 0 and self.customTimer(laterThanSeconds=4) and numberOfUnitsInAllTeams(withTag='tw3k_resolving') == 0
 alsoTriggerAction: endTurn
 """
 if args.mode=="negative":
  assert files["capital.template"].count("treasury=memory.treasury+7")==2
  files["capital.template"]=files["capital.template"].replace("treasury=memory.treasury+7","treasury=memory.treasury+14")
 out=root/"campaign-test.rwmod"
-with zipfile.ZipFile(out,"w",zipfile.ZIP_DEFLATED) as z:
- z.writestr("mod-info.txt","[mod]\ntitle: TW3K campaign pilot\nminVersion: 1.15\n")
+with zipfile.ZipFile(out,"w") as z:
+ z.writestr("mod-info.txt","[mod]\ntitle: TW3K_CAMPAIGN_PILOT\nminVersion: 1.15\n")
  for name,data in files.items():z.writestr(name,data)
 print(out)
