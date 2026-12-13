@@ -6,7 +6,7 @@ from collections import defaultdict
 import argparse,json,math,pathlib,statistics
 from delegate_solver_v2 import Solver as Data,clip,integer,real
 
-VERSION="2019-bcop-architecture-0.3.0"
+VERSION="2019-bcop-architecture-0.3.1"
 MAX_STEPS=200
 EPS=1e-8
 @dataclass
@@ -206,7 +206,7 @@ class Solver(Data):
             u.hp=max(0.,u.hp-damage[u.id]*fraction)
             u.ammo=max(0.,u.ammo-shots[u.id]*fraction/u.before)
             u.fired+=shots[u.id]*fraction;u.melee+=md[u.id]*fraction;u.missile+=rd[u.id]*fraction
-            if u.hp<=EPS:u.hp=0.;u.state="destroyed"
+            if u.hp<=EPS or u.men<.5:u.hp=0.;u.state="destroyed"
             elif u.hp<=u.initial_hp*(1-u.break_fraction)+EPS:u.state="routed"
         if elapsed2>=self.param("min_battle_time_before_retreat"):
             for own,opp in ((a,b),(b,a)):
@@ -270,7 +270,7 @@ class Solver(Data):
                         amount=(clip((speed-u.p.speed)/self.param("chase_down_speed_comparison_divider"),0,self.param("chase_down_speed_comparison_cap"))+u.men/u.maximum*self.param("chase_down_surviver_ratio_multiplier"))*self.param("chase_down_"+label+"_modifier")*self.param("chase_down_damage_multiplier")
                         u.hp=max(0.,u.hp-u.full_hp*min(amount,self.param("chase_down_maximum_damage_unary")))
             for u in units:
-                if u.men/u.maximum<self.param("unit_wipe_out_threshold"):u.hp=0.;u.state="destroyed"
+                if u.men/u.maximum<self.param("unit_wipe_out_threshold") or u.men<.5:u.hp=0.;u.state="destroyed"
             l=sum(u.men for u in lose);w=sum(u.men for u in win)
             if 1-l/sum(u.before for u in lose)>self.param("wipe_out_army_force_unary_lost") or (l<sum(u.maximum for u in lose)*self.param("alliance_wipe_out_loser_strength_of_max_threshold") and w>l*self.param("alliance_wipe_out_winner_loser_strength_multiple")):
                 for u in lose:u.hp=0.;u.state="destroyed"

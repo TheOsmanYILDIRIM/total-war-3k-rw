@@ -11,6 +11,7 @@ class Test(unittest.TestCase):
    self.assertTrue(0<=u["hp_after"]<=u["hp_before"]+1e-5)
    self.assertTrue(0<=u["ammo_after"]<=u["ammo_before"])
    self.assertEqual(u["after"]==0,u["state"]=="destroyed")
+   self.assertEqual(u["after"]==0,u["hp_after"]==0)
    self.assertLessEqual(u["hp_per_entity_after"],self.s.profile(u["type_id"]).hp+1e-5)
  def test_math(self):
   self.assertAlmostEqual(casualties(160,48000,96000),56.5685424949)
@@ -49,6 +50,10 @@ class Test(unittest.TestCase):
   for n in (3,6,18):
    r=self.s.resolve(scene([row("a"+str(i),S) for i in range(n)],[row("b",S)],0))
    self.assertEqual(r["winner"],"attacker")
+ def test_near_zero_mirror_terminates(self):
+  for k in ("3k_main_unit_earth_jian_cavalry_captain","3k_main_unit_wood_imperial_defenders","3k_ytr_unit_water_archery_masters"):
+   r=self.s.resolve(scene([row("a",k)],[row("b",k)],200))
+   self.valid(r);self.assertEqual(r["winner"],"draw");self.assertEqual(r["reason"],"no_active_regiments")
  def test_invalid(self):
   for s in (scene([row("a",S,hp=1000000)],[row("b")]),scene([row("a")],[row("a")]),scene([row("a","3k_main_hero_earth_cao_cao")],[row("b")])):
    with self.assertRaises(ValueError):self.s.resolve(s)

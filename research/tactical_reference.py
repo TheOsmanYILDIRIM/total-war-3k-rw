@@ -58,7 +58,7 @@ class Tactical:
     rank=np.arange(n)//width;col=np.arange(n)%width
     direction=1 if side==0 else -1
     # Separate ranks and put missile formations behind their own frontline.
-    offset=12 if a>0 and any(self.profile(x["type_id"])["ammo"]==0 for x in rows) else 0
+    offset=12 if p["ammo"]>0 and any(self.profile(x["type_id"])["ammo"]==0 for x in rows) else 0
     x=-direction*(scene["initial_distance"]/2+rank*spacing+offset)
     y=(col-(width-1)/2)*spacing+(k-(len(rows)-1)/2)*max(24.,width*spacing+4)
     coords.extend(zip(x,y));hp.extend([initial/n]*n);ammo.extend([a]*n)
