@@ -129,6 +129,17 @@ def main():
  libdirs=sorted({str(p.parent) for p in tools.rglob("*.so*") if p.is_file()})
  os.environ["LD_LIBRARY_PATH"]=":".join(libdirs+[os.environ.get("LD_LIBRARY_PATH","")])
  print("Bundled libraries",libdirs)
+ ldd=subprocess.check_output(["ldd",str(cli)],text=True)
+ if "libgit2.so.1.9 => not found" in ldd:
+  # RPFM v4.5.4 Linux release does not bundle its libgit2 dependency.
+  src=W/"libgit2.tar.gz";src.write_bytes(get("https://github.com/libgit2/libgit2/archive/refs/tags/v1.9.2.tar.gz")[0])
+  subprocess.run(["tar","-xzf",str(src),"-C",str(W)],check=True)
+  libsrc=W/"libgit2-1.9.2";build=W/"libgit2-build"
+  subprocess.run(["cmake","-S",str(libsrc),"-B",str(build),"-DCMAKE_BUILD_TYPE=Release","-DBUILD_TESTS=OFF","-DBUILD_CLI=OFF","-DBUILD_SHARED_LIBS=ON","-DUSE_SSH=OFF","-DUSE_HTTPS=OFF"],check=True,timeout=45)
+  subprocess.run(["cmake","--build",str(build),"--parallel","4"],check=True,timeout=120)
+  libraries=list(build.rglob("libgit2.so.1.9"))
+  assert libraries,"libgit2 runtime library missing"
+  os.environ["LD_LIBRARY_PATH"]=str(libraries[0].parent)+":"+os.environ["LD_LIBRARY_PATH"]
  subprocess.run(["ldd",str(cli)],check=False)
  subprocess.run([str(cli),"--version"],check=True)
  for game,key in [("three_kingdoms","3k"),("warhammer_2","wh2")]:
