@@ -14,7 +14,7 @@ assert set(files)=={"controller.ini","capital.template","capital_a.ini","capital
 files["capital_a.ini"] += """
 [hiddenAction_testDrive]
 autoTrigger: if memory.initialized == 1 and memory.applied < 20 and memory.ready == 0 and numberOfUnitsInAllTeams(withTag='tw3k_resolving') == 0
-alsoTriggerAction: queueUpgrade,queueUpgrade,endTurn,cancelUpgrade,queueUpgrade,endTurn
+alsoTriggerAction: queueUpgrade,cancelUpgrade,cancelUpgrade,queueUpgrade,queueUpgrade,endTurn,cancelUpgrade,queueUpgrade,endTurn
 """
 files["capital_b.ini"] += """
 [hiddenAction_testDrive]
