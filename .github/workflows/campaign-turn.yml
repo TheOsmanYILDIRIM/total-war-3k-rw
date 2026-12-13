@@ -1,0 +1,44 @@
+name: Campaign turn core engine test
+on:
+  push:
+    branches: [test/rw-headless-engine]
+    paths: ['Campaign/**', 'tests/headless/campaign*', '.github/workflows/campaign-turn.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  campaign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [positive, negative]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Pack exact source and run actual CNKD engine
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          python3 tests/headless/campaign_pack.py --mode "$MODE"
+          set +e
+          python3 tests/headless/scenario_runner.py --mod campaign-test.rwmod --scenario tests/headless/campaign_scenario.json
+          code=$?
+          set -e
+          if [ "$MODE" = positive ]; then test "$code" = 0; else test "$code" = 1; fi
+          python3 tests/headless/campaign_check.py "$MODE"
+      - name: Preserve tested code and measurements
+        if: always()
+        run: |
+          mkdir -p evidence/source
+          cp Campaign/* tests/headless/campaign* evidence/source/
+          (cd evidence/source && sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: campaign-turn-${{ matrix.mode }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 7

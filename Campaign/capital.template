@@ -1,0 +1,81 @@
+# S01/S02 first slice: one capital per participant, local test budget.
+# Numbers are deliberately simple acceptance fixtures, NOT balanced 3K values.
+[core]
+@memory initialized: float
+@memory ready: float
+@memory pending: float
+@memory applied: float
+@memory treasury: float
+@memory population: float
+@memory food: float
+@memory development: float
+class: CustomUnitMetadata
+price: 0
+maxHp: 1000
+mass: 100000
+radius: 16
+disableAllUnitCollisions: true
+autoTriggerCooldownTime: 0.2s
+autoTriggerCheckRate: every4Frames
+
+[graphics]
+image: SHARED:blank.png
+total_frames: 1
+
+[attack]
+canAttack: false
+
+[movement]
+movementType: LAND
+moveSpeed: 0
+
+[hiddenAction_init]
+autoTrigger: if memory.initialized == 0
+setUnitMemory: initialized=1, treasury=100, population=1000, food=20
+temporarilyAddTags: tw3k_initialized
+resetCustomTimer: true
+
+[action_queueUpgrade]
+text: Reserve development (10)
+description: Costs 10 local test funds. Executes once at turn resolution.
+isActive: if memory.initialized == 1 and memory.ready == 0 and numberOfUnitsInGame(withTag='tw3k_resolving') == 0 and numberOfUnitsInGame(withTag='tw3k_controller') == 1 and numberOfUnitsInGame(withTag='tw3k_city') == 2 and numberOfUnitsInGame(withTag='tw3k_side_a') == 1 and numberOfUnitsInGame(withTag='tw3k_side_b') == 1 and memory.pending == 0 and memory.treasury >= 10
+requireConditional: if memory.initialized == 1 and memory.ready == 0 and numberOfUnitsInGame(withTag='tw3k_resolving') == 0 and numberOfUnitsInGame(withTag='tw3k_controller') == 1 and numberOfUnitsInGame(withTag='tw3k_city') == 2 and numberOfUnitsInGame(withTag='tw3k_side_a') == 1 and numberOfUnitsInGame(withTag='tw3k_side_b') == 1 and memory.pending == 0 and memory.treasury >= 10
+buildSpeed: 0s
+allowMultipleInQueue: false
+ai_isDisabled: true
+setUnitMemory: pending=1, treasury=memory.treasury-10
+
+[action_cancelUpgrade]
+text: Cancel development
+isActive: if memory.initialized == 1 and memory.ready == 0 and numberOfUnitsInGame(withTag='tw3k_resolving') == 0 and numberOfUnitsInGame(withTag='tw3k_controller') == 1 and numberOfUnitsInGame(withTag='tw3k_city') == 2 and numberOfUnitsInGame(withTag='tw3k_side_a') == 1 and numberOfUnitsInGame(withTag='tw3k_side_b') == 1 and memory.pending == 1
+requireConditional: if memory.initialized == 1 and memory.ready == 0 and numberOfUnitsInGame(withTag='tw3k_resolving') == 0 and numberOfUnitsInGame(withTag='tw3k_controller') == 1 and numberOfUnitsInGame(withTag='tw3k_city') == 2 and numberOfUnitsInGame(withTag='tw3k_side_a') == 1 and numberOfUnitsInGame(withTag='tw3k_side_b') == 1 and memory.pending == 1
+buildSpeed: 0s
+allowMultipleInQueue: false
+ai_isDisabled: true
+setUnitMemory: pending=0, treasury=memory.treasury+10
+
+[action_endTurn]
+text: End turn
+description: Lock orders until all factions have committed.
+isActive: if memory.initialized == 1 and memory.ready == 0 and numberOfUnitsInGame(withTag='tw3k_resolving') == 0 and numberOfUnitsInGame(withTag='tw3k_controller') == 1 and numberOfUnitsInGame(withTag='tw3k_city') == 2 and numberOfUnitsInGame(withTag='tw3k_side_a') == 1 and numberOfUnitsInGame(withTag='tw3k_side_b') == 1
+requireConditional: if memory.initialized == 1 and memory.ready == 0 and numberOfUnitsInGame(withTag='tw3k_resolving') == 0 and numberOfUnitsInGame(withTag='tw3k_controller') == 1 and numberOfUnitsInGame(withTag='tw3k_city') == 2 and numberOfUnitsInGame(withTag='tw3k_side_a') == 1 and numberOfUnitsInGame(withTag='tw3k_side_b') == 1
+buildSpeed: 0s
+allowMultipleInQueue: false
+ai_isDisabled: true
+setUnitMemory: ready=1
+temporarilyAddTags: tw3k_ready
+
+[action_status]
+text: Turn completed %{memory.applied} | Funds %{memory.treasury}
+description: Population %{memory.population} | Food %{memory.food} | Development %{memory.development}
+displayType: infoOnly
+
+[hiddenAction_applyUpgrade]
+autoTrigger: if memory.ready == 1 and memory.pending == 1 and numberOfUnitsInGame(withTag='tw3k_resolving') == 1 and numberOfUnitsInGame(withTag='tw3k_controller') == 1 and numberOfUnitsInGame(withTag='tw3k_city') == 2 and numberOfUnitsInGame(withTag='tw3k_side_a') == 1 and numberOfUnitsInGame(withTag='tw3k_side_b') == 1
+setUnitMemory: ready=0, pending=0, applied=memory.applied+1, treasury=memory.treasury+7, population=memory.population+10, food=memory.food+2, development=memory.development+1
+temporarilyRemoveTags: tw3k_ready
+
+[hiddenAction_applyIdle]
+autoTrigger: if memory.ready == 1 and memory.pending == 0 and numberOfUnitsInGame(withTag='tw3k_resolving') == 1 and numberOfUnitsInGame(withTag='tw3k_controller') == 1 and numberOfUnitsInGame(withTag='tw3k_city') == 2 and numberOfUnitsInGame(withTag='tw3k_side_a') == 1 and numberOfUnitsInGame(withTag='tw3k_side_b') == 1
+setUnitMemory: ready=0, applied=memory.applied+1, treasury=memory.treasury+7, population=memory.population+10, food=memory.food+2
+temporarilyRemoveTags: tw3k_ready

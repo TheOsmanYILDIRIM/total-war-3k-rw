@@ -1,0 +1,172 @@
+{
+  "samples": 49,
+  "interval_ms": 1000,
+  "units": [
+    {
+      "id": "controller",
+      "type": "tw3k_campaign_controller",
+      "team": 0,
+      "x": 400,
+      "y": 400,
+      "queries": {
+        "turn": "memory.turn",
+        "phase": "memory.phase"
+      }
+    },
+    {
+      "id": "a",
+      "type": "tw3k_campaign_capital_a",
+      "team": 0,
+      "x": 500,
+      "y": 500,
+      "queries": {
+        "initialized": "memory.initialized",
+        "ready": "memory.ready",
+        "pending": "memory.pending",
+        "applied": "memory.applied",
+        "treasury": "memory.treasury",
+        "population": "memory.population",
+        "food": "memory.food",
+        "development": "memory.development"
+      }
+    },
+    {
+      "id": "b",
+      "type": "tw3k_campaign_capital_b",
+      "team": 1,
+      "x": 800,
+      "y": 800,
+      "queries": {
+        "initialized": "memory.initialized",
+        "ready": "memory.ready",
+        "pending": "memory.pending",
+        "applied": "memory.applied",
+        "treasury": "memory.treasury",
+        "population": "memory.population",
+        "food": "memory.food",
+        "development": "memory.development"
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "id": "controller_turn",
+      "unit": "controller",
+      "field": "turn",
+      "op": "last_eq",
+      "value": 20
+    },
+    {
+      "id": "controller_phase",
+      "unit": "controller",
+      "field": "phase",
+      "op": "last_eq",
+      "value": 0
+    },
+    {
+      "id": "a_applied",
+      "unit": "a",
+      "field": "applied",
+      "op": "last_eq",
+      "value": 20
+    },
+    {
+      "id": "a_ready",
+      "unit": "a",
+      "field": "ready",
+      "op": "last_eq",
+      "value": 0
+    },
+    {
+      "id": "a_pending",
+      "unit": "a",
+      "field": "pending",
+      "op": "last_eq",
+      "value": 0
+    },
+    {
+      "id": "a_treasury",
+      "unit": "a",
+      "field": "treasury",
+      "op": "last_eq",
+      "value": 40
+    },
+    {
+      "id": "a_population",
+      "unit": "a",
+      "field": "population",
+      "op": "last_eq",
+      "value": 1200
+    },
+    {
+      "id": "a_food",
+      "unit": "a",
+      "field": "food",
+      "op": "last_eq",
+      "value": 60
+    },
+    {
+      "id": "a_development",
+      "unit": "a",
+      "field": "development",
+      "op": "last_eq",
+      "value": 20
+    },
+    {
+      "id": "b_applied",
+      "unit": "b",
+      "field": "applied",
+      "op": "last_eq",
+      "value": 20
+    },
+    {
+      "id": "b_ready",
+      "unit": "b",
+      "field": "ready",
+      "op": "last_eq",
+      "value": 0
+    },
+    {
+      "id": "b_pending",
+      "unit": "b",
+      "field": "pending",
+      "op": "last_eq",
+      "value": 0
+    },
+    {
+      "id": "b_treasury",
+      "unit": "b",
+      "field": "treasury",
+      "op": "last_eq",
+      "value": 240
+    },
+    {
+      "id": "b_population",
+      "unit": "b",
+      "field": "population",
+      "op": "last_eq",
+      "value": 1200
+    },
+    {
+      "id": "b_food",
+      "unit": "b",
+      "field": "food",
+      "op": "last_eq",
+      "value": 60
+    },
+    {
+      "id": "b_development",
+      "unit": "b",
+      "field": "development",
+      "op": "last_eq",
+      "value": 0
+    },
+    {
+      "id": "initial_turn",
+      "unit": "controller",
+      "field": "turn",
+      "op": "first_eq",
+      "value": 0
+    }
+  ]
+}
