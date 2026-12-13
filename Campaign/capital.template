@@ -1,10 +1,6 @@
-# S01/S02 first slice: one capital per participant, local test budget.
-# Revision 0 means no reservation/commit; applied+1 identifies the current local turn.
-# Numbers are deliberately simple acceptance fixtures, NOT balanced 3K values.
+# S01/S02: independent city, cached controller/faction references; local fixture economy.
 [core]
 @memory initialized: float
-@memory ready: float
-@memory readyRevision: float
 @memory pendingRevision: float
 @memory pending: float
 @memory applied: float
@@ -32,41 +28,35 @@ canAttack: false
 movementType: LAND
 moveSpeed: 0
 
+[hiddenAction_bind]
+autoTrigger: if memory.initialized == 0 and numberOfUnitsInAllTeams(withTag='tw3k_controller') == 1 and numberOfUnitsInTeam(withTag='tw3k_faction') == 1
+setCustomTarget1: globalSearchForFirstUnit(withTag='tw3k_controller',relation='any')
+setCustomTarget2: globalSearchForFirstUnit(withTag='tw3k_faction',relation='own')
+
 [hiddenAction_init]
-autoTrigger: if memory.initialized == 0
+autoTrigger: if memory.initialized == 0 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 0 and self.customTarget1.readUnitMemory('turn',type='float') == 0
 setUnitMemory: initialized=1, treasury=100, population=1000, food=20
-temporarilyAddTags: tw3k_initialized
-resetCustomTimer: true
+temporarilyAddTags: tw3k_city_initialized
 
 [action_queueUpgrade]
 text: Reserve development (10)
-description: Costs 10 local test funds. Executes once at turn resolution.
-isActive: if memory.initialized == 1 and memory.ready == 0 and memory.readyRevision == 0 and numberOfUnitsInAllTeams(withTag='tw3k_resolving') == 0 and numberOfUnitsInAllTeams(withTag='tw3k_controller') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_city') == 2 and numberOfUnitsInAllTeams(withTag='tw3k_side_a') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_side_b') == 1 and memory.pending == 0 and memory.pendingRevision == 0 and memory.treasury >= 10
-requireConditional: if memory.initialized == 1 and memory.ready == 0 and memory.readyRevision == 0 and numberOfUnitsInAllTeams(withTag='tw3k_resolving') == 0 and numberOfUnitsInAllTeams(withTag='tw3k_controller') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_city') == 2 and numberOfUnitsInAllTeams(withTag='tw3k_side_a') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_side_b') == 1 and memory.pending == 0 and memory.pendingRevision == 0 and memory.treasury >= 10
+isActive: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 0 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 0 and memory.pending == 0 and memory.pendingRevision == 0 and memory.treasury >= 10
+requireConditional: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 0 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 0 and memory.pending == 0 and memory.pendingRevision == 0 and memory.treasury >= 10
 buildSpeed: 0s
 allowMultipleInQueue: false
 ai_isDisabled: true
 setUnitMemory: pending=1, pendingRevision=memory.applied+1, treasury=memory.treasury-10
+temporarilyAddTags: tw3k_order_reserved
 
 [action_cancelUpgrade]
 text: Cancel development
-isActive: if memory.initialized == 1 and memory.ready == 0 and memory.readyRevision == 0 and numberOfUnitsInAllTeams(withTag='tw3k_resolving') == 0 and numberOfUnitsInAllTeams(withTag='tw3k_controller') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_city') == 2 and numberOfUnitsInAllTeams(withTag='tw3k_side_a') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_side_b') == 1 and memory.pending == 1 and memory.pendingRevision == memory.applied+1
-requireConditional: if memory.initialized == 1 and memory.ready == 0 and memory.readyRevision == 0 and numberOfUnitsInAllTeams(withTag='tw3k_resolving') == 0 and numberOfUnitsInAllTeams(withTag='tw3k_controller') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_city') == 2 and numberOfUnitsInAllTeams(withTag='tw3k_side_a') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_side_b') == 1 and memory.pending == 1 and memory.pendingRevision == memory.applied+1
+isActive: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 0 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 0 and memory.pending == 1 and memory.pendingRevision == memory.applied+1
+requireConditional: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 0 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 0 and memory.pending == 1 and memory.pendingRevision == memory.applied+1
 buildSpeed: 0s
 allowMultipleInQueue: false
 ai_isDisabled: true
 setUnitMemory: pending=0, pendingRevision=0, treasury=memory.treasury+10
-
-[action_endTurn]
-text: End turn
-description: Lock orders until all factions have committed.
-isActive: if memory.initialized == 1 and memory.ready == 0 and memory.readyRevision == 0 and numberOfUnitsInAllTeams(withTag='tw3k_resolving') == 0 and numberOfUnitsInAllTeams(withTag='tw3k_controller') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_city') == 2 and numberOfUnitsInAllTeams(withTag='tw3k_side_a') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_side_b') == 1
-requireConditional: if memory.initialized == 1 and memory.ready == 0 and memory.readyRevision == 0 and numberOfUnitsInAllTeams(withTag='tw3k_resolving') == 0 and numberOfUnitsInAllTeams(withTag='tw3k_controller') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_city') == 2 and numberOfUnitsInAllTeams(withTag='tw3k_side_a') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_side_b') == 1
-buildSpeed: 0s
-allowMultipleInQueue: false
-ai_isDisabled: true
-setUnitMemory: ready=1, readyRevision=memory.applied+1
-temporarilyAddTags: tw3k_ready
+temporarilyRemoveTags: tw3k_order_reserved
 
 [action_status]
 text: Turn completed %{memory.applied} | Funds %{memory.treasury}
@@ -74,11 +64,16 @@ description: Population %{memory.population} | Food %{memory.food} | Development
 displayType: infoOnly
 
 [hiddenAction_applyUpgrade]
-autoTrigger: if memory.ready == 1 and memory.readyRevision == memory.applied+1 and memory.pending == 1 and memory.pendingRevision == memory.readyRevision and numberOfUnitsInAllTeams(withTag='tw3k_resolving') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_controller') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_city') == 2 and numberOfUnitsInAllTeams(withTag='tw3k_side_a') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_side_b') == 1
-setUnitMemory: ready=0, readyRevision=0, pending=0, pendingRevision=0, applied=memory.applied+1, treasury=memory.treasury+7, population=memory.population+10, food=memory.food+2, development=memory.development+1
-temporarilyRemoveTags: tw3k_ready
+autoTrigger: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 1 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 1 and self.customTarget2.readUnitMemory('readyRevision',type='float') == memory.applied+1 and memory.pending == 1 and memory.pendingRevision == memory.applied+1
+setUnitMemory: pending=0, pendingRevision=0, applied=memory.applied+1, treasury=memory.treasury+7, population=memory.population+10, food=memory.food+2, development=memory.development+1
+temporarilyAddTags: tw3k_city_ack
+temporarilyRemoveTags: tw3k_order_reserved
 
 [hiddenAction_applyIdle]
-autoTrigger: if memory.ready == 1 and memory.readyRevision == memory.applied+1 and memory.pending == 0 and memory.pendingRevision == 0 and numberOfUnitsInAllTeams(withTag='tw3k_resolving') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_controller') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_city') == 2 and numberOfUnitsInAllTeams(withTag='tw3k_side_a') == 1 and numberOfUnitsInAllTeams(withTag='tw3k_side_b') == 1
-setUnitMemory: ready=0, readyRevision=0, applied=memory.applied+1, treasury=memory.treasury+7, population=memory.population+10, food=memory.food+2
-temporarilyRemoveTags: tw3k_ready
+autoTrigger: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 1 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 1 and self.customTarget2.readUnitMemory('readyRevision',type='float') == memory.applied+1 and memory.pending == 0 and memory.pendingRevision == 0
+setUnitMemory: applied=memory.applied+1, treasury=memory.treasury+7, population=memory.population+10, food=memory.food+2
+temporarilyAddTags: tw3k_city_ack
+
+[hiddenAction_clearAck]
+autoTrigger: if self.customTarget1 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 0 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.tags(includes='tw3k_city_ack')
+temporarilyRemoveTags: tw3k_city_ack

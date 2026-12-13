@@ -21,13 +21,13 @@
       "y": 500,
       "queries": {
         "initialized": "memory.initialized",
-        "ready": "memory.ready",
         "pending": "memory.pending",
         "applied": "memory.applied",
         "treasury": "memory.treasury",
         "population": "memory.population",
         "food": "memory.food",
-        "development": "memory.development"
+        "development": "memory.development",
+        "pendingRevision": "memory.pendingRevision"
       }
     },
     {
@@ -38,13 +38,56 @@
       "y": 800,
       "queries": {
         "initialized": "memory.initialized",
-        "ready": "memory.ready",
         "pending": "memory.pending",
         "applied": "memory.applied",
         "treasury": "memory.treasury",
         "population": "memory.population",
         "food": "memory.food",
-        "development": "memory.development"
+        "development": "memory.development",
+        "pendingRevision": "memory.pendingRevision"
+      }
+    },
+    {
+      "id": "c",
+      "type": "tw3k_campaign_resource_city",
+      "team": 0,
+      "x": 600,
+      "y": 500,
+      "queries": {
+        "initialized": "memory.initialized",
+        "pending": "memory.pending",
+        "applied": "memory.applied",
+        "treasury": "memory.treasury",
+        "population": "memory.population",
+        "food": "memory.food",
+        "development": "memory.development",
+        "pendingRevision": "memory.pendingRevision"
+      }
+    },
+    {
+      "id": "fa",
+      "type": "tw3k_campaign_faction",
+      "team": 0,
+      "x": 450,
+      "y": 450,
+      "queries": {
+        "initialized": "memory.initialized",
+        "ready": "memory.ready",
+        "readyRevision": "memory.readyRevision",
+        "applied": "memory.applied"
+      }
+    },
+    {
+      "id": "fb",
+      "type": "tw3k_campaign_faction_b",
+      "team": 1,
+      "x": 750,
+      "y": 450,
+      "queries": {
+        "initialized": "memory.initialized",
+        "ready": "memory.ready",
+        "readyRevision": "memory.readyRevision",
+        "applied": "memory.applied"
       }
     }
   ],
@@ -69,13 +112,6 @@
       "field": "applied",
       "op": "last_eq",
       "value": 20
-    },
-    {
-      "id": "a_ready",
-      "unit": "a",
-      "field": "ready",
-      "op": "last_eq",
-      "value": 0
     },
     {
       "id": "a_pending",
@@ -120,13 +156,6 @@
       "value": 20
     },
     {
-      "id": "b_ready",
-      "unit": "b",
-      "field": "ready",
-      "op": "last_eq",
-      "value": 0
-    },
-    {
       "id": "b_pending",
       "unit": "b",
       "field": "pending",
@@ -167,6 +196,125 @@
       "field": "turn",
       "op": "first_eq",
       "value": 0
+    },
+    {
+      "id": "c_applied",
+      "unit": "c",
+      "field": "applied",
+      "op": "last_eq",
+      "value": 20
+    },
+    {
+      "id": "c_pending",
+      "unit": "c",
+      "field": "pending",
+      "op": "last_eq",
+      "value": 0
+    },
+    {
+      "id": "c_treasury",
+      "unit": "c",
+      "field": "treasury",
+      "op": "last_eq",
+      "value": 240
+    },
+    {
+      "id": "c_population",
+      "unit": "c",
+      "field": "population",
+      "op": "last_eq",
+      "value": 1200
+    },
+    {
+      "id": "c_food",
+      "unit": "c",
+      "field": "food",
+      "op": "last_eq",
+      "value": 60
+    },
+    {
+      "id": "c_development",
+      "unit": "c",
+      "field": "development",
+      "op": "last_eq",
+      "value": 0
+    },
+    {
+      "id": "c_pendingRevision",
+      "unit": "c",
+      "field": "pendingRevision",
+      "op": "last_eq",
+      "value": 0
+    },
+    {
+      "id": "a_pendingRevision",
+      "unit": "a",
+      "field": "pendingRevision",
+      "op": "last_eq",
+      "value": 0
+    },
+    {
+      "id": "b_pendingRevision",
+      "unit": "b",
+      "field": "pendingRevision",
+      "op": "last_eq",
+      "value": 0
+    },
+    {
+      "id": "fa_applied",
+      "unit": "fa",
+      "field": "applied",
+      "op": "last_eq",
+      "value": 20
+    },
+    {
+      "id": "fa_ready",
+      "unit": "fa",
+      "field": "ready",
+      "op": "last_eq",
+      "value": 0
+    },
+    {
+      "id": "fa_readyRevision",
+      "unit": "fa",
+      "field": "readyRevision",
+      "op": "last_eq",
+      "value": 0
+    },
+    {
+      "id": "fa_initialized",
+      "unit": "fa",
+      "field": "initialized",
+      "op": "last_eq",
+      "value": 1
+    },
+    {
+      "id": "fb_applied",
+      "unit": "fb",
+      "field": "applied",
+      "op": "last_eq",
+      "value": 20
+    },
+    {
+      "id": "fb_ready",
+      "unit": "fb",
+      "field": "ready",
+      "op": "last_eq",
+      "value": 0
+    },
+    {
+      "id": "fb_readyRevision",
+      "unit": "fb",
+      "field": "readyRevision",
+      "op": "last_eq",
+      "value": 0
+    },
+    {
+      "id": "fb_initialized",
+      "unit": "fb",
+      "field": "initialized",
+      "op": "last_eq",
+      "value": 1
     }
   ]
 }
