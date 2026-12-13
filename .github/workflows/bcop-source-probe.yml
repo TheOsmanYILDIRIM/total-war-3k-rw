@@ -1,0 +1,23 @@
+name: Historical BCOP binary acquisition and reference index
+on:
+  push:
+    branches: [research/vanilla-autoresolve]
+    paths: ['research/bcop_source_probe.py','.github/workflows/bcop-source-probe.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 research/bcop_source_probe.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bcop-source-evidence
+          path: bcop-evidence/
+          retention-days: 7
