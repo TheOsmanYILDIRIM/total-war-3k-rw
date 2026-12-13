@@ -1,0 +1,52 @@
+name: TW3K original map conversion
+on:
+  push:
+    branches: [test/rw-headless-engine, main]
+    paths: ['research/convert_3k_map.py', '.github/workflows/campaign-map-conversion.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: e4a6fb7b0fcb923adfcaed0bd3fc700bd364d39d
+          path: source-catalog
+          persist-credentials: false
+      - name: Fetch pinned original game map template
+        run: |
+          mkdir -p source-map
+          curl --fail --location --retry 2 --max-time 90 -o source-map/map.hex https://raw.githubusercontent.com/TW-Campaign-Map-Modding-Team/CampaignMapToolkit/318f641c84e937f229d7d5ad20ee00b125fc6bc9/Templates/3k_dlc07_main_map/map.hex
+          if head -c 50 source-map/map.hex | grep -q 'git-lfs'; then
+            curl --fail --location --retry 2 --max-time 90 -o source-map/map.hex https://media.githubusercontent.com/media/TW-Campaign-Map-Modding-Team/CampaignMapToolkit/318f641c84e937f229d7d5ad20ee00b125fc6bc9/Templates/3k_dlc07_main_map/map.hex
+          fi
+          sha256sum source-map/map.hex
+          test "$(git -C source-catalog hash-object research/campaign-startpos-2019.json)" = 774231b22e147a799e7289e5bd5216850a871529
+      - name: Convert source geometry and verify TMX
+        run: |
+          python3 -m py_compile research/convert_3k_map.py
+          python3 research/convert_3k_map.py source-map/map.hex --catalog source-catalog/research/campaign-startpos-2019.json --out converted --steps 1 2
+          python3 - <<'PY'
+          import json,pathlib,gzip
+          p=pathlib.Path('converted');r=json.loads((p/'map-report.json').read_text())
+          assert r['source']['campaign']=='3k_dlc07_main_map'
+          assert r['catalog_2019_count']==187
+          assert len(gzip.decompress((p/'source_semantics.bin.gz').read_bytes()))==r['source']['width']*r['source']['height']*r['semantic_grid']['record_bytes']
+          assert r['catalog_2019_exact_town_matches']>100
+          assert len(r['maps'])==2
+          for m in r['maps']:
+              assert m['towns']==len(r['towns'])
+          print('VERIFIED ORIGINAL HEX -> TMX', r['source']['width'],r['source']['height'],len(r['towns']))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tw3k-original-map-conversion
+          path: converted/
+          if-no-files-found: error
+          retention-days: 7
