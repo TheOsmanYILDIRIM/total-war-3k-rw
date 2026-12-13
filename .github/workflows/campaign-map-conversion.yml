@@ -28,6 +28,17 @@ jobs:
           fi
           sha256sum source-map/map.hex
           test "$(git -C source-catalog hash-object research/campaign-startpos-2019.json)" = 774231b22e147a799e7289e5bd5216850a871529
+      - name: Fetch pinned campaign vegetation mask
+        run: |
+          curl --fail --location --retry 2 --max-time 60 -o source-map/trees.png https://raw.githubusercontent.com/TW-Campaign-Map-Modding-Team/CampaignMapToolkit/318f641c84e937f229d7d5ad20ee00b125fc6bc9/Templates/3k_dlc07_main_map/trees.png
+          test "$(git hash-object source-map/trees.png)" = 29c6d888f9304f7f533063a2bf7b24f9545858f2
+          file source-map/trees.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: original-vegetation-mask
+          path: source-map/trees.png
+          if-no-files-found: error
+          retention-days: 7
       - name: Convert source geometry and verify TMX
         run: |
           python3 -m py_compile research/convert_3k_map.py
