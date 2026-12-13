@@ -31,15 +31,16 @@ public class ScenarioProbe {
   if(module==null)throw new IllegalStateException("headless module not ready");
   loader=(ClassLoader)call(module,"getUseClassLoader");
   log("MODULE "+loader);
-  onGame(()->{try{Object mp=call(module,"getGameScriptMultiPlayer");call(mp,"addAi");call(mp,"addAi");log("AI_ADDED");call(mp,"multiplayerStart");log("DIRECT_START");}catch(Throwable e){err(e);}});
+  final int requiredTeams=Math.max(2,spec.stream().filter(r->r[0].equals("S")).mapToInt(r->Integer.parseInt(r[3])).max().orElse(1)+1);
+  onGame(()->{try{Object mp=call(module,"getGameScriptMultiPlayer");for(int i=0;i<requiredTeams;i++)call(mp,"addAi");log("AI_ADDED");call(mp,"multiplayerStart");log("DIRECT_START");}catch(Throwable e){err(e);}});
   Files.writeString(Path.of("probe-ai-ready"),"ready");
   Object h=call(module,"getGameHessData");Object room=call(module,"getRoom");
   for(int i=0;i<40;i++){Thread.sleep(1000);int tick=((Number)call(h,"getTickHess")).intValue();Object eng=engine();Object map=get(eng,"bL");if(tick>10&&map!=null&&Boolean.TRUE.equals(get(map,"W"))){log("MATCH tick="+tick+" mapReady=true");break;}if(i==39)throw new IllegalStateException("match did not advance");}
   onGame(()->{try{
    Class<?> n=cls("com.corrodinggames.rts.game.n");
    List<Integer> teams=new ArrayList<>();List<Integer> ids=new ArrayList<>();
-   for(int j=0;j<12;j++){Object p=call(n,"k",j);if(p!=null){int team=((Number)get(p,"r")).intValue();log("PLAYER "+j+" team="+team);if(team>=0&&!teams.contains(team)){teams.add(team);ids.add(j);}}}
-   if(ids.size()<2)throw new IllegalStateException("two teams required");
+   for(int j=0;j<12;j++){Object p=call(n,"k",j);if(p!=null){int team=((Number)get(p,"r")).intValue();log("PLAYER "+j+" team="+team);if(team>=0){teams.add(team);ids.add(j); }}}
+   if(ids.size()<requiredTeams)throw new IllegalStateException("required player slots "+requiredTeams+" found "+ids.size());
    for(String[] r:spec)if(r[0].equals("S"))spawn(ids.get(Integer.parseInt(r[3])),r[1],r[2],Float.parseFloat(r[4]),Float.parseFloat(r[5]));
    Class<?> parser=cls("com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBooleanLoader");
    for(String[] r:spec)if(r[0].equals("Q")){

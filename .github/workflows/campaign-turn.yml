@@ -14,6 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         mode: [positive, negative]
+        factions: [2, 4, 8]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,10 +22,11 @@ jobs:
       - name: Pack exact source and run actual CNKD engine
         env:
           MODE: ${{ matrix.mode }}
+          FACTIONS: ${{ matrix.factions }}
         run: |
-          python3 tests/headless/campaign_pack.py --mode "$MODE"
+          python3 tests/headless/campaign_pack.py --mode "$MODE" --factions "$FACTIONS"
           set +e
-          python3 tests/headless/scenario_runner.py --mod campaign-test.rwmod --scenario tests/headless/campaign_scenario.json
+          python3 tests/headless/scenario_runner.py --mod campaign-test.rwmod --scenario campaign-generated.json
           code=$?
           set -e
           if [ "$MODE" = positive ]; then test "$code" = 0; else test "$code" = 1; fi
@@ -38,7 +40,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: campaign-turn-${{ matrix.mode }}
+          name: campaign-turn-${{ matrix.factions }}-${{ matrix.mode }}
           path: evidence/
           if-no-files-found: error
           retention-days: 7

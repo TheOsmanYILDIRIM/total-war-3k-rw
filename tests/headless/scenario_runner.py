@@ -13,7 +13,7 @@ def validate(spec):
  lines=[f'T\t{spec["samples"]}\t{spec["interval_ms"]}']
  for u in spec["units"]:
   n=u["id"];assert ident(n) and ident(u["type"]) and n not in ids
-  assert type(u["team"]) is int and u["team"] in (0,1)
+  assert type(u["team"]) is int and 0<=u["team"]<8
   assert all(num(u[k]) and 0<=u[k]<=2000 for k in ("x","y"))
   ids.add(n);fields[n]={"hp","maxHp","x","y"}
   lines.append(f'S\t{n}\t{u["type"]}\t{u["team"]}\t{u["x"]}\t{u["y"]}')
