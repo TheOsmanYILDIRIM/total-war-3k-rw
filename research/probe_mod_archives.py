@@ -1,5 +1,5 @@
 """Fetch publicly linked mod archives; inspect as data only. Never execute mod contents."""
-import concurrent.futures, hashlib, html, json, pathlib, re, subprocess, urllib.request, urllib.parse, zipfile, tempfile
+import concurrent.futures, hashlib, html, json, pathlib, re, subprocess, urllib.request, urllib.parse, zipfile, tempfile, os, csv, math, xml.etree.ElementTree as ET
 O=pathlib.Path("mod-evidence");O.mkdir(exist_ok=True)
 W=pathlib.Path(tempfile.mkdtemp())
 LIMIT=30*1024*1024
@@ -65,6 +65,48 @@ def extract_archives(records):
      if q.stat().st_size<=LIMIT and kind(q.read_bytes()[:4])=="pack":packs.append((tag,q))
   except Exception as e:r["extract_error"]=str(e)
  return packs
+def compare():
+ source="https://raw.githubusercontent.com/ZadesSC/tt3k_dw9_dave/ec51ef441d6645b0e3fff499dee4e0f19ebda477/db/"
+ out=[]
+ def equivalent(a,b):
+  if a==b:return True
+  if a.lower() in ("true","false") and b in ("0","1"):return (a.lower()=="true")== (b=="1")
+  try:return math.isclose(float(a),float(b),rel_tol=2e-7,abs_tol=1e-9)
+  except (ValueError,TypeError):return False
+ for p in sorted(O.rglob("*.tsv")):
+  table=next((x[:-7] for x in p.parts if x.endswith("_tables")),None)
+  if table is None:
+   # RPFM metadata second line includes table name.
+   raw=p.read_text(encoding="utf-8-sig").splitlines()
+   mm=re.search(r"([a-z0-9_]+)_tables",raw[1] if len(raw)>1 else "")
+   table=mm.group(1) if mm else None
+  if not table:raise ValueError("cannot identify table "+str(p))
+  if not table.startswith(("autoresolver_","ccp_","campaign_autoresolver_")) and table not in ("campaign_variables","main_units","land_units"):continue
+  data,_,_=get(source+table+".xml");schema,_,_=get(source+"TWaD_"+table+".xml")
+  root=ET.fromstring(data);definition=ET.fromstring(schema)
+  fields=[{x.tag:x.text or "" for x in c} for c in definition if c.tag=="field"]
+  keys=[x["name"] for x in fields if x.get("primary_key","").lower() in ("1","true")]
+  if not keys:raise ValueError("no source primary keys for "+table)
+  old=[{v.tag:v.text or "" for v in c} for c in root if c.tag==table]
+  idx={tuple(r[k] for k in keys):r for r in old}
+  if len(idx)!=len(old):raise ValueError("duplicate vanilla key "+table)
+  raw=p.read_text(encoding="utf-8-sig").splitlines()
+  if len(raw)<2:raise ValueError("bad TSV "+str(p))
+  # RPFM uses field names in first row, metadata in second row.
+  if not raw[1].startswith("#"):raise ValueError("unexpected RPFM metadata "+raw[1][:100])
+  rows=list(csv.DictReader([raw[0]]+raw[2:],delimiter="\t"))
+  assert all(k in rows[0] for k in keys) if rows else True
+  changes=[];added=[];same=0
+  for r in rows:
+   key=tuple(r[k] for k in keys);b=idx.get(key)
+   if b is None:added.append(r);continue
+   delta={k:{"vanilla_2019":b[k],"mod":v} for k,v in r.items() if k in b and not equivalent(v,b[k])}
+   if delta:changes.append({"key":dict(zip(keys,key)),"fields":delta})
+   else:same+=1
+  out.append({"table":table,"mod_file":str(p.relative_to(O)),"vanilla_sha256":hashlib.sha256(data).hexdigest(),"key_fields":keys,"mod_rows":len(rows),"changed_rows":len(changes),"added_rows":len(added),"unchanged_rows":same,"changes":changes,"added":added})
+ if not out:raise ValueError("no decoded comparable mod tables")
+ result={"reference":"2019-07 source snapshot; June mod may predate baseline","tables":out}
+ (O/"vanilla-diff.json").write_text(json.dumps(result,indent=2,ensure_ascii=False));print(json.dumps(result,indent=2,ensure_ascii=False))
 def main():
  with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:records=list(ex.map(probe,URLS.items()))
  candidates=[]
@@ -73,6 +115,7 @@ def main():
    if re.search(r"better|auto|120929|140077|3k",u,re.I):candidates.append((r["label"]+"_direct_"+str(len(candidates)),u))
  with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:records+=list(ex.map(probe,candidates[:10]))
  packs=extract_archives(records)
+ packs=list({hashlib.sha256(p.read_bytes()).hexdigest():(tag,p) for tag,p in reversed(packs)}.values())
  summary={"probes":records,"packs":[{"source":t,"bytes":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()} for t,p in packs],"status":"PACKS_ACQUIRED" if packs else "NO_PACK_ACQUIRED"}
  (O/"acquisition.json").write_text(json.dumps(summary,indent=2));print(json.dumps(summary,indent=2))
  if not packs:return
@@ -83,7 +126,13 @@ def main():
  tools=W/"rpfm";tools.mkdir()
  subprocess.run(["tar","--zstd","-xf",str(archive),"-C",str(tools)],check=True)
  cli=next(p for p in tools.rglob("rpfm_cli") if p.is_file())
+ libdirs=sorted({str(p.parent) for p in tools.rglob("*.so*") if p.is_file()})
+ os.environ["LD_LIBRARY_PATH"]=":".join(libdirs+[os.environ.get("LD_LIBRARY_PATH","")])
+ print("Bundled libraries",libdirs)
+ subprocess.run(["ldd",str(cli)],check=False)
+ subprocess.run([str(cli),"--version"],check=True)
  for game,key in [("three_kingdoms","3k"),("warhammer_2","wh2")]:
+  if not any(("wh2" in tag)==(key=="wh2") for tag,p in packs):continue
   schema=W/("schema_"+key+".ron")
   schema.write_bytes(get("https://raw.githubusercontent.com/Frodo45127/rpfm-schemas/ddf1dfa043be55aaafecfe7425bf9d0952c531a6/schema_"+key+".ron")[0])
   for i,(tag,p) in enumerate(packs):
@@ -95,6 +144,7 @@ def main():
    if selected:
     dest=O/("pack-"+str(i));dest.mkdir()
     subprocess.run(cmd+["extract","--pack-path",str(p),"--tables-as-tsv",str(schema),"--file-path"]+[x+";"+str(dest.resolve()) for x in selected],check=True,timeout=60)
+ compare()
  # Only factual changed values and provenance are published, not mod packs.
  for p in O.rglob("*"):
   if p.is_file() and p.suffix not in (".txt",".tsv",".json"):
