@@ -47,7 +47,9 @@ jobs:
           ASSETS=$(find "$RUNNER_TEMP/rwx" -type d -name assets | head -n 1)
           ASSET_ARG=()
           if [[ -n "$ASSETS" ]]; then ASSET_ARG+=("-Drwx.assetsDir=$ASSETS"); fi
-          timeout 240 java "-Dlaunch.dir=$RUNNER_TEMP/session" "${ASSET_ARG[@]}" -cp "$RUNNER_TEMP/classes:$CP" HudVisualProbe "$GITHUB_WORKSPACE/evidence" 2>&1 | tee evidence/engine.log
+          cd "$RUNNER_TEMP/session"
+          timeout 240 java "-Dlaunch.dir=$RUNNER_TEMP/session" "${ASSET_ARG[@]}" -cp "$RUNNER_TEMP/classes:$CP" HudVisualProbe "$GITHUB_WORKSPACE/evidence" 2>&1 | tee "$GITHUB_WORKSPACE/evidence/engine.log"
+          cd "$GITHUB_WORKSPACE"
           python3 research/hud_probe/probe.py verify evidence
       - name: Upload test evidence
         if: always()
