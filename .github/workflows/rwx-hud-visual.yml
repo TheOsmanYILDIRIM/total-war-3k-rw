@@ -1,0 +1,52 @@
+name: RWX visual HUD probe
+on:
+  push:
+    branches: [test/rwx-hud-visual]
+    paths: ['research/hud_probe/**', '.github/workflows/rwx-hud-visual.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Fetch and verify upstream release
+        run: |
+          mkdir -p "$RUNNER_TEMP/rwx" evidence
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/rwx.deb" https://github.com/yomi2539/RWX/releases/download/v1.2.0/RWX-1.2.0-linux-x64.deb
+          echo "4f2ddf73e88cc7760404e7dca396c6327ae335b3679852445ed01a47fe052bb2  $RUNNER_TEMP/rwx.deb" | sha256sum -c
+          dpkg-deb -x "$RUNNER_TEMP/rwx.deb" "$RUNNER_TEMP/rwx"
+          find "$RUNNER_TEMP/rwx" -type f -name '*.jar' > "$RUNNER_TEMP/jars.txt"
+          test -s "$RUNNER_TEMP/jars.txt"
+      - name: Generate fixture and compile probe
+        run: |
+          python3 -m pip install Pillow
+          mkdir -p "$RUNNER_TEMP/session/mods/units" "$RUNNER_TEMP/classes"
+          python3 research/hud_probe/probe.py generate "$RUNNER_TEMP/session/mods/units/HUDVisualProbe"
+          CP=$(paste -sd: "$RUNNER_TEMP/jars.txt")
+          javac -cp "$CP" -d "$RUNNER_TEMP/classes" research/hud_probe/HudVisualProbe.java
+      - name: Render engine decals and verify pixels
+        env:
+          XDG_DATA_HOME: ${{ runner.temp }}/session/data
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set -o pipefail
+          CP=$(paste -sd: "$RUNNER_TEMP/jars.txt")
+          ASSETS=$(find "$RUNNER_TEMP/rwx" -type d -name assets | head -n 1)
+          ASSET_ARG=()
+          if [[ -n "$ASSETS" ]]; then ASSET_ARG+=("-Drwx.assetsDir=$ASSETS"); fi
+          timeout 240 java "-Dlaunch.dir=$RUNNER_TEMP/session" "${ASSET_ARG[@]}" -cp "$RUNNER_TEMP/classes:$CP" HudVisualProbe "$GITHUB_WORKSPACE/evidence" 2>&1 | tee evidence/engine.log
+          python3 research/hud_probe/probe.py verify evidence
+      - name: Upload test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rwx-hud-visual-evidence
+          path: evidence/
+          if-no-files-found: warn
