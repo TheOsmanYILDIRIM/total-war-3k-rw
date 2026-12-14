@@ -1,0 +1,21 @@
+{
+  "tile_px": 20,
+  "macro_px": 60,
+  "pattern_count": 16,
+  "phases_per_pattern": 16,
+  "macros": 256,
+  "atlas_px": [
+    960,
+    960
+  ],
+  "tile_slots": 2304,
+  "unique_rgba_tiles": 1251,
+  "compatible_overlap_tests": 2048,
+  "min_full_canopy_alpha128": 0.9997222222222222,
+  "mean_full_canopy_alpha128": 0.9999826388888888,
+  "preview_px": [
+    1320,
+    840
+  ],
+  "source": "original forest atlas, no recoloring or generated foliage"
+}
