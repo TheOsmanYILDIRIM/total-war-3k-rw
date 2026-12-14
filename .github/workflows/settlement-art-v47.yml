@@ -1,0 +1,40 @@
+name: V47 settlement art candidate
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/settlement_art_v47.py'
+      - 'research/test_settlement_art_v47.py'
+      - 'research/settlement_types_v47.json'
+      - 'maps/Three_Kingdoms_V47_Half_Full.tmx'
+      - '.github/workflows/settlement-art-v47.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - name: Source catalogue, art and negative controls
+        run: python -m unittest discover -s research -p test_settlement_art_v47.py -v
+      - name: Generate and verify real V47 candidate
+        run: |
+          python research/settlement_art_v47.py maps/Three_Kingdoms_V47_Half_Full.tmx research/settlements_v47.json research/settlement_types_v47.json out
+          python research/settlement_art_v47.py maps/Three_Kingdoms_V47_Half_Full.tmx research/settlements_v47.json research/settlement_types_v47.json repeat
+          cmp out/Three_Kingdoms_V47_settlement_art_candidate.tmx repeat/Three_Kingdoms_V47_settlement_art_candidate.tmx
+          cmp out/settlement_report.json repeat/settlement_report.json
+          git diff --exit-code -- maps/Three_Kingdoms_V47_Half_Full.tmx
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v47-settlement-art-candidate
+          path: out/
+          if-no-files-found: error
+          retention-days: 14

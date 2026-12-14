@@ -452,3 +452,7 @@ Rev.25: orijinal oyun map.hex (2021 sürüm) gerçek geometri TMX'e dönüştür
 
 ### V47 — kullanıcı onayı ve kanonik harita
 Kullanıcı V47 görselini onayladı. Kanonik harita: `maps/Three_Kingdoms_V47_Half_Full.tmx` (18.373.736 bayt; SHA256 8763779635d2812a61a1cf0f16799e5a7ef0e35a31b44533059bb9b7327ae31c). 201 yerleşim koordinatı: `research/settlements_v47.json`. Kaynak yedeği: https://drive.google.com/file/d/10ghhiqwfJ4artkyoV5mikLAHIn8AsGpo/view (SHA256 2004e02fe4afb2ebe443fa81857026efbe3c0a734bedc46e53e8948477815fe6). Gerçek RW/Android yüklemesi ve dış alan hareket engeli testi henüz yapılmadı; S00 açık.
+
+### S00 — V47 yerleşim görsel katmanı adayı (2026-12-14)
+- V47 kanonik harita korunur. 201 kaynak koordinatı, sabit IMRZ region veri commit'i ile 201/201 exact ID eşleşmesi: 73 şehir, 9 geçit, 119 kaynak yerleşimi; 19 tür. `research/settlement_types_v47.json` yalnız tür/isim/commandery metadatası; 2019 sahiplik veya kademe yerine geçmez.
+- `research/settlement_art_v47.py`: özgün kodla çizilen 19 görsel model; 20px native atlas, tam 3×3 veya merkezde bütün olarak küçültülmüş 1×1 model. Engelli/uygunsuz merkezler raporlanır, taşıma veya arazi değişimi yok. Ayrı görsel aday TMX, kaynak V47 üzerine yazılmaz. Oyun unit/AI/sahiplik/ekonomi yok. CI gerçek haritada statik ve deterministik export yapar; görsel kullanıcı kabulü, gerçek RW/Android yükleme ve S00 kapanışı açık. Sonuç workflow artefaktından doğrulanacaktır.
