@@ -5,6 +5,7 @@ on:
     paths:
       - 'research/settlement_art_v47.py'
       - 'research/test_settlement_art_v47.py'
+      - 'research/render_settlement_preview.py'
       - 'research/settlement_types_v47.json'
       - 'maps/Three_Kingdoms_V47_Half_Full.tmx'
       - '.github/workflows/settlement-art-v47.yml'
@@ -32,6 +33,7 @@ jobs:
           cmp out/Three_Kingdoms_V47_settlement_art_candidate.tmx repeat/Three_Kingdoms_V47_settlement_art_candidate.tmx
           cmp out/settlement_report.json repeat/settlement_report.json
           git diff --exit-code -- maps/Three_Kingdoms_V47_Half_Full.tmx
+          python research/render_settlement_preview.py out
       - uses: actions/upload-artifact@v4
         with:
           name: v47-settlement-art-candidate

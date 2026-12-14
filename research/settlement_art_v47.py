@@ -11,7 +11,7 @@ from pathlib import Path
 import struct
 import xml.etree.ElementTree as ET
 import zlib
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 KINDS = {
     "city":73,"gate_pass":9,"farms":25,"livestock":11,"lumber":16,
@@ -69,18 +69,30 @@ def model(kind):
         rect(x+2,y+4,w,h+2,(26,27,19,72))
         rect(x+1,y+3,w-2,h,(174,148,111))
         rect(x+1,y+h-1,w-2,3,(111,91,69))
+        for xx in range(x+2,x+w-2,3):rect(xx,y+h-2,1,2,(135,113,86))
         poly([(x-1,y+4),(x+2,y-1),(x+w-2,y-1),(x+w+1,y+4),(x+w-1,y+7),(x+1,y+7)],roof)
         poly([(x-1,y+4),(x+2,y-1),(x+w-2,y-1),(x+w+1,y+4)],tuple(min(255,v+23) for v in roof))
-        line([(x+1,y+4),(x+w-1,y+4)],(54,53,47))
+        line([(x+1,y+4),(x+w-1,y+4)],(54,53,47),0.8)
+        for xx in range(x+3,x+w-2,2):
+            line([(xx,y+1),(xx,y+3.8)],tuple(max(0,v-12) for v in roof),0.42)
+            line([(xx,y+4.8),(xx,y+6)],tuple(max(0,v-18) for v in roof),0.42)
+        line([(x+2,y-0.5),(x+w-2,y-0.5)],tuple(min(255,v+40) for v in roof),0.6)
         rect(x+w//2-1,y+h-1,2,3,(65,51,37))
     def plot(x,y,w,h,c):
-        poly([(x,y+3),(x+w-4,y),(x+w,y+h-3),(x+4,y+h)],(132,106,72))
-        for off in range(4,w-3,4):
-            line([(x+off,y+3),(x+off+2,y+h-4)],c,2)
+        poly([(x,y+3),(x+w-4,y),(x+w,y+h-3),(x+4,y+h)],(135,111,76,205))
+        for off in range(3,w-3,3):
+            dark=tuple(max(0,v-22) for v in c)
+            light=tuple(min(255,v+12) for v in c)
+            line([(x+off,y+3),(x+off+2,y+h-4)],dark,2.1)
+            for yy in range(y+4,y+h-3,2):
+                xx=x+off+(yy-y)*2/h
+                line([(xx-0.4,yy),(xx+0.7,yy+1)],light,1.1)
     def tree(x,y,c):
         oval(x+1,y+2,8,7,(25,34,20,90))
-        oval(x,y,8,7,c)
-        oval(x+1,y,4,3,tuple(min(255,v+18) for v in c))
+        oval(x,y,8,7,tuple(max(0,v-12) for v in c))
+        for dx,dy in ((0,2),(2,0),(4,2),(2,3)):
+            oval(x+dx,y+dy,4,4,c)
+        oval(x+1,y,3,2,tuple(min(255,v+20) for v in c))
     def wall(x,y,w,h):
         rect(x+2,y+3,w,h,(37,35,25,72))
         rect(x,y,w,h,(113,106,91))
@@ -96,6 +108,7 @@ def model(kind):
             house(x,y,9,7,(79,91,89))
         house(21,17,18,13,(107,81,72))
         house(15,31,12,9);house(33,30,12,9)
+        house(14,21,6,6,(99,92,77));house(40,21,6,6,(99,92,77))
         rect(28,44,5,6,(51,42,32));line([(30,33),(30,44)],(191,167,119),3)
     elif kind=="gate_pass":
         wall(6,24,48,11)
@@ -159,7 +172,25 @@ def model(kind):
         house(12,34,14,10);rect(32,34,16,11,(131,100,68))
         for x in range(34,47,4):rect(x,36,2,6,tint)
         oval(23,27,6,5,(76,67,53));oval(25,28,3,2,(191,114,53))
-    return im.resize((60,60),Image.Resampling.LANCZOS)
+    # Material grain, light and soft contact shadow matched to the muted V47 terrain.
+    # Deterministic per-kind pixels; no runtime cost and no external art dependency.
+    im=im.resize((60,60),Image.Resampling.LANCZOS)
+    grain=im.load()
+    for yy in range(60):
+        for xx in range(60):
+            rr,gg,bb,aa=grain[xx,yy]
+            if aa==0:continue
+            jitter=((xx*73+yy*151+(xx*yy*13))%19)-9
+            light=round(5-(xx+yy)/12)
+            grain[xx,yy]=(max(0,min(255,rr+jitter+light)),max(0,min(255,gg+jitter+light)),max(0,min(255,bb+jitter+light)),aa)
+    mask=Image.new("L",(60,60))
+    mask.paste(im.getchannel("A"),(2,2))
+    mask=mask.filter(ImageFilter.GaussianBlur(1.1)).point(lambda a:round(a*.30))
+    shadow=Image.new("RGBA",(60,60),(37,35,23,0));shadow.putalpha(mask)
+    shadow.alpha_composite(im)
+    # Avoid any transparent tile border bleeding at the atlas edge.
+    shadow.putpixel((0,0),(0,0,0,0))
+    return shadow
 def catalog_rows(slots,cat,w,h):
     require(len(slots)==201 and len(cat)==201,"expected 201 source slots")
     require(len({s["region_id"] for s in slots})==201,"duplicate region")
@@ -224,9 +255,10 @@ def main():
     for row in rows:
         rid=row["region_id"];kind=cat[rid]["kind"];x,y=row["cell_x"],row["cell_y"]
         chosen=None
-        for side in (3,1):
+        # Centered 3x3; a whole 2x2 model can straddle the source anchor by half
+        # a tile without relocating its gameplay coordinate; centered 1x1 is last resort.
+        for side,ox,oy in ((3,x-1,y-1),(2,x-1,y-1),(2,x,y-1),(2,x-1,y),(2,x,y),(1,x,y)):
             im=motifs[kind].resize((T*side,T*side),Image.Resampling.LANCZOS)
-            ox=x-side//2;oy=y-side//2
             pieces=[]
             for dy in range(side):
                 for dx in range(side):
@@ -237,6 +269,7 @@ def main():
         rec={"region_id":rid,"kind":kind,"name":cat[rid]["name"],"cell_x":x,"cell_y":y,"world_x":row["world_x"],"world_y":row["world_y"],"side":0}
         if chosen:
             side,pieces=chosen;rec["side"]=side;rec["tiles"]=[]
+            rec["visual_origin"]=[min(px for px,_,_ in pieces),min(py for _,py,_ in pieces)]
             for px,py,tile in pieces:
                 i=py*w+px;used.add(i);gid=tile_id(tile);new[i]=gid
                 rec["tiles"].append([px,py,gid])
@@ -274,7 +307,9 @@ def main():
         for px,py,gid in rec.get("tiles",[]):
             i=py*w+px
             require(ground[i]&MASK not in forbidden and not layers["Units"][i] and actual[i]==gid,"blocked/occupied placement")
-        require(rec["side"] in (0,1,3),"invalid footprint")
+        require(rec["side"] in (0,1,2,3),"invalid footprint")
+        if rec["side"]:
+            require(any(px==rec["cell_x"] and py==rec["cell_y"] for px,py,_ in rec["tiles"]),"model does not cover anchor")
     require(a.map.read_bytes()==original,"source map modified")
     sheet=Image.new("RGB",(5*144,4*118),(147,153,105))
     d=ImageDraw.Draw(sheet)
@@ -285,7 +320,7 @@ def main():
         d.text((x+4,y+97),k,fill=(30,35,27))
     sheet.save(a.out/"settlement_models.png")
     atlas.save(a.out/"tw3k_settlement_art.png")
-    stats={"qualification":"STATIC_CANDIDATE_NOT_ENGINE_OR_VISUAL_APPROVED","source_sha256":sha(original),"candidate_sha256":sha(target.read_bytes()),"types":KINDS,"placements":len(placements),"placed":sum(x["side"]>0 for x in placements),"full_size":sum(x["side"]==3 for x in placements),"compact":sum(x["side"]==1 for x in placements),"unplaced":[x["region_id"] for x in placements if not x["side"]],"atlas_tiles":len(tiles),"atlas_bytes":len(png),"layer_gid_upper_bound":reg,"engine":"NOT_RUN","placements_detail":placements}
+    stats={"qualification":"STATIC_CANDIDATE_NOT_ENGINE_OR_VISUAL_APPROVED","source_sha256":sha(original),"candidate_sha256":sha(target.read_bytes()),"types":KINDS,"placements":len(placements),"placed":sum(x["side"]>0 for x in placements),"full_size":sum(x["side"]==3 for x in placements),"medium":sum(x["side"]==2 for x in placements),"compact":sum(x["side"]==1 for x in placements),"unplaced":[x["region_id"] for x in placements if not x["side"]],"atlas_tiles":len(tiles),"atlas_bytes":len(png),"layer_gid_upper_bound":reg,"engine":"NOT_RUN","placements_detail":placements}
     (a.out/"settlement_report.json").write_text(json.dumps(stats,indent=2,ensure_ascii=False)+"\n")
     print(json.dumps({k:v for k,v in stats.items() if k!="placements_detail"},indent=2))
 if __name__=="__main__":main()
