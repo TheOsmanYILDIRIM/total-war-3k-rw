@@ -474,3 +474,16 @@ Kullanıcı V47 görselini onayladı. Kanonik harita: `maps/Three_Kingdoms_V47_H
 ### S00 — V57 nihai dağ görsel kabulü (2026-12-14)
 - Kullanıcı V57'yi nihai dağ sistemi olarak kabul etti; V55/V56 yalnız karşılaştırma geçmişi. Kaynak 1254×1254 RGBA, 16 özgün form, 40–200 px seçili boyutlar, 91 varyasyon, 20 px native tile, 2310 benzersiz tile (boş dahil). V54'te kabul edilen orman referanslı renk eşleme, kaya kontrastı ve düzensiz etek aşındırması korunur. Kaynakta 49.321 kromatik kenar artığı temizlendi, bir hücre sağ kenarı tüyletildi. 54 yerleşim, su taşması 0, 11 katmanlı model yerleşimi; tek katman pilot 649 tile (boş dahil), her iki atlas roundtrip piksel eşit, iki render arasında ortalama RGB farkı 0,0021, maksimum 2. Bu pilot motor bütçesi değildir.
 - V57 üretim dosyaları temiz kaynaklardan yeniden üretildi ve SHA256 birebir eşleşti. V50–V52 ve V57'nin bütün kaynakları, betikleri, atlasları, eşlemeleri ve karşılaştırmaları 47 dosyalık `terrain_v57.zip` içinde (46.898.562 bayt, SHA256 `ba68b7330d043961684c2f93983d0f82e51946d1d57f731e35000ec52a974e89`); ZIP CRC, manifest ve Drive geri okuma SHA256 doğrulandı: https://drive.google.com/file/d/1DHRsjuGuvphNqbgL7aHcmL62b1-z5oj0/view . V57 özgün PNG, iki atlas, iki eşleme, üretim betiği ve raporu `research/terrain_v57/` altında; önceki arazi üretim betikleri de aktarılmıştır. GitHub binary aktarımında bağlantı kesintisi nedeniyle tüm 47 dosyanın GitHub'da bulunması henüz doğrulanmadı; tam paket Drive'dadır. V57 native atlas SHA256 `0ed52f656ad9f6287f5c8fc7ae1d5370664ab5e7302804814dd2e2235f7fe4c9`, pilot atlas `149155828db09661ba5bd4ee8078125c86b618e3a97e9cdebda9ca22bd4e1f92`. Ana V47 TMX değiştirilmez; gerçek harita entegrasyonu ve RW/Android yükleme/performans açık. S00 açık.
+
+### S00 — V57 dağıtım ayrımı (2026-12-14)
+- Kullanıcı kararı: tam kaynak yedeği yalnız Drive'da; GitHub çalışma ağacında yalnız kullanılacak native dokular ve zorunlu karo eşlemeleri. 47 dosyalık tam paket `terrain_v57.zip` Drive'da doğrulandı (46.898.562 bayt, SHA256 `ba68b7330d043961684c2f93983d0f82e51946d1d57f731e35000ec52a974e89`): https://drive.google.com/file/d/1DHRsjuGuvphNqbgL7aHcmL62b1-z5oj0/view . Önceki tüm 47 dosyalık GitHub aktarımının tamamlandığı tree ile doğrulandı; bu kayıt eski belirsizlik notunun yerine geçer. Kullanıcı kapsam düzeltmesiyle yalnız 4 PNG atlas ve 4 JSON eşleme tutulur, diğer 39 dosya aktif çalışma ağacından çıkarılır (Git geçmişi korunur).
+- Aktif dosyalar `research/terrain_v57/` altında:
+  - `V50_test/V50_native_atlas.png`
+  - `V50_test/V50_native_mapping.json`
+  - `V51_orman/orman_atlas_kompakt.png`
+  - `V51_orman/orman_makro_esleme.json`
+  - `V52_karisim/V52_orman_gecis_atlasi.png`
+  - `V52_karisim/V52_esleme.json`
+  - `V57_dag/dag_native_atlas.png`
+  - `V57_dag/dag_esleme.json`
+- V52 yoğunluk geçiş atlası pilot kombinasyonlarını kapsar; yeni kombinasyon gerektiğinde Drive'daki üretim kaynaklarından oluşturulur. V57 tek katman pilot atlası, önizlemeler, eski modeller ve üretim kaynakları yalnız tam yedek kapsamındadır. V47 ana harita değişmez, S00 ve motor/Android testi açık.
