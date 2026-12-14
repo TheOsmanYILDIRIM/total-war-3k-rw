@@ -10,6 +10,21 @@ def generate(root):
     (root/"mod-info.txt").write_text("[mod]\ntitle: HUD Visual Probe\nminVersion: 1.15\n")
     colors={"red":(240,40,40),"cyan":(30,220,220),"magenta":(220,40,220),"yellow":(240,220,40)}
     for name,color in colors.items(): png(root/(name+".png"),40,20,color)
+    from PIL import Image, ImageDraw, ImageFont
+    # Original representative in-world commandery panel, not a composited mock screenshot.
+    for page in ["overview","construction"]:
+        im=Image.new("RGBA",(232,100),(0,0,0,0)); d=ImageDraw.Draw(im)
+        d.rounded_rectangle((0,0,231,99),radius=5,fill=(36,32,27,255),outline=(173,145,90,255),width=2)
+        d.rectangle((7,7,224,24),fill=(61,52,39,255))
+        d.text((12,10),"CHENGDU  /  "+page.upper(),fill=(235,221,183,255))
+        if page=="overview":
+            d.text((12,35),"Population   1,000",fill=(235,221,183,255));d.text((12,53),"Food         +20",fill=(235,221,183,255));d.text((12,71),"Treasury     100",fill=(235,221,183,255))
+            d.rectangle((209,8,221,19),fill=(77,145,91,255))
+        else:
+            d.text((12,35),"FARM      Upgrade 10",fill=(235,221,183,255));d.text((12,53),"Reserve via native action",fill=(235,221,183,255));d.text((12,71),"Order:",fill=(235,221,183,255))
+            d.rectangle((209,8,221,19),fill=(101,119,180,255))
+        im.save(root/(page+".png"))
+    png(root/"reserved.png",60,10,(120,180,65))
     (root/"probe.ini").write_text("""[core]
 name: tw3k_hud_visual_probe
 displayText: HUD Visual Probe
@@ -18,6 +33,8 @@ price: 0
 maxHp: 100
 mass: 100
 radius: 12
+@memory page: float
+@memory reserved: float
 [graphics]
 image: SHARED:blank.png
 [attack]
@@ -47,11 +64,49 @@ layer: beforeUI
 alwaysStartDirAtZero: true
 xOffsetAbsolute: -80
 onlyTeam: own
+[decal_overview]
+image: overview.png
+layer: beforeUI
+order: 10
+alwaysStartDirAtZero: true
+yOffsetAbsolute: 90
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.page == 0
+[decal_construction]
+image: construction.png
+layer: beforeUI
+order: 10
+alwaysStartDirAtZero: true
+yOffsetAbsolute: 90
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.page == 1
+[decal_reserved]
+image: reserved.png
+layer: beforeUI
+order: 11
+alwaysStartDirAtZero: true
+xOffsetAbsolute: -40
+yOffsetAbsolute: 119
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.page == 1 and memory.reserved == 1
+[action_openConstruction]
+text: Construction
+buildSpeed: 0s
+setUnitMemory: page=1
+[action_reserve]
+text: Reserve farm upgrade
+buildSpeed: 0s
+requireConditional: if memory.page == 1 and memory.reserved == 0
+setUnitMemory: reserved=1
+[action_overview]
+text: Overview
+buildSpeed: 0s
+setUnitMemory: page=0
 """)
 def verify(out):
     from PIL import Image
-    colors={"anchor":(240,40,40),"zoom":(30,220,220),"selected":(220,40,220),"owner":(240,220,40)}
-    names=["01_base","02_pan","03_zoom","04_selected","05_other_team","06_moved"]
+    colors={"anchor":(240,40,40),"zoom":(30,220,220),"selected":(220,40,220),"owner":(240,220,40),"overview":(77,145,91),"construction":(101,119,180),"reserved":(120,180,65)}
+    names=["01_base","02_pan","03_zoom","04_selected","05_other_team","06_moved","07_construction","08_reserved","09_closed"]
     boxes={}
     for name in names:
         im=Image.open(out/(name+".png")).convert("RGB")
@@ -78,6 +133,14 @@ def verify(out):
     expect("04_selected","selected",[220,140,260,160])
     expect("01_base","owner",[140,190,180,210])
     expect("05_other_team","owner",None)
+    expect("04_selected","overview",[333,248,346,260])
+    expect("04_selected","construction",None)
+    expect("07_construction","overview",None)
+    expect("07_construction","construction",[333,248,346,260])
+    expect("07_construction","reserved",None)
+    expect("08_reserved","reserved",[170,314,230,324])
+    expect("09_closed","construction",None)
+    expect("09_closed","reserved",None)
     evidence={"engine":"RWX v1.2.0","method":"actual CustomUnitDecalRenderer beforeUI + engine zoom transform on Skia raster surface","checks":checks,"all_pass":all(c["pass"] for c in checks.values()),"not_tested":["original RW client","full game-frame compositor","touch hit testing","Android FPS","RWX JVM HUD"]}
     (out/"result.json").write_text(json.dumps(evidence,indent=2))
     print(json.dumps(evidence,indent=2))

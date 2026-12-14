@@ -24,6 +24,12 @@ jobs:
           dpkg-deb -x "$RUNNER_TEMP/rwx.deb" "$RUNNER_TEMP/rwx"
           find "$RUNNER_TEMP/rwx" -type f -name '*.jar' > "$RUNNER_TEMP/jars.txt"
           test -s "$RUNNER_TEMP/jars.txt"
+          # The desktop package omits the Skiko classpath native JAR; restore its pinned upstream dependency.
+          url=https://repo.maven.apache.org/maven2/org/jetbrains/skiko/skiko-awt-runtime-linux-x64/0.150.1/skiko-awt-runtime-linux-x64-0.150.1.jar
+          curl -fsSL --retry 3 "$url" -o "$RUNNER_TEMP/skiko-native.jar"
+          hash=$(curl -fsSL "$url.sha1" | tr -d '[:space:]')
+          echo "$hash  $RUNNER_TEMP/skiko-native.jar" | sha1sum -c
+          echo "$RUNNER_TEMP/skiko-native.jar" >> "$RUNNER_TEMP/jars.txt"
       - name: Generate fixture and compile probe
         run: |
           python3 -m pip install Pillow

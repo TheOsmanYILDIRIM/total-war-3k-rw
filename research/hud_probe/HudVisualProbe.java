@@ -84,6 +84,17 @@ public final class HudVisualProbe {
                 capture(e,u,"02_pan",100,60,1,false,true);
                 capture(e,u,"03_zoom",0,0,0.5f,false,true);
                 capture(e,u,"04_selected",0,0,1,true,true);
+                var open=cfg.findCustomActionByDisplayName("openConstruction");
+                if(open==null) open=cfg.findCustomActionByDisplayName("action_openConstruction");
+                check(open!=null,"Open construction action absent");
+                check(u.a(open,null,null,0,0),"Open construction action failed");
+                capture(e,u,"07_construction",0,0,1,true,true);
+                var reserve=cfg.findCustomActionByDisplayName("reserve");
+                if(reserve==null) reserve=cfg.findCustomActionByDisplayName("action_reserve");
+                check(reserve!=null,"Reserve action absent");
+                check(u.a(reserve,null,null,0,0),"Reserve action failed");
+                capture(e,u,"08_reserved",0,0,1,true,true);
+                capture(e,u,"09_closed",0,0,1,false,true);
                 capture(e,u,"05_other_team",0,0,1,false,false);
                 // Move the source unit, not the camera.
                 u.posX=300;u.posY=240;
