@@ -21,6 +21,17 @@ autoTriggerCheckRate: every4Frames
 [graphics]
 image: SHARED:blank.png
 total_frames: 1
+showHealthBar: false
+showEnergyBar: false
+showQueueBar: false
+
+# Original compact ownership badge; does not affect simulation or LOS.
+[decal_settlementBadge]
+image: capital_badge.png
+layer: onTop
+teamColors: true
+alwaysStartDirAtZero: true
+yOffsetAbsolute: -16
 
 [attack]
 canAttack: false
@@ -40,6 +51,7 @@ setUnitMemory: initialized=1, treasury=100, population=1000, food=20
 temporarilyAddTags: tw3k_city_initialized
 
 [action_queueUpgrade]
+pos: 4
 text: Reserve development (10)
 isActive: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 0 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 0 and memory.pending == 0 and memory.pendingRevision == 0 and memory.treasury >= 10
 requireConditional: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 0 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 0 and memory.pending == 0 and memory.pendingRevision == 0 and memory.treasury >= 10
@@ -50,6 +62,7 @@ setUnitMemory: pending=1, pendingRevision=memory.applied+1, treasury=memory.trea
 temporarilyAddTags: tw3k_order_reserved
 
 [action_cancelUpgrade]
+pos: 5
 text: Cancel development
 isActive: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 0 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 0 and memory.pending == 1 and memory.pendingRevision == memory.applied+1
 requireConditional: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 0 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 0 and memory.pending == 1 and memory.pendingRevision == memory.applied+1
@@ -59,9 +72,29 @@ ai_isDisabled: true
 setUnitMemory: pending=0, pendingRevision=0, treasury=memory.treasury+10
 temporarilyRemoveTags: tw3k_order_reserved
 
+# Native selection menu: actual pilot values only; no fictitious garrison/income.
 [action_status]
-text: Turn completed %{memory.applied} | Funds %{memory.treasury}
-description: Population %{memory.population} | Food %{memory.food} | Development %{memory.development}
+pos: 0
+text: Season %{memory.applied} | Local funds %{memory.treasury}
+description: Completed campaign turns and available local pilot treasury.
+displayType: infoOnly
+
+[action_statusPopulation]
+pos: 1
+text: Population %{memory.population} | Food %{memory.food}
+description: Current settlement population and local food stock; updated by campaign turns.
+displayType: infoOnly
+
+[action_statusDevelopment]
+pos: 2
+text: Development %{memory.development}
+description: Completed development orders in the pilot; not the original TW3K city tier.
+displayType: infoOnly
+
+[action_statusPending]
+pos: 3
+text: Reserved orders %{memory.pending}
+description: 0 means no reservation; 1 means development is reserved for the next campaign turn.
 displayType: infoOnly
 
 [hiddenAction_applyUpgrade]
