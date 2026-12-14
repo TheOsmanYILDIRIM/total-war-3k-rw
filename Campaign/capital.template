@@ -75,7 +75,7 @@ temporarilyRemoveTags: tw3k_order_reserved
 # Native selection menu: actual pilot values only; no fictitious garrison/income.
 [action_status]
 pos: 0
-text: Season %{memory.applied} | Local funds %{memory.treasury}
+text: Turn %{memory.applied} | Local funds %{memory.treasury}
 description: Completed campaign turns and available local pilot treasury.
 displayType: infoOnly
 
