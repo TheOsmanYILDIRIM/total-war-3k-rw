@@ -31,6 +31,7 @@ class TestSettlementArt(unittest.TestCase):
     def test_art(self):
         images=[m.model(k) for k in m.KINDS]
         self.assertTrue(all(im.size==(60,60) and im.mode=="RGBA" and im.getbbox() for im in images))
-        self.assertEqual(len({im.tobytes() for im in images}),19)
+        self.assertEqual(len(images),20) # 20 distinct categories in pinned source catalogue
+        self.assertEqual(len({im.tobytes() for im in images}),20)
         self.assertTrue(all(im.getpixel((0,0))[3]==0 for im in images))
 if __name__=="__main__":unittest.main()
