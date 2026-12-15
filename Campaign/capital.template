@@ -71,13 +71,13 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_names.png
-xOffsetAbsolute: 0
+xOffsetAbsolute: 3
 yOffsetAbsolute: 42
 order: 13
-frame_width: 188
-frame_height: 44
+frame_width: 94
+frame_height: 22
 frame: 192
-imageScale: 0.5
+imageScale: 1
 
 [decal_settlementTier0]
 layer: onTop
@@ -93,7 +93,7 @@ isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_
 frame_width: 24
 frame_height: 24
 frame: 0
-imageScale: 0.79
+imageScale: 0.75
 
 [decal_settlementTier1]
 layer: onTop
@@ -109,7 +109,7 @@ isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_
 frame_width: 24
 frame_height: 24
 frame: 1
-imageScale: 0.79
+imageScale: 0.75
 
 [decal_settlementTier2]
 layer: onTop
@@ -125,7 +125,7 @@ isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_
 frame_width: 24
 frame_height: 24
 frame: 2
-imageScale: 0.79
+imageScale: 0.75
 
 [decal_settlementTier3]
 layer: onTop
@@ -141,7 +141,7 @@ isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_
 frame_width: 24
 frame_height: 24
 frame: 3
-imageScale: 0.79
+imageScale: 0.75
 
 [decal_settlementCounty]
 layer: onTop
@@ -157,7 +157,7 @@ isVisible: if not (self.tags(includes='tw3k_kind_city') or self.tags(includes='t
 frame_width: 24
 frame_height: 24
 frame: 0
-imageScale: 0.79
+imageScale: 0.75
 
 [decal_settlementTierNumber]
 layer: onTop
@@ -166,14 +166,14 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_tier_numbers.png
-xOffsetAbsolute: 53
+xOffsetAbsolute: 51
 yOffsetAbsolute: 35
 order: 15
 isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b'))
-frame_width: 24
-frame_height: 18
+frame_width: 16
+frame_height: 12
 frame: min(10, memory.development)
-imageScale: 0.5
+imageScale: 1
 
 [decal_settlementExpandedPlate]
 layer: onTop
@@ -213,16 +213,16 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_names.png
-xOffsetAbsolute: -68
+xOffsetAbsolute: -65
 yOffsetAbsolute: 42
 order: 22
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1
-frame_width: 188
-frame_height: 44
+frame_width: 94
+frame_height: 22
 frame: ${decal_settlementName.frame}
-imageScale: 0.5
+imageScale: 1
 
 [decal_settlementExpandedTier0]
 layer: onTop
@@ -240,7 +240,7 @@ isVisible: if memory.initialized == 1 and (self.tags(includes='tw3k_kind_city') 
 frame_width: 24
 frame_height: 24
 frame: 0
-imageScale: 0.79
+imageScale: 0.75
 
 [decal_settlementExpandedTier1]
 layer: onTop
@@ -258,7 +258,7 @@ isVisible: if memory.initialized == 1 and (self.tags(includes='tw3k_kind_city') 
 frame_width: 24
 frame_height: 24
 frame: 1
-imageScale: 0.79
+imageScale: 0.75
 
 [decal_settlementExpandedTier2]
 layer: onTop
@@ -276,7 +276,7 @@ isVisible: if memory.initialized == 1 and (self.tags(includes='tw3k_kind_city') 
 frame_width: 24
 frame_height: 24
 frame: 2
-imageScale: 0.79
+imageScale: 0.75
 
 [decal_settlementExpandedTier3]
 layer: onTop
@@ -294,7 +294,7 @@ isVisible: if memory.initialized == 1 and (self.tags(includes='tw3k_kind_city') 
 frame_width: 24
 frame_height: 24
 frame: 3
-imageScale: 0.79
+imageScale: 0.75
 
 [decal_settlementExpandedCounty]
 layer: onTop
@@ -312,7 +312,7 @@ isVisible: if memory.initialized == 1 and not (self.tags(includes='tw3k_kind_cit
 frame_width: 24
 frame_height: 24
 frame: 0
-imageScale: 0.79
+imageScale: 0.75
 
 [decal_settlementExpandedTierNumber]
 layer: onTop
@@ -321,16 +321,16 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_tier_numbers.png
-xOffsetAbsolute: 121
+xOffsetAbsolute: 119
 yOffsetAbsolute: 35
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b'))
-frame_width: 24
-frame_height: 18
+frame_width: 16
+frame_height: 12
 frame: min(10, memory.development)
-imageScale: 0.5
+imageScale: 1
 
 [decal_settlementStatpopulation]
 layer: onTop
@@ -339,7 +339,7 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_icons.png
-xOffsetAbsolute: -9
+xOffsetAbsolute: -12
 yOffsetAbsolute: 42
 order: 23
 onlyTeam: own
@@ -357,16 +357,16 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 1
+xOffsetAbsolute: -3
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.population >= 10000 and memory.population < 100000
-frame_width: 12
-frame_height: 18
+frame_width: 6
+frame_height: 10
 frame: int(memory.population / 10000) % 10
-imageScale: 0.5
+imageScale: 1
 
 [decal_settlementDigitpopulation1]
 layer: onTop
@@ -375,16 +375,16 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 7
+xOffsetAbsolute: 3
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.population >= 1000 and memory.population < 100000
-frame_width: 12
-frame_height: 18
+frame_width: 6
+frame_height: 10
 frame: int(memory.population / 1000) % 10
-imageScale: 0.5
+imageScale: 1
 
 [decal_settlementDigitpopulation2]
 layer: onTop
@@ -393,16 +393,16 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 13
+xOffsetAbsolute: 9
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.population >= 100 and memory.population < 100000
-frame_width: 12
-frame_height: 18
+frame_width: 6
+frame_height: 10
 frame: int(memory.population / 100) % 10
-imageScale: 0.5
+imageScale: 1
 
 [decal_settlementDigitpopulation3]
 layer: onTop
@@ -411,16 +411,16 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 19
+xOffsetAbsolute: 15
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.population >= 10 and memory.population < 100000
-frame_width: 12
-frame_height: 18
+frame_width: 6
+frame_height: 10
 frame: int(memory.population / 10) % 10
-imageScale: 0.5
+imageScale: 1
 
 [decal_settlementDigitpopulation4]
 layer: onTop
@@ -429,16 +429,16 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 25
+xOffsetAbsolute: 21
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.population >= 0 and memory.population < 100000
-frame_width: 12
-frame_height: 18
+frame_width: 6
+frame_height: 10
 frame: int(memory.population / 1) % 10
-imageScale: 0.5
+imageScale: 1
 
 [decal_settlementStatfood]
 layer: onTop
@@ -447,7 +447,7 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_icons.png
-xOffsetAbsolute: 35
+xOffsetAbsolute: 31
 yOffsetAbsolute: 42
 order: 23
 onlyTeam: own
@@ -465,16 +465,16 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 45
+xOffsetAbsolute: 40
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.food >= 10000 and memory.food < 100000
-frame_width: 12
-frame_height: 18
+frame_width: 6
+frame_height: 10
 frame: int(memory.food / 10000) % 10
-imageScale: 0.5
+imageScale: 1
 
 [decal_settlementDigitfood1]
 layer: onTop
@@ -483,16 +483,16 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 51
+xOffsetAbsolute: 46
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.food >= 1000 and memory.food < 100000
-frame_width: 12
-frame_height: 18
+frame_width: 6
+frame_height: 10
 frame: int(memory.food / 1000) % 10
-imageScale: 0.5
+imageScale: 1
 
 [decal_settlementDigitfood2]
 layer: onTop
@@ -501,16 +501,16 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 57
+xOffsetAbsolute: 52
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.food >= 100 and memory.food < 100000
-frame_width: 12
-frame_height: 18
+frame_width: 6
+frame_height: 10
 frame: int(memory.food / 100) % 10
-imageScale: 0.5
+imageScale: 1
 
 [decal_settlementDigitfood3]
 layer: onTop
@@ -519,16 +519,16 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 63
+xOffsetAbsolute: 58
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.food >= 10 and memory.food < 100000
-frame_width: 12
-frame_height: 18
+frame_width: 6
+frame_height: 10
 frame: int(memory.food / 10) % 10
-imageScale: 0.5
+imageScale: 1
 
 [decal_settlementDigitfood4]
 layer: onTop
@@ -537,16 +537,16 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 69
+xOffsetAbsolute: 64
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.food >= 0 and memory.food < 100000
-frame_width: 12
-frame_height: 18
+frame_width: 6
+frame_height: 10
 frame: int(memory.food / 1) % 10
-imageScale: 0.5
+imageScale: 1
 
 [decal_settlementStattreasury]
 layer: onTop
@@ -555,7 +555,7 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_icons.png
-xOffsetAbsolute: 79
+xOffsetAbsolute: 74
 yOffsetAbsolute: 42
 order: 23
 onlyTeam: own
@@ -573,18 +573,36 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 89
+xOffsetAbsolute: 83
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.treasury >= 10000 and memory.treasury < 100000
-frame_width: 12
-frame_height: 18
+frame_width: 6
+frame_height: 10
 frame: int(memory.treasury / 10000) % 10
-imageScale: 0.5
+imageScale: 1
 
 [decal_settlementDigittreasury1]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+xOffsetAbsolute: 89
+yOffsetAbsolute: 42
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.treasury >= 1000 and memory.treasury < 100000
+frame_width: 6
+frame_height: 10
+frame: int(memory.treasury / 1000) % 10
+imageScale: 1
+
+[decal_settlementDigittreasury2]
 layer: onTop
 alwaysStartDirAtZero: true
 onlyOnNonPreview: true
@@ -596,13 +614,13 @@ yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
-isVisible: if memory.initialized == 1 and memory.treasury >= 1000 and memory.treasury < 100000
-frame_width: 12
-frame_height: 18
-frame: int(memory.treasury / 1000) % 10
-imageScale: 0.5
+isVisible: if memory.initialized == 1 and memory.treasury >= 100 and memory.treasury < 100000
+frame_width: 6
+frame_height: 10
+frame: int(memory.treasury / 100) % 10
+imageScale: 1
 
-[decal_settlementDigittreasury2]
+[decal_settlementDigittreasury3]
 layer: onTop
 alwaysStartDirAtZero: true
 onlyOnNonPreview: true
@@ -614,13 +632,13 @@ yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
-isVisible: if memory.initialized == 1 and memory.treasury >= 100 and memory.treasury < 100000
-frame_width: 12
-frame_height: 18
-frame: int(memory.treasury / 100) % 10
-imageScale: 0.5
+isVisible: if memory.initialized == 1 and memory.treasury >= 10 and memory.treasury < 100000
+frame_width: 6
+frame_height: 10
+frame: int(memory.treasury / 10) % 10
+imageScale: 1
 
-[decal_settlementDigittreasury3]
+[decal_settlementDigittreasury4]
 layer: onTop
 alwaysStartDirAtZero: true
 onlyOnNonPreview: true
@@ -632,29 +650,11 @@ yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
-isVisible: if memory.initialized == 1 and memory.treasury >= 10 and memory.treasury < 100000
-frame_width: 12
-frame_height: 18
-frame: int(memory.treasury / 10) % 10
-imageScale: 0.5
-
-[decal_settlementDigittreasury4]
-layer: onTop
-alwaysStartDirAtZero: true
-onlyOnNonPreview: true
-onlyWhileAlive: true
-onlyWithZoomLevelOrMore: 0.4
-image: settlement_digits.png
-xOffsetAbsolute: 113
-yOffsetAbsolute: 42
-order: 24
-onlyTeam: own
-onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.treasury >= 0 and memory.treasury < 100000
-frame_width: 12
-frame_height: 18
+frame_width: 6
+frame_height: 10
 frame: int(memory.treasury / 1) % 10
-imageScale: 0.5
+imageScale: 1
 
 [attack]
 canAttack: false

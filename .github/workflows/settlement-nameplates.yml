@@ -61,7 +61,7 @@ jobs:
               frames.append(f)
               assert ('[decal_settlementTier0]\nisVisible: false' in s)==(v['kind']!='city')
           assert sorted(frames)==list(range(192))
-          for f,shape in [('settlement_icons.png',(144,72)),('settlement_team_badge.png',(24,24)),('settlement_plate.png',(120,24)),('settlement_names.png',(1504,1100)),('settlement_digits.png',(120,18)),('settlement_tier_numbers.png',(264,18)),('settlement_plate_compact.png',(280,52)),('settlement_plate_expanded.png',(552,52))]:
+          for f,shape in [('settlement_icons.png',(144,72)),('settlement_team_badge.png',(24,24)),('settlement_plate.png',(120,24)),('settlement_names.png',(752,550)),('settlement_digits.png',(60,10)),('settlement_tier_numbers.png',(176,12)),('settlement_plate_compact.png',(280,52)),('settlement_plate_expanded.png',(552,52))]:
               im=Image.open(p/f)
               assert im.size==shape,(f,im.size)
               im.verify()
