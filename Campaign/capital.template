@@ -348,16 +348,196 @@ isVisible: if memory.initialized == 1
 frame_width: 24
 frame_height: 24
 frame: 5
-imageScale: 0.57
+imageScale: 0.48
 
-[decal_settlementDigitpopulation0]
+[decal_settlementDigitpopulation_1_0]
 layer: onTop
 alwaysStartDirAtZero: true
 onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: -27 + 6 * (min(1, int(memory.population/10)) + min(1, int(memory.population/100)) + min(1, int(memory.population/1000)) + min(1, int(memory.population/10000)))
+xOffsetAbsolute: -3
+yOffsetAbsolute: 42
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.population >= 0 and memory.population < 10
+frame_width: 6
+frame_height: 10
+frame: int(memory.population / 1) % 10
+imageScale: 1
+
+[decal_settlementDigitpopulation_2_0]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+xOffsetAbsolute: -3
+yOffsetAbsolute: 42
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.population >= 10 and memory.population < 100
+frame_width: 6
+frame_height: 10
+frame: int(memory.population / 10) % 10
+imageScale: 1
+
+[decal_settlementDigitpopulation_2_1]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+xOffsetAbsolute: 3
+yOffsetAbsolute: 42
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.population >= 10 and memory.population < 100
+frame_width: 6
+frame_height: 10
+frame: int(memory.population / 1) % 10
+imageScale: 1
+
+[decal_settlementDigitpopulation_3_0]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+xOffsetAbsolute: -3
+yOffsetAbsolute: 42
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.population >= 100 and memory.population < 1000
+frame_width: 6
+frame_height: 10
+frame: int(memory.population / 100) % 10
+imageScale: 1
+
+[decal_settlementDigitpopulation_3_1]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+xOffsetAbsolute: 3
+yOffsetAbsolute: 42
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.population >= 100 and memory.population < 1000
+frame_width: 6
+frame_height: 10
+frame: int(memory.population / 10) % 10
+imageScale: 1
+
+[decal_settlementDigitpopulation_3_2]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+xOffsetAbsolute: 9
+yOffsetAbsolute: 42
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.population >= 100 and memory.population < 1000
+frame_width: 6
+frame_height: 10
+frame: int(memory.population / 1) % 10
+imageScale: 1
+
+[decal_settlementDigitpopulation_4_0]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+xOffsetAbsolute: -3
+yOffsetAbsolute: 42
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.population >= 1000 and memory.population < 10000
+frame_width: 6
+frame_height: 10
+frame: int(memory.population / 1000) % 10
+imageScale: 1
+
+[decal_settlementDigitpopulation_4_1]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+xOffsetAbsolute: 3
+yOffsetAbsolute: 42
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.population >= 1000 and memory.population < 10000
+frame_width: 6
+frame_height: 10
+frame: int(memory.population / 100) % 10
+imageScale: 1
+
+[decal_settlementDigitpopulation_4_2]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+xOffsetAbsolute: 9
+yOffsetAbsolute: 42
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.population >= 1000 and memory.population < 10000
+frame_width: 6
+frame_height: 10
+frame: int(memory.population / 10) % 10
+imageScale: 1
+
+[decal_settlementDigitpopulation_4_3]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+xOffsetAbsolute: 15
+yOffsetAbsolute: 42
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.population >= 1000 and memory.population < 10000
+frame_width: 6
+frame_height: 10
+frame: int(memory.population / 1) % 10
+imageScale: 1
+
+[decal_settlementDigitpopulation_5_0]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+xOffsetAbsolute: -3
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
@@ -368,73 +548,73 @@ frame_height: 10
 frame: int(memory.population / 10000) % 10
 imageScale: 1
 
-[decal_settlementDigitpopulation1]
+[decal_settlementDigitpopulation_5_1]
 layer: onTop
 alwaysStartDirAtZero: true
 onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: -21 + 6 * (min(1, int(memory.population/10)) + min(1, int(memory.population/100)) + min(1, int(memory.population/1000)) + min(1, int(memory.population/10000)))
+xOffsetAbsolute: 3
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
-isVisible: if memory.initialized == 1 and memory.population >= 1000 and memory.population < 100000
+isVisible: if memory.initialized == 1 and memory.population >= 10000 and memory.population < 100000
 frame_width: 6
 frame_height: 10
 frame: int(memory.population / 1000) % 10
 imageScale: 1
 
-[decal_settlementDigitpopulation2]
+[decal_settlementDigitpopulation_5_2]
 layer: onTop
 alwaysStartDirAtZero: true
 onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: -15 + 6 * (min(1, int(memory.population/10)) + min(1, int(memory.population/100)) + min(1, int(memory.population/1000)) + min(1, int(memory.population/10000)))
+xOffsetAbsolute: 9
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
-isVisible: if memory.initialized == 1 and memory.population >= 100 and memory.population < 100000
+isVisible: if memory.initialized == 1 and memory.population >= 10000 and memory.population < 100000
 frame_width: 6
 frame_height: 10
 frame: int(memory.population / 100) % 10
 imageScale: 1
 
-[decal_settlementDigitpopulation3]
+[decal_settlementDigitpopulation_5_3]
 layer: onTop
 alwaysStartDirAtZero: true
 onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: -9 + 6 * (min(1, int(memory.population/10)) + min(1, int(memory.population/100)) + min(1, int(memory.population/1000)) + min(1, int(memory.population/10000)))
+xOffsetAbsolute: 15
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
-isVisible: if memory.initialized == 1 and memory.population >= 10 and memory.population < 100000
+isVisible: if memory.initialized == 1 and memory.population >= 10000 and memory.population < 100000
 frame_width: 6
 frame_height: 10
 frame: int(memory.population / 10) % 10
 imageScale: 1
 
-[decal_settlementDigitpopulation4]
+[decal_settlementDigitpopulation_5_4]
 layer: onTop
 alwaysStartDirAtZero: true
 onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: -3 + 6 * (min(1, int(memory.population/10)) + min(1, int(memory.population/100)) + min(1, int(memory.population/1000)) + min(1, int(memory.population/10000)))
+xOffsetAbsolute: 21
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
-isVisible: if memory.initialized == 1 and memory.population >= 0 and memory.population < 100000
+isVisible: if memory.initialized == 1 and memory.population >= 10000 and memory.population < 100000
 frame_width: 6
 frame_height: 10
 frame: int(memory.population / 1) % 10
@@ -456,16 +636,196 @@ isVisible: if memory.initialized == 1
 frame_width: 24
 frame_height: 24
 frame: 11
-imageScale: 0.57
+imageScale: 0.48
 
-[decal_settlementDigitfood0]
+[decal_settlementDigitfood_1_0]
 layer: onTop
 alwaysStartDirAtZero: true
 onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 16 + 6 * (min(1, int(memory.food/10)) + min(1, int(memory.food/100)) + min(1, int(memory.food/1000)) + min(1, int(memory.food/10000)))
+xOffsetAbsolute: 40
+yOffsetAbsolute: 42
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.food >= 0 and memory.food < 10
+frame_width: 6
+frame_height: 10
+frame: int(memory.food / 1) % 10
+imageScale: 1
+
+[decal_settlementDigitfood_2_0]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+xOffsetAbsolute: 40
+yOffsetAbsolute: 42
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.food >= 10 and memory.food < 100
+frame_width: 6
+frame_height: 10
+frame: int(memory.food / 10) % 10
+imageScale: 1
+
+[decal_settlementDigitfood_2_1]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+xOffsetAbsolute: 46
+yOffsetAbsolute: 42
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.food >= 10 and memory.food < 100
+frame_width: 6
+frame_height: 10
+frame: int(memory.food / 1) % 10
+imageScale: 1
+
+[decal_settlementDigitfood_3_0]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+xOffsetAbsolute: 40
+yOffsetAbsolute: 42
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.food >= 100 and memory.food < 1000
+frame_width: 6
+frame_height: 10
+frame: int(memory.food / 100) % 10
+imageScale: 1
+
+[decal_settlementDigitfood_3_1]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+xOffsetAbsolute: 46
+yOffsetAbsolute: 42
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.food >= 100 and memory.food < 1000
+frame_width: 6
+frame_height: 10
+frame: int(memory.food / 10) % 10
+imageScale: 1
+
+[decal_settlementDigitfood_3_2]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+xOffsetAbsolute: 52
+yOffsetAbsolute: 42
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.food >= 100 and memory.food < 1000
+frame_width: 6
+frame_height: 10
+frame: int(memory.food / 1) % 10
+imageScale: 1
+
+[decal_settlementDigitfood_4_0]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+xOffsetAbsolute: 40
+yOffsetAbsolute: 42
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.food >= 1000 and memory.food < 10000
+frame_width: 6
+frame_height: 10
+frame: int(memory.food / 1000) % 10
+imageScale: 1
+
+[decal_settlementDigitfood_4_1]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+xOffsetAbsolute: 46
+yOffsetAbsolute: 42
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.food >= 1000 and memory.food < 10000
+frame_width: 6
+frame_height: 10
+frame: int(memory.food / 100) % 10
+imageScale: 1
+
+[decal_settlementDigitfood_4_2]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+xOffsetAbsolute: 52
+yOffsetAbsolute: 42
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.food >= 1000 and memory.food < 10000
+frame_width: 6
+frame_height: 10
+frame: int(memory.food / 10) % 10
+imageScale: 1
+
+[decal_settlementDigitfood_4_3]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+xOffsetAbsolute: 58
+yOffsetAbsolute: 42
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.food >= 1000 and memory.food < 10000
+frame_width: 6
+frame_height: 10
+frame: int(memory.food / 1) % 10
+imageScale: 1
+
+[decal_settlementDigitfood_5_0]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+xOffsetAbsolute: 40
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
@@ -476,73 +836,73 @@ frame_height: 10
 frame: int(memory.food / 10000) % 10
 imageScale: 1
 
-[decal_settlementDigitfood1]
+[decal_settlementDigitfood_5_1]
 layer: onTop
 alwaysStartDirAtZero: true
 onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 22 + 6 * (min(1, int(memory.food/10)) + min(1, int(memory.food/100)) + min(1, int(memory.food/1000)) + min(1, int(memory.food/10000)))
+xOffsetAbsolute: 46
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
-isVisible: if memory.initialized == 1 and memory.food >= 1000 and memory.food < 100000
+isVisible: if memory.initialized == 1 and memory.food >= 10000 and memory.food < 100000
 frame_width: 6
 frame_height: 10
 frame: int(memory.food / 1000) % 10
 imageScale: 1
 
-[decal_settlementDigitfood2]
+[decal_settlementDigitfood_5_2]
 layer: onTop
 alwaysStartDirAtZero: true
 onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 28 + 6 * (min(1, int(memory.food/10)) + min(1, int(memory.food/100)) + min(1, int(memory.food/1000)) + min(1, int(memory.food/10000)))
+xOffsetAbsolute: 52
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
-isVisible: if memory.initialized == 1 and memory.food >= 100 and memory.food < 100000
+isVisible: if memory.initialized == 1 and memory.food >= 10000 and memory.food < 100000
 frame_width: 6
 frame_height: 10
 frame: int(memory.food / 100) % 10
 imageScale: 1
 
-[decal_settlementDigitfood3]
+[decal_settlementDigitfood_5_3]
 layer: onTop
 alwaysStartDirAtZero: true
 onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 34 + 6 * (min(1, int(memory.food/10)) + min(1, int(memory.food/100)) + min(1, int(memory.food/1000)) + min(1, int(memory.food/10000)))
+xOffsetAbsolute: 58
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
-isVisible: if memory.initialized == 1 and memory.food >= 10 and memory.food < 100000
+isVisible: if memory.initialized == 1 and memory.food >= 10000 and memory.food < 100000
 frame_width: 6
 frame_height: 10
 frame: int(memory.food / 10) % 10
 imageScale: 1
 
-[decal_settlementDigitfood4]
+[decal_settlementDigitfood_5_4]
 layer: onTop
 alwaysStartDirAtZero: true
 onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 40 + 6 * (min(1, int(memory.food/10)) + min(1, int(memory.food/100)) + min(1, int(memory.food/1000)) + min(1, int(memory.food/10000)))
+xOffsetAbsolute: 64
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
-isVisible: if memory.initialized == 1 and memory.food >= 0 and memory.food < 100000
+isVisible: if memory.initialized == 1 and memory.food >= 10000 and memory.food < 100000
 frame_width: 6
 frame_height: 10
 frame: int(memory.food / 1) % 10
@@ -564,16 +924,196 @@ isVisible: if memory.initialized == 1
 frame_width: 24
 frame_height: 24
 frame: 10
-imageScale: 0.57
+imageScale: 0.48
 
-[decal_settlementDigittreasury0]
+[decal_settlementDigittreasury_1_0]
 layer: onTop
 alwaysStartDirAtZero: true
 onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 59 + 6 * (min(1, int(memory.treasury/10)) + min(1, int(memory.treasury/100)) + min(1, int(memory.treasury/1000)) + min(1, int(memory.treasury/10000)))
+xOffsetAbsolute: 83
+yOffsetAbsolute: 42
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.treasury >= 0 and memory.treasury < 10
+frame_width: 6
+frame_height: 10
+frame: int(memory.treasury / 1) % 10
+imageScale: 1
+
+[decal_settlementDigittreasury_2_0]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+xOffsetAbsolute: 83
+yOffsetAbsolute: 42
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.treasury >= 10 and memory.treasury < 100
+frame_width: 6
+frame_height: 10
+frame: int(memory.treasury / 10) % 10
+imageScale: 1
+
+[decal_settlementDigittreasury_2_1]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+xOffsetAbsolute: 89
+yOffsetAbsolute: 42
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.treasury >= 10 and memory.treasury < 100
+frame_width: 6
+frame_height: 10
+frame: int(memory.treasury / 1) % 10
+imageScale: 1
+
+[decal_settlementDigittreasury_3_0]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+xOffsetAbsolute: 83
+yOffsetAbsolute: 42
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.treasury >= 100 and memory.treasury < 1000
+frame_width: 6
+frame_height: 10
+frame: int(memory.treasury / 100) % 10
+imageScale: 1
+
+[decal_settlementDigittreasury_3_1]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+xOffsetAbsolute: 89
+yOffsetAbsolute: 42
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.treasury >= 100 and memory.treasury < 1000
+frame_width: 6
+frame_height: 10
+frame: int(memory.treasury / 10) % 10
+imageScale: 1
+
+[decal_settlementDigittreasury_3_2]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+xOffsetAbsolute: 95
+yOffsetAbsolute: 42
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.treasury >= 100 and memory.treasury < 1000
+frame_width: 6
+frame_height: 10
+frame: int(memory.treasury / 1) % 10
+imageScale: 1
+
+[decal_settlementDigittreasury_4_0]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+xOffsetAbsolute: 83
+yOffsetAbsolute: 42
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.treasury >= 1000 and memory.treasury < 10000
+frame_width: 6
+frame_height: 10
+frame: int(memory.treasury / 1000) % 10
+imageScale: 1
+
+[decal_settlementDigittreasury_4_1]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+xOffsetAbsolute: 89
+yOffsetAbsolute: 42
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.treasury >= 1000 and memory.treasury < 10000
+frame_width: 6
+frame_height: 10
+frame: int(memory.treasury / 100) % 10
+imageScale: 1
+
+[decal_settlementDigittreasury_4_2]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+xOffsetAbsolute: 95
+yOffsetAbsolute: 42
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.treasury >= 1000 and memory.treasury < 10000
+frame_width: 6
+frame_height: 10
+frame: int(memory.treasury / 10) % 10
+imageScale: 1
+
+[decal_settlementDigittreasury_4_3]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+xOffsetAbsolute: 101
+yOffsetAbsolute: 42
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.treasury >= 1000 and memory.treasury < 10000
+frame_width: 6
+frame_height: 10
+frame: int(memory.treasury / 1) % 10
+imageScale: 1
+
+[decal_settlementDigittreasury_5_0]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+xOffsetAbsolute: 83
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
@@ -584,73 +1124,73 @@ frame_height: 10
 frame: int(memory.treasury / 10000) % 10
 imageScale: 1
 
-[decal_settlementDigittreasury1]
+[decal_settlementDigittreasury_5_1]
 layer: onTop
 alwaysStartDirAtZero: true
 onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 65 + 6 * (min(1, int(memory.treasury/10)) + min(1, int(memory.treasury/100)) + min(1, int(memory.treasury/1000)) + min(1, int(memory.treasury/10000)))
+xOffsetAbsolute: 89
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
-isVisible: if memory.initialized == 1 and memory.treasury >= 1000 and memory.treasury < 100000
+isVisible: if memory.initialized == 1 and memory.treasury >= 10000 and memory.treasury < 100000
 frame_width: 6
 frame_height: 10
 frame: int(memory.treasury / 1000) % 10
 imageScale: 1
 
-[decal_settlementDigittreasury2]
+[decal_settlementDigittreasury_5_2]
 layer: onTop
 alwaysStartDirAtZero: true
 onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 71 + 6 * (min(1, int(memory.treasury/10)) + min(1, int(memory.treasury/100)) + min(1, int(memory.treasury/1000)) + min(1, int(memory.treasury/10000)))
+xOffsetAbsolute: 95
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
-isVisible: if memory.initialized == 1 and memory.treasury >= 100 and memory.treasury < 100000
+isVisible: if memory.initialized == 1 and memory.treasury >= 10000 and memory.treasury < 100000
 frame_width: 6
 frame_height: 10
 frame: int(memory.treasury / 100) % 10
 imageScale: 1
 
-[decal_settlementDigittreasury3]
+[decal_settlementDigittreasury_5_3]
 layer: onTop
 alwaysStartDirAtZero: true
 onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 77 + 6 * (min(1, int(memory.treasury/10)) + min(1, int(memory.treasury/100)) + min(1, int(memory.treasury/1000)) + min(1, int(memory.treasury/10000)))
+xOffsetAbsolute: 101
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
-isVisible: if memory.initialized == 1 and memory.treasury >= 10 and memory.treasury < 100000
+isVisible: if memory.initialized == 1 and memory.treasury >= 10000 and memory.treasury < 100000
 frame_width: 6
 frame_height: 10
 frame: int(memory.treasury / 10) % 10
 imageScale: 1
 
-[decal_settlementDigittreasury4]
+[decal_settlementDigittreasury_5_4]
 layer: onTop
 alwaysStartDirAtZero: true
 onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 83 + 6 * (min(1, int(memory.treasury/10)) + min(1, int(memory.treasury/100)) + min(1, int(memory.treasury/1000)) + min(1, int(memory.treasury/10000)))
+xOffsetAbsolute: 107
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
-isVisible: if memory.initialized == 1 and memory.treasury >= 0 and memory.treasury < 100000
+isVisible: if memory.initialized == 1 and memory.treasury >= 10000 and memory.treasury < 100000
 frame_width: 6
 frame_height: 10
 frame: int(memory.treasury / 1) % 10

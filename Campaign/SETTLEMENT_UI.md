@@ -127,3 +127,5 @@ Onaylanan 3K benzeri önizleme ile v1 motor görüntüsü aynı düzeni korumad�
 V2 ince ayar: 1× ölçekte antialiaslı Lato isim/rakam atlası, daha az atlas belleği, isim sol iç boşluğu, stat blokları arasında açık boşluk ve koyu konturlu kademe rakamı. Uzun adlar ayrılan alana orantılı sığdırılır. Geometri, takım rengi ve gizlilik testleri yeniden çalıştırılır.
 
 V2 son dizilim: rakamlar basamak sayısına göre kendi ikonuna bitişik soldan başlar; boş haneler önceki/sonraki istatistikle karışmaz. S02 verisi ve mevcut gizlilik koşulları değişmez.
+
+Dinamik offset ifadesi RWX görüntüsünde hatalı sıra üretti; terk edildi. Basamak uzunluğu aralıklarıyla seçilen sabit koordinatlı decal varyantları kullanılıyor. Yalnız seçili, sahibi olan, başlatılmış şehir için doğru uzunluk grubu görünür; aynı anda en çok beş rakam çizilir. Genel geometri ve ekonomi değişmedi.
