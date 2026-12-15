@@ -64,8 +64,14 @@ public final class SettlementNameplateProbe {
       synchronized(lock.get(ss)){
         GameEngine e=GameEngine.getInstance();
         var mod=e.modManager.getMods().stream().filter(m->m.getDisplayTitle().equals("3K Nameplate Candidate")).findFirst().orElseThrow();
+        // RWX headless explicitly returns the same texture for every team when non-Android and !PC/iOS.
+        // Enable the normal renderer's eager native team-color path only for asset loading.
         e.settingsEngine.disableModLazyLoad=true;
-        mod.disabled=false;e.modManager.saveModSelection();e.modManager.applyMods(false,false);
+        boolean oldPc=GameEngine.isPCOrIOSVersion;
+        try {
+          GameEngine.isPCOrIOSVersion=true;
+          mod.disabled=false;e.modManager.saveModSelection();e.modManager.applyMods(false,false);
+        } finally { GameEngine.isPCOrIOSVersion=oldPc; }
         check(mod.firstError==null,"nameplate import: "+mod.firstError);
         PlayerTeam a=new GameTeam(0,false),b=new GameTeam(1,false);a.assignedTeamColorIndex=0;b.assignedTeamColorIndex=1;
         check(a.getTeamColorIndex()==0&&b.getTeamColorIndex()==1,"fixture team palette");e.playerTeam=a;
