@@ -61,11 +61,11 @@ jobs:
               frames.append(f)
               assert ('[decal_settlementTier0]\nisVisible: false' in s)==(v['kind']!='city')
           assert sorted(frames)==list(range(192))
-          for f,shape in [('settlement_icons.png',(144,72)),('settlement_team_badge.png',(24,24)),('settlement_plate.png',(120,24)),('settlement_names.png',(640,500)),('settlement_digits.png',(96,10)),('settlement_tier_numbers.png',(176,10))]:
+          for f,shape in [('settlement_icons.png',(144,72)),('settlement_team_badge.png',(24,24)),('settlement_plate.png',(120,24)),('settlement_names.png',(1504,1100)),('settlement_digits.png',(120,18)),('settlement_tier_numbers.png',(264,18)),('settlement_plate_compact.png',(280,52)),('settlement_plate_expanded.png',(552,52))]:
               im=Image.open(p/f)
               assert im.size==shape,(f,im.size)
               im.verify()
-          print('192 name frames + six PNG layouts verified')
+          print('192 name frames + eight PNG layouts verified')
           PY
           (cd "$RUNNER_TEMP/session/mods/units/NameplateCandidate" && zip -q "$GITHUB_WORKSPACE/evidence/3K_Nameplate_Candidate.rwmod" *)
           CP=$(paste -sd: "$RUNNER_TEMP/jars.txt")
@@ -93,6 +93,14 @@ jobs:
           own,compact,enemy,capture=map(im,['own','compact','enemy','capture'])
           assert ImageChops.difference(compact,Image.new('RGB',compact.size,(32,32,32))).getbbox(), 'no public label drawn'
           assert diff('compact','own'), 'owner selection does not reveal detail'
+          def bounds(img): return ImageChops.difference(img,Image.new('RGB',img.size,(32,32,32))).getbbox()
+          c,o=bounds(compact),bounds(own)
+          assert c and o, (c,o)
+          assert 138<=c[2]-c[0]<=142 and 274<=o[2]-o[0]<=278,(c,o)
+          assert c[1]==o[1] and c[3]==o[3] and 25<=c[3]-c[1]<=28,(c,o)
+          assert abs((c[0]+c[2])-(o[0]+o[2]))<=2,(c,o)
+          assert ImageChops.difference(compact.crop((c[0],c[1],c[2]-24,c[3])),capture.crop((c[0],c[1],c[2]-24,c[3]))).getbbox() is None, 'team tint spilled outside right badge'
+          print('SINGLE_STRIP_GEOMETRY_PASS',c,o)
           assert diff('compact','enemy') is None, 'enemy sees owner-only detail'
           assert diff('compact','capture'), 'capture did not change team colors'
           assert diff('compact','tier4'), 'development did not change tier'

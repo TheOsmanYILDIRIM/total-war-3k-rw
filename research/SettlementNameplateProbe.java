@@ -83,7 +83,7 @@ public final class SettlementNameplateProbe {
         c.setUnitTeam(a);e.playerTeam=a;
         seed(c,"development",4);image(e,c,"tier4");
         seed(c,"development",8);image(e,c,"tier8");
-        var county=make("tw3k_campaign_3k_dlc06_hedong_resource_2",a,180,100);image(e,county,"county");
+        var county=make("tw3k_campaign_3k_dlc06_hedong_resource_2",a,180,100);image(e,county,"county");county.isSelected=true;image(e,county,"county_own");
         System.out.println("NAMEPLATE_PROBE_PASS");
       }
       System.exit(0);
