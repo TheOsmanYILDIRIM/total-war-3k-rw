@@ -529,3 +529,60 @@ Kullanıcı V47 görselini onayladı. Kanonik harita: `maps/Three_Kingdoms_V47_H
 - Kullanıcı V65'i kabul etti ve son düzeltmelerin GitHub'a kaydını istedi. V59 onaylı 30 kullanılan yol karosu ve 17.718 yerleşim korunur; çapraz güzergâhların görünümü bu kabulde değiştirilmedi.
 - Güncel görsel harita: `maps/Three_Kingdoms_V65_Full.tmx` ve bağlı 12 `maps/tilesets/v65_*.png`. Tek parça 30 MB gömülü TMX aktarımında bağlantı hatası nedeniyle dış PNG referansları kullanıldı; yalnız 12 embedded_png özelliği çıkarıldı. Katmanlar, GID'ler, tile özellikleri, koordinatlar ve atlas baytları aynı. Yerelde PNG'leri yeniden gömerek önceki TMX birebir oluşturuldu. Dış referanslı TMX SHA256 `c933c91478165b19587bf10a8a29fb258a8eeb2b1f2da462219ba823ecaee778`; 1.805.563 bayt. V47 motor testi için geri dönüş seçeneği olarak korunur; V65 güncel kabul edilmiş görsel sürüm, RW/Android çalıştırma ve performans doğrulaması açık.
 - Orijinal gömülü TMX ve üretim betiği/raporlarını içeren tam paket Drive: https://drive.google.com/file/d/1nzCUXnLyEmsyRmnafwiejg2rQvKNR3Sy/view (44.016.919 bayt, SHA256 `828a08273619d18c5f95be03242ea900acc2dbef71b0b5951423f450149c0ffb`, ZIP CRC ve Drive metadata doğrulandı). V65 gömülü TMX SHA256 `34d315ce423ce61c8e69499cb066c06e3eceadd45589a647dbcb8b3d8f5de55b`. S00 açık.
+
+### S00 — Han–Wei şehir fiziksel modelleri, üretim kitabı (2026-12-15)
+
+**Durum:** Fiziksel yerleşim tasarımı geliştirme aşamasında. Onaylanan kroki ve %50 zemin karışımı korunur; 3B referanslar üretildi; ilk GPT Image atlası geldi, harita üzerinde nihai görsel kabul ve oyun entegrasyonu henüz yok. Bu bölüm harita üstü fiziksel modeldir; C01 isim levhası ve şehir içi yönetim panelinden ayrıdır. Onaylı isim levhası PR #1, commit `7c91ea39e2fb6ec210085a8592d8f76f65b14137`; Android doğrulaması ve main merge yapılmadı.
+
+#### Ürün kararları ve öğrenilen hatalar
+
+- Kamera: sabit ortografik 60° yükseliş, güneyden doğuya 10° azimut, roll 0. Kampanya haritası 20×20 native tile, V65 892×702. Lv6 için önceki 160 px genişlik fazla küçük bulundu; kullanıcı 2 kat ölçek istedi, referans genişlik 320 dünya pikseli. Son Han–Wei planında diğer seviyeler yapı yoğunluğuna göre yeniden boyutlandırıldı; önceki Lv10 443 px değeri artık nihai ölçek değil. Atlasların hücre başına magnifikasyonu ile gerçek dünya ölçeği karıştırılmamalı.
+- İlk GPT Image denemelerinde hücresel, labirentimsi yapay mikro desen, aşırı mikro kontrast ve tutarsız açı oluştu. Sorun yalnız alfa kenarı değil. Hatalı çıktıyı üst üste düzenletme; temiz kod üretimi 3B referansı kullan. GPT Image mimari malzemeyi ve görünümü iyileştirir, yerleşim geometrisini/ölçeğini belirlemez. Zemin referansını AI'ya vermeme kararı: mikro desen taşınması, doku ölçeği değişimi ve ayrıştırma hatalarını önle.
+- İlk 3B blockout V1/V2'de yapılar birbirine benzer, büyük şehirlerde yoğunluk ve işlevsel farklılaşma yetersizdi. V3'te oval/dikdörtgen gömülü toprak platformu çıkarıldı, yollar/gölgeler ayrı maskelendi. V4'te mimariyi iki kat büyütme, sıcak kömür gri çatılar, mat toprak surlar, makro kontrast ve temas gölgeleri iyileştirmeleri yapıldı. Yalnız doğal grass üstüne yapı koymak yaşayan yerleşim görünümünü sağlamadı; tam yeni toprak dokusu da çevreden fazla ayrıştı. Kullanıcı %50 karışımı onayladı.
+- İlk 2B plan fazla simetrik, düzenli ve tekdüze bulundu. Han–Wei düzeltmesi kullanıcı tarafından onaylandı: köylerde organik patikalar, avlulu konutlar, tarım ve ambar; kasabalarda pazar/yönetim; şehirde geniş ana akslar ama kesintili dar sokaklar, işlevsel mahalleler, sıkıştırılmış toprak surlar, gerçek kapı-yol bağlantıları ve sur dışı pazar/atölye/konut kümeleri. Metropolde iç surlu saray, Han başkentinde iki saray bölgesi, Wei alternatifinde kuzey merkezî saray aksı. Bina ölçeği genel olarak korunur; önemli yapılar işlevine göre büyük, gelişim sırf sur büyütmek değildir. Krokiler tarihsel esinli özgün oyun tasarımıdır, birebir arkeolojik veya 2019 oyun modeli değildir.
+- Tarihsel referanslar (önceki araştırmada kullanılan): https://www.academia.edu/75504977/Birth_of_an_Empire ; https://en.chinaculture.org/library/2008-02/15/content_36844.htm ; https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0320159 . Luoyang düzenli ana cadde ve kusursuz olmayan sur çevresi, kırsal yerleşim çeşitliliği, Han/Wei saray planları tasarım esinidir; her mahalle bu kaynaklardan birebir çıkarılmış değildir.
+
+#### Onaylı kroki — yeniden üretilebilir kaynak
+
+Kaynak: [research/settlement_plan_han.py](research/settlement_plan_han.py). Orijinal onaylı Python kodu, SHA256 `ba41926370a776c675cbfca98d9750e8989a4f8b3fa6fcc4265ee51197ca31a7`, git blob `22e3a775e0e87001368a19daebc7fcdbbc465e38`. Python 3 + Shapely + Pillow; DejaVuSans fontları. `python research/settlement_plan_han.py` aynı dizine JSON ve 4 PNG üretir. Ayrı geçici dizinde yeniden çalıştırıldı: koordinat JSON SHA256 `23299be66f4063f9de5d463a48911b94176351a93113e437c7274fc6e380f4f7` orijinal ile birebir eşleşti. Yapı-yapı ve yol/sur yasak alanı çakışma assert'leri geçti; saray bölgesi zorunluluğu kontrol edildi. Çıktı JSON yeniden üretilebilir, ayrıca 933 KB türetilmiş dosya burada çoğaltılmadı.
+
+| Seviye | Yerleşim | Plan genişlik × yükseklik (dünya px) | Yapı girdisi | Sur dışı yapı | Saray bölgesi |
+|---|---|---:|---:|---:|---:|
+| 0 | Mezra | 88×64 | 5 | 0 | 0 |
+| 1 | Küçük köy | 116×86 | 10 | 0 | 0 |
+| 2 | Büyük köy | 150×110 | 18 | 0 | 0 |
+| 3 | Kasaba | 188×142 | 26 | 6 | 0 |
+| 4 | Büyük kasaba | 232×174 | 37 | 9 | 0 |
+| 5 | Küçük şehir | 275×205 | 53 | 13 | 0 |
+| 6 | Şehir | 320×242 | 75 | 18 | 0 |
+| 7 | Büyük şehir | 360×275 | 98 | 22 | 0 |
+| 8 | Metropol | 405×310 | 128 | 28 | 1 |
+| 9 | Büyük metropol | 455×350 | 166 | 34 | 1 |
+| 10 | Han başkenti | 505×390 | 218 | 33 | 2 |
+| 10 alt | Wei başkenti | 505×390 | 218 | 36 | 1 |
+
+Toplam 1052 yapı girdisi; bir pazar girdisi birden çok tezgâh içerebilir. 12 ana şehir modeli, 3 adet 2×2 atlas; genel hedef 36 model / 9 atlas (geri kalan 6 atlas kaynak yerleşimi ve kapı türleri, henüz yapılmadı). 73 şehir ve 19 kaynak/kapı türü için katalogla eşleme yapılacak; 192 isim levhası ile model türü sayısı aynı kavram değil. S02 geçici development değerleri ile gerçek 2019 tier verisi karıştırılmayacak.
+
+#### Terrain üretim sözleşmesi
+
+- Kullanıcı özgün grass stilinden 2×2 yerleşim zemin atlası üretti: köy (seyrek çimen/toprak), kasaba (aşınmış toprak), şehir (sıkışmış toprak), başkent (toprak/az taş). Kodla hücreleri ayrı al, mikro doku yüksek frekansını mobil ölçekte denetle; aynı doku ölçeğini koru.
+- Mevcut `research/terrain_v57/V50_test/V50_native_mapping.json`: tile 20 px, makro 60 px (3×3), 8×8 faz; 4 yeni malzeme × 480×480 px seamless = 2304 native tile, önceki testte karşılıklı kenar ve makro birleştirme kontrolü. Tam yeni terrain yerine onaylı karışım %50 gerçek grass + %50 yeni yerleşim zemini. Önizleme mevcut RWX harita pikselleri üzerinde offline yapıldı, tam atlas/harita entegrasyonu veya Android testi değil. Asıl uygulamada grass atlasının faz/komşu blok ilişkilerini koruyarak karışımları önceden bake et; çalışma anında piksel karıştırma yok. %25 geçiş ve %0 dış grass önerisi henüz motor testli değil; sınır düzensiz, tekrar ve kare izleri yok. Yol/doku/footprint katmanları ayrılmalı, mevcut yol ağı girişlere bağlanmalı. Zemin sprite/decal yaklaşımı dinamik kademe için aday; native engine testinden önce uygulanmış kabul edilmez.
+- Çizim sırası: asli terrain → karışım yerleşim zemini → yollar/tarım alanı → ayrı gölgeler → mimari RGBA → onaylı isim levhası. Zemin AI çıktısına gömülmez; her gelişim aşamasıyla maske ve mimari birlikte değişir.
+- Yerel test paketi `settlement_ground_atlas_test.zip` SHA256 `9537246484b61de4b59c622010e8c80e339f1196ac2aa80e355dde0a33aebf1c`; sohbet dosyası, GitHub'a bu commit ile yüklenmiş değil.
+
+#### 3B ve AI üretim aşaması
+
+- Han–Wei planından 12 gerçek GLB üretildi; ayrı model, 3 adet 2048×2048 atlas, PNG mimari/structure/road/field/core/shadow maskeleri, ortak ölçek karşılaştırması. GLB'ler yeniden açılıp üçgen sayısı ve clipping kontrolü yapıldığı yerel üretim README'sinde kayıtlı. Kodla üretilen düz şematik önizleme gerçek terrain değildir. Yerel `han_settlement_3d_models.zip` SHA256 `621c8ecabd7b494ad54c79905b5b9c5912a572fa97d35951eac3b56189858a12`; build.py, rasterizer.py, plan.json, metadata ve promptları içerir, bu kayıtla GitHub'a ikili paket yüklenmiş değildir. Koordinat kaynak kodu yukarıdaki kalıcı Git dosyasıdır.
+- AI girdi: yalnız ilgili temiz 2×2 geometri referansı, aynı hücreler, 60°/10° kamera, yapı sayısı/konum/yön/ölçek/boşluk kilitli. Gri RGB128 arka plan her boşlukta; zemin, yollar, harici gölge, platform ve ek yapılar yasak. 180–280 CE esinli sade Han mimarisi; saz çatılar mat okra, kiremit sıcak kömür gri, toprak duvar muted bej, ahşap doğal kahverengi; doğal ambient occlusion, makro kontrast, mikro hücresel desen/maze/noise/halo yok. Çıktı aynı atlas düzeni ve en yüksek çözünürlük, yazı ve kenarlık yok.
+- İlk yeni AI çıktısı `İzometrik Çin Tarihi Yerleşimleri Atlası.webp` (Lv0–3) kullanıcı tarafından sunuldu; çatı/malzeme karakteri olumlu, köyler seyrek ve sur içi boş. Birebir kroki geometrisini koruduğu varsayılmaz; görünür yapıların bir kısmı gruplanmış/değişmiş olabilir. Önce ayrıştırma, gerçek %50 zemin/yollar/tarla ve gölge ile harita kıyası; kullanıcı onayı olmadan yeniden üretme veya nihai sayma. Diğer iki AI atlası henüz üretilmedi. GPT Image kusur giderme yöntemi: anlamlı makro geometriyi yeniden kur, bozuk piksel dokusunu taklit etme, kompozisyon/malzeme/ışık kimliğini koru; aşırı blur ile gizleme yok.
+
+#### Devam sırası / kabul kapıları
+
+- [x] Kamera ve ilk ölçek karşılaştırması; [RWX test run 49580425988](https://github.com/TheOsmanYILDIRIM/total-war-3k-rw/actions/runs/49580425988), test dalı `test/settlement-city60-rwx`, commit `534fd7828b846bd74ec219b482689a386776104c`. Bu eski geometri pilotunun kanıtıdır, yeni Han–Wei modelleri için motor testi değildir.
+- [x] %50 grass/yerleşim zemini offline görsel karşılaştırma ve kullanıcı kabulü.
+- [x] Tarihsel esinli 2B kroki kullanıcı kabulü; kod kaydı ve deterministik yeniden üretim doğrulaması.
+- [x] 12 kod tabanlı 3B referans modeli; ilk GPT Image atlası teslim alındı.
+- [ ] Lv0–3 AI atlasının gri zeminini temizle; bağımsız maskelerle geometri/ölçek/konum sapması, boşluk, kenar ve halo denetle. %50 grass karışımını, yol ve tarlaları geometrik plana hizala. Gerçek harita ölçeğinde dört seviye karşılaştır ve kullanıcıya onaylat.
+- [ ] Onaylanan yöntemle atlas 2 ve 3 AI üretimi, kalite kontrolü; kaynak/gate türleri için kalan 6 atlası katalogdan tasarla.
+- [ ] Grass atlası ile faz uyumlu önceden hazırlanmış karışımlar/geçişler, dinamik gelişim eşlemesi ve giriş-yol hizası. Native RW 1.15 decal/atlas/anchor sınırları, görünürlük, sahiplik, zoom, tile maliyeti, bellek ve FPS testleri.
+- [ ] İzole GitHub dalında gerçek RWX görsel test, aynı commit için paket, Android orijinal RW 1.15 cihaz testi (portre/yatay), multiplayer senkronizasyon; onaydan sonra main. Henüz fiziksel şehir modelleri ana moda entegre edilmiş değildir.
