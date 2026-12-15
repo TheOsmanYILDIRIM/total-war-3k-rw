@@ -1,4 +1,5 @@
 import com.corrodinggames.rts.game.PlayerTeam;
+import com.corrodinggames.rts.game.map.TileMap;
 import com.corrodinggames.rts.game.GameTeam;
 import com.corrodinggames.rts.game.units.custom.CustomUnit;
 import com.corrodinggames.rts.game.units.custom.CustomUnitConfig;
@@ -53,6 +54,20 @@ public final class SettlementNameplateProbe {
       try(Image img=s.makeImageSnapshot();Data d=img.encodeToData(EncodedImageFormat.PNG,100,0)){check(d!=null,"PNG");Files.write(output.resolve(name+".png"),d.getBytes());}
     }
   }
+  static void terrainImage(GameEngine e,CustomUnit c,String name)throws Exception{
+    e.zoom=1;e.setViewpoint(0,0);
+    SkiaGraphicsEngine g=(SkiaGraphicsEngine)e.renderGraphicsEngine;
+    try(Surface s=(Surface)call(Surface.class,"makeRasterN32Premul",new Class<?>[]{int.class,int.class},500,380)){
+      s.getCanvas().clear(0xff202020);
+      g.render(s.getCanvas(),500,380,graphics->{
+        e.tileMap.groundLayer.renderLayerRegion(graphics,0f,0f,0f,0f,500f,380f,1f,1f,false,false,false);
+        e.applyZoomTransform();
+        if(c!=null) for(Object hook:c.unitConfig.onDestroyListeners.a())if(hook instanceof CustomUnitDecalRenderer r){r.e(c,0f);r.c(c,0f);r.f(c,0f);}
+        e.restoreZoomTransform();return Unit.INSTANCE;
+      });
+      try(Image img=s.makeImageSnapshot();Data d=img.encodeToData(EncodedImageFormat.PNG,100,0)){check(d!=null,"PNG");Files.write(output.resolve(name+".png"),d.getBytes());}
+    }
+  }
   public static void main(String[] args)throws Exception{
     output=Path.of(args[0]);Files.createDirectories(output);
     Thread boot=new Thread(()->DesktopMain.main(new String[]{"--headless","--ticks=18000","--no-steam"}));boot.setDaemon(true);boot.start();
@@ -85,6 +100,20 @@ public final class SettlementNameplateProbe {
         seed(c,"development",8);image(e,c,"tier8");
         var county=make("tw3k_campaign_3k_dlc06_hedong_resource_2",a,180,100);image(e,county,"county");county.isSelected=true;image(e,county,"county_own");
         System.out.println("NAMEPLATE_PROBE_PASS");
+        e.tileMap=new TileMap();
+        try(var in=Files.newInputStream(output.resolve("han_terrain.tmx"))){e.tileMap.loadMapFromStream(in,false);}
+        e.tileMap.fogEnabled=false;
+        terrainImage(e,null,"han_terrain");
+        var city=make("tw3k_campaign_3k_main_chenjun_capital",a,250,190);
+        for(int level:new int[]{0,1,2,3,4,8}){
+          seed(city,"development",level);
+          terrainImage(e,city,"han_level"+level);
+        }
+        city.setUnitTeam(b);seed(city,"development",3);
+        terrainImage(e,city,"han_capture");
+        var resource=make("tw3k_campaign_3k_dlc06_hedong_resource_2",a,250,190);
+        terrainImage(e,resource,"han_county");
+        System.out.println("HAN_SPRITE_RENDER_PASS");
       }
       System.exit(0);
     }catch(Throwable t){t.printStackTrace();System.exit(1);}

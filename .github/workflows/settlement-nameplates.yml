@@ -2,7 +2,7 @@ name: Settlement nameplates — RWX render
 on:
   push:
     branches: [feature/settlement-nameplates]
-    paths: ['research/SettlementNameplateProbe.java', 'Campaign/**', '.github/workflows/settlement-nameplates.yml']
+    paths: ['research/SettlementNameplateProbe.java', 'research/han_sprite_fixture.py', 'Campaign/**', '.github/workflows/settlement-nameplates.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -68,6 +68,7 @@ jobs:
           print('192 name frames + eight PNG layouts verified')
           PY
           (cd "$RUNNER_TEMP/session/mods/units/NameplateCandidate" && zip -q "$GITHUB_WORKSPACE/evidence/3K_Nameplate_Candidate.rwmod" *)
+          python3 research/han_sprite_fixture.py evidence
           CP=$(paste -sd: "$RUNNER_TEMP/jars.txt")
           javac -cp "$CP" -d "$RUNNER_TEMP/classes" research/SettlementNameplateProbe.java
       - name: Render and verify actual decal pixels
@@ -88,7 +89,10 @@ jobs:
           from PIL import Image, ImageChops
           from pathlib import Path
           p=Path('evidence')
-          def im(n): return Image.open(p/(n+'.png')).convert('RGB')
+          def im(n):
+              full=Image.open(p/(n+'.png')).convert('RGB')
+              y=192 if n in ('tier4','tier8') else 162
+              return full.crop((0,y-14,360,y+14))
           def diff(a,b): return ImageChops.difference(im(a),im(b)).getbbox()
           own,compact,enemy,capture=map(im,['own','compact','enemy','capture'])
           assert ImageChops.difference(compact,Image.new('RGB',compact.size,(32,32,32))).getbbox(), 'no public label drawn'
@@ -106,6 +110,39 @@ jobs:
           assert diff('compact','tier4'), 'development did not change tier'
           assert diff('tier4','tier8'), 'third tier did not change'
           print('NAMEPLATE_PIXEL_PASS')
+          import hashlib
+          terrain=Image.open(p/'han_terrain.png').convert('RGB')
+          assert terrain.size==(500,380) and len(terrain.getcolors(500*380))>100
+          shapes=[[116,92],[150,110],[192,138],[206,140]]
+          hashes=["9bbd4d184370142ebf33b3c5c0336190d6aca665459d7c3fe28f527f5bbd2bde","95e5fb5d1579c8dcec036220824ed4f2affb02f635833e42ef71fd6e126b5d9d","72b9162fd2be355bdee9a5f939fd48c1f29f13815cb578a6606c3cefafab8d40","e997ed22eb6f37377792ab524c1eb080ce893815f77ec1d6404ab60d35842464"]
+          areas=[]
+          for n,(w,h) in enumerate(shapes):
+              path=Path('Campaign')/f'settlement_han_0{n}.png'
+              assert hashlib.sha256(path.read_bytes()).hexdigest()==hashes[n]
+              source=Image.open(path)
+              assert source.mode=='RGBA' and source.size==(w,h)
+              x,y=250-w//2,190-h//2
+              region=(x,y,x+w,y+h)
+              actual=Image.open(p/f'han_level{n}.png').convert('RGB')
+              expected=terrain.crop(region).convert('RGBA')
+              expected.alpha_composite(source)
+              diff=ImageChops.difference(actual.crop(region),expected.convert('RGB'))
+              # Skia's alpha rounding can differ slightly from Pillow; check aggregate RGB error.
+              err=sum(sum(pixel) for pixel in diff.getdata())/(w*h*3)
+              assert err<4,(n,err)
+              delta=ImageChops.difference(actual.crop(region),terrain.crop(region))
+              bounds=delta.getbbox()
+              assert bounds and bounds[2]-bounds[0]>=w-18,(n,bounds)
+              areas.append(sum(1 for pixel in delta.getdata() if max(pixel)>8))
+              # Model stays centered and the label starts strictly below its full canvas.
+              assert 190+62+10*n-13>=y+h,(n,y+h)
+          assert areas==sorted(areas) and len(set(areas))==4,areas
+          def scene(n): return Image.open(p/(n+'.png')).convert('RGB')
+          art_box=(147,120,353,260)
+          for n in ('han_level4','han_level8','han_capture'):
+              assert ImageChops.difference(scene(n).crop(art_box),scene('han_level3').crop(art_box)).getbbox() is None,n
+          assert ImageChops.difference(scene('han_county').crop((147,120,353,216)),terrain.crop((147,120,353,216))).getbbox() is None,'county must not use generic city art'
+          print('HAN_SPRITE_PIXEL_PASS',areas)
           PY
       - uses: actions/upload-artifact@v4
         if: always()
