@@ -4,6 +4,7 @@ import com.corrodinggames.rts.game.units.custom.CustomUnitConfig;
 import com.corrodinggames.rts.game.units.custom.hooks.CustomUnitDecalRenderer;
 import com.corrodinggames.rts.gameFramework.GameEngine;
 import io.github.rwx.DesktopMain;
+import io.github.rwx.geometry.PointF;
 import io.github.rwx.headless.HeadlessGameSession;
 import io.github.rwx.render.SkiaGraphicsEngine;
 import io.github.rwx.session.GameSession;
@@ -49,8 +50,7 @@ public final class HudVisualProbe {
                 return Unit.INSTANCE;
             });
             try(Image img=s.makeImageSnapshot()) {
-                Method encode=Image.class.getMethod("encodeToData",EncodedImageFormat.class,int.class);
-                try(Data data=(Data)encode.invoke(img,EncodedImageFormat.PNG,100)) {
+                try(Data data=img.encodeToData(EncodedImageFormat.PNG)) {
                     check(data!=null,"PNG encoding failed");
                     Files.write(output.resolve(label+".png"),data.getBytes());
                 }
@@ -92,7 +92,9 @@ public final class HudVisualProbe {
                 var reserve=cfg.findCustomActionByDisplayName("reserve");
                 if(reserve==null) reserve=cfg.findCustomActionByDisplayName("action_reserve");
                 check(reserve!=null,"Reserve action absent");
-                check(u.a(reserve,null,null,0,0),"Reserve action failed");
+                check(u.a(reserve,new PointF(400,380),null,0,0),"Outside action dispatch failed");
+                capture(e,u,"10_miss",0,0,1,true,true);
+                check(u.a(reserve,new PointF(300,319),null,0,0),"Inside action dispatch failed");
                 capture(e,u,"08_reserved",0,0,1,true,true);
                 capture(e,u,"09_closed",0,0,1,false,true);
                 capture(e,u,"05_other_team",0,0,1,false,false);

@@ -22,6 +22,7 @@ def generate(root):
             d.rectangle((209,8,221,19),fill=(77,145,91,255))
         else:
             d.text((12,35),"FARM      Upgrade 10",fill=(235,221,183,255));d.text((12,53),"Reserve via native action",fill=(235,221,183,255));d.text((12,71),"Order:",fill=(235,221,183,255))
+            d.rounded_rectangle((150,65,218,90),radius=3,fill=(83,66,42,255),outline=(173,145,90,255)); d.text((158,72),"RESERVE",fill=(235,221,183,255))
             d.rectangle((209,8,221,19),fill=(101,119,180,255))
         im.save(root/(page+".png"))
     png(root/"reserved.png",60,10,(120,180,65))
@@ -39,6 +40,20 @@ radius: 12
 image: SHARED:blank.png
 [attack]
 canAttack: false
+maxAttackRange: 200
+[turret_uiTarget]
+x: 0
+y: 0
+invisible: true
+canShoot: false
+projectile: uiNoDamage
+[projectile_uiNoDamage]
+directDamage: 0
+areaDamage: 0
+life: 1
+speed: 1
+invisible: true
+targetGround: true
 [movement]
 movementType: LAND
 moveSpeed: 0
@@ -94,9 +109,12 @@ text: Construction
 buildSpeed: 0s
 setUnitMemory: page=1
 [action_reserve]
-text: Reserve farm upgrade
+text: Interact with panel
 buildSpeed: 0s
-requireConditional: if memory.page == 1 and memory.reserved == 0
+isVisible: if memory.page == 1 and memory.reserved == 0
+fireTurretXAtGround: uiTarget
+fireTurretXAtGround_count: 0
+requireConditional: if memory.page == 1 and memory.reserved == 0 and thisActionTarget.x >= self.x+34 and thisActionTarget.x <= self.x+102 and thisActionTarget.y >= self.y+105 and thisActionTarget.y <= self.y+130
 setUnitMemory: reserved=1
 [action_overview]
 text: Overview
@@ -106,7 +124,7 @@ setUnitMemory: page=0
 def verify(out):
     from PIL import Image
     colors={"anchor":(240,40,40),"zoom":(30,220,220),"selected":(220,40,220),"owner":(240,220,40),"overview":(77,145,91),"construction":(101,119,180),"reserved":(120,180,65)}
-    names=["01_base","02_pan","03_zoom","04_selected","05_other_team","06_moved","07_construction","08_reserved","09_closed"]
+    names=["01_base","02_pan","03_zoom","04_selected","05_other_team","06_moved","07_construction","08_reserved","09_closed","10_miss"]
     boxes={}
     for name in names:
         im=Image.open(out/(name+".png")).convert("RGB")
@@ -138,6 +156,7 @@ def verify(out):
     expect("07_construction","overview",None)
     expect("07_construction","construction",[333,248,346,260])
     expect("07_construction","reserved",None)
+    expect("10_miss","reserved",None)
     expect("08_reserved","reserved",[170,314,230,324])
     expect("09_closed","construction",None)
     expect("09_closed","reserved",None)
