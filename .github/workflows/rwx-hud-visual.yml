@@ -38,8 +38,11 @@ jobs:
           (cd "$RUNNER_TEMP/session/mods/units/HUDVisualProbe" && zip -q "$GITHUB_WORKSPACE/evidence/HUDVisualProbe.rwmod" *)
           python3 research/hud_probe/probe.py mobile "$RUNNER_TEMP/session/mods/units/HUDMobileDiagnostic"
           (cd "$RUNNER_TEMP/session/mods/units/HUDMobileDiagnostic" && zip -q "$GITHUB_WORKSPACE/evidence/HUDMobileDiagnosticV2.rwmod" *)
+          python3 research/hud_probe/attachment_probe.py "$RUNNER_TEMP/session/mods/units/AttachmentCardTest"
+          cp "$RUNNER_TEMP/session/mods/units/3K_Attachment_Card_Test.rwmod" evidence/
+          rm "$RUNNER_TEMP/session/mods/units/3K_Attachment_Card_Test.rwmod"
           CP=$(paste -sd: "$RUNNER_TEMP/jars.txt")
-          javac -cp "$CP" -d "$RUNNER_TEMP/classes" research/hud_probe/HudVisualProbe.java
+          javac -cp "$CP" -d "$RUNNER_TEMP/classes" research/hud_probe/HudVisualProbe.java research/hud_probe/AttachmentProbe.java
       - name: Render engine decals and verify pixels
         env:
           XDG_DATA_HOME: ${{ runner.temp }}/session/data
@@ -54,6 +57,9 @@ jobs:
           timeout 240 java "-Dlaunch.dir=$RUNNER_TEMP/session" "${ASSET_ARG[@]}" -cp "$RUNNER_TEMP/classes:$CP" HudVisualProbe "$GITHUB_WORKSPACE/evidence" 2>&1 | tee "$GITHUB_WORKSPACE/evidence/engine.log"
           cd "$GITHUB_WORKSPACE"
           python3 research/hud_probe/probe.py verify evidence
+          cd "$RUNNER_TEMP/session"
+          timeout 240 java "-Dlaunch.dir=$RUNNER_TEMP/session" "${ASSET_ARG[@]}" -cp "$RUNNER_TEMP/classes:$CP" AttachmentProbe "$GITHUB_WORKSPACE/evidence" 2>&1 | tee "$GITHUB_WORKSPACE/evidence/attachment.log"
+          grep -q ATTACHMENT_SELECTION_PASS "$GITHUB_WORKSPACE/evidence/attachment.log"
       - name: Upload test evidence
         if: always()
         uses: actions/upload-artifact@v4
