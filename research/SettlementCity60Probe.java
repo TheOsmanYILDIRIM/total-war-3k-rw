@@ -1,0 +1,95 @@
+import com.corrodinggames.rts.game.PlayerTeam;
+import com.corrodinggames.rts.game.map.TileMap;
+import com.corrodinggames.rts.game.GameTeam;
+import com.corrodinggames.rts.game.units.custom.CustomUnit;
+import com.corrodinggames.rts.game.units.custom.CustomUnitConfig;
+import com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope;
+import com.corrodinggames.rts.game.units.custom.hooks.CustomUnitDecalRenderer;
+import com.corrodinggames.rts.gameFramework.GameEngine;
+import io.github.rwx.DesktopMain;
+import io.github.rwx.headless.HeadlessGameSession;
+import io.github.rwx.session.GameSession;
+import io.github.rwx.render.SkiaGraphicsEngine;
+import kotlin.Unit;
+import kotlin.jvm.JvmClassMappingKt;
+import org.koin.core.context.GlobalContext;
+import org.jetbrains.skia.*;
+import java.nio.file.Path;
+import java.nio.file.Files;
+import java.lang.reflect.*;
+
+public final class SettlementCity60Probe {
+  static Path output;
+  static void check(boolean b,String s){if(!b)throw new IllegalStateException(s);}
+  static HeadlessGameSession session() throws Exception {
+    Object k=GlobalContext.INSTANCE.get();
+    for(Method m:k.getClass().getMethods())if(m.getName().equals("get")&&m.getParameterCount()==3&&m.getParameterTypes()[0].getName().equals("kotlin.reflect.KClass"))
+      return (HeadlessGameSession)m.invoke(k,JvmClassMappingKt.getKotlinClass(GameSession.class),null,null);
+    throw new IllegalStateException("session not found");
+  }
+  static Object call(Class<?> c,String n,Class<?>[] types,Object... a)throws Exception{
+    try{return c.getMethod(n,types).invoke(null,a);}catch(NoSuchMethodException e){
+      Object co=c.getField("Companion").get(null);return co.getClass().getMethod(n,types).invoke(co,a);
+    }
+  }
+  static void seed(CustomUnit u,String k,double v){
+    if(u.unitVariables==null)u.unitVariables=new VariableScope();
+    u.unitVariables.setDataRaw(VariableScope.VariableName.get(k),new VariableScope.VariableDataNumber(v));
+  }
+  static CustomUnit make(String name,PlayerTeam t,float x,float y){
+    var cfg=CustomUnitConfig.findConfigByName(name);check(cfg!=null,"missing "+name);
+    CustomUnit u=(CustomUnit)cfg.createCustomUnit(false);u.setUnitTeam(t);u.posX=x;u.posY=y;u.posZ=0;u.rotationSpeed=-90;
+    seed(u,"initialized",1);seed(u,"population",1000);seed(u,"food",20);seed(u,"treasury",100);return u;
+  }
+  static void image(GameEngine e,CustomUnit c,String name)throws Exception{
+    e.zoom=1;e.setViewpoint(0,0);
+    SkiaGraphicsEngine g=(SkiaGraphicsEngine)e.renderGraphicsEngine;
+    try(Surface s=(Surface)call(Surface.class,"makeRasterN32Premul",new Class<?>[]{int.class,int.class},500,380)){
+      s.getCanvas().clear(0xff202020);
+      g.render(s.getCanvas(),360,300,graphics->{
+        e.tileMap.groundLayer.renderLayerRegion(graphics,0f,0f,0f,0f,500f,380f,1f,1f,false,false,false);
+        e.applyZoomTransform();
+        if(c!=null) for(Object hook:c.unitConfig.onDestroyListeners.a())if(hook instanceof CustomUnitDecalRenderer r){r.e(c,0f);r.c(c,0f);r.f(c,0f);}
+        e.restoreZoomTransform();return Unit.INSTANCE;
+      });
+      try(Image img=s.makeImageSnapshot();Data d=img.encodeToData(EncodedImageFormat.PNG,100,0)){check(d!=null,"PNG");Files.write(output.resolve(name+".png"),d.getBytes());}
+    }
+  }
+  public static void main(String[] args)throws Exception{
+    output=Path.of(args[0]);Files.createDirectories(output);
+    Thread boot=new Thread(()->DesktopMain.main(new String[]{"--headless","--ticks=18000","--no-steam"}));boot.setDaemon(true);boot.start();
+    try{
+      HeadlessGameSession ss=null;long until=System.nanoTime()+120_000_000_000L;
+      while(System.nanoTime()<until){try{ss=session();if(ss.getTick()>0||(GameEngine.getInstance()!=null&&GameEngine.getInstance().gameUI!=null&&GameEngine.getInstance().modManager!=null))break;}catch(Exception ignored){}Thread.sleep(500);}
+      check(ss!=null,"session unavailable");
+      Field lock=GameSession.class.getDeclaredField("gameLock");lock.setAccessible(true);
+      synchronized(lock.get(ss)){
+        GameEngine e=GameEngine.getInstance();
+        var mod=e.modManager.getMods().stream().filter(m->m.getDisplayTitle().equals("3K Nameplate Candidate")).findFirst().orElseThrow();
+        // RWX headless explicitly returns the same texture for every team when non-Android and !PC/iOS.
+        // Enable the normal renderer's eager native team-color path only for asset loading.
+        e.settingsEngine.disableModLazyLoad=true;
+        boolean oldPc=GameEngine.isPCOrIOSVersion;
+        try {
+          GameEngine.isPCOrIOSVersion=true;
+          mod.disabled=false;e.modManager.saveModSelection();e.modManager.applyMods(false,false);
+        } finally { GameEngine.isPCOrIOSVersion=oldPc; }
+        check(mod.firstError==null,"nameplate import: "+mod.firstError);
+        PlayerTeam a=new GameTeam(0,false),b=new GameTeam(1,false);a.assignedTeamColorIndex=0;b.assignedTeamColorIndex=1;
+        check(a.getTeamColorIndex()==0&&b.getTeamColorIndex()==1,"fixture team palette");e.playerTeam=a;
+        e.tileMap=new TileMap();
+        try(var in=Files.newInputStream(output.resolve("city60.tmx"))){e.tileMap.loadMapFromStream(in,false);}
+        e.tileMap.fogEnabled=false;
+        image(e,null,"terrain");
+        image(e,make("tw3k_campaign_3k_main_chenjun_capital",a,250,190),"label_only");
+        for(int size:new int[]{60,80,100}){
+          var c=make("tw3k_city60_"+size,a,250,190);
+          c.isSelected=false;
+          image(e,c,"city60_"+size);
+        }
+        System.out.println("CITY60_RWX_PASS");
+      }
+      System.exit(0);
+    }catch(Throwable t){t.printStackTrace();System.exit(1);}
+  }
+}

@@ -1,0 +1,90 @@
+name: City 60 degree — RWX native terrain test
+on:
+  push:
+    branches: [test/settlement-city60-rwx]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/skiko-native.jar
+          key: rwx-skiko-linux-x64-0.150.1-v1
+      - name: Fetch and verify upstream release
+        run: |
+          mkdir -p "$RUNNER_TEMP/rwx" evidence
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/rwx.deb" https://github.com/yomi2539/RWX/releases/download/v1.2.0/RWX-1.2.0-linux-x64.deb
+          echo "4f2ddf73e88cc7760404e7dca396c6327ae335b3679852445ed01a47fe052bb2  $RUNNER_TEMP/rwx.deb" | sha256sum -c
+          dpkg-deb -x "$RUNNER_TEMP/rwx.deb" "$RUNNER_TEMP/rwx"
+          find "$RUNNER_TEMP/rwx" -type f -name '*.jar' > "$RUNNER_TEMP/jars.txt"
+          test -s "$RUNNER_TEMP/jars.txt"
+          # The desktop package omits the Skiko classpath native JAR; restore its pinned upstream dependency.
+          part=org/jetbrains/skiko/skiko-awt-runtime-linux-x64/0.150.1/skiko-awt-runtime-linux-x64-0.150.1.jar
+          verified=0
+          for host in https://repo.maven.apache.org/maven2 https://repo1.maven.org/maven2 https://maven-central.storage-download.googleapis.com/maven2; do
+            if hash=$(curl -fsSL --connect-timeout 10 --max-time 20 "$host/$part.sha1" | tr -d '[:space:]') && [[ "$hash" =~ ^[a-fA-F0-9]{40}$ ]]; then
+              if [[ -f "$RUNNER_TEMP/skiko-native.jar" ]] && echo "$hash  $RUNNER_TEMP/skiko-native.jar" | sha1sum -c; then verified=1; break; fi
+              if curl -fsSL --connect-timeout 10 --max-time 60 "$host/$part" -o "$RUNNER_TEMP/skiko-native.jar" && echo "$hash  $RUNNER_TEMP/skiko-native.jar" | sha1sum -c; then verified=1; break; fi
+            fi
+          done
+          test "$verified" = 1
+          echo "$RUNNER_TEMP/skiko-native.jar" >> "$RUNNER_TEMP/jars.txt"
+      - name: Prepare compact actual V65 map and city sprite
+        run: |
+          python3 -m pip install Pillow
+          mkdir -p "$RUNNER_TEMP/session/mods/units/NameplateCandidate" "$RUNNER_TEMP/classes" evidence
+          cp Campaign/*.ini Campaign/*.template Campaign/*.png "$RUNNER_TEMP/session/mods/units/NameplateCandidate/"
+          printf '[mod]\ntitle: 3K Nameplate Candidate\nminVersion: 1.15\n' > "$RUNNER_TEMP/session/mods/units/NameplateCandidate/mod-info.txt"
+          python3 research/city60_rwx_fixture.py evidence "$RUNNER_TEMP/session/mods/units/NameplateCandidate"
+          CP=$(paste -sd: "$RUNNER_TEMP/jars.txt")
+          javac -cp "$CP" -d "$RUNNER_TEMP/classes" research/SettlementCity60Probe.java
+      - name: Render using RWX native map layer and decal hooks
+        env:
+          XDG_DATA_HOME: ${{ runner.temp }}/session/data
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set -o pipefail
+          CP=$(paste -sd: "$RUNNER_TEMP/jars.txt")
+          ASSETS=$(find "$RUNNER_TEMP/rwx" -type d -name assets | head -n 1)
+          ASSET_ARG=()
+          if [[ -n "$ASSETS" ]]; then ASSET_ARG+=("-Drwx.assetsDir=$ASSETS"); fi
+          cd "$RUNNER_TEMP/session"
+          timeout 240 java "-Dlaunch.dir=$RUNNER_TEMP/session" "${ASSET_ARG[@]}" -cp "$RUNNER_TEMP/classes:$CP" SettlementCity60Probe "$GITHUB_WORKSPACE/evidence" 2>&1 | tee "$GITHUB_WORKSPACE/evidence/city60.log"
+          grep -q CITY60_RWX_PASS "$GITHUB_WORKSPACE/evidence/city60.log"
+      - name: Verify sprite geometry and assemble comparison
+        run: |
+          python3 - <<'PY'
+          from PIL import Image, ImageChops, ImageDraw
+          from pathlib import Path
+          p=Path('evidence')
+          base=Image.open(p/'label_only.png').convert('RGB')
+          terrain=Image.open(p/'terrain.png').convert('RGB')
+          assert terrain.size==(500,380) and len(terrain.getcolors(500*380))>100
+          assert ImageChops.difference(base,terrain).getbbox(), 'label missing'
+          sheet=Image.new('RGB',(1500,410))
+          d=ImageDraw.Draw(sheet)
+          for j,s in enumerate((60,80,100)):
+              im=Image.open(p/f'city60_{s}.png').convert('RGB')
+              bounds=ImageChops.difference(base,im).getbbox()
+              assert bounds and s-8<=bounds[2]-bounds[0]<=s+5,(s,bounds)
+              assert 200<=bounds[0]<=225 and 130<=bounds[1]<=165,(s,bounds)
+              sheet.paste(im,(j*500,0))
+              d.text((j*500+10,386),f'60 degree | {s}px | RWX 1:1',fill='white')
+          sheet.save(p/'comparison.png')
+          print('CITY60_PIXELS_PASS')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: city60-rwx-evidence
+          path: evidence/
+          if-no-files-found: error
