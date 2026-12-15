@@ -1,4 +1,5 @@
 import com.corrodinggames.rts.game.PlayerTeam;
+import com.corrodinggames.rts.game.GameTeam;
 import com.corrodinggames.rts.game.units.custom.CustomUnit;
 import com.corrodinggames.rts.game.units.custom.CustomUnitConfig;
 import com.corrodinggames.rts.game.units.custom.hooks.CustomUnitDecalRenderer;
@@ -58,6 +59,42 @@ public final class HudVisualProbe {
         }
         System.out.println("Captured "+label+" at camera "+vx+","+vy+" zoom "+zoom+" selected "+selected+" own "+own);
     }
+    static void nativeHud(GameEngine e, String label, float x, float y, float zoom, boolean actions) throws Exception {
+        e.zoom=zoom; e.setViewpoint(x,y);
+        SkiaGraphicsEngine g=(SkiaGraphicsEngine)e.renderGraphicsEngine;
+        Method commands=e.gameUI.interfaceRenderer.getClass().getDeclaredMethod("drawUnitCommands",float.class);
+        commands.setAccessible(true);
+        try(Surface s=(Surface)companionCall(Surface.class,"makeRasterN32Premul",new Class<?>[]{int.class,int.class},640,480)) {
+            s.getCanvas().clear(0xff202020);
+            g.render(s.getCanvas(),640,480,graphics -> {
+                e.gameUI.processTouchInput(0f);
+                if(actions) try {commands.invoke(e.gameUI.interfaceRenderer,0f);} catch(Exception ex) {throw new RuntimeException(ex);}
+                return Unit.INSTANCE;
+            });
+            try(Image img=s.makeImageSnapshot(); Data data=img.encodeToData(EncodedImageFormat.PNG,100,0)) {
+                check(data!=null,"PNG encoding failed");
+                Files.write(output.resolve(label+".png"),data.getBytes());
+            }
+        }
+        System.out.println("Captured "+label+" native HUD");
+    }
+    static void runNativeHud(GameEngine e) throws Exception {
+        CustomUnitConfig cfg=CustomUnitConfig.findConfigByName("tw3k_fixed_hud_probe");
+        check(cfg!=null,"fixed HUD config missing");
+        CustomUnit u=(CustomUnit)cfg.createCustomUnit(true);
+        PlayerTeam team=new GameTeam(0,false);
+        e.playerTeam=team;u.team=team;u.posX=240;u.posY=200;u.posZ=0;
+        var seed=cfg.findCustomActionByDisplayName("seed");
+        check(seed!=null && u.a(seed,null,null,0,0),"native HUD seed action failed");
+        e.gameUI.clearSelection();
+        nativeHud(e,"11_hud_unselected",0,0,1,false);
+        nativeHud(e,"12_hud_pan_zoom",80,50,0.5f,false);
+        check(e.gameUI.selectUnit(u),"controller selection failed");
+        nativeHud(e,"13_hud_commands",0,0,1,true);
+        var advance=cfg.findCustomActionByDisplayName("advance");
+        check(advance!=null && u.a(advance,null,null,0,0),"native HUD advance action failed");
+        nativeHud(e,"14_hud_advanced",0,0,1,true);
+    }
     public static void main(String[] args) throws Exception {
         output=Path.of(args[0]);Files.createDirectories(output);
         Thread boot=new Thread(() -> DesktopMain.main(new String[]{"--headless","--ticks=18000","--no-steam"}),"rwx-boot");
@@ -101,6 +138,7 @@ public final class HudVisualProbe {
                 // Move the source unit, not the camera.
                 u.posX=300;u.posY=240;
                 capture(e,u,"06_moved",0,0,1,false,true);
+                runNativeHud(e);
             }
             System.exit(0);
         } catch(Throwable err) {err.printStackTrace();System.exit(1);}

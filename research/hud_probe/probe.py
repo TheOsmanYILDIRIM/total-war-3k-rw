@@ -121,6 +121,80 @@ text: Overview
 buildSpeed: 0s
 setUnitMemory: page=0
 """)
+    # Native HUD: resource badges are sized by the engine, not positioned by decals.
+    # Action artwork is original and only serves as a thumbnail within native controls.
+    badges=[("treasury",(208,158,69),"GOLD"),("food",(91,166,81),"FOOD"),("year",(85,146,194),"YEAR"),("turn",(193,102,91),"TURN")]
+    for key,color,label in badges:
+        im=Image.new("RGBA",(90,30),(0,0,0,0)); d=ImageDraw.Draw(im)
+        d.rounded_rectangle((1,1,88,28),radius=4,fill=(39,34,28,255),outline=(182,150,90,255),width=2)
+        d.rectangle((6,6,23,23),fill=(*color,255))
+        d.text((29,9),label,fill=(244,226,184,255))
+        im.save(root/(key+"_hud.png"))
+    for key,label,color in [("court","COURT",(182,145,74)),("army","ARMY",(178,73,65)),("reform","REFORM",(75,138,181)),("advance","END TURN",(96,155,83))]:
+        im=Image.new("RGBA",(88,56),(0,0,0,0)); d=ImageDraw.Draw(im)
+        d.rounded_rectangle((1,1,86,54),radius=4,fill=(40,33,27,255),outline=(193,164,100,255),width=2)
+        d.rectangle((8,8,79,35),fill=(*color,255))
+        d.text((8,40),label,fill=(244,226,184,255))
+        im.save(root/(key+"_action.png"))
+    native="""[core]
+name: tw3k_fixed_hud_probe
+displayText: Campaign Council
+class: CustomUnitMetadata
+price: 0
+maxHp: 100
+mass: 100
+radius: 12
+[graphics]
+image: SHARED:blank.png
+[attack]
+canAttack: false
+[movement]
+movementType: LAND
+moveSpeed: 0
+"""
+    for i,(key,color,label) in enumerate(badges):
+        native+=f"""
+[global_resource_HUD{key}]
+displayName: {label}
+displayColor: #E7D4A7
+displayRoundedDown: true
+displayWhenZero: true
+displayPos: {i+1}
+displayDigitGrouping: comma
+iconImage: {key}_hud.png
+displayNameHideWhenIconShownInHUD: true
+iconImageUseInText: false
+"""
+        if i>0: native+="displayInHud: false\n"
+        if i<len(badges)-1: native+=f"appendResourceInHUD: HUD{badges[i+1][0]}\n"
+    native+="""
+[action_seed]
+text: Initialize demo values
+buildSpeed: 0s
+addResources: HUDtreasury=12500, HUDfood=25, HUDyear=190, HUDturn=1
+[action_court]
+text: Court
+pos: 1
+iconImage: court_action.png
+displayType: infoOnly
+[action_army]
+text: Armies
+pos: 2
+iconImage: army_action.png
+displayType: infoOnly
+[action_reform]
+text: Reforms
+pos: 3
+iconImage: reform_action.png
+displayType: infoOnly
+[action_advance]
+text: End turn (demo)
+pos: 4
+iconImage: advance_action.png
+buildSpeed: 0s
+addResources: HUDtreasury=250, HUDfood=-2, HUDturn=1
+"""
+    (root/"fixed_hud.ini").write_text(native)
 def verify(out):
     from PIL import Image
     colors={"anchor":(240,40,40),"zoom":(30,220,220),"selected":(220,40,220),"owner":(240,220,40),"overview":(77,145,91),"construction":(101,119,180),"reserved":(120,180,65)}
@@ -160,6 +234,18 @@ def verify(out):
     expect("08_reserved","reserved",[170,314,230,324])
     expect("09_closed","construction",None)
     expect("09_closed","reserved",None)
+    # Actual screen-space resource renderer must be invariant to camera motion and zoom.
+    from PIL import ImageChops
+    native_a=Image.open(out/"11_hud_unselected.png").convert("RGB")
+    native_b=Image.open(out/"12_hud_pan_zoom.png").convert("RGB")
+    native_c=Image.open(out/"13_hud_commands.png").convert("RGB")
+    native_d=Image.open(out/"14_hud_advanced.png").convert("RGB")
+    bg=Image.new("RGB",native_a.size,(32,32,32))
+    bbox=ImageChops.difference(native_a,bg).getbbox()
+    checks["native_resource_visible"]={"actual":bbox,"pass":bbox is not None}
+    checks["native_resource_screen_fixed"]={"pass":ImageChops.difference(native_a,native_b).getbbox() is None}
+    checks["native_command_panel_diff"]={"pass":ImageChops.difference(native_a,native_c).getbbox() is not None}
+    checks["native_turn_updates"]={"pass":ImageChops.difference(native_c,native_d).getbbox() is not None}
     evidence={"engine":"RWX v1.2.0","method":"actual CustomUnitDecalRenderer beforeUI + engine zoom transform on Skia raster surface","checks":checks,"all_pass":all(c["pass"] for c in checks.values()),"not_tested":["original RW client","full game-frame compositor","touch hit testing","Android FPS","RWX JVM HUD"]}
     (out/"result.json").write_text(json.dumps(evidence,indent=2))
     print(json.dumps(evidence,indent=2))
