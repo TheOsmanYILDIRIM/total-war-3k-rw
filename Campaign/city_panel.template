@@ -1,0 +1,263 @@
+# Commandery construction panel v1. Shared city is the only authoritative state.
+# Base campaign revision protocol is inherited; numeric construction costs/effects are S02 pilot values.
+[core]
+copyFrom: capital.template
+@memory uiOpen: float
+@memory pendingKind: float
+@memory centerLevel: float
+@memory farmLevel: float
+@memory marketLevel: float
+@memory barracksLevel: float
+
+[action_queueUpgrade]
+text: Reserve city centre (10)
+isActive: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 0 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 0 and memory.pending == 0 and memory.pendingRevision == 0 and memory.treasury >= 10 and memory.centerLevel < 3
+requireConditional: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 0 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 0 and memory.pending == 0 and memory.pendingRevision == 0 and memory.treasury >= 10 and memory.centerLevel < 3
+setUnitMemory: pending=1, pendingKind=1, pendingRevision=memory.applied+1, treasury=memory.treasury-10
+
+[action_cancelUpgrade]
+setUnitMemory: pending=0, pendingKind=0, pendingRevision=0, treasury=memory.treasury+10
+
+[action_statusDevelopment]
+text: City centre %{memory.centerLevel+1} | Completed orders %{memory.development}
+description: Pilot city centre level, not verified TW3K starting tier.
+
+[action_statusPending]
+text: Reserved %{memory.pending} | Building %{memory.pendingKind}
+description: 1 centre, 2 farm, 3 market, 4 barracks. One reservation per city per turn.
+
+[hiddenAction_applyUpgrade]
+autoTrigger: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 1 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 1 and self.customTarget2.readUnitMemory('readyRevision',type='float') == memory.applied+1 and memory.pending == 1 and memory.pendingRevision == memory.applied+1 and (memory.pendingKind == 0 or memory.pendingKind == 1)
+setUnitMemory: pending=0, pendingKind=0, pendingRevision=0, applied=memory.applied+1, treasury=memory.treasury+7, population=memory.population+10, food=memory.food+2, development=memory.development+1, centerLevel=memory.centerLevel+1
+
+[action_opencompact]
+pos: 7
+text: Buildings (compact)
+isVisible: if memory.uiOpen == 0
+isActive: if memory.uiOpen == 0 and self.attachment(slot='compact_center') == nullUnit and self.attachment(slot='compact_farm') == nullUnit and self.attachment(slot='compact_market') == nullUnit and self.attachment(slot='compact_barracks') == nullUnit and self.attachment(slot='wide_center') == nullUnit and self.attachment(slot='wide_farm') == nullUnit and self.attachment(slot='wide_market') == nullUnit and self.attachment(slot='wide_barracks') == nullUnit
+requireConditional: if memory.uiOpen == 0 and self.attachment(slot='compact_center') == nullUnit and self.attachment(slot='compact_farm') == nullUnit and self.attachment(slot='compact_market') == nullUnit and self.attachment(slot='compact_barracks') == nullUnit and self.attachment(slot='wide_center') == nullUnit and self.attachment(slot='wide_farm') == nullUnit and self.attachment(slot='wide_market') == nullUnit and self.attachment(slot='wide_barracks') == nullUnit
+buildSpeed: 0s
+allowMultipleInQueue: false
+ai_isDisabled: true
+setBodyRotation: -90
+setUnitMemory: uiOpen=1
+alsoTriggerAction: spawn_compact_center, spawn_compact_farm, spawn_compact_market, spawn_compact_barracks
+
+[decal_compactPanel]
+image: city_ui_compact.png
+layer: afterBody
+alwaysStartDirAtZero: true
+onlyTeam: own
+isVisible: if memory.uiOpen == 1
+yOffsetAbsolute: 104
+
+[attachment_compact_center]
+x: -42
+y: -76
+isUnselectable: false
+isVisible: true
+canAttack: false
+canBeAttackedAndDamaged: false
+deattachIfWantingToMove: false
+keepAliveWhenParentDies: false
+rotateWithParent: false
+
+[hiddenAction_spawn_compact_center]
+attachments_addNewUnits: tw3k_city_card_center
+attachments_onlyOnSlots: compact_center
+
+[attachment_compact_farm]
+x: 42
+y: -76
+isUnselectable: false
+isVisible: true
+canAttack: false
+canBeAttackedAndDamaged: false
+deattachIfWantingToMove: false
+keepAliveWhenParentDies: false
+rotateWithParent: false
+
+[hiddenAction_spawn_compact_farm]
+attachments_addNewUnits: tw3k_city_card_farm
+attachments_onlyOnSlots: compact_farm
+
+[attachment_compact_market]
+x: -42
+y: -156
+isUnselectable: false
+isVisible: true
+canAttack: false
+canBeAttackedAndDamaged: false
+deattachIfWantingToMove: false
+keepAliveWhenParentDies: false
+rotateWithParent: false
+
+[hiddenAction_spawn_compact_market]
+attachments_addNewUnits: tw3k_city_card_market
+attachments_onlyOnSlots: compact_market
+
+[attachment_compact_barracks]
+x: 42
+y: -156
+isUnselectable: false
+isVisible: true
+canAttack: false
+canBeAttackedAndDamaged: false
+deattachIfWantingToMove: false
+keepAliveWhenParentDies: false
+rotateWithParent: false
+
+[hiddenAction_spawn_compact_barracks]
+attachments_addNewUnits: tw3k_city_card_barracks
+attachments_onlyOnSlots: compact_barracks
+
+[action_openwide]
+pos: 8
+text: Buildings (wide)
+isVisible: if memory.uiOpen == 0
+isActive: if memory.uiOpen == 0 and self.attachment(slot='compact_center') == nullUnit and self.attachment(slot='compact_farm') == nullUnit and self.attachment(slot='compact_market') == nullUnit and self.attachment(slot='compact_barracks') == nullUnit and self.attachment(slot='wide_center') == nullUnit and self.attachment(slot='wide_farm') == nullUnit and self.attachment(slot='wide_market') == nullUnit and self.attachment(slot='wide_barracks') == nullUnit
+requireConditional: if memory.uiOpen == 0 and self.attachment(slot='compact_center') == nullUnit and self.attachment(slot='compact_farm') == nullUnit and self.attachment(slot='compact_market') == nullUnit and self.attachment(slot='compact_barracks') == nullUnit and self.attachment(slot='wide_center') == nullUnit and self.attachment(slot='wide_farm') == nullUnit and self.attachment(slot='wide_market') == nullUnit and self.attachment(slot='wide_barracks') == nullUnit
+buildSpeed: 0s
+allowMultipleInQueue: false
+ai_isDisabled: true
+setBodyRotation: -90
+setUnitMemory: uiOpen=2
+alsoTriggerAction: spawn_wide_center, spawn_wide_farm, spawn_wide_market, spawn_wide_barracks
+
+[decal_widePanel]
+image: city_ui_wide.png
+layer: afterBody
+alwaysStartDirAtZero: true
+onlyTeam: own
+isVisible: if memory.uiOpen == 2
+yOffsetAbsolute: 64
+
+[attachment_wide_center]
+x: -126
+y: -76
+isUnselectable: false
+isVisible: true
+canAttack: false
+canBeAttackedAndDamaged: false
+deattachIfWantingToMove: false
+keepAliveWhenParentDies: false
+rotateWithParent: false
+
+[hiddenAction_spawn_wide_center]
+attachments_addNewUnits: tw3k_city_card_center
+attachments_onlyOnSlots: wide_center
+
+[attachment_wide_farm]
+x: -42
+y: -76
+isUnselectable: false
+isVisible: true
+canAttack: false
+canBeAttackedAndDamaged: false
+deattachIfWantingToMove: false
+keepAliveWhenParentDies: false
+rotateWithParent: false
+
+[hiddenAction_spawn_wide_farm]
+attachments_addNewUnits: tw3k_city_card_farm
+attachments_onlyOnSlots: wide_farm
+
+[attachment_wide_market]
+x: 42
+y: -76
+isUnselectable: false
+isVisible: true
+canAttack: false
+canBeAttackedAndDamaged: false
+deattachIfWantingToMove: false
+keepAliveWhenParentDies: false
+rotateWithParent: false
+
+[hiddenAction_spawn_wide_market]
+attachments_addNewUnits: tw3k_city_card_market
+attachments_onlyOnSlots: wide_market
+
+[attachment_wide_barracks]
+x: 126
+y: -76
+isUnselectable: false
+isVisible: true
+canAttack: false
+canBeAttackedAndDamaged: false
+deattachIfWantingToMove: false
+keepAliveWhenParentDies: false
+rotateWithParent: false
+
+[hiddenAction_spawn_wide_barracks]
+attachments_addNewUnits: tw3k_city_card_barracks
+attachments_onlyOnSlots: wide_barracks
+
+[action_closePanel]
+pos: 10
+text: Close buildings
+isVisible: if memory.uiOpen > 0
+requireConditional: if memory.uiOpen > 0
+buildSpeed: 0s
+allowMultipleInQueue: false
+ai_isDisabled: true
+setUnitMemory: uiOpen=0
+attachments_deleteNumUnits: 8
+
+[hiddenAction_closeFromCard]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_close')
+requireConditional: if memory.uiOpen > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card')
+setUnitMemory: uiOpen=0
+attachments_deleteNumUnits: 8
+
+[hiddenAction_closeOnCapture]
+autoTriggerOnEvent: teamChanged
+setUnitMemory: uiOpen=0
+attachments_deleteNumUnits: 8
+
+[hiddenAction_reserve_center]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_center')
+requireConditional: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 0 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 0 and memory.pending == 0 and memory.pendingRevision == 0 and memory.treasury >= 10 and memory.centerLevel < 3 and memory.uiOpen > 0 and eventSource != nullUnit and (eventSource == self.attachment(slot='compact_center') or eventSource == self.attachment(slot='wide_center'))
+setUnitMemory: pending=1, pendingKind=1, pendingRevision=memory.applied+1, treasury=memory.treasury-10
+temporarilyAddTags: tw3k_order_reserved
+
+[hiddenAction_reserve_farm]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_farm')
+requireConditional: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 0 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 0 and memory.pending == 0 and memory.pendingRevision == 0 and memory.treasury >= 10 and memory.farmLevel < 4 and memory.uiOpen > 0 and eventSource != nullUnit and (eventSource == self.attachment(slot='compact_farm') or eventSource == self.attachment(slot='wide_farm'))
+setUnitMemory: pending=1, pendingKind=2, pendingRevision=memory.applied+1, treasury=memory.treasury-10
+temporarilyAddTags: tw3k_order_reserved
+
+[hiddenAction_apply_farm]
+autoTrigger: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 1 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 1 and self.customTarget2.readUnitMemory('readyRevision',type='float') == memory.applied+1 and memory.pending == 1 and memory.pendingRevision == memory.applied+1 and memory.pendingKind == 2
+setUnitMemory: pending=0, pendingKind=0, pendingRevision=0, applied=memory.applied+1, treasury=memory.treasury+7, population=memory.population+10, food=memory.food+2, development=memory.development+1, farmLevel=memory.farmLevel+1
+temporarilyAddTags: tw3k_city_ack
+temporarilyRemoveTags: tw3k_order_reserved
+
+[hiddenAction_reserve_market]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_market')
+requireConditional: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 0 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 0 and memory.pending == 0 and memory.pendingRevision == 0 and memory.treasury >= 10 and memory.marketLevel < 4 and memory.uiOpen > 0 and eventSource != nullUnit and (eventSource == self.attachment(slot='compact_market') or eventSource == self.attachment(slot='wide_market'))
+setUnitMemory: pending=1, pendingKind=3, pendingRevision=memory.applied+1, treasury=memory.treasury-10
+temporarilyAddTags: tw3k_order_reserved
+
+[hiddenAction_apply_market]
+autoTrigger: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 1 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 1 and self.customTarget2.readUnitMemory('readyRevision',type='float') == memory.applied+1 and memory.pending == 1 and memory.pendingRevision == memory.applied+1 and memory.pendingKind == 3
+setUnitMemory: pending=0, pendingKind=0, pendingRevision=0, applied=memory.applied+1, treasury=memory.treasury+7, population=memory.population+10, food=memory.food+2, development=memory.development+1, marketLevel=memory.marketLevel+1
+temporarilyAddTags: tw3k_city_ack
+temporarilyRemoveTags: tw3k_order_reserved
+
+[hiddenAction_reserve_barracks]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_barracks')
+requireConditional: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 0 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 0 and memory.pending == 0 and memory.pendingRevision == 0 and memory.treasury >= 10 and memory.barracksLevel < 4 and memory.uiOpen > 0 and eventSource != nullUnit and (eventSource == self.attachment(slot='compact_barracks') or eventSource == self.attachment(slot='wide_barracks'))
+setUnitMemory: pending=1, pendingKind=4, pendingRevision=memory.applied+1, treasury=memory.treasury-10
+temporarilyAddTags: tw3k_order_reserved
+
+[hiddenAction_apply_barracks]
+autoTrigger: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 1 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 1 and self.customTarget2.readUnitMemory('readyRevision',type='float') == memory.applied+1 and memory.pending == 1 and memory.pendingRevision == memory.applied+1 and memory.pendingKind == 4
+setUnitMemory: pending=0, pendingKind=0, pendingRevision=0, applied=memory.applied+1, treasury=memory.treasury+7, population=memory.population+10, food=memory.food+2, development=memory.development+1, barracksLevel=memory.barracksLevel+1
+temporarilyAddTags: tw3k_city_ack
+temporarilyRemoveTags: tw3k_order_reserved
+
+[hiddenAction_cancelFromCard]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_cancel')
+requireConditional: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 0 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 0 and memory.pending == 1 and memory.pendingRevision == memory.applied+1 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card')
+setUnitMemory: pending=0, pendingKind=0, pendingRevision=0, treasury=memory.treasury+10
+temporarilyRemoveTags: tw3k_order_reserved

@@ -1,0 +1,80 @@
+# Selectable presentation only. All construction state lives in the city parent.
+[core]
+class: CustomUnitMetadata
+price: 0
+maxHp: 100
+mass: 1
+radius: 28
+displayRadius: 28
+showInEditor: false
+showOnMinimap: false
+showOnMinimapToEnemies: false
+disableAllUnitCollisions: true
+canNotBeDirectlyAttacked: true
+isUnselectable: false
+isUnselectableAsTarget: true
+tags: tw3k_ui_card
+[graphics]
+image: SHARED:blank.png
+showHealthBar: false
+showEnergyBar: false
+showQueueBar: false
+isVisibleToEnemies: false
+[attack]
+canAttack: false
+[movement]
+movementType: NONE
+moveSpeed: 0
+
+[decal_card]
+image: city_ui_cards.png
+layer: beforeUI
+alwaysStartDirAtZero: true
+onlyTeam: own
+frame_width: 64
+frame_height: 64
+frame: 0
+
+[decal_selected]
+image: city_ui_select.png
+layer: beforeUI
+order: 2
+alwaysStartDirAtZero: true
+onlyWhenSelectedByOwnPlayer: true
+
+[decal_level]
+image: city_ui_levels.png
+layer: beforeUI
+order: 3
+alwaysStartDirAtZero: true
+onlyTeam: own
+xOffsetAbsolute: 20
+yOffsetAbsolute: -19
+frame_width: 18
+frame_height: 16
+frame: 0
+
+[action_cityInfo]
+pos: 0
+text: Turn %{parent.readUnitMemory('applied',type='float')} | Funds %{parent.readUnitMemory('treasury',type='float')}
+description: Local campaign treasury. Population %{parent.readUnitMemory('population',type='float')} | Food %{parent.readUnitMemory('food',type='float')}
+displayType: infoOnly
+
+[action_cancel]
+pos: 3
+text: Cancel reserved order
+isVisible: if parent != nullUnit and parent.readUnitMemory('pending',type='float') == 1
+buildSpeed: 0s
+allowMultipleInQueue: false
+ai_isDisabled: true
+sendMessageTo: parent
+sendMessageWithTags: tw3k_ui_cancel
+
+[action_close]
+pos: 4
+text: Close buildings
+buildSpeed: 0s
+allowMultipleInQueue: false
+ai_isDisabled: true
+sendMessageTo: parent
+sendMessageWithTags: tw3k_ui_close
