@@ -50,7 +50,7 @@ public final class HudVisualProbe {
                 return Unit.INSTANCE;
             });
             try(Image img=s.makeImageSnapshot()) {
-                try(Data data=img.encodeToData(EncodedImageFormat.PNG)) {
+                try(Data data=img.encodeToData(EncodedImageFormat.PNG,100,0)) {
                     check(data!=null,"PNG encoding failed");
                     Files.write(output.resolve(label+".png"),data.getBytes());
                 }
