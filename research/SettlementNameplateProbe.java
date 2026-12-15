@@ -105,11 +105,11 @@ public final class SettlementNameplateProbe {
         e.tileMap.fogEnabled=false;
         terrainImage(e,null,"han_terrain");
         var city=make("tw3k_campaign_3k_main_chenjun_capital",a,250,190);
-        for(int level:new int[]{0,1,2,3,4,8}){
+        for(int level:new int[]{0,1,2,3,4,5,6,7,8,10}){
           seed(city,"development",level);
           terrainImage(e,city,"han_level"+level);
         }
-        city.setUnitTeam(b);seed(city,"development",3);
+        city.setUnitTeam(b);seed(city,"development",7);
         terrainImage(e,city,"han_capture");
         var resource=make("tw3k_campaign_3k_dlc06_hedong_resource_2",a,250,190);
         terrainImage(e,resource,"han_county");

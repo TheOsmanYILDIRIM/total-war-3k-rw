@@ -91,7 +91,7 @@ jobs:
           p=Path('evidence')
           def im(n):
               full=Image.open(p/(n+'.png')).convert('RGB')
-              y=192 if n in ('tier4','tier8') else 162
+              y={'tier4':216,'tier8':250}.get(n,162)
               return full.crop((0,y-14,360,y+14))
           def diff(a,b): return ImageChops.difference(im(a),im(b)).getbbox()
           own,compact,enemy,capture=map(im,['own','compact','enemy','capture'])
@@ -113,8 +113,8 @@ jobs:
           import hashlib
           terrain=Image.open(p/'han_terrain.png').convert('RGB')
           assert terrain.size==(500,380) and len(terrain.getcolors(500*380))>100
-          shapes=[[116,92],[150,110],[192,138],[206,140]]
-          hashes=["9bbd4d184370142ebf33b3c5c0336190d6aca665459d7c3fe28f527f5bbd2bde","95e5fb5d1579c8dcec036220824ed4f2affb02f635833e42ef71fd6e126b5d9d","72b9162fd2be355bdee9a5f939fd48c1f29f13815cb578a6606c3cefafab8d40","e997ed22eb6f37377792ab524c1eb080ce893815f77ec1d6404ab60d35842464"]
+          shapes=[[116,92],[150,110],[192,138],[206,140],[242,198],[300,212],[352,232],[374,266]]
+          hashes=["9bbd4d184370142ebf33b3c5c0336190d6aca665459d7c3fe28f527f5bbd2bde","95e5fb5d1579c8dcec036220824ed4f2affb02f635833e42ef71fd6e126b5d9d","72b9162fd2be355bdee9a5f939fd48c1f29f13815cb578a6606c3cefafab8d40","e997ed22eb6f37377792ab524c1eb080ce893815f77ec1d6404ab60d35842464","517f18c30ccb03287b617434392060cb428260220a8058606d4053194556d4ab","a72ef96d82fbc5e2097931b890a9396342657493357e107fe12ae317c0493f38","582ddf223a5bc4f0232e788d014d111d2e86fa29132d3cface9b1cb019c69a7c","2fd02cfd12ece310cf46b2140ad3cda97984ec0f2165e5d2c386407d631b0129"]
           areas=[]
           for n,(w,h) in enumerate(shapes):
               path=Path('Campaign')/f'settlement_han_0{n}.png'
@@ -135,12 +135,12 @@ jobs:
               assert bounds and bounds[2]-bounds[0]>=w-18,(n,bounds)
               areas.append(sum(1 for pixel in delta.getdata() if max(pixel)>8))
               # Model stays centered and the label starts strictly below its full canvas.
-              assert 190+62+10*n-13>=y+h,(n,y+h)
-          assert areas==sorted(areas) and len(set(areas))==4,areas
+              assert 190+[62,72,82,92,116,123,133,150][n]-13>=y+h,(n,y+h)
+          assert areas==sorted(areas) and len(set(areas))==8,areas
           def scene(n): return Image.open(p/(n+'.png')).convert('RGB')
-          art_box=(147,120,353,260)
-          for n in ('han_level4','han_level8','han_capture'):
-              assert ImageChops.difference(scene(n).crop(art_box),scene('han_level3').crop(art_box)).getbbox() is None,n
+          art_box=(63,57,437,323)
+          for n in ('han_level8','han_level10','han_capture'):
+              assert ImageChops.difference(scene(n).crop(art_box),scene('han_level7').crop(art_box)).getbbox() is None,n
           assert ImageChops.difference(scene('han_county').crop((147,120,353,216)),terrain.crop((147,120,353,216))).getbbox() is None,'county must not use generic city art'
           print('HAN_SPRITE_PIXEL_PASS',areas)
           PY
