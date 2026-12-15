@@ -626,3 +626,26 @@ Lv0–7 tek mevcut şehir birimi/tek etkin decal ile gelişim belleğinden seçi
 İlk RWX çalıştırması [49643731779](https://github.com/TheOsmanYILDIRIM/total-war-3k-rw/actions/runs/49643731779) Han kademelerini ve isim levhalarını geçti, Wei piksel kıyası başarısız (ortalama RGB farkı 14.805). RWX v1.2.0 VariableScope.java, değişken tanımını küçük harfe çeviriyor; testin raw setter'ı büyük/küçük harfe duyarlı. Bu nedenle anahtar hem şablonda hem testte `settlementwei` olarak normalleştirildi. Piksel kabul ölçütleri değiştirilmedi.
 
 **Doğrulama:** [RWX 1.2.0 CI 49643928927](https://github.com/TheOsmanYILDIRIM/total-war-3k-rw/actions/runs/49643928927) başarılı; test edilen commit `240797689265869dac99109dea66ad06b09c5ec1`. Gerçek V65 Chenjun çevresi 35×31 tile (813 özgün tile) üzerinde `HAN_SPRITE_RENDER_PASS`, `HAN_SPRITE_PIXEL_PASS [4352, 7575, 12250, 14527, 24653, 36303, 48818, 61573, 78506, 98073, 119640, 118836]`, `NAMEPLATE_PIXEL_PASS`, `SINGLE_STRIP_GEOMETRY_PASS`. 12 özgün sprite SHA256 ve merkez konumu, Lv0–10 seçimleri, Lv11→Lv10, Wei seçimi ve downgrade, sahiplik değişiminde mimarinin sabit kalması ve county ayrımı doğrulandı. [Kanıt ve test mod paketi](https://github.com/TheOsmanYILDIRIM/total-war-3k-rw/actions/runs/49643928927/artifacts/16927483737), SHA256 `7c2c8889366160c2389701a44656cae338d1c70719ca7d36fc73571ff1cafb34`. Orijinal Android RW 1.15, tam V65 başlangıç spawn ve multiplayer/performans testi açık; main değiştirilmedi.
+
+### S00 — DEVAM NOKTASI / Kaynak yerleşimleri ve geçitler
+
+**Güncel durum:** Ana şehirler için Atlas 1–3, toplam 12 onaylı birleşik RGBA sprite ve Lv0–10 + Wei alternatifi tamamlandı. Son doğrulanmış uygulama commit'i `240797689265869dac99109dea66ad06b09c5ec1`, başarılı [RWX CI 49643928927](https://github.com/TheOsmanYILDIRIM/total-war-3k-rw/actions/runs/49643928927). Önceki kayıt commit'i `9d9bf940f8cdb4591804375f1536020b2da35aed`. Aktif dal `feature/settlement-nameplates`; PR #1. Main birleştirilmedi. Ana şehir atlaslarını yeniden üretme; sonraki görsel aşama Atlas 4.
+
+**Kaynak katalog:** `research/settlement_types_v47.json` (blob `45c199859192701d28237d0367705d160f10e1de`), 201 kayıt: 73 ana şehir, 119 kaynak yerleşimi, 9 geçit. 19 şehir dışı türün tamamı kapsanacak. 36 toplam model hedefi için kalan 24 model / altı 2×2 atlas. Aşağıdaki gruplandırma **önerilen üretim sırası**, henüz onaylanmış model geometrisi veya orijinal oyunun kesin gelişim tablosu değil.
+
+| Atlas | Üst sol | Üst sağ | Alt sol | Alt sağ |
+|---|---|---|---|---|
+| 4 | Tarım (`farms`, 25) | Hayvancılık (`livestock`, 11) | At yetiştiriciliği (`horses`, 4) | Balıkçılık (`fish`, 8) |
+| 5 | Kereste (`lumber`, 16) | Çay (`tea`, 3) | Baharat (`spice`, 3) | İpek (`silk`, 3) |
+| 6 | Demir (`iron`, 9) | Bakır (`copper`, 6) | Yeşim (`jade`, 2) | Tuz (`salt`, 6) |
+| 7 | Alet (`tools`, 8) | Zırh ustaları (`craftsmen_armour`, 2) | Silah ustaları (`craftsmen_weapon`, 2) | Binek ustaları (`craftsmen_mounts`, 1) |
+| 8 | Ticaret limanı (`trade_port`, 9) | Liman alternatif geometrisi | Tapınak (`temple`, 1) | Tapınak alternatif geometrisi |
+| 9 | Geçit (`gate_pass`, 9) | Geçit alternatif 2 | Geçit alternatif 3 | Geçit alternatif 4 |
+
+Alternatif modeller yeni kaynak türü değildir; gerçek konum, arazi, özgün TW3K referansları ve ihtiyaç araştırıldıktan sonra eşlenecek. Liman ve geçitlerin yönü, su ve yol bağlantıları ayrı kontrol edilmeli.
+
+**Bir sonraki somut adım — Atlas 4:** Önce tarım, hayvancılık, at yetiştiriciliği ve balıkçılık yerleşimlerinin orijinal TW3K 2019 kampanya görünümünü araştır. İşlevi uzaktan belli eden ikonik parçaları belirle (tarla/ambar, ağıllar, ahırlar, kıyı/iskele gibi; kesin tasarım araştırma ve kullanıcı kabulüne bağlı). Kodla 2B yerleşim krokisi ve ortak ölçekte karşılaştırma hazırla. Kroki kabul edilince gerçek 3B geometri ve şeffaf 2×2 referans üret. Kullanıcıya referans ve hücre bazında yapı tanımları olan İngilizce kopyalanabilir prompt ver. AI çıktısını renk/alfa kontrolünden geçir; %50 grass + %50 uyumlu yerleşim zemini, uygun yol/gölge ve özgün işlevsel öğelerle tek RGBA sprite yap. Tam, %50 ve %25 oyun ölçeğinde kullanıcıya göster. Kabulden sonra mevcut birim şablonuna tür bazlı tek etkin decal olarak bağla; şehirlerin 12 onaylı sprite'ına ve S02 mekaniklerine dokunma. Aynı commit için RWX gerçek V65 terrain çizim testi, asset hash, tür ayrımı, isim levhası ve takım rengi regresyonu; sonra kitabı güncelle.
+
+**Değişmez kurallar:** 60° ortografik, güneyden doğuya 10° azimut, roll 0; gerçek RGBA referans, gri/magenta arka plan yok; AI terrain üretmez; tekrarlı U konut, mikro hücresel desen, aşırı parlak sur, rastgele geometri değişimi yok. Tek birim/tek birleşik sprite, native dünya ölçeği. Önceki onaylı grass crop yaklaşımı kullanılabilir ancak tam kaynak atlas materialize edilmediği ve yansıtma yapıldığı gizlenmez. Harita TMX ve sahiplik senaryosu bu görsel aşamada değiştirilmez.
+
+**Açık kabul kapıları:** Atlas 4–9 tasarım/üretim/entegrasyon; gerçek RW 1.15 Android testi; tam V65 başlangıç yerleşimleri ve sahiplik; multiplayer ve cihaz performansı; onay sonrası main. RWX render başarılı olması bunların tamamlandığı anlamına gelmez.
