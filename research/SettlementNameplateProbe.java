@@ -64,14 +64,16 @@ public final class SettlementNameplateProbe {
       synchronized(lock.get(ss)){
         GameEngine e=GameEngine.getInstance();
         var mod=e.modManager.getMods().stream().filter(m->m.getDisplayTitle().equals("3K Nameplate Candidate")).findFirst().orElseThrow();
+        e.settingsEngine.disableModLazyLoad=true;
         mod.disabled=false;e.modManager.saveModSelection();e.modManager.applyMods(false,false);
         check(mod.firstError==null,"nameplate import: "+mod.firstError);
-        PlayerTeam a=new GameTeam(0,false),b=new GameTeam(1,false);e.playerTeam=a;
+        PlayerTeam a=new GameTeam(0,false),b=new GameTeam(1,false);a.assignedTeamColorIndex=0;b.assignedTeamColorIndex=1;
+        check(a.getTeamColorIndex()==0&&b.getTeamColorIndex()==1,"fixture team palette");e.playerTeam=a;
         var c=make("tw3k_campaign_3k_main_chenjun_capital",a,180,100);
         c.isSelected=false;image(e,c,"compact");
         c.isSelected=true;image(e,c,"own");
         e.playerTeam=b;image(e,c,"enemy");
-        c.isSelected=false;c.setUnitTeam(b);image(e,c,"capture");
+        c.isSelected=false;c.setUnitTeam(b);check(c.team==b&&c.team.getTeamColorIndex()==1,"capture fixture ownership");image(e,c,"capture");
         c.setUnitTeam(a);e.playerTeam=a;
         seed(c,"development",4);image(e,c,"tier4");
         seed(c,"development",8);image(e,c,"tier8");

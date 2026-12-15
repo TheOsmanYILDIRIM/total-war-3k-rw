@@ -91,7 +91,7 @@ jobs:
           def im(n): return Image.open(p/(n+'.png')).convert('RGB')
           def diff(a,b): return ImageChops.difference(im(a),im(b)).getbbox()
           own,compact,enemy,capture=map(im,['own','compact','enemy','capture'])
-          assert own.getbbox()
+          assert ImageChops.difference(compact,Image.new('RGB',compact.size,(32,32,32))).getbbox(), 'no public label drawn'
           assert diff('compact','own'), 'owner selection does not reveal detail'
           assert diff('compact','enemy') is None, 'enemy sees owner-only detail'
           assert diff('compact','capture'), 'capture did not change team colors'

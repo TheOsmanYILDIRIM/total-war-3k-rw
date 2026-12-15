@@ -33,6 +33,7 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_plate.png
+imageScaleX: 1.1
 yOffsetAbsolute: 42
 order: 10
 
@@ -44,7 +45,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_team_badge.png
 teamColors: true
-xOffsetAbsolute: -48
+xOffsetAbsolute: -54
 yOffsetAbsolute: 42
 order: 11
 
@@ -56,7 +57,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_team_badge.png
 teamColors: true
-xOffsetAbsolute: 48
+xOffsetAbsolute: 54
 yOffsetAbsolute: 42
 order: 11
 
@@ -83,7 +84,7 @@ image: settlement_icons.png
 frame_width: 24
 frame_height: 24
 frame: 0
-xOffsetAbsolute: 48
+xOffsetAbsolute: 54
 yOffsetAbsolute: 42
 order: 13
 isVisible: if memory.development < 1
@@ -98,7 +99,7 @@ image: settlement_icons.png
 frame_width: 24
 frame_height: 24
 frame: 1
-xOffsetAbsolute: 48
+xOffsetAbsolute: 54
 yOffsetAbsolute: 42
 order: 13
 isVisible: if memory.development >= 1 and memory.development < 4
@@ -113,7 +114,7 @@ image: settlement_icons.png
 frame_width: 24
 frame_height: 24
 frame: 2
-xOffsetAbsolute: 48
+xOffsetAbsolute: 54
 yOffsetAbsolute: 42
 order: 13
 isVisible: if memory.development >= 4 and memory.development < 7
@@ -128,7 +129,7 @@ image: settlement_icons.png
 frame_width: 24
 frame_height: 24
 frame: 3
-xOffsetAbsolute: 48
+xOffsetAbsolute: 54
 yOffsetAbsolute: 42
 order: 13
 isVisible: if memory.development >= 7
@@ -143,7 +144,7 @@ image: settlement_tier_numbers.png
 frame_width: 16
 frame_height: 10
 frame: min(10, memory.development)
-xOffsetAbsolute: 44
+xOffsetAbsolute: 50
 yOffsetAbsolute: 35
 order: 14
 
@@ -154,7 +155,7 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_plate.png
-imageScaleX: 1.3
+imageScaleX: 1.4
 yOffsetAbsolute: 65
 order: 10
 onlyTeam: own
@@ -171,7 +172,7 @@ image: settlement_icons.png
 frame_width: 24
 frame_height: 24
 frame: 5
-xOffsetAbsolute: -67
+xOffsetAbsolute: -70
 yOffsetAbsolute: 65
 order: 12
 onlyTeam: own
@@ -189,7 +190,7 @@ image: settlement_digits.png
 frame_width: 8
 frame_height: 10
 frame: int(memory.population / 10000) % 10
-xOffsetAbsolute: -55
+xOffsetAbsolute: -58
 yOffsetAbsolute: 65
 order: 13
 onlyTeam: own
@@ -206,7 +207,7 @@ image: settlement_digits.png
 frame_width: 8
 frame_height: 10
 frame: int(memory.population / 1000) % 10
-xOffsetAbsolute: -48
+xOffsetAbsolute: -51
 yOffsetAbsolute: 65
 order: 13
 onlyTeam: own
@@ -223,7 +224,7 @@ image: settlement_digits.png
 frame_width: 8
 frame_height: 10
 frame: int(memory.population / 100) % 10
-xOffsetAbsolute: -41
+xOffsetAbsolute: -44
 yOffsetAbsolute: 65
 order: 13
 onlyTeam: own
@@ -240,7 +241,7 @@ image: settlement_digits.png
 frame_width: 8
 frame_height: 10
 frame: int(memory.population / 10) % 10
-xOffsetAbsolute: -34
+xOffsetAbsolute: -37
 yOffsetAbsolute: 65
 order: 13
 onlyTeam: own
@@ -257,7 +258,7 @@ image: settlement_digits.png
 frame_width: 8
 frame_height: 10
 frame: int(memory.population / 1) % 10
-xOffsetAbsolute: -27
+xOffsetAbsolute: -30
 yOffsetAbsolute: 65
 order: 13
 onlyTeam: own
@@ -274,7 +275,7 @@ image: settlement_icons.png
 frame_width: 24
 frame_height: 24
 frame: 11
-xOffsetAbsolute: -15
+xOffsetAbsolute: -18
 yOffsetAbsolute: 65
 order: 12
 onlyTeam: own
@@ -292,7 +293,7 @@ image: settlement_digits.png
 frame_width: 8
 frame_height: 10
 frame: int(memory.food / 10000) % 10
-xOffsetAbsolute: -3
+xOffsetAbsolute: -6
 yOffsetAbsolute: 65
 order: 13
 onlyTeam: own
@@ -309,7 +310,7 @@ image: settlement_digits.png
 frame_width: 8
 frame_height: 10
 frame: int(memory.food / 1000) % 10
-xOffsetAbsolute: 4
+xOffsetAbsolute: 1
 yOffsetAbsolute: 65
 order: 13
 onlyTeam: own
@@ -326,7 +327,7 @@ image: settlement_digits.png
 frame_width: 8
 frame_height: 10
 frame: int(memory.food / 100) % 10
-xOffsetAbsolute: 11
+xOffsetAbsolute: 8
 yOffsetAbsolute: 65
 order: 13
 onlyTeam: own
@@ -343,7 +344,7 @@ image: settlement_digits.png
 frame_width: 8
 frame_height: 10
 frame: int(memory.food / 10) % 10
-xOffsetAbsolute: 18
+xOffsetAbsolute: 15
 yOffsetAbsolute: 65
 order: 13
 onlyTeam: own
@@ -360,7 +361,7 @@ image: settlement_digits.png
 frame_width: 8
 frame_height: 10
 frame: int(memory.food / 1) % 10
-xOffsetAbsolute: 25
+xOffsetAbsolute: 22
 yOffsetAbsolute: 65
 order: 13
 onlyTeam: own
@@ -377,7 +378,7 @@ image: settlement_icons.png
 frame_width: 24
 frame_height: 24
 frame: 10
-xOffsetAbsolute: 37
+xOffsetAbsolute: 34
 yOffsetAbsolute: 65
 order: 12
 onlyTeam: own
@@ -395,7 +396,7 @@ image: settlement_digits.png
 frame_width: 8
 frame_height: 10
 frame: int(memory.treasury / 10000) % 10
-xOffsetAbsolute: 49
+xOffsetAbsolute: 46
 yOffsetAbsolute: 65
 order: 13
 onlyTeam: own
@@ -412,7 +413,7 @@ image: settlement_digits.png
 frame_width: 8
 frame_height: 10
 frame: int(memory.treasury / 1000) % 10
-xOffsetAbsolute: 56
+xOffsetAbsolute: 53
 yOffsetAbsolute: 65
 order: 13
 onlyTeam: own
@@ -429,7 +430,7 @@ image: settlement_digits.png
 frame_width: 8
 frame_height: 10
 frame: int(memory.treasury / 100) % 10
-xOffsetAbsolute: 63
+xOffsetAbsolute: 60
 yOffsetAbsolute: 65
 order: 13
 onlyTeam: own
@@ -446,7 +447,7 @@ image: settlement_digits.png
 frame_width: 8
 frame_height: 10
 frame: int(memory.treasury / 10) % 10
-xOffsetAbsolute: 70
+xOffsetAbsolute: 67
 yOffsetAbsolute: 65
 order: 13
 onlyTeam: own
@@ -463,7 +464,7 @@ image: settlement_digits.png
 frame_width: 8
 frame_height: 10
 frame: int(memory.treasury / 1) % 10
-xOffsetAbsolute: 77
+xOffsetAbsolute: 74
 yOffsetAbsolute: 65
 order: 13
 onlyTeam: own
@@ -480,7 +481,7 @@ image: settlement_icons.png
 frame_width: 24
 frame_height: 24
 frame: 4
-xOffsetAbsolute: -48
+xOffsetAbsolute: -54
 yOffsetAbsolute: 42
 order: 14
 onlyTeam: own
