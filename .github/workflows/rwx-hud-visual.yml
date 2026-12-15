@@ -2,7 +2,7 @@ name: RWX visual HUD probe
 on:
   push:
     branches: [test/rwx-hud-visual]
-    paths: ['research/hud_probe/**', '.github/workflows/rwx-hud-visual.yml']
+    paths: ['research/hud_probe/**', 'Campaign/**', '.github/workflows/rwx-hud-visual.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -41,8 +41,13 @@ jobs:
           python3 research/hud_probe/attachment_probe.py "$RUNNER_TEMP/session/mods/units/AttachmentCardTest"
           cp "$RUNNER_TEMP/session/mods/units/3K_Attachment_Card_Test.rwmod" evidence/
           rm "$RUNNER_TEMP/session/mods/units/3K_Attachment_Card_Test.rwmod"
+          mkdir -p "$RUNNER_TEMP/session/mods/units/CityUICandidate"
+          cp Campaign/{capital.template,city_panel.template,city_card.template,city_card_*.ini,city_ui_*.png,capital_badge.png,resource_badge.png,3k_main_chenjun_capital.ini,3k_main_chengdu_capital.ini,controller.ini,faction.ini,faction_b.ini,capital_a.ini,capital_b.ini,resource_city.ini} "$RUNNER_TEMP/session/mods/units/CityUICandidate/"
+          printf '[mod]\ntitle: 3K City UI Candidate\nminVersion: 1.15\n' > "$RUNNER_TEMP/session/mods/units/CityUICandidate/mod-info.txt"
+          python3 -c 'from PIL import Image; import pathlib,sys; p=pathlib.Path(sys.argv[1]); [(Image.open(f).verify()) for f in p.glob("*.png")]' "$RUNNER_TEMP/session/mods/units/CityUICandidate"
+          (cd "$RUNNER_TEMP/session/mods/units/CityUICandidate" && zip -q "$GITHUB_WORKSPACE/evidence/3K_City_UI_Candidate.rwmod" *)
           CP=$(paste -sd: "$RUNNER_TEMP/jars.txt")
-          javac -cp "$CP" -d "$RUNNER_TEMP/classes" research/hud_probe/HudVisualProbe.java research/hud_probe/AttachmentProbe.java
+          javac -cp "$CP" -d "$RUNNER_TEMP/classes" research/hud_probe/HudVisualProbe.java research/hud_probe/AttachmentProbe.java research/hud_probe/CityPanelProbe.java
       - name: Render engine decals and verify pixels
         env:
           XDG_DATA_HOME: ${{ runner.temp }}/session/data
@@ -60,6 +65,8 @@ jobs:
           cd "$RUNNER_TEMP/session"
           timeout 240 java "-Dlaunch.dir=$RUNNER_TEMP/session" "${ASSET_ARG[@]}" -cp "$RUNNER_TEMP/classes:$CP" AttachmentProbe "$GITHUB_WORKSPACE/evidence" 2>&1 | tee "$GITHUB_WORKSPACE/evidence/attachment.log"
           grep -q ATTACHMENT_SELECTION_PASS "$GITHUB_WORKSPACE/evidence/attachment.log"
+          timeout 240 java "-Dlaunch.dir=$RUNNER_TEMP/session" "${ASSET_ARG[@]}" -cp "$RUNNER_TEMP/classes:$CP" CityPanelProbe "$GITHUB_WORKSPACE/evidence" 2>&1 | tee "$GITHUB_WORKSPACE/evidence/city.log"
+          grep -q CITY_UI_CANDIDATE_PASS "$GITHUB_WORKSPACE/evidence/city.log"
       - name: Upload test evidence
         if: always()
         uses: actions/upload-artifact@v4
