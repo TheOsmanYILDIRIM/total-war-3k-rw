@@ -94,7 +94,9 @@ public final class CityPanelProbe {
                 var ctrl=make("tw3k_campaign_controller",PlayerTeam.TEAM_ALL,30,30);
                 var faction=make("tw3k_campaign_faction",team,35,35);
                 // Only fixture setup bypasses map spawn/bind. Subsequent transitions use actual INI action/message and condition evaluators.
-                c.unitTarget1=ctrl;c.unitTarget2=faction;
+                // RWX UnitReference.Memory1/2UnitReference read unitTarget2/3 respectively.
+                c.unitTarget2=ctrl;c.unitTarget3=faction;
+                check(LogicBooleanLoader.parseBooleanBlock(c.unitConfig,"self.customTarget1 != nullUnit and self.customTarget2 != nullUnit",true).read(c),"fixture references not bound");
                 seed(c,"initialized",1);seed(c,"treasury",100);seed(c,"population",1000);seed(c,"food",20);
                 expect(c,"uiOpen",0);check(children(c).isEmpty(),"closed city allocated children");
                 e.zoom=1;e.setViewpoint(0,0);e.gameUI.clearSelection();
