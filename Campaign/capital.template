@@ -357,7 +357,7 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: -3
+xOffsetAbsolute: -27 + 6 * (min(1, int(memory.population/10)) + min(1, int(memory.population/100)) + min(1, int(memory.population/1000)) + min(1, int(memory.population/10000)))
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
@@ -375,7 +375,7 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 3
+xOffsetAbsolute: -21 + 6 * (min(1, int(memory.population/10)) + min(1, int(memory.population/100)) + min(1, int(memory.population/1000)) + min(1, int(memory.population/10000)))
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
@@ -393,7 +393,7 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 9
+xOffsetAbsolute: -15 + 6 * (min(1, int(memory.population/10)) + min(1, int(memory.population/100)) + min(1, int(memory.population/1000)) + min(1, int(memory.population/10000)))
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
@@ -411,7 +411,7 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 15
+xOffsetAbsolute: -9 + 6 * (min(1, int(memory.population/10)) + min(1, int(memory.population/100)) + min(1, int(memory.population/1000)) + min(1, int(memory.population/10000)))
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
@@ -429,7 +429,7 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 21
+xOffsetAbsolute: -3 + 6 * (min(1, int(memory.population/10)) + min(1, int(memory.population/100)) + min(1, int(memory.population/1000)) + min(1, int(memory.population/10000)))
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
@@ -465,7 +465,7 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 40
+xOffsetAbsolute: 16 + 6 * (min(1, int(memory.food/10)) + min(1, int(memory.food/100)) + min(1, int(memory.food/1000)) + min(1, int(memory.food/10000)))
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
@@ -483,7 +483,7 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 46
+xOffsetAbsolute: 22 + 6 * (min(1, int(memory.food/10)) + min(1, int(memory.food/100)) + min(1, int(memory.food/1000)) + min(1, int(memory.food/10000)))
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
@@ -501,7 +501,7 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 52
+xOffsetAbsolute: 28 + 6 * (min(1, int(memory.food/10)) + min(1, int(memory.food/100)) + min(1, int(memory.food/1000)) + min(1, int(memory.food/10000)))
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
@@ -519,7 +519,7 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 58
+xOffsetAbsolute: 34 + 6 * (min(1, int(memory.food/10)) + min(1, int(memory.food/100)) + min(1, int(memory.food/1000)) + min(1, int(memory.food/10000)))
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
@@ -537,7 +537,7 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 64
+xOffsetAbsolute: 40 + 6 * (min(1, int(memory.food/10)) + min(1, int(memory.food/100)) + min(1, int(memory.food/1000)) + min(1, int(memory.food/10000)))
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
@@ -573,7 +573,7 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 83
+xOffsetAbsolute: 59 + 6 * (min(1, int(memory.treasury/10)) + min(1, int(memory.treasury/100)) + min(1, int(memory.treasury/1000)) + min(1, int(memory.treasury/10000)))
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
@@ -591,7 +591,7 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 89
+xOffsetAbsolute: 65 + 6 * (min(1, int(memory.treasury/10)) + min(1, int(memory.treasury/100)) + min(1, int(memory.treasury/1000)) + min(1, int(memory.treasury/10000)))
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
@@ -609,7 +609,7 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 95
+xOffsetAbsolute: 71 + 6 * (min(1, int(memory.treasury/10)) + min(1, int(memory.treasury/100)) + min(1, int(memory.treasury/1000)) + min(1, int(memory.treasury/10000)))
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
@@ -627,7 +627,7 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 101
+xOffsetAbsolute: 77 + 6 * (min(1, int(memory.treasury/10)) + min(1, int(memory.treasury/100)) + min(1, int(memory.treasury/1000)) + min(1, int(memory.treasury/10000)))
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
@@ -645,7 +645,7 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
-xOffsetAbsolute: 107
+xOffsetAbsolute: 83 + 6 * (min(1, int(memory.treasury/10)) + min(1, int(memory.treasury/100)) + min(1, int(memory.treasury/1000)) + min(1, int(memory.treasury/10000)))
 yOffsetAbsolute: 42
 order: 24
 onlyTeam: own
