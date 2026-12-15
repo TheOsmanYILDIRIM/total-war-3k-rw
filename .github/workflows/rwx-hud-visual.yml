@@ -36,6 +36,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/session/mods/units" "$RUNNER_TEMP/classes"
           python3 research/hud_probe/probe.py generate "$RUNNER_TEMP/session/mods/units/HUDVisualProbe"
           (cd "$RUNNER_TEMP/session/mods/units/HUDVisualProbe" && zip -q "$GITHUB_WORKSPACE/evidence/HUDVisualProbe.rwmod" *)
+          python3 research/hud_probe/probe.py mobile "$RUNNER_TEMP/session/mods/units/HUDMobileDiagnostic"
+          (cd "$RUNNER_TEMP/session/mods/units/HUDMobileDiagnostic" && zip -q "$GITHUB_WORKSPACE/evidence/HUDMobileDiagnosticV2.rwmod" *)
           CP=$(paste -sd: "$RUNNER_TEMP/jars.txt")
           javac -cp "$CP" -d "$RUNNER_TEMP/classes" research/hud_probe/HudVisualProbe.java
       - name: Render engine decals and verify pixels

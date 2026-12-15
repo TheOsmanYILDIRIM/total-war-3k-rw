@@ -206,6 +206,90 @@ buildSpeed: 0s
 addResources: HUDtreasury=250, HUDfood=-2, HUDturn=1
 """
     (root/"fixed_hud.ini").write_text(native)
+def mobile(root):
+    """Independent Android diagnostic: no invisible controller, no horizontal stacking."""
+    from PIL import Image, ImageDraw
+    root.mkdir(parents=True,exist_ok=True)
+    (root/"mod-info.txt").write_text("[mod]\ntitle: HUD Mobile Diagnostic V2\nminVersion: 1.15\n")
+    for name,size,color in [("council",(48,48),(217,160,65)),("icon",(24,24),(80,190,105)),("wide",(90,30),(95,148,210)),("extra",(48,48),(205,95,170))]:
+        im=Image.new("RGBA",size,(0,0,0,0))
+        d=ImageDraw.Draw(im)
+        d.rectangle((1,1,size[0]-2,size[1]-2),fill=color,outline=(255,244,205),width=2)
+        if name=="council":
+            d.polygon([(24,5),(5,20),(43,20)],fill=(71,47,25))
+            d.rectangle((10,22,38,41),fill=(71,47,25))
+            d.rectangle((20,25,28,41),fill=(255,244,205))
+        im.save(root/(name+".png"))
+    (root/"mobile.ini").write_text("""[core]
+name: tw3k_mobile_hud_diagnostic
+displayText: HUD Mobile Test V2
+displayDescription: Own this council to test native mobile HUD. A=plain text, B=24px icon, C=90px icon.
+class: CustomUnitMetadata
+price: 0
+maxHp: 100
+mass: 100
+radius: 24
+isBuilding: true
+showInEditor: true
+onNewMapSpawn: spawnPoint_eachActiveTeam
+@memory initialized: float
+autoTriggerCheckRate: every8Frames
+[graphics]
+image: council.png
+[attack]
+canAttack: false
+[movement]
+movementType: NONE
+moveSpeed: 0
+[global_resource_mobtestA]
+displayName: A Text
+displayPos: 1
+displayWhenZero: true
+displayInHud: true
+displayRoundedDown: true
+[global_resource_mobtestB]
+displayName: B Icon
+displayPos: 2
+displayWhenZero: true
+displayInHud: true
+displayRoundedDown: true
+iconImage: icon.png
+[global_resource_mobtestC]
+displayName: C Wide
+displayPos: 3
+displayWhenZero: true
+displayInHud: true
+displayRoundedDown: true
+iconImage: wide.png
+[hiddenAction_init]
+autoTrigger: if memory.initialized == 0
+setUnitMemory: initialized=1
+setResourcesWithLogic: mobtestA=190, mobtestB=25, mobtestC=1
+[action_reset]
+text: Reset A B C
+pos: 0
+buildSpeed: 0s
+setResourcesWithLogic: mobtestA=190, mobtestB=25, mobtestC=1
+[action_plain]
+text: A Plain +1
+pos: 1
+buildSpeed: 0s
+addResources: mobtestA=1
+[action_icon]
+text: B Icon +1
+pos: 2
+buildSpeed: 0s
+iconImage: icon.png
+addResources: mobtestB=1
+[action_extra]
+text: C Extra +1
+pos: 3
+buildSpeed: 0s
+iconExtraImage: extra.png
+iconExtraColor: #FFFFFFFF
+addResources: mobtestC=1
+""")
+
 def verify(out):
     from PIL import Image
     colors={"anchor":(240,40,40),"zoom":(30,220,220),"selected":(220,40,220),"owner":(240,220,40),"overview":(77,145,91),"construction":(101,119,180),"reserved":(120,180,65)}
@@ -268,5 +352,5 @@ def verify(out):
     print(json.dumps(evidence,indent=2))
     assert evidence["all_pass"],"Pixel acceptance failed"
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("mode",choices=["generate","verify"]);p.add_argument("path",type=Path);a=p.parse_args()
-    (generate if a.mode=="generate" else verify)(a.path)
+    p=argparse.ArgumentParser();p.add_argument("mode",choices=["generate","verify","mobile"]);p.add_argument("path",type=Path);a=p.parse_args()
+    {"generate":generate,"verify":verify,"mobile":mobile}[a.mode](a.path)

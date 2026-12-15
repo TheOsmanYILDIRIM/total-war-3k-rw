@@ -139,6 +139,21 @@ public final class HudVisualProbe {
                 u.posX=300;u.posY=240;
                 capture(e,u,"06_moved",0,0,1,false,true);
                 runNativeHud(e);
+                // Load the independent mobile diagnostic after the prior fixed-layout regression.
+                var mobile=e.modManager.getMods().stream().filter(m->m.getDisplayTitle().equals("HUD Mobile Diagnostic V2")).findFirst().orElseThrow();
+                mobile.disabled=false;mod.disabled=true;
+                e.modManager.saveModSelection();e.modManager.applyMods(false,false);
+                check(mobile.firstError==null,"Mobile diagnostic load error: "+mobile.firstError);
+                var mobileCfg=CustomUnitConfig.findConfigByName("tw3k_mobile_hud_diagnostic");
+                check(mobileCfg!=null,"Mobile diagnostic unit not loaded");
+                var council=(CustomUnit)mobileCfg.createCustomUnit(true);
+                var mobileTeam=new GameTeam(0,false);e.playerTeam=mobileTeam;council.team=mobileTeam;council.posX=240;council.posY=200;
+                var reset=mobileCfg.findCustomActionByDisplayName("reset");
+                check(reset!=null && council.a(reset,null,null,0,0),"Mobile resource reset failed");
+                e.gameUI.clearSelection();
+                nativeHud(e,"15_mobile_hud_unselected",0,0,1,false);
+                check(e.gameUI.selectUnit(council),"Mobile diagnostic council selection failed");
+                nativeHud(e,"16_mobile_hud_selected",0,0,1,true);
             }
             System.exit(0);
         } catch(Throwable err) {err.printStackTrace();System.exit(1);}
