@@ -57,10 +57,10 @@ public final class SettlementNameplateProbe {
   static void terrainImage(GameEngine e,CustomUnit c,String name)throws Exception{
     e.zoom=1;e.setViewpoint(0,0);
     SkiaGraphicsEngine g=(SkiaGraphicsEngine)e.renderGraphicsEngine;
-    try(Surface s=(Surface)call(Surface.class,"makeRasterN32Premul",new Class<?>[]{int.class,int.class},500,380)){
+    try(Surface s=(Surface)call(Surface.class,"makeRasterN32Premul",new Class<?>[]{int.class,int.class},700,620)){
       s.getCanvas().clear(0xff202020);
-      g.render(s.getCanvas(),500,380,graphics->{
-        e.tileMap.groundLayer.renderLayerRegion(graphics,0f,0f,0f,0f,500f,380f,1f,1f,false,false,false);
+      g.render(s.getCanvas(),700,620,graphics->{
+        e.tileMap.groundLayer.renderLayerRegion(graphics,0f,0f,0f,0f,700f,620f,1f,1f,false,false,false);
         e.applyZoomTransform();
         if(c!=null) for(Object hook:c.unitConfig.onDestroyListeners.a())if(hook instanceof CustomUnitDecalRenderer r){r.e(c,0f);r.c(c,0f);r.f(c,0f);}
         e.restoreZoomTransform();return Unit.INSTANCE;
@@ -104,14 +104,18 @@ public final class SettlementNameplateProbe {
         try(var in=Files.newInputStream(output.resolve("han_terrain.tmx"))){e.tileMap.loadMapFromStream(in,false);}
         e.tileMap.fogEnabled=false;
         terrainImage(e,null,"han_terrain");
-        var city=make("tw3k_campaign_3k_main_chenjun_capital",a,250,190);
-        for(int level:new int[]{0,1,2,3,4,5,6,7,8,10}){
+        var city=make("tw3k_campaign_3k_main_chenjun_capital",a,350,310);
+        for(int level:new int[]{0,1,2,3,4,5,6,7,8,9,10,11}){
           seed(city,"development",level);
           terrainImage(e,city,"han_level"+level);
         }
-        city.setUnitTeam(b);seed(city,"development",7);
+        city.setUnitTeam(b);seed(city,"development",10);
         terrainImage(e,city,"han_capture");
-        var resource=make("tw3k_campaign_3k_dlc06_hedong_resource_2",a,250,190);
+        city.setUnitTeam(a);seed(city,"settlementWei",1);
+        terrainImage(e,city,"han_wei");
+        city.setUnitTeam(b);terrainImage(e,city,"han_wei_capture");
+        city.setUnitTeam(a);seed(city,"development",9);terrainImage(e,city,"han_wei_downgrade");
+        var resource=make("tw3k_campaign_3k_dlc06_hedong_resource_2",a,350,310);
         terrainImage(e,resource,"han_county");
         System.out.println("HAN_SPRITE_RENDER_PASS");
       }

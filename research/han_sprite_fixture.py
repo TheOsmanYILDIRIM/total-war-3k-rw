@@ -38,10 +38,10 @@ for el in root.findall('layer'):
     layers.append((name,vals))
 assert layers and layers[0][0].lower()=='ground'
 r=next(x for x in json.loads(Path('research/settlements_v47.json').read_text()) if x['region_id']=='3k_main_chenjun_capital')
-cw,ch=25,19
+cw,ch=35,31
 x0,y0=r['cell_x']-cw//2,r['cell_y']-ch//2
 assert x0>=0 and y0>=0 and x0+cw<=w and y0+ch<=h
-atlas=Image.new('RGBA',(500,380)); ids=[]; seen={}
+atlas=Image.new('RGBA',(cw*20,ch*20)); ids=[]; seen={}
 for y in range(ch):
     for x in range(cw):
         j=(y0+y)*w+x0+x
@@ -56,7 +56,7 @@ buf=io.BytesIO();atlas.save(buf,format='PNG')
 m=ET.Element('map',version='1.0',orientation='orthogonal',width=str(cw),height=str(ch),tilewidth='20',tileheight='20')
 ts=ET.SubElement(m,'tileset',firstgid='1',name='v65_crop',tilewidth='20',tileheight='20',tilecount=str(cw*ch),columns=str(cw))
 ps=ET.SubElement(ts,'properties');ET.SubElement(ps,'property',name='embedded_png',value=base64.b64encode(buf.getvalue()).decode())
-ET.SubElement(ts,'image',source='v65_crop.png',width='500',height='380')
+ET.SubElement(ts,'image',source='v65_crop.png',width=str(cw*20),height=str(ch*20))
 for name,values in [('Ground',ids),('Items',[0]*(cw*ch))]:
     layer=ET.SubElement(m,'layer',name=name,width=str(cw),height=str(ch))
     data=ET.SubElement(layer,'data',encoding='base64',compression='zlib')
