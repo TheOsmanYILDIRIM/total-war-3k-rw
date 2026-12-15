@@ -9,7 +9,7 @@
 @memory food: float
 @memory development: float
 # Explicit capital art variant, not derived from ownership. Default 0 = Han; 1 = Wei.
-@memory settlementWei: float
+@memory settlementwei: float
 canNotBeDirectlyAttacked: true
 class: CustomUnitMetadata
 price: 0
@@ -148,7 +148,7 @@ onlyWhileAlive: true
 teamColors: false
 image: settlement_han_10.png
 imageScale: 1
-isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 10 and memory.settlementWei != 1
+isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 10 and memory.settlementwei != 1
 
 [decal_settlementPhysical10_wei]
 layer: onTop
@@ -159,7 +159,7 @@ onlyWhileAlive: true
 teamColors: false
 image: settlement_han_10_wei.png
 imageScale: 1
-isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 10 and memory.settlementWei == 1
+isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 10 and memory.settlementwei == 1
 
 # C01 v2: approved compact and expanded single-strip composition.
 # The expanded opaque strip covers the compact strip locally; all economic fields remain owner-only.

@@ -111,7 +111,7 @@ public final class SettlementNameplateProbe {
         }
         city.setUnitTeam(b);seed(city,"development",10);
         terrainImage(e,city,"han_capture");
-        city.setUnitTeam(a);seed(city,"settlementWei",1);
+        city.setUnitTeam(a);seed(city,"settlementwei",1);
         terrainImage(e,city,"han_wei");
         city.setUnitTeam(b);terrainImage(e,city,"han_wei_capture");
         city.setUnitTeam(a);seed(city,"development",9);terrainImage(e,city,"han_wei_downgrade");
