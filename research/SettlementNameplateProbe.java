@@ -1,0 +1,83 @@
+import com.corrodinggames.rts.game.PlayerTeam;
+import com.corrodinggames.rts.game.GameTeam;
+import com.corrodinggames.rts.game.units.custom.CustomUnit;
+import com.corrodinggames.rts.game.units.custom.CustomUnitConfig;
+import com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope;
+import com.corrodinggames.rts.game.units.custom.hooks.CustomUnitDecalRenderer;
+import com.corrodinggames.rts.gameFramework.GameEngine;
+import io.github.rwx.DesktopMain;
+import io.github.rwx.headless.HeadlessGameSession;
+import io.github.rwx.session.GameSession;
+import io.github.rwx.render.SkiaGraphicsEngine;
+import kotlin.Unit;
+import kotlin.jvm.JvmClassMappingKt;
+import org.koin.core.context.GlobalContext;
+import org.jetbrains.skia.*;
+import java.nio.file.*;
+import java.lang.reflect.*;
+
+public final class SettlementNameplateProbe {
+  static Path output;
+  static void check(boolean b,String s){if(!b)throw new IllegalStateException(s);}
+  static HeadlessGameSession session() throws Exception {
+    Object k=GlobalContext.INSTANCE.get();
+    for(Method m:k.getClass().getMethods())if(m.getName().equals("get")&&m.getParameterCount()==3&&m.getParameterTypes()[0].getName().equals("kotlin.reflect.KClass"))
+      return (HeadlessGameSession)m.invoke(k,JvmClassMappingKt.getKotlinClass(GameSession.class),null,null);
+    throw new IllegalStateException("session not found");
+  }
+  static Object call(Class<?> c,String n,Class<?>[] types,Object... a)throws Exception{
+    try{return c.getMethod(n,types).invoke(null,a);}catch(NoSuchMethodException e){
+      Object co=c.getField("Companion").get(null);return co.getClass().getMethod(n,types).invoke(co,a);
+    }
+  }
+  static void seed(CustomUnit u,String k,double v){
+    if(u.unitVariables==null)u.unitVariables=new VariableScope();
+    u.unitVariables.setDataRaw(VariableScope.VariableName.get(k),new VariableScope.VariableDataNumber(v));
+  }
+  static CustomUnit make(String name,PlayerTeam t,float x,float y){
+    var cfg=CustomUnitConfig.findConfigByName(name);check(cfg!=null,"missing "+name);
+    CustomUnit u=(CustomUnit)cfg.createCustomUnit(false);u.setUnitTeam(t);u.posX=x;u.posY=y;u.posZ=0;u.rotationSpeed=-90;
+    seed(u,"initialized",1);seed(u,"population",1000);seed(u,"food",20);seed(u,"treasury",100);return u;
+  }
+  static void image(GameEngine e,CustomUnit c,String name)throws Exception{
+    e.zoom=1;e.setViewpoint(0,0);
+    SkiaGraphicsEngine g=(SkiaGraphicsEngine)e.renderGraphicsEngine;
+    try(Surface s=(Surface)call(Surface.class,"makeRasterN32Premul",new Class<?>[]{int.class,int.class},360,300)){
+      s.getCanvas().clear(0xff202020);
+      g.render(s.getCanvas(),360,300,graphics->{
+        e.applyZoomTransform();
+        for(Object hook:c.unitConfig.onDestroyListeners.a())if(hook instanceof CustomUnitDecalRenderer r){r.e(c,0f);r.c(c,0f);r.f(c,0f);}
+        e.restoreZoomTransform();return Unit.INSTANCE;
+      });
+      try(Image img=s.makeImageSnapshot();Data d=img.encodeToData(EncodedImageFormat.PNG,100,0)){check(d!=null,"PNG");Files.write(output.resolve(name+".png"),d.getBytes());}
+    }
+  }
+  public static void main(String[] args)throws Exception{
+    output=Path.of(args[0]);Files.createDirectories(output);
+    Thread boot=new Thread(()->DesktopMain.main(new String[]{"--headless","--ticks=18000","--no-steam"}));boot.setDaemon(true);boot.start();
+    try{
+      HeadlessGameSession ss=null;long until=System.nanoTime()+120_000_000_000L;
+      while(System.nanoTime()<until){try{ss=session();if(ss.getTick()>0||(GameEngine.getInstance()!=null&&GameEngine.getInstance().gameUI!=null&&GameEngine.getInstance().modManager!=null))break;}catch(Exception ignored){}Thread.sleep(500);}
+      check(ss!=null,"session unavailable");
+      Field lock=GameSession.class.getDeclaredField("gameLock");lock.setAccessible(true);
+      synchronized(lock.get(ss)){
+        GameEngine e=GameEngine.getInstance();
+        var mod=e.modManager.getMods().stream().filter(m->m.getDisplayTitle().equals("3K Nameplate Candidate")).findFirst().orElseThrow();
+        mod.disabled=false;e.modManager.saveModSelection();e.modManager.applyMods(false,false);
+        check(mod.firstError==null,"nameplate import: "+mod.firstError);
+        PlayerTeam a=new GameTeam(0,false),b=new GameTeam(1,false);e.playerTeam=a;
+        var c=make("tw3k_campaign_3k_main_chenjun_capital",a,180,100);
+        c.isSelected=false;image(e,c,"compact");
+        c.isSelected=true;image(e,c,"own");
+        e.playerTeam=b;image(e,c,"enemy");
+        c.isSelected=false;c.setUnitTeam(b);image(e,c,"capture");
+        c.setUnitTeam(a);e.playerTeam=a;
+        seed(c,"development",4);image(e,c,"tier4");
+        seed(c,"development",8);image(e,c,"tier8");
+        var county=make("tw3k_campaign_3k_dlc06_hedong_resource_2",a,180,100);image(e,county,"county");
+        System.out.println("NAMEPLATE_PROBE_PASS");
+      }
+      System.exit(0);
+    }catch(Throwable t){t.printStackTrace();System.exit(1);}
+  }
+}
