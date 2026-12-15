@@ -16,6 +16,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/skiko-native.jar
+          key: rwx-skiko-linux-x64-0.150.1-v1
       - name: Fetch and verify upstream release
         run: |
           mkdir -p "$RUNNER_TEMP/rwx" evidence
@@ -25,10 +29,15 @@ jobs:
           find "$RUNNER_TEMP/rwx" -type f -name '*.jar' > "$RUNNER_TEMP/jars.txt"
           test -s "$RUNNER_TEMP/jars.txt"
           # The desktop package omits the Skiko classpath native JAR; restore its pinned upstream dependency.
-          url=https://repo.maven.apache.org/maven2/org/jetbrains/skiko/skiko-awt-runtime-linux-x64/0.150.1/skiko-awt-runtime-linux-x64-0.150.1.jar
-          curl -fsSL --retry 3 "$url" -o "$RUNNER_TEMP/skiko-native.jar"
-          hash=$(curl -fsSL "$url.sha1" | tr -d '[:space:]')
-          echo "$hash  $RUNNER_TEMP/skiko-native.jar" | sha1sum -c
+          part=org/jetbrains/skiko/skiko-awt-runtime-linux-x64/0.150.1/skiko-awt-runtime-linux-x64-0.150.1.jar
+          verified=0
+          for host in https://repo.maven.apache.org/maven2 https://repo1.maven.org/maven2 https://maven-central.storage-download.googleapis.com/maven2; do
+            if hash=$(curl -fsSL --connect-timeout 10 --max-time 20 "$host/$part.sha1" | tr -d '[:space:]') && [[ "$hash" =~ ^[a-fA-F0-9]{40}$ ]]; then
+              if [[ -f "$RUNNER_TEMP/skiko-native.jar" ]] && echo "$hash  $RUNNER_TEMP/skiko-native.jar" | sha1sum -c; then verified=1; break; fi
+              if curl -fsSL --connect-timeout 10 --max-time 60 "$host/$part" -o "$RUNNER_TEMP/skiko-native.jar" && echo "$hash  $RUNNER_TEMP/skiko-native.jar" | sha1sum -c; then verified=1; break; fi
+            fi
+          done
+          test "$verified" = 1
           echo "$RUNNER_TEMP/skiko-native.jar" >> "$RUNNER_TEMP/jars.txt"
       - name: Generate fixture and compile probe
         run: |
