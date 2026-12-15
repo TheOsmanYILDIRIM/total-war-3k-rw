@@ -139,6 +139,8 @@ setUnitMemory: page=0
     native="""[core]
 name: tw3k_fixed_hud_probe
 displayText: Campaign Council
+isBuilding: true
+@memory tab: float
 class: CustomUnitMetadata
 price: 0
 maxHp: 100
@@ -160,13 +162,12 @@ displayColor: #E7D4A7
 displayRoundedDown: true
 displayWhenZero: true
 displayPos: {i+1}
+stackHorizontal: true
 displayDigitGrouping: comma
 iconImage: {key}_hud.png
 displayNameHideWhenIconShownInHUD: true
 iconImageUseInText: false
 """
-        if i>0: native+="displayInHud: false\n"
-        if i<len(badges)-1: native+=f"appendResourceInHUD: HUD{badges[i+1][0]}\n"
     native+="""
 [action_seed]
 text: Initialize demo values
@@ -175,22 +176,32 @@ addResources: HUDtreasury=12500, HUDfood=25, HUDyear=190, HUDturn=1
 [action_court]
 text: Court
 pos: 1
-iconImage: court_action.png
-displayType: infoOnly
+iconExtraImage: court_action.png
+iconExtraColor: #FFFFFFFF
+displayType: action
+buildSpeed: 0s
+setUnitMemory: tab=1
 [action_army]
 text: Armies
 pos: 2
-iconImage: army_action.png
-displayType: infoOnly
+iconExtraImage: army_action.png
+iconExtraColor: #FFFFFFFF
+displayType: action
+buildSpeed: 0s
+setUnitMemory: tab=2
 [action_reform]
 text: Reforms
 pos: 3
-iconImage: reform_action.png
-displayType: infoOnly
+iconExtraImage: reform_action.png
+iconExtraColor: #FFFFFFFF
+displayType: action
+buildSpeed: 0s
+setUnitMemory: tab=3
 [action_advance]
 text: End turn (demo)
 pos: 4
-iconImage: advance_action.png
+iconExtraImage: advance_action.png
+iconExtraColor: #FFFFFFFF
 buildSpeed: 0s
 addResources: HUDtreasury=250, HUDfood=-2, HUDturn=1
 """
@@ -243,6 +254,12 @@ def verify(out):
     bg=Image.new("RGB",native_a.size,(32,32,32))
     bbox=ImageChops.difference(native_a,bg).getbbox()
     checks["native_resource_visible"]={"actual":bbox,"pass":bbox is not None}
+    # A second row of duplicated resources was visible in the earlier chain-based fixture.
+    # Four distinct badge colors must occur in a single upper row, with no repeats.
+    for key,color in [("gold",(208,158,69)),("food",(91,166,81)),("year",(85,146,194)),("turn",(193,102,91))]:
+        pix=[(x,y) for y in range(100) for x in range(480) if max(abs(a-b) for a,b in zip(native_a.getpixel((x,y)),color))<=12]
+        bounds=[min(y for x,y in pix),max(y for x,y in pix)] if pix else None
+        checks["single_row_"+key]={"actual":bounds,"pass":bool(pix) and bounds[1]<35}
     checks["native_resource_screen_fixed"]={"pass":ImageChops.difference(native_a,native_b).getbbox() is None}
     checks["native_command_panel_diff"]={"pass":ImageChops.difference(native_a,native_c).getbbox() is not None}
     checks["native_turn_updates"]={"pass":ImageChops.difference(native_c,native_d).getbbox() is not None}
