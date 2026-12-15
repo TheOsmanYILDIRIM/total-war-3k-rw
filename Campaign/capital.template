@@ -25,13 +25,468 @@ showHealthBar: false
 showEnergyBar: false
 showQueueBar: false
 
-# Original compact ownership badge; does not affect simulation or LOS.
-[decal_settlementBadge]
-image: capital_badge.png
+# C01: original generated artwork; shared world-space decal, native team tint.
+[decal_settlementPlate]
 layer: onTop
-teamColors: true
 alwaysStartDirAtZero: true
-yOffsetAbsolute: -16
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_plate.png
+yOffsetAbsolute: 42
+order: 10
+
+[decal_settlementOwner]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_team_badge.png
+teamColors: true
+xOffsetAbsolute: -48
+yOffsetAbsolute: 42
+order: 11
+
+[decal_settlementBadge]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_team_badge.png
+teamColors: true
+xOffsetAbsolute: 48
+yOffsetAbsolute: 42
+order: 11
+
+[decal_settlementName]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_names.png
+frame_width: 80
+frame_height: 20
+frame: 192
+yOffsetAbsolute: 42
+order: 12
+
+[decal_settlementTier0]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_icons.png
+frame_width: 24
+frame_height: 24
+frame: 0
+xOffsetAbsolute: 48
+yOffsetAbsolute: 42
+order: 13
+isVisible: if memory.development < 1
+
+[decal_settlementTier1]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_icons.png
+frame_width: 24
+frame_height: 24
+frame: 1
+xOffsetAbsolute: 48
+yOffsetAbsolute: 42
+order: 13
+isVisible: if memory.development >= 1 and memory.development < 4
+
+[decal_settlementTier2]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_icons.png
+frame_width: 24
+frame_height: 24
+frame: 2
+xOffsetAbsolute: 48
+yOffsetAbsolute: 42
+order: 13
+isVisible: if memory.development >= 4 and memory.development < 7
+
+[decal_settlementTier3]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_icons.png
+frame_width: 24
+frame_height: 24
+frame: 3
+xOffsetAbsolute: 48
+yOffsetAbsolute: 42
+order: 13
+isVisible: if memory.development >= 7
+
+[decal_settlementTierNumber]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_tier_numbers.png
+frame_width: 16
+frame_height: 10
+frame: min(10, memory.development)
+xOffsetAbsolute: 44
+yOffsetAbsolute: 35
+order: 14
+
+[decal_settlementDetails]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_plate.png
+imageScaleX: 1.3
+yOffsetAbsolute: 65
+order: 10
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1
+
+[decal_settlementStatpopulation]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_icons.png
+frame_width: 24
+frame_height: 24
+frame: 5
+xOffsetAbsolute: -67
+yOffsetAbsolute: 65
+order: 12
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+imageScale: 0.65
+isVisible: if memory.initialized == 1
+
+[decal_settlementDigitpopulation0]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+frame_width: 8
+frame_height: 10
+frame: int(memory.population / 10000) % 10
+xOffsetAbsolute: -55
+yOffsetAbsolute: 65
+order: 13
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.population >= 10000 and memory.population < 100000
+
+[decal_settlementDigitpopulation1]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+frame_width: 8
+frame_height: 10
+frame: int(memory.population / 1000) % 10
+xOffsetAbsolute: -48
+yOffsetAbsolute: 65
+order: 13
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.population >= 1000 and memory.population < 100000
+
+[decal_settlementDigitpopulation2]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+frame_width: 8
+frame_height: 10
+frame: int(memory.population / 100) % 10
+xOffsetAbsolute: -41
+yOffsetAbsolute: 65
+order: 13
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.population >= 100 and memory.population < 100000
+
+[decal_settlementDigitpopulation3]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+frame_width: 8
+frame_height: 10
+frame: int(memory.population / 10) % 10
+xOffsetAbsolute: -34
+yOffsetAbsolute: 65
+order: 13
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.population >= 10 and memory.population < 100000
+
+[decal_settlementDigitpopulation4]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+frame_width: 8
+frame_height: 10
+frame: int(memory.population / 1) % 10
+xOffsetAbsolute: -27
+yOffsetAbsolute: 65
+order: 13
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.population >= 0 and memory.population < 100000
+
+[decal_settlementStatfood]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_icons.png
+frame_width: 24
+frame_height: 24
+frame: 11
+xOffsetAbsolute: -15
+yOffsetAbsolute: 65
+order: 12
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+imageScale: 0.65
+isVisible: if memory.initialized == 1
+
+[decal_settlementDigitfood0]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+frame_width: 8
+frame_height: 10
+frame: int(memory.food / 10000) % 10
+xOffsetAbsolute: -3
+yOffsetAbsolute: 65
+order: 13
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.food >= 10000 and memory.food < 100000
+
+[decal_settlementDigitfood1]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+frame_width: 8
+frame_height: 10
+frame: int(memory.food / 1000) % 10
+xOffsetAbsolute: 4
+yOffsetAbsolute: 65
+order: 13
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.food >= 1000 and memory.food < 100000
+
+[decal_settlementDigitfood2]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+frame_width: 8
+frame_height: 10
+frame: int(memory.food / 100) % 10
+xOffsetAbsolute: 11
+yOffsetAbsolute: 65
+order: 13
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.food >= 100 and memory.food < 100000
+
+[decal_settlementDigitfood3]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+frame_width: 8
+frame_height: 10
+frame: int(memory.food / 10) % 10
+xOffsetAbsolute: 18
+yOffsetAbsolute: 65
+order: 13
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.food >= 10 and memory.food < 100000
+
+[decal_settlementDigitfood4]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+frame_width: 8
+frame_height: 10
+frame: int(memory.food / 1) % 10
+xOffsetAbsolute: 25
+yOffsetAbsolute: 65
+order: 13
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.food >= 0 and memory.food < 100000
+
+[decal_settlementStattreasury]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_icons.png
+frame_width: 24
+frame_height: 24
+frame: 10
+xOffsetAbsolute: 37
+yOffsetAbsolute: 65
+order: 12
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+imageScale: 0.65
+isVisible: if memory.initialized == 1
+
+[decal_settlementDigittreasury0]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+frame_width: 8
+frame_height: 10
+frame: int(memory.treasury / 10000) % 10
+xOffsetAbsolute: 49
+yOffsetAbsolute: 65
+order: 13
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.treasury >= 10000 and memory.treasury < 100000
+
+[decal_settlementDigittreasury1]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+frame_width: 8
+frame_height: 10
+frame: int(memory.treasury / 1000) % 10
+xOffsetAbsolute: 56
+yOffsetAbsolute: 65
+order: 13
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.treasury >= 1000 and memory.treasury < 100000
+
+[decal_settlementDigittreasury2]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+frame_width: 8
+frame_height: 10
+frame: int(memory.treasury / 100) % 10
+xOffsetAbsolute: 63
+yOffsetAbsolute: 65
+order: 13
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.treasury >= 100 and memory.treasury < 100000
+
+[decal_settlementDigittreasury3]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+frame_width: 8
+frame_height: 10
+frame: int(memory.treasury / 10) % 10
+xOffsetAbsolute: 70
+yOffsetAbsolute: 65
+order: 13
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.treasury >= 10 and memory.treasury < 100000
+
+[decal_settlementDigittreasury4]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_digits.png
+frame_width: 8
+frame_height: 10
+frame: int(memory.treasury / 1) % 10
+xOffsetAbsolute: 77
+yOffsetAbsolute: 65
+order: 13
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.treasury >= 0 and memory.treasury < 100000
+
+[decal_settlementPending]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: settlement_icons.png
+frame_width: 24
+frame_height: 24
+frame: 4
+xOffsetAbsolute: -48
+yOffsetAbsolute: 42
+order: 14
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+imageScale: 0.65
+isVisible: if memory.pending == 1
 
 [attack]
 canAttack: false
