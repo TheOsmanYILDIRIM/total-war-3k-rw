@@ -188,7 +188,8 @@ probe=probe[:start]+'''        // Select a real commandery with at least one cou
         for(int i=0;i<5;i++)round(all);
         check(value(a,"auditPool")==pool[0]&&value(b,"auditPool")==pool[1],"seed food");
         int partialTurns=0,fullTurns=0,dryTurns=0,overflowTurns=0,imports=0;
-        Random shuffle=new Random(330192);
+        Random shuffle=new Random(Long.getLong("s03.shuffle",330192L));
+        boolean reverseReady=Boolean.getBoolean("s03.reverseReady");
         int comparisons=0;
         for(int t=1;t<=20;t++){
           // Remove exemption after 10 turns: verify recovery and no stale county policy.
@@ -209,10 +210,12 @@ probe=probe[:start]+'''        // Select a real commandery with at least one cou
           int ta=(t-1)%5,tb=4-ta;
           action(a,policies[ta]);action(b,policies[tb]);
           check(value(a,"taxLevel")==ta+1&&value(b,"taxLevel")==tb+1,"tax action");
-          action(a,"endTurn");for(int i=0;i<5;i++)round(all);
+          CustomUnit lead=reverseReady?b:a, follower=reverseReady?a:b;
+          action(lead,"endTurn");for(int i=0;i<5;i++)round(all);
           check(value(ctrl,"turn")==t-1&&value(ctrl,"phase")==0,"ready barrier");
-          action(a,policies[(ta+1)%5]);check(value(a,"taxLevel")==ta+1,"locked tax");
-          action(city,"cancelUpgrade");action(city,"toggleTaxExempt");
+          int leadTax=reverseReady?tb:ta;
+          action(lead,policies[(leadTax+1)%5]);check(value(lead,"taxLevel")==leadTax+1,"locked tax");
+          if(!reverseReady){action(city,"cancelUpgrade");action(city,"toggleTaxExempt");}
           check(value(city,"taxExempt")== (exemptionOn?1:0),"locked exemption");
           if(t==1)check(value(city,"pending")==1,"locked upgrade");
           long[] supply=pool.clone(),needTotal={0,0},oldLocal={0,0},producedTotal={0,0},consumedTotal={0,0};
@@ -241,10 +244,11 @@ probe=probe[:start]+'''        // Select a real commandery with at least one cou
             q[2]=(int)(((prefix[team]+q[0])*ration[team])/denominator-(prefix[team]*ration[team])/denominator);
             prefix[team]+=q[0];imports+=q[2];
           }
-          action(b,"endTurn");
+          action(follower,"endTurn");
           for(int i=0;i<40;i++)round(all);
           check(value(ctrl,"turn")==t&&value(ctrl,"phase")==0,"turn "+t);
-          long[] net={0,0},food={0,0},newLocal={0,0},unmet={0,0},importTotal={0,0};
+          long[] net={0,0},food={0,0},newLocal={0,0},unmet={0,0},importTotal={0,0},actualProduced={0,0},actualConsumed={0,0};
+          Map<String,List<Float>> idleState=new HashMap<>();
           for(Spawn s:spec){
             if(s.tag.equals("-"))continue;
             CustomUnit c=found.get(s.id);
@@ -278,7 +282,12 @@ probe=probe[:start]+'''        // Select a real commandery with at least one cou
               check(value(c,fields[i])==expect[i],"oracle "+t+" "+s.id+" "+fields[i]+" actual="+value(c,fields[i])+" expected="+expect[i]);comparisons++;
             }
             model.put(s.id,new int[]{pop,stock,publicOrder,support,dev,m[5]+gross,m[6]+expense});
-            expectedTreasury[s.team]+=gross-expense;newLocal[s.team]+=stock;unmet[s.team]+=shortfall;importTotal[s.team]+=q[2];
+            expectedTreasury[s.team]+=gross-expense;
+            newLocal[s.team]+=(long)value(c,"food");unmet[s.team]+=(long)value(c,"foodShortfall");importTotal[s.team]+=(long)value(c,"foodImport");
+            actualProduced[s.team]+=(long)value(c,"foodProduced");actualConsumed[s.team]+=(long)value(c,"foodConsumed");
+            check(value(c,"foodImport")>=0&&value(c,"foodImport")<=value(c,"foodNeed"),"import bounds "+s.id);
+            check(value(c,"foodExport")>=0&&!(value(c,"foodExport")>0&&value(c,"foodImport")>0),"transfer bounds "+s.id);
+            List<Float> frozen=new ArrayList<>();for(String field:List.of("applied","development","food","population","publicOrder","support","totalRevenue","totalExpense","foodImport","foodExport"))frozen.add(value(c,field));idleState.put(s.id,frozen);
             net[s.team]+=(long)value(c,"netIncome");food[s.team]+=(long)value(c,"foodBalance");
           }
           for(int team=0;team<2;team++){
@@ -292,13 +301,14 @@ probe=probe[:start]+'''        // Select a real commandery with at least one cou
             if(overflow>0)overflowTurns++;
             long next=supply[team]-ration[team]-overflow;
             check(value(f,"auditPool")==next&&value(f,"foodPoolEnd")==next&&value(f,"foodOverflow")==overflow,"reserve cap and overflow");
-            check(pool[team]+oldLocal[team]+producedTotal[team]-consumedTotal[team]+unmet[team]-overflow==next+newLocal[team],"food conservation "+t+"/"+team);
+            check(pool[team]+oldLocal[team]+actualProduced[team]-actualConsumed[team]+unmet[team]-(long)value(f,"foodOverflow")==(long)value(f,"auditPool")+newLocal[team],"food conservation "+t+"/"+team);
             pool[team]=next;
             report.append(t+","+team+","+balance[team]+","+food[team]+","+net[team]+","+pool[team]+","+importTotal[team]+","+unmet[team]+","+overflow+"\\\\n");
           }
           check(value(city,"development")==original+1&&value(city,"pending")==0,"upgrade only once");
           for(int i=0;i<5;i++)round(all);
-          check(value(ctrl,"turn")==t&&value(a,"auditTreasury")==balance[0]&&value(b,"auditTreasury")==balance[1],"duplicate post");
+          check(value(ctrl,"turn")==t&&value(a,"auditTreasury")==balance[0]&&value(b,"auditTreasury")==balance[1]&&value(a,"auditPool")==pool[0]&&value(b,"auditPool")==pool[1],"duplicate post");
+          for(Spawn s:ordered){List<Float> after=new ArrayList<>();for(String field:List.of("applied","development","food","population","publicOrder","support","totalRevenue","totalExpense","foodImport","foodExport"))after.add(value(found.get(s.id),field));check(after.equals(idleState.get(s.id)),"idle state changed "+s.id); }
         }
         check(comparisons==20*192*25,"oracle coverage");
         check(partialTurns>0&&fullTurns>0&&dryTurns>0&&overflowTurns>0&&imports>0,"food branch coverage");
