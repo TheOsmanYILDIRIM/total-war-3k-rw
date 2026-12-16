@@ -76,3 +76,81 @@ jobs:
           path: evidence/
           if-no-files-found: error
           retention-days: 7
+  full-map:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 40f4185664156cb92546bec2e0828744e3825e5d
+          path: s02-source
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/skiko-native.jar
+          key: rwx-skiko-linux-x64-0.150.1-v1
+      - name: Fetch and verify upstream release
+        run: |
+          mkdir -p "$RUNNER_TEMP/rwx" evidence
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/rwx.deb" https://github.com/yomi2539/RWX/releases/download/v1.2.0/RWX-1.2.0-linux-x64.deb
+          echo "4f2ddf73e88cc7760404e7dca396c6327ae335b3679852445ed01a47fe052bb2  $RUNNER_TEMP/rwx.deb" | sha256sum -c
+          dpkg-deb -x "$RUNNER_TEMP/rwx.deb" "$RUNNER_TEMP/rwx"
+          find "$RUNNER_TEMP/rwx" -type f -name '*.jar' > "$RUNNER_TEMP/jars.txt"
+          test -s "$RUNNER_TEMP/jars.txt"
+          # The desktop package omits the Skiko classpath native JAR; restore its pinned upstream dependency.
+          part=org/jetbrains/skiko/skiko-awt-runtime-linux-x64/0.150.1/skiko-awt-runtime-linux-x64-0.150.1.jar
+          verified=0
+          for host in https://repo.maven.apache.org/maven2 https://repo1.maven.org/maven2 https://maven-central.storage-download.googleapis.com/maven2; do
+            if hash=$(curl -fsSL --connect-timeout 10 --max-time 20 "$host/$part.sha1" | tr -d '[:space:]') && [[ "$hash" =~ ^[a-fA-F0-9]{40}$ ]]; then
+              if [[ -f "$RUNNER_TEMP/skiko-native.jar" ]] && echo "$hash  $RUNNER_TEMP/skiko-native.jar" | sha1sum -c; then verified=1; break; fi
+              if curl -fsSL --connect-timeout 10 --max-time 60 "$host/$part" -o "$RUNNER_TEMP/skiko-native.jar" && echo "$hash  $RUNNER_TEMP/skiko-native.jar" | sha1sum -c; then verified=1; break; fi
+            fi
+          done
+          test "$verified" = 1
+          echo "$RUNNER_TEMP/skiko-native.jar" >> "$RUNNER_TEMP/jars.txt"
+      - name: Assemble and validate native map package
+        run: |
+          python3 -m pip install --only-binary=:all: 'numpy==2.2.6' 'scipy==1.15.3' 'Pillow==11.2.1'
+          python3 tests/headless/s03_full_map.py --s02 s02-source --output evidence
+          mkdir -p "$RUNNER_TEMP/session/mods/units/S02" "$RUNNER_TEMP/classes"
+          python3 -m zipfile -e evidence/Three_Kingdoms_S03.rwmod "$RUNNER_TEMP/session/mods/units/S02"
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"session/mods/units/S02/Campaign/s02_faction.ini"
+          s=p.read_text().replace("@memory taxLevel: float","@memory taxLevel: float\n@memory auditTreasury: float\n@memory auditFood: float")
+          s+="\n[hiddenAction_auditReadOnly]\nautoTrigger: if memory.initialized == 1\nsetUnitMemory: auditTreasury=self.resource(type='tw3k_treasury'), auditFood=self.resource(type='tw3k_food_balance')\n"
+          p.write_text(s)
+          PY
+          CP=$(paste -sd: "$RUNNER_TEMP/jars.txt")
+          javac -cp "$CP" -d "$RUNNER_TEMP/classes" s02-source/research/SettlementNameplateProbe.java evidence/S03FullMapProbe.java
+      - name: Load full V65 map and run native settlement action probe
+        env:
+          XDG_DATA_HOME: ${{ runner.temp }}/session/data
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set -o pipefail
+          CP=$(paste -sd: "$RUNNER_TEMP/jars.txt")
+          ASSETS=$(find "$RUNNER_TEMP/rwx" -type d -name assets | head -n 1)
+          ASSET_ARG=()
+          if [[ -n "$ASSETS" ]]; then ASSET_ARG+=("-Drwx.assetsDir=$ASSETS"); fi
+          cd "$RUNNER_TEMP/session"
+          timeout 300 java -Xmx4g "-Dlaunch.dir=$RUNNER_TEMP/session" "${ASSET_ARG[@]}" -cp "$RUNNER_TEMP/classes:$CP" S03FullMapProbe "$GITHUB_WORKSPACE/evidence" 2>&1 | tee "$GITHUB_WORKSPACE/evidence/s03-full-map-runtime.log"
+          grep -q S02_NATIVE_SPAWN_PASS "$GITHUB_WORKSPACE/evidence/s02-runtime.log"
+          grep -q S03_FULL_MAP_PASS "$GITHUB_WORKSPACE/evidence/s02-runtime.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s03-full-map-evidence
+          path: evidence/
+          if-no-files-found: error
