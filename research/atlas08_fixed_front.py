@@ -71,6 +71,10 @@ def build_port(rec,parts,base,water):
         sy,sx=np.where(parts[name][:,:,3]==255);dx,dy=rec['parts'][name]
         yy,xx=sy+C-A+dy,sx+C-A+dx
         assert np.array_equal(final[yy,xx],parts[name][sy,sx]),(rec['id'],name,'source opaque pixels changed')
+    # Remove only residual chroma-key red fringe from the approved alpha extraction.
+    matte=(final[:,:,3]>0)&(final[:,:,0]>200)&(final[:,:,1]<45)&(final[:,:,2]<45)
+    assert not np.any(matte&(final[:,:,3]>=128)), "opaque red architecture must not be removed"
+    final[matte]=0
     bb=Image.fromarray(final).getbbox();rx=max(C-bb[0],bb[2]-C)+2;ry=max(C-bb[1],bb[3]-C)+2
     assert rx<C and ry<C
     return Image.fromarray(final).crop((C-rx,C-ry,C+rx,C+ry)),water_fractions
