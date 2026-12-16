@@ -52,6 +52,54 @@ def specialized(kind):
     v=replace(v,'upkeep=4,',f'upkeep=4+int({upkeep}/10),')
     v=replace(v,'memory.foodProductionBase*memory.workforce*memory.farmPercent/100000',f'(memory.foodProductionBase+{food})*memory.workforce*memory.farmPercent/100000')
     return v
+# Food transfer: exact faction-wide allocation using prefix differences.
+# 24 counters (8 sites each), plus at most 7 fixed-ID reads per settlement.
+# Stable lexical site order, not native trigger or creation order.
+named=sorted(k for k,v in cat.items() if v['kind']!='gate_pass')
+assert len(named)==192
+groups=[named[i:i+8] for i in range(0,len(named),8)]
+group_resources=[f'tw3k_food_need_{i}' for i in range(len(groups))]
+def resource(name):
+    return f"self.resource(type='{name}')"
+def split_food(value):
+    pre,post=value.split(', population=',1)
+    post='population='+post
+    pre+=', foodNeed=memory.foodShortfall, foodExport=max(0,memory.foodProduced-memory.foodConsumed-max(0,min(memory.foodCapacity,20)-memory.food)), foodImport=0, econStage=3'
+    post=replace(post,'memory.food+memory.foodProduced-memory.foodConsumed','memory.food+memory.foodProduced-memory.foodConsumed-memory.foodExport+memory.foodImport') if post.count('memory.food+memory.foodProduced-memory.foodConsumed')==1 else post.replace('memory.food+memory.foodProduced-memory.foodConsumed','memory.food+memory.foodProduced-memory.foodConsumed-memory.foodExport+memory.foodImport')
+    post=replace(post,'econStage=3','econStage=5')
+    return pre,post
+guard=re.search(r'(?m)^autoTrigger: (.*)$',calc).group(1)
+def stage(n):return replace(guard,'memory.econStage == 2',f'memory.econStage == {n}')
+_,finish=split_food(calc_value)
+def allocation(prefix):
+    n="self.customTarget2.readUnitMemory('foodNeedSnapshot',type='float')"
+    a="self.customTarget2.readUnitMemory('foodRation',type='float')"
+    # Clamp denominator to one even on zero-demand turns.
+    return f'foodPrefix={prefix}, foodImport=int((memory.foodPrefix+memory.foodNeed)*{a}/max(1,{n}))-int(memory.foodPrefix*{a}/max(1,{n})), foodShortfall=memory.foodNeed-memory.foodImport, '+finish
+economy=replace(economy,'@memory settlementwei: float','@memory settlementwei: float\n@memory foodNeed: float\n@memory foodExport: float\n@memory foodImport: float\n@memory foodPrefix: float')
+economy=replace(economy,calc_value,split_food(calc_value)[0])
+post=sections(economy)['hiddenAction_economyPost']
+economy=replace(economy,post,post.replace('memory.econStage == 3','memory.econStage == 5').replace('tw3k_food_balance=memory.foodDelta','tw3k_food_balance=memory.foodDelta, tw3k_food_pool=-memory.foodImport').replace('temporarilyAddTags: tw3k_city_ack','temporarilyAddTags: tw3k_city_ack\ntemporarilyRemoveTags: tw3k_food_prepared'))
+economy+='\n[hiddenAction_foodCollect]\nautoTrigger: '+stage(3)+'\naddResourcesWithLogic: tw3k_food_pool=memory.foodExport, tw3k_food_need=memory.foodNeed, '+group_resources[0]+'=memory.foodNeed\nsetUnitMemory: econStage=4\ntemporarilyAddTags: tw3k_food_prepared\n'
+economy+="\n[hiddenAction_foodAllocate]\nautoTrigger: "+stage(4)+" and self.customTarget2.readUnitMemory('foodRevision',type='float') == memory.applied+1\nsetUnitMemory: "+allocation('0')+'\n'
+economy+='\n[action_foodTransfer]\npos: 10\ntext: Food imported %{memory.foodImport} | Exported %{memory.foodExport}\ndescription: Last completed turn; local reserves are used first, faction allocation covers remaining shortage.\ndisplayType: infoOnly\n'
+(s02/'Campaign/capital.template').write_text(economy)
+faction=(ROOT/'Campaign/faction.ini').read_text()
+faction=replace(faction,'@memory taxLevel: float','@memory taxLevel: float\n@memory foodRevision: float\n@memory foodClosedRevision: float\n@memory foodNeedSnapshot: float\n@memory foodRation: float\n@memory foodSupplySnapshot: float\n@memory foodPoolEnd: float\n@memory foodOverflow: float')
+reset=['tw3k_food_need']+group_resources
+faction=replace(faction,'setUnitMemory: ready=1, readyRevision=memory.applied+1','setUnitMemory: ready=1, readyRevision=memory.applied+1\naddResourcesWithLogic: '+', '.join(k+'=-'+resource(k) for k in reset))
+ack=sections(faction)['hiddenAction_ack']
+ack_guard=re.search(r'(?m)^autoTrigger: (.*)$',ack).group(1)
+all_ack="numberOfUnitsInTeam(withTag='tw3k_city_ack') == numberOfUnitsInTeam(withTag='tw3k_city')"
+plan_guard=replace(ack_guard,all_ack,"numberOfUnitsInTeam(withTag='tw3k_food_prepared') == numberOfUnitsInTeam(withTag='tw3k_city')")
+faction=replace(faction,ack,ack.replace(all_ack,all_ack+' and memory.foodClosedRevision == memory.applied+1').replace('setUnitMemory: ready=0,','addResourcesWithLogic: tw3k_food_pool=-memory.foodOverflow\nsetUnitMemory: ready=0,'))
+faction+='\n[hiddenAction_foodPlan]\nautoTrigger: '+plan_guard+' and memory.foodRevision != memory.applied+1\nsetUnitMemory: foodSupplySnapshot='+resource('tw3k_food_pool')+', foodNeedSnapshot='+resource('tw3k_food_need')+', foodRation=min(memory.foodSupplySnapshot,memory.foodNeedSnapshot), foodRevision=memory.applied+1\n'
+cap="100*numberOfUnitsInTeam(withTag='tw3k_city')"
+faction+='\n[hiddenAction_foodClose]\nautoTrigger: '+ack_guard+' and memory.foodClosedRevision != memory.applied+1\nsetUnitMemory: foodPoolEnd=min('+resource('tw3k_food_pool')+','+cap+'), foodOverflow=max(0,'+resource('tw3k_food_pool')+'-'+cap+'), foodClosedRevision=memory.applied+1\n'
+faction+='\n[global_resource_tw3k_food_pool]\ndisplayName: Faction food reserve\ndisplayNameShort: Food reserve\ndisplayWhenZero: true\n'
+for key in reset:faction+='\n[global_resource_'+key+']\ndisplayName: Internal food demand\nhidden: true\n'
+faction+='\n[action_foodReserve]\ntext: Food reserve %{self.resource(type="tw3k_food_pool")}\ndescription: Shared faction reserve; local reserve target 20, shared capacity 100 per settlement. Last unmet demand is total demand minus distributed food.\ndisplayType: infoOnly\n'
+(s02/'Campaign/faction.ini').write_text(faction)
 snap=sections(economy)['hiddenAction_economySnapshot']
 snap_value=re.search(r'(?m)^setUnitMemory: (.*)$',snap).group(1)
 for k,v in cat.items():
@@ -63,8 +111,17 @@ for k,v in cat.items():
         assert cat[parent]['kind']=='city'
         expr=f"globalSearchForFirstUnit(withTag='tw3k_region_{parent}',relation='own').readUnitMemory('taxExempt',type='float')"
         s+=f'\n[hiddenAction_economySnapshot]\nsetUnitMemory: taxExempt={expr}, {snap_value}\n'
-        s+=f'\n[hiddenAction_economyCalculate]\nsetUnitMemory: {specialized(v["kind"])}\n'
+        s+=f'\n[hiddenAction_economyCalculate]\nsetUnitMemory: {split_food(specialized(v["kind"]))[0]}\n'
         s+='\n[action_toggleTaxExempt]\nisVisible: false\nisActive: false\nrequireConditional: false\n'
+    ix=named.index(k);bucket=ix//8
+    prior=groups[bucket][:ix%8]
+    terms=[resource(n) for n in group_resources[:bucket]]
+    for previous in prior:
+        search=f"globalSearchForFirstUnit(withTag='tw3k_region_{previous}',relation='own')"
+        terms.append(f"select({search}==nullUnit,0,{search}.readUnitMemory('foodNeed',type='float'))")
+    prefix='+'.join(terms) or '0'
+    s+='\n[hiddenAction_foodCollect]\naddResourcesWithLogic: tw3k_food_pool=memory.foodExport, tw3k_food_need=memory.foodNeed, '+group_resources[bucket]+'=memory.foodNeed\n'
+    s+='\n[hiddenAction_foodAllocate]\nsetUnitMemory: '+allocation(prefix)+'\n'
     p.write_text(s)
 subprocess.run([sys.executable,str(s02/'research/s02_campaign.py'),'--output',str(out)],check=True)
 mod=out/'Three_Kingdoms_S02.rwmod'
@@ -101,7 +158,7 @@ probe=probe[:start]+'''        // Select a real commandery with at least one cou
         action(city,"queueUpgrade");action(city,"queueUpgrade");
         for(int i=0;i<5;i++)round(all);
         check(value(a,"auditTreasury")==90,"shared reservation once");
-        long[] balance={90,100};StringBuilder report=new StringBuilder("turn,team,treasury,foodBalance,netIncome\\\\n");
+        long[] balance={90,100};StringBuilder report=new StringBuilder("turn,team,treasury,foodBalance,netIncome,foodReserve,foodImports,unmetFood,overflow\\\\n");
         // Independent integer reference: never derives expected income or food
         // from the native calculated fields. Keep state for every settlement.
         Map<String,int[]> model=new LinkedHashMap<>();
@@ -116,7 +173,17 @@ probe=probe[:start]+'''        // Select a real commandery with at least one cou
         }
         check(profiles.size()==192&&new HashSet<>(kinds.values()).size()==19,"source profile coverage");
         Set<String> upgrades=new HashSet<>();
+        List<Spawn> ordered=new ArrayList<>(spec.stream().filter(s->!s.tag.equals("-")).toList());
+        ordered.sort(Comparator.comparing(Spawn::id));
         long[] expectedTreasury={90,100};
+        long[] pool={100,100*ordered.stream().filter(s->s.team==1).count()-1};
+        long[] capacities={100*ordered.stream().filter(s->s.team==0).count(),100*ordered.stream().filter(s->s.team==1).count()};
+        // Test-only scarcity and overflow seeds. Shipping defaults unchanged.
+        for(Spawn s:ordered)if(s.team==0){SettlementNameplateProbe.seed(found.get(s.id),"food",0);model.get(s.id)[1]=0;}
+        action(a,"testSeedFood");action(b,"testSeedFull");
+        for(int i=0;i<5;i++)round(all);
+        check(value(a,"auditPool")==pool[0]&&value(b,"auditPool")==pool[1],"seed food");
+        int partialTurns=0,fullTurns=0,dryTurns=0,overflowTurns=0,imports=0;
         Random shuffle=new Random(330192);
         int comparisons=0;
         for(int t=1;t<=20;t++){
@@ -144,10 +211,36 @@ probe=probe[:start]+'''        // Select a real commandery with at least one cou
           action(city,"cancelUpgrade");action(city,"toggleTaxExempt");
           check(value(city,"taxExempt")== (exemptionOn?1:0),"locked exemption");
           if(t==1)check(value(city,"pending")==1,"locked upgrade");
+          long[] supply=pool.clone(),needTotal={0,0},oldLocal={0,0},producedTotal={0,0},consumedTotal={0,0};
+          Map<String,int[]> foodPlan=new LinkedHashMap<>();
+          for(Spawn s:ordered){
+            int[] m=model.get(s.id);
+            int policy=s.team==0?ta:tb;
+            boolean exempt=exemptionOn&&s.tag.equals(parent.tag);
+            int dev=m[4]+((t==1&&s.id.equals(parent.id))||(t==3&&upgrades.contains(s.id))?1:0);
+            int[] profile=profiles.get(s.id);int offset=7*Math.min(dev,profile.length/7-1);
+            int produced=(12+profile[offset+5])*Math.min(m[0],1000)*(exempt?0:farms[policy])/100000,consumed=(m[0]+99)/100;
+            int flow=produced-consumed,need=Math.max(0,-(m[1]+flow)),export=Math.max(0,flow-Math.max(0,20-m[1]));
+            foodPlan.put(s.id,new int[]{need,export,0,0});
+            supply[s.team]+=export;needTotal[s.team]+=need;oldLocal[s.team]+=m[1];producedTotal[s.team]+=produced;consumedTotal[s.team]+=consumed;
+          }
+          long[] ration={Math.min(supply[0],needTotal[0]),Math.min(supply[1],needTotal[1])},prefix={0,0};
+          for(int team=0;team<2;team++){
+            if(needTotal[team]>0&&ration[team]==0)dryTurns++;
+            else if(ration[team]>0&&ration[team]<needTotal[team])partialTurns++;
+            else if(needTotal[team]>0&&ration[team]==needTotal[team])fullTurns++;
+          }
+          for(Spawn s:ordered){
+            int[] q=foodPlan.get(s.id);int team=s.team;
+            long denominator=Math.max(1,needTotal[team]);
+            q[3]=(int)prefix[team];
+            q[2]=(int)(((prefix[team]+q[0])*ration[team])/denominator-(prefix[team]*ration[team])/denominator);
+            prefix[team]+=q[0];imports+=q[2];
+          }
           action(b,"endTurn");
           for(int i=0;i<40;i++)round(all);
           check(value(ctrl,"turn")==t&&value(ctrl,"phase")==0,"turn "+t);
-          long[] net={0,0},food={0,0};
+          long[] net={0,0},food={0,0},newLocal={0,0},unmet={0,0},importTotal={0,0};
           for(Spawn s:spec){
             if(s.tag.equals("-"))continue;
             CustomUnit c=found.get(s.id);
@@ -170,18 +263,18 @@ probe=probe[:start]+'''        // Select a real commandery with at least one cou
             int com=(40+20*dev+profile[offset+2]+profile[offset+3]+profile[offset+4])*workers*tax/1000000;
             int upkeep=4+profile[offset+6]/10,gross=agr+ind+com,cor=gross/10,expense=cor+upkeep;
             int produced=(12+profile[offset+5])*workers*farm/100000,consumed=(m[0]+99)/100;
-            int flow=produced-consumed,shortfall=Math.max(0,-(m[1]+flow));
+            int flow=produced-consumed;int[] q=foodPlan.get(s.id);int shortfall=q[0]-q[2];
             int pop=Math.max(0,Math.min(1200,m[0]+(shortfall>0?-20:m[0]>0&&m[2]>=25?10:0)));
             int support=Math.max(0,Math.min(100,m[3]+(shortfall>0?-5:m[2]>=50?1:-1)));
             int publicOrder=Math.max(-100,Math.min(100,m[2]+order-1-(shortfall>0?10:0)));
-            int stock=Math.max(0,Math.min(100,m[1]+flow));
-            String[] fields={"taxPercent","farmPercent","taxOrderEffect","workforce","agriculture","industry","commerce","corruption","upkeep","netIncome","foodProduced","foodConsumed","foodShortfall","foodBalance","population","food","support","publicOrder","development","totalRevenue","totalExpense"};
-            int[] expect={tax,farm,order,workers,agr,ind,com,cor,upkeep,gross-expense,produced,consumed,shortfall,flow,pop,stock,support,publicOrder,dev,m[5]+gross,m[6]+expense};
+            int stock=Math.max(0,Math.min(100,m[1]+flow-q[1]+q[2]));
+            String[] fields={"taxPercent","farmPercent","taxOrderEffect","workforce","agriculture","industry","commerce","corruption","upkeep","netIncome","foodProduced","foodConsumed","foodShortfall","foodBalance","population","food","support","publicOrder","development","totalRevenue","totalExpense","foodNeed","foodExport","foodImport","foodPrefix"};
+            int[] expect={tax,farm,order,workers,agr,ind,com,cor,upkeep,gross-expense,produced,consumed,shortfall,flow,pop,stock,support,publicOrder,dev,m[5]+gross,m[6]+expense,q[0],q[1],q[2],q[3]};
             for(int i=0;i<fields.length;i++){
               check(value(c,fields[i])==expect[i],"oracle "+t+" "+s.id+" "+fields[i]+" actual="+value(c,fields[i])+" expected="+expect[i]);comparisons++;
             }
             model.put(s.id,new int[]{pop,stock,publicOrder,support,dev,m[5]+gross,m[6]+expense});
-            expectedTreasury[s.team]+=gross-expense;
+            expectedTreasury[s.team]+=gross-expense;newLocal[s.team]+=stock;unmet[s.team]+=shortfall;importTotal[s.team]+=q[2];
             net[s.team]+=(long)value(c,"netIncome");food[s.team]+=(long)value(c,"foodBalance");
           }
           for(int team=0;team<2;team++){
@@ -189,14 +282,24 @@ probe=probe[:start]+'''        // Select a real commandery with at least one cou
             check(value(f,"auditTreasury")==balance[team],"treasury reconciliation "+t+"/"+team+" actual="+value(f,"auditTreasury")+" expected="+balance[team]);
             check(value(f,"auditFood")==food[team],"food reconciliation "+t+"/"+team);
             check(value(f,"auditTreasury")==expectedTreasury[team],"independent faction oracle "+t+"/"+team);
-            report.append(t+","+team+","+balance[team]+","+food[team]+","+net[team]+"\\\\n");
+            check(importTotal[team]==ration[team],"exact work-conserving allocation");
+            check(value(f,"foodSupplySnapshot")==supply[team]&&value(f,"foodNeedSnapshot")==needTotal[team]&&value(f,"foodRation")==ration[team],"faction food snapshot");
+            long overflow=Math.max(0,supply[team]-ration[team]-capacities[team]);
+            if(overflow>0)overflowTurns++;
+            long next=supply[team]-ration[team]-overflow;
+            check(value(f,"auditPool")==next&&value(f,"foodPoolEnd")==next&&value(f,"foodOverflow")==overflow,"reserve cap and overflow");
+            check(pool[team]+oldLocal[team]+producedTotal[team]-consumedTotal[team]+unmet[team]-overflow==next+newLocal[team],"food conservation "+t+"/"+team);
+            pool[team]=next;
+            report.append(t+","+team+","+balance[team]+","+food[team]+","+net[team]+","+pool[team]+","+importTotal[team]+","+unmet[team]+","+overflow+"\\\\n");
           }
           check(value(city,"development")==original+1&&value(city,"pending")==0,"upgrade only once");
           for(int i=0;i<5;i++)round(all);
           check(value(ctrl,"turn")==t&&value(a,"auditTreasury")==balance[0]&&value(b,"auditTreasury")==balance[1],"duplicate post");
         }
-        check(comparisons==20*192*21,"oracle coverage");
-        System.out.println("S03_ORACLE_PASS "+comparisons+" independent native field comparisons; 18 specialized upgrades; shuffled turn order; exemption recovery");
+        check(comparisons==20*192*25,"oracle coverage");
+        check(partialTurns>0&&fullTurns>0&&dryTurns>0&&overflowTurns>0&&imports>0,"food branch coverage");
+        System.out.println("S03_FOOD_POOL_PASS imports="+imports+" partial="+partialTurns+" full="+fullTurns+" dry="+dryTurns+" overflow="+overflowTurns);
+        System.out.println("S03_ORACLE_PASS "+comparisons+" independent native field comparisons; 18 specialized upgrades; exact faction food allocation; shuffled turn order; exemption recovery");
         Files.writeString(out.resolve("s03-full-map-ledger.csv"),report.toString());
         System.out.println("S03_FULL_MAP_PASS 20 turns, 192 settlement ACKs each, shared treasury, food, five taxes, commandery exemption, locked orders");
 '''+probe[stop:]

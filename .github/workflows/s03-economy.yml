@@ -60,6 +60,7 @@ jobs:
           for old,new in [("<=50000","<=120000"),("range(75)","range(150)")]:
               assert s.count(old)==1
               s=s.replace(old,new)
+          s+="\n[action_testSeedFood]\ntext: Test seed food\nbuildSpeed: 0s\naddResources: tw3k_food_pool=100\n[action_testSeedFull]\ntext: Test seed full\nbuildSpeed: 0s\naddResourcesWithLogic: tw3k_food_pool=100*numberOfUnitsInTeam(withTag='tw3k_city')-1\n"
           p.write_text(s)
           PY
           fi
@@ -128,8 +129,8 @@ jobs:
           import os
           from pathlib import Path
           p=Path(os.environ["RUNNER_TEMP"])/"session/mods/units/S02/Campaign/s02_faction.ini"
-          s=p.read_text().replace("@memory taxLevel: float","@memory taxLevel: float\n@memory auditTreasury: float\n@memory auditFood: float")
-          s+="\n[hiddenAction_auditReadOnly]\nautoTrigger: if memory.initialized == 1\nsetUnitMemory: auditTreasury=self.resource(type='tw3k_treasury'), auditFood=self.resource(type='tw3k_food_balance')\n"
+          s=p.read_text().replace("@memory taxLevel: float","@memory taxLevel: float\n@memory auditTreasury: float\n@memory auditFood: float\n@memory auditPool: float")
+          s+="\n[hiddenAction_auditReadOnly]\nautoTrigger: if memory.initialized == 1\nsetUnitMemory: auditTreasury=self.resource(type='tw3k_treasury'), auditFood=self.resource(type='tw3k_food_balance'), auditPool=self.resource(type='tw3k_food_pool')\n"
           p.write_text(s)
           PY
           CP=$(paste -sd: "$RUNNER_TEMP/jars.txt")
@@ -147,6 +148,7 @@ jobs:
           cd "$RUNNER_TEMP/session"
           timeout 300 java -Xmx4g "-Dlaunch.dir=$RUNNER_TEMP/session" "${ASSET_ARG[@]}" -cp "$RUNNER_TEMP/classes:$CP" S03FullMapProbe "$GITHUB_WORKSPACE/evidence" 2>&1 | tee "$GITHUB_WORKSPACE/evidence/s03-full-map-runtime.log"
           grep -q S02_NATIVE_SPAWN_PASS "$GITHUB_WORKSPACE/evidence/s03-full-map-runtime.log"
+          grep -q S03_FOOD_POOL_PASS "$GITHUB_WORKSPACE/evidence/s03-full-map-runtime.log"
           grep -q S03_FULL_MAP_PASS "$GITHUB_WORKSPACE/evidence/s03-full-map-runtime.log"
       - uses: actions/upload-artifact@v4
         if: always()
