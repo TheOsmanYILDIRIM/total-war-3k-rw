@@ -71,7 +71,7 @@ jobs:
                   counts[v['kind']]+=1
           assert counts=={'farms':25,'livestock':11,'horses':4,'fish':8},counts
           print('RESOURCE_CATALOG_PASS',counts)
-          fixed_counts={k:0 for k in ["lumber","tea","spice","silk","iron","copper","jade","salt"]}
+          fixed_counts={k:0 for k in ["lumber","tea","spice","silk","iron","copper","jade","salt","tools","craftsmen_armour","craftsmen_weapon","craftsmen_mounts"]}
           for rid,v in named.items():
               if v['kind'] in fixed_counts:
                   s=(p/(rid+'.ini')).read_text()
@@ -79,7 +79,7 @@ jobs:
                   assert 'tw3k_kind_'+v['kind'] in s
                   assert not any('tw3k_kind_'+k in s for k in fixed_counts if k!=v['kind'])
                   fixed_counts[v['kind']]+=1
-          assert fixed_counts=={'lumber':16,'tea':3,'spice':3,'silk':3,'iron':9,'copper':6,'jade':2,'salt':6},fixed_counts
+          assert fixed_counts=={'lumber':16,'tea':3,'spice':3,'silk':3,'iron':9,'copper':6,'jade':2,'salt':6,'tools':8,'craftsmen_armour':2,'craftsmen_weapon':2,'craftsmen_mounts':1},fixed_counts
           print('FIXED_RESOURCE_CATALOG_PASS',fixed_counts)
           for f,shape in [('settlement_icons.png',(144,72)),('settlement_team_badge.png',(24,24)),('settlement_plate.png',(120,24)),('settlement_names.png',(752,550)),('settlement_digits.png',(60,10)),('settlement_tier_numbers.png',(176,12)),('settlement_plate_compact.png',(280,52)),('settlement_plate_expanded.png',(552,52))]:
               im=Image.open(p/f)
@@ -228,7 +228,7 @@ jobs:
               assert ImageChops.difference(o,scene(f'resource_{kind}_enemy')).getbbox() is None,kind
               assert ImageChops.difference(o,scene(f'resource_{kind}_own')).getbbox(),kind
           print('RESOURCE_SPRITE_PIXEL_PASS',resource_areas)
-          fixed_assets=[["silk",[138,116],"f0b61b980ddc25b3a6c974c7c2c45c19122beb68f2963af5575c8beff5cf626a"],["lumber",[136,134],"f098056fbef3f1b0f5ff8555222e7e48e14392716823bd794d741ff7ff8a74f4"],["spice",[142,120],"996a026afba0a122b958e560e86315f9de3c451c6f9ff03258619e8845ce4ba0"],["tea",[152,120],"ae3d290537a7e5e443d84eb5168621737b2c3d879570f4c090461050d2c284b8"],["iron",[138,126],"64440d24f373bec01bdbbb032d335ed655ff804a04d02be7736e073eb97bf091"],["copper",[140,130],"81aa9c09ac6ca5f02946a3dc82f134f3c4c88b545a5ffe40dd7579d701caec96"],["jade",[140,120],"42a5f5d4e3265c9c353ade7177fb9d7a3271ea6cac437e32f0b3b734ba01220d"],["salt",[152,120],"252a7a5eb16384f2cda8bbe23c8bd27a3e99f041b2db26312949afe1fc9323dd"]]
+          fixed_assets=[["silk",[138,116],"f0b61b980ddc25b3a6c974c7c2c45c19122beb68f2963af5575c8beff5cf626a"],["lumber",[136,134],"f098056fbef3f1b0f5ff8555222e7e48e14392716823bd794d741ff7ff8a74f4"],["spice",[142,120],"996a026afba0a122b958e560e86315f9de3c451c6f9ff03258619e8845ce4ba0"],["tea",[152,120],"ae3d290537a7e5e443d84eb5168621737b2c3d879570f4c090461050d2c284b8"],["iron",[138,126],"64440d24f373bec01bdbbb032d335ed655ff804a04d02be7736e073eb97bf091"],["copper",[140,130],"81aa9c09ac6ca5f02946a3dc82f134f3c4c88b545a5ffe40dd7579d701caec96"],["jade",[140,120],"42a5f5d4e3265c9c353ade7177fb9d7a3271ea6cac437e32f0b3b734ba01220d"],["salt",[152,120],"252a7a5eb16384f2cda8bbe23c8bd27a3e99f041b2db26312949afe1fc9323dd"],["tools",[148,122],"fec7ac6d4ae9b362d8edcd929f973eb26be746eb75eb049a6daa8d6f8b7d7733"],["craftsmen_armour",[132,124],"a9d7dfda301fb1a4b93663e074d9d62f11d95bedeea5b4ddf40616039ab53090"],["craftsmen_weapon",[146,124],"b516e32fd36ed9a5d3bd037cf64b7541363e5e4b56b14e07e8ed0d45c4534c3a"],["craftsmen_mounts",[146,120],"f410d37dddcdc32b66b59a2991d9a08fda2e73b9c4e0e40eea6a8c5189010003"]]
           fixed_errors={}
           for kind,(w,h),sha in fixed_assets:
               src=Path('Campaign')/f'settlement_{kind}_fixed.png'
