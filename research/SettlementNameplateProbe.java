@@ -122,7 +122,7 @@ public final class SettlementNameplateProbe {
         String[] ids={"tw3k_campaign_3k_main_chenjun_resource_2","tw3k_campaign_3k_main_chenjun_resource_1","tw3k_campaign_3k_main_daijun_resource_1","tw3k_campaign_3k_main_bohai_resource_1"};
         for(int i=0;i<kinds.length;i++){
           var r=make(ids[i],a,350,310);
-          for(int level:new int[]{0,1,2,3,5,10}){
+          for(int level:new int[]{0,1,2,3,4,5,6,10}){
             seed(r,"development",level);
             terrainImage(e,r,"resource_"+kinds[i]+"_"+level);
           }
@@ -133,7 +133,12 @@ public final class SettlementNameplateProbe {
           terrainImage(e,r,"resource_"+kinds[i]+"_own");
           e.playerTeam=b;
           terrainImage(e,r,"resource_"+kinds[i]+"_enemy");
-          e.playerTeam=a;
+          e.playerTeam=a;r.isSelected=false;seed(r,"development",5);r.setUnitTeam(b);
+          terrainImage(e,r,"resource_"+kinds[i]+"_5_capture");
+          r.setUnitTeam(a);r.isSelected=true;
+          terrainImage(e,r,"resource_"+kinds[i]+"_5_own");
+          e.playerTeam=b;terrainImage(e,r,"resource_"+kinds[i]+"_5_enemy");
+          e.playerTeam=a;r.isSelected=false;seed(r,"development",4);terrainImage(e,r,"resource_"+kinds[i]+"_5_downgrade");
         }
         System.out.println("RESOURCE_SPRITE_RENDER_PASS");
       }

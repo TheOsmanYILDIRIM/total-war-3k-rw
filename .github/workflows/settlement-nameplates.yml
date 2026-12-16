@@ -164,7 +164,7 @@ jobs:
           assert ImageChops.difference(scene('han_wei_downgrade'),scene('han_level9')).getbbox() is None,'Wei flag affected lower tier'
           assert ImageChops.difference(scene('han_county').crop((247,240,453,336)),terrain.crop((247,240,453,336))).getbbox() is None,'county must not use generic city art'
           print('HAN_SPRITE_PIXEL_PASS',areas)
-          assets=[["farms_00.png",[100,90],"d1b5dc92f6a9c5196dfb507d7b14669e00b42716dbe32309d12c2f2319dfd59b"],["livestock_00.png",[96,82],"67f2b3b4a665a055dc06a19f458d6d933ba29b15cf88e8b1c4dd9b5760a4b360"],["horses_00.png",[106,98],"c156e096f1f823bc754e062e7bc3bb37229cb5ffeb2d2ad03bcb4bad8474948b"],["fish_00.png",[116,106],"351b4d57695b11896bb4e6caead8efd3888cbcd3055f35079b53bebbed648c6a"],["farms_01.png",[120,94],"56136ff765bddf13867b5c2c27c581e0f03817fa89627f56ae14592063feeacb"],["livestock_01.png",[94,80],"01d8df04fee50576afb0c8fdb16ed39527fca99b8e64b6cbd5b4eacb3a051942"],["horses_01.png",[120,106],"fb17af4213d5a1f6074a8c8766a479e7b66f257f092565bff6b3a52f48cb2415"],["fish_01.png",[144,106],"fdf0a280bf4bfaa03abbfc5860c952f2bb770a310bdc4a8e00bbeafebf650058"],["livestock_02.png",[148,132],"1e8cdf602f3e6720ee4c00f50681e09f1b0cd253a7d8ff25c7b82d2799f76b3f"],["farms_02.png",[174,118],"8f4805bbb927d458d12d7207e2cd85c2373d269fcb659735df6f0408c222b036"],["horses_02.png",[166,126],"36506a1ef838219ea5dea555cad7cb9560dc05d88d44fee42049bd2e52c78b34"],["fish_02.png",[170,120],"0fb54c891b6c78f6c12949b88b8c1175876c44ea2cfebd76ebba70322d8c8033"],["horses_03.png",[228,166],"b695138f055c2d9e3fbad2d2931cba494d478a4d2190d8016724b006cd26ec39"],["fish_03.png",[188,166],"c958f3a4dc63740e04cef75d3ebb019a930bbd4ae8af095e4220b080decf64e7"],["livestock_03.png",[208,156],"19956fb02500f2e2a782571d4ebc40791b673f75ff4c9e3945a34ed6c1fe7879"],["farms_03.png",[208,156],"255fe6ea645f1a122d4605d8b7645eee9eec5635ef4e8eccaad258f231d00ca2"]]
+          assets=[["farms_00.png",[100,90],"d1b5dc92f6a9c5196dfb507d7b14669e00b42716dbe32309d12c2f2319dfd59b"],["livestock_00.png",[96,82],"67f2b3b4a665a055dc06a19f458d6d933ba29b15cf88e8b1c4dd9b5760a4b360"],["horses_00.png",[106,98],"c156e096f1f823bc754e062e7bc3bb37229cb5ffeb2d2ad03bcb4bad8474948b"],["fish_00.png",[116,106],"351b4d57695b11896bb4e6caead8efd3888cbcd3055f35079b53bebbed648c6a"],["farms_01.png",[120,94],"56136ff765bddf13867b5c2c27c581e0f03817fa89627f56ae14592063feeacb"],["livestock_01.png",[94,80],"01d8df04fee50576afb0c8fdb16ed39527fca99b8e64b6cbd5b4eacb3a051942"],["horses_01.png",[120,106],"fb17af4213d5a1f6074a8c8766a479e7b66f257f092565bff6b3a52f48cb2415"],["fish_01.png",[144,106],"fdf0a280bf4bfaa03abbfc5860c952f2bb770a310bdc4a8e00bbeafebf650058"],["livestock_02.png",[148,132],"1e8cdf602f3e6720ee4c00f50681e09f1b0cd253a7d8ff25c7b82d2799f76b3f"],["farms_02.png",[174,118],"8f4805bbb927d458d12d7207e2cd85c2373d269fcb659735df6f0408c222b036"],["horses_02.png",[166,126],"36506a1ef838219ea5dea555cad7cb9560dc05d88d44fee42049bd2e52c78b34"],["fish_02.png",[170,120],"0fb54c891b6c78f6c12949b88b8c1175876c44ea2cfebd76ebba70322d8c8033"],["horses_03.png",[228,166],"b695138f055c2d9e3fbad2d2931cba494d478a4d2190d8016724b006cd26ec39"],["fish_03.png",[188,166],"c958f3a4dc63740e04cef75d3ebb019a930bbd4ae8af095e4220b080decf64e7"],["livestock_03.png",[208,156],"19956fb02500f2e2a782571d4ebc40791b673f75ff4c9e3945a34ed6c1fe7879"],["farms_03.png",[208,156],"255fe6ea645f1a122d4605d8b7645eee9eec5635ef4e8eccaad258f231d00ca2"],["farms_04.png",[358,230],"53c82b1a64349de7cb85db4acda627e91247aaba3526c682f138d4366af97d1c"],["livestock_04.png",[302,212],"d9240b3a3b7d38ba4fcc0532fc9b7d67fef6e9dd8109833950db32722b49a8ff"],["horses_04.png",[326,210],"1137a136a245a4d07d880c1c3cbaeeff8cbb3ad5b55d7f755a27232b0a5ef6b0"],["fish_04.png",[186,228],"0d9c57f9bd76dbd7c3a7d9a8ba70e75c047db7e6bc193d589108b8737e6b9fd4"],["farms_05.png",[348,232],"3a242e0a62e906643433d8ed5a7070209e372d1acfb133245a8a179f75d8d819"],["livestock_05.png",[302,192],"559c734887e85b9b743173b69a81df07a2628e9fababd9fdb9b8fb5e0dccc66d"],["horses_05.png",[302,194],"067cf55369785358342fcf0c5f0558ef75492a2e05a01db0e647316ab4eef99c"],["fish_05.png",[194,252],"dfa8871db24710c5fad5626ff998764d6fa56bfe7826d3f5b3fd92dc9bf16c27"]]
           resource_areas={}
           for filename,(w,h),sha in assets:
               kind,level=filename[:-4].split('_')
@@ -186,8 +186,8 @@ jobs:
               assert err<4,(filename,err)
               expected_full=terrain.convert('RGBA')
               expected_full.alpha_composite(source,(x,y))
-              label_y=310+[72,72,88,106][n]
-              art_box=(220,210,480,label_y-13)
+              label_y=310+[72,72,88,106,136,146][n]
+              art_box=(150,160,550,label_y-13)
               delta=ImageChops.difference(actual.crop(art_box),expected_full.convert('RGB').crop(art_box))
               assert sum(sum(px) for px in delta.getdata())/(delta.width*delta.height*3)<4,(filename,'unexpected extra art')
               assert label_y-13>=y+h
@@ -201,8 +201,17 @@ jobs:
               assert ImageChops.difference(z,scene(f'resource_{kind}_downgrade')).getbbox() is None,kind
               two,three=scene(f'resource_{kind}_2'),scene(f'resource_{kind}_3')
               assert ImageChops.difference(o,two).getbbox() and ImageChops.difference(two,three).getbbox(),kind
-              for n in (5,10):
-                  assert ImageChops.difference(three,scene(f'resource_{kind}_{n}')).getbbox() is None,(kind,n)
+              four,five=scene(f'resource_{kind}_4'),scene(f'resource_{kind}_5')
+              assert ImageChops.difference(three,four).getbbox() and ImageChops.difference(four,five).getbbox(),kind
+              for n in (6,10):
+                  assert ImageChops.difference(five,scene(f'resource_{kind}_{n}')).getbbox() is None,(kind,n)
+              assert ImageChops.difference(four,scene(f'resource_{kind}_5_downgrade')).getbbox() is None,kind
+              high_art=(150,160,550,443)
+              high_capture=scene(f'resource_{kind}_5_capture')
+              assert ImageChops.difference(five.crop(high_art),high_capture.crop(high_art)).getbbox() is None,kind
+              assert ImageChops.difference(five,high_capture).getbbox(),kind
+              assert ImageChops.difference(five,scene(f'resource_{kind}_5_enemy')).getbbox() is None,kind
+              assert ImageChops.difference(five,scene(f'resource_{kind}_5_own')).getbbox(),kind
               capture=scene(f'resource_{kind}_capture')
               assert ImageChops.difference(capture.crop(art_box),o.crop(art_box)).getbbox() is None,kind
               assert ImageChops.difference(capture,o).getbbox(),(kind,'badge did not change')

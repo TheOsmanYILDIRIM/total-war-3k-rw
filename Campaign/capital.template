@@ -161,7 +161,7 @@ image: settlement_han_10_wei.png
 imageScale: 1
 isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 10 and memory.settlementwei == 1
 
-# S00 resource art Lv0–3; Lv4+ temporary Lv3 fallback, fixed native art.
+# S00 resource art Lv0–5; Lv5 maximum visual tier, fixed native art.
 [decal_resource_farms_00]
 layer: onTop
 order: 0
@@ -270,7 +270,7 @@ onlyWhileAlive: true
 teamColors: false
 image: settlement_farms_03.png
 imageScale: 1
-isVisible: if self.tags(includes='tw3k_kind_farms') and memory.development >= 3
+isVisible: if self.tags(includes='tw3k_kind_farms') and memory.development >= 3 and memory.development < 4
 
 [decal_resource_livestock_02]
 layer: onTop
@@ -292,7 +292,7 @@ onlyWhileAlive: true
 teamColors: false
 image: settlement_livestock_03.png
 imageScale: 1
-isVisible: if self.tags(includes='tw3k_kind_livestock') and memory.development >= 3
+isVisible: if self.tags(includes='tw3k_kind_livestock') and memory.development >= 3 and memory.development < 4
 
 [decal_resource_horses_02]
 layer: onTop
@@ -314,7 +314,7 @@ onlyWhileAlive: true
 teamColors: false
 image: settlement_horses_03.png
 imageScale: 1
-isVisible: if self.tags(includes='tw3k_kind_horses') and memory.development >= 3
+isVisible: if self.tags(includes='tw3k_kind_horses') and memory.development >= 3 and memory.development < 4
 
 [decal_resource_fish_02]
 layer: onTop
@@ -336,7 +336,95 @@ onlyWhileAlive: true
 teamColors: false
 image: settlement_fish_03.png
 imageScale: 1
-isVisible: if self.tags(includes='tw3k_kind_fish') and memory.development >= 3
+isVisible: if self.tags(includes='tw3k_kind_fish') and memory.development >= 3 and memory.development < 4
+
+[decal_resource_farms_04]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: settlement_farms_04.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_farms') and memory.development >= 4 and memory.development < 5
+
+[decal_resource_farms_05]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: settlement_farms_05.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_farms') and memory.development >= 5
+
+[decal_resource_livestock_04]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: settlement_livestock_04.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_livestock') and memory.development >= 4 and memory.development < 5
+
+[decal_resource_livestock_05]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: settlement_livestock_05.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_livestock') and memory.development >= 5
+
+[decal_resource_horses_04]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: settlement_horses_04.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_horses') and memory.development >= 4 and memory.development < 5
+
+[decal_resource_horses_05]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: settlement_horses_05.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_horses') and memory.development >= 5
+
+[decal_resource_fish_04]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: settlement_fish_04.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_fish') and memory.development >= 4 and memory.development < 5
+
+[decal_resource_fish_05]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: settlement_fish_05.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_fish') and memory.development >= 5
 
 # C01 v2: approved compact and expanded single-strip composition.
 # The expanded opaque strip covers the compact strip locally; all economic fields remain owner-only.
@@ -348,7 +436,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_plate_compact.png
 xOffsetAbsolute: 0
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 10
 imageScale: 0.5
 
@@ -360,7 +448,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: capital_badge.png
 xOffsetAbsolute: 58
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 11
 isVisible: false
 
@@ -372,7 +460,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_team_badge.png
 xOffsetAbsolute: 58
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 12
 teamColors: true
 imageScale: 0.92
@@ -385,7 +473,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_names.png
 xOffsetAbsolute: 3
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 13
 frame_width: 94
 frame_height: 22
@@ -400,7 +488,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_icons.png
 xOffsetAbsolute: 58
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 14
 isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development < 1
 frame_width: 24
@@ -416,7 +504,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_icons.png
 xOffsetAbsolute: 58
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 14
 isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 1 and memory.development < 4
 frame_width: 24
@@ -432,7 +520,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_icons.png
 xOffsetAbsolute: 58
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 14
 isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 4 and memory.development < 7
 frame_width: 24
@@ -448,7 +536,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_icons.png
 xOffsetAbsolute: 58
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 14
 isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 7
 frame_width: 24
@@ -464,7 +552,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_icons.png
 xOffsetAbsolute: 58
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 14
 isVisible: if not (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b'))
 frame_width: 24
@@ -480,7 +568,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_tier_numbers.png
 xOffsetAbsolute: 51
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 55 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 109, select(memory.development < 6, 116, select(memory.development < 7, 126, select(memory.development < 8, 143, select(memory.development < 9, 163, select(memory.development < 10, 183, 209))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 65, select(memory.development < 3, 81, 99)), 35))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 55 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 109, select(memory.development < 6, 116, select(memory.development < 7, 126, select(memory.development < 8, 143, select(memory.development < 9, 163, select(memory.development < 10, 183, 209))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 65, select(memory.development < 3, 81, select(memory.development < 4, 99, select(memory.development < 5, 129, 139)))), 35))
 order: 15
 isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b'))
 frame_width: 16
@@ -496,7 +584,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_plate_expanded.png
 xOffsetAbsolute: 0
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 20
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -511,7 +599,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_team_badge.png
 xOffsetAbsolute: 126
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 21
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -527,7 +615,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_names.png
 xOffsetAbsolute: -65
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 22
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -545,7 +633,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_icons.png
 xOffsetAbsolute: 126
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 23
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -563,7 +651,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_icons.png
 xOffsetAbsolute: 126
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 23
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -581,7 +669,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_icons.png
 xOffsetAbsolute: 126
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 23
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -599,7 +687,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_icons.png
 xOffsetAbsolute: 126
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 23
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -617,7 +705,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_icons.png
 xOffsetAbsolute: 126
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 23
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -635,7 +723,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_tier_numbers.png
 xOffsetAbsolute: 119
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 55 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 109, select(memory.development < 6, 116, select(memory.development < 7, 126, select(memory.development < 8, 143, select(memory.development < 9, 163, select(memory.development < 10, 183, 209))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 65, select(memory.development < 3, 81, 99)), 35))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 55 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 109, select(memory.development < 6, 116, select(memory.development < 7, 126, select(memory.development < 8, 143, select(memory.development < 9, 163, select(memory.development < 10, 183, 209))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 65, select(memory.development < 3, 81, select(memory.development < 4, 99, select(memory.development < 5, 129, 139)))), 35))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -653,7 +741,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_icons.png
 xOffsetAbsolute: -12
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 23
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -671,7 +759,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: -3
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -689,7 +777,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: -3
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -707,7 +795,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 3
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -725,7 +813,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: -3
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -743,7 +831,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 3
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -761,7 +849,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 9
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -779,7 +867,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: -3
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -797,7 +885,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 3
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -815,7 +903,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 9
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -833,7 +921,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 15
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -851,7 +939,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: -3
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -869,7 +957,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 3
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -887,7 +975,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 9
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -905,7 +993,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 15
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -923,7 +1011,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 21
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -941,7 +1029,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_icons.png
 xOffsetAbsolute: 31
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 23
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -959,7 +1047,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 40
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -977,7 +1065,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 40
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -995,7 +1083,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 46
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -1013,7 +1101,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 40
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -1031,7 +1119,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 46
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -1049,7 +1137,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 52
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -1067,7 +1155,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 40
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -1085,7 +1173,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 46
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -1103,7 +1191,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 52
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -1121,7 +1209,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 58
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -1139,7 +1227,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 40
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -1157,7 +1245,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 46
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -1175,7 +1263,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 52
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -1193,7 +1281,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 58
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -1211,7 +1299,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 64
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -1229,7 +1317,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_icons.png
 xOffsetAbsolute: 74
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 23
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -1247,7 +1335,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 83
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -1265,7 +1353,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 83
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -1283,7 +1371,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 89
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -1301,7 +1389,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 83
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -1319,7 +1407,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 89
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -1337,7 +1425,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 95
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -1355,7 +1443,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 83
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -1373,7 +1461,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 89
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -1391,7 +1479,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 95
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -1409,7 +1497,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 101
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -1427,7 +1515,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 83
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -1445,7 +1533,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 89
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -1463,7 +1551,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 95
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -1481,7 +1569,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 101
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
@@ -1499,7 +1587,7 @@ onlyWhileAlive: true
 onlyWithZoomLevelOrMore: 0.4
 image: settlement_digits.png
 xOffsetAbsolute: 107
-yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, 106)), 42))
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 106, select(memory.development < 5, 136, 146)))), 42))
 order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
