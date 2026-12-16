@@ -50,6 +50,9 @@ def main():
     for k,r in coords.items():
         x,y=r['world_x'],r['world_y']
         require(x==r['cell_x']*20+10 and y==r['cell_y']*20+10 and 0<=x<W*20 and 0<=y<H*20,'invalid anchor '+k)
+        # JSON exports integral world coordinates as floats; normalize only after exact validation.
+        require(x==int(x) and y==int(y),'nonintegral native anchor '+k)
+        r['world_x'],r['world_y']=int(x),int(y)
     if args.owners:
         owners=json.loads(args.owners.read_text())
         require(set(owners)==set(caps),'owner input must cover every commandery exactly')
