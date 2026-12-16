@@ -114,7 +114,7 @@ faction+='\n[action_foodReserve]\ntext: Food reserve %{self.resource(type="tw3k_
 # Raw source modifiers are additive. Pilot route share = 5% of combined taxable GDP
 # (source trade_route_value_combined_gdp_proportion=10, split equally as adaptation).
 # Bilateral agreement only in the current two-faction scenario; no route claims for >2.
-trade_mem=['tradeOffer','tradeRevision','tradeSilkRaw','tradeSpiceRaw','tradeSilkPercent','tradeSpicePercent','tradeBonus','tradeCorruption','tradeGDP','tradeActive','tradeRoute','tradeIncome','tradeTotal']
+trade_mem=['tradeOffer','tradeCalcRevision','tradeRevision','tradeSilkRaw','tradeSpiceRaw','tradeSilkPercent','tradeSpicePercent','tradeBonus','tradeCorruption','tradeGDP','tradeActive','tradeRoute','tradeIncome','tradeTotal']
 faction=replace(faction,'@memory foodOverflow: float','@memory foodOverflow: float'+''.join('\n@memory '+k+': float' for k in trade_mem))
 ready_guard=re.search(r'(?m)^requireConditional: (.*)$',sections(faction)['action_endTurn']).group(1)
 faction+='\n[action_toggleTrade]\ntext: Trade offer %{memory.tradeOffer} (0/1)\ndescription: Both factions must consent. Pilot bilateral route; change applies next turn.\nisActive: '+ready_guard+'\nrequireConditional: '+ready_guard+'\nbuildSpeed: 0s\nallowMultipleInQueue: false\nai_isDisabled: true\nsetUnitMemory: tradeOffer=1-memory.tradeOffer\n'
@@ -132,7 +132,8 @@ trade_guard=ack_guard.split(" and numberOfUnitsInTeam(withTag='tw3k_city_ack')")
 trade_guard+=" and memory.foodRevision == memory.applied+1 and memory.tradeRevision != memory.applied+1 and numberOfUnitsInAllTeams(withTag='tw3k_trade_snapshot') == numberOfUnitsInAllTeams(withTag='tw3k_faction')"
 consent=f"numberOfUnitsInAllTeams(withTag='tw3k_faction')==2 and {enemy}!=nullUnit and memory.tradeOffer==1 and {enemy}.readUnitMemory('tradeOffer',type='float')==1"
 peer_gdp=f"{enemy}.readUnitMemory('tradeGDP',type='float')"
-faction+='\n[hiddenAction_tradePost]\nautoTrigger: '+trade_guard+'\nsetUnitMemory: tradeActive=select('+consent+',1,0), tradeRoute=select(memory.tradeActive==1,int((memory.tradeGDP+'+peer_gdp+')/20),0), tradeIncome=memory.tradeBonus-memory.tradeCorruption+memory.tradeRoute, tradeTotal=memory.tradeTotal+memory.tradeIncome, tradeRevision=memory.applied+1\naddResourcesWithLogic: tw3k_treasury=memory.tradeIncome\n'
+faction+='\n[hiddenAction_tradeCalculate]\nautoTrigger: '+trade_guard+' and memory.tradeCalcRevision != memory.applied+1\nsetUnitMemory: tradeActive=select('+consent+',1,0), tradeRoute=select(memory.tradeActive==1,int((memory.tradeGDP+'+peer_gdp+')/20),0), tradeIncome=memory.tradeBonus-memory.tradeCorruption+memory.tradeRoute, tradeCalcRevision=memory.applied+1\n'
+faction+='\n[hiddenAction_tradePost]\nautoTrigger: '+trade_guard+' and memory.tradeCalcRevision == memory.applied+1\naddResourcesWithLogic: tw3k_treasury=memory.tradeIncome\nsetUnitMemory: tradeTotal=memory.tradeTotal+memory.tradeIncome, tradeRevision=memory.applied+1\n'
 (s02/'Campaign/faction.ini').write_text(faction)
 # Native parser resolves resource identifiers within each unit's own config at load time.
 for key,value in sections(faction).items():
@@ -348,7 +349,7 @@ probe=probe[:start]+'''        // Select a real commandery with at least one cou
             check(value(f,"tradeBonus")==bonus[team]&&value(f,"tradeCorruption")==bonus[team]/10,"trade bonus");
             check(value(f,"tradeGDP")==gdp[team]+bonus[team],"trade GDP");
             check(value(f,"tradeActive")== (active?1:0)&&value(f,"tradeRoute")==route,"trade consent or route");
-            check(value(f,"tradeIncome")==income&&value(f,"tradeTotal")==tradeTotals[team]&&value(f,"tradeRevision")==t,"trade posting");
+            check(value(f,"tradeIncome")==income&&value(f,"tradeTotal")==tradeTotals[team]&&value(f,"tradeRevision")==t,"trade posting "+t+"/"+team+" income="+value(f,"tradeIncome")+"/"+income+" total="+value(f,"tradeTotal")+"/"+tradeTotals[team]+" revision="+value(f,"tradeRevision"));
             expectedTreasury[team]+=income;
             balance[team]+=net[team]+income;
             check(value(f,"auditTreasury")==balance[team],"treasury reconciliation "+t+"/"+team+" actual="+value(f,"auditTreasury")+" expected="+balance[team]);

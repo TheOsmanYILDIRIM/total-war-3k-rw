@@ -50,6 +50,21 @@ jobs:
           ORDER: ${{ matrix.order }}
           TAX_CYCLE: ${{ matrix.tax_cycle }}
         run: |
+          # Keep the exact CNKD server and isolated Docker runtime; recover from registry rate limiting.
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("engine-harness/tests/headless/scenario_runner.py")
+          s=p.read_text()
+          old='  probe.run("docker","pull",probe.IMAGE)'
+          new='''  try:
+            probe.run("docker","pull",probe.IMAGE)
+          except subprocess.CalledProcessError:
+            mirror="public.ecr.aws/docker/library/eclipse-temurin:17-jre"
+            probe.run("docker","pull",mirror)
+            probe.IMAGE=mirror'''
+          assert s.count(old)==1
+          p.write_text(s.replace(old,new))
+          PY
           python3 tests/headless/s03_pack.py --mode "$MODE" --turns "$TURNS" --order "$ORDER" $TAX_CYCLE
           # Extend only sampling time for the long run, without weakening any assertion.
           if [ "$TURNS" = 100 ]; then
