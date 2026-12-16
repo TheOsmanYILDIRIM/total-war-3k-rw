@@ -34,7 +34,10 @@ cat=json.loads((s02/'research/settlement_types_v47.json').read_text())['settleme
 SOURCE_PROFILES = {"farms":[[0,0,0,0,0,2,20],[0,0,0,0,0,4,40],[0,0,0,0,0,6,60],[0,0,0,0,0,8,90],[0,0,0,0,0,10,110]],"livestock":[[60,0,0,0,0,1,0],[80,0,0,0,0,2,0],[100,0,0,0,0,3,0],[120,0,0,0,0,4,0],[140,0,0,0,0,5,0]],"horses":[[0,0,0,0,0,0,10],[0,0,0,0,0,0,20],[0,0,0,0,0,0,30],[0,0,0,0,0,0,30],[0,0,0,0,0,0,40]],"fish":[[0,0,0,0,0,2,20],[0,0,0,0,0,4,40],[0,0,0,0,0,5,50],[0,0,0,0,0,6,60],[0,0,0,0,0,8,80]],"trade_port":[[0,0,80,0,0,0,0],[0,0,110,0,0,0,0],[0,0,140,0,0,0,0],[0,0,170,0,0,0,0],[0,0,200,0,0,0,0]],"iron":[[0,100,0,0,0,0,0],[0,200,0,0,0,0,0],[0,300,0,0,0,0,0],[0,400,0,0,0,0,0],[0,500,0,0,0,0,0]],"copper":[[0,100,0,0,0,0,0],[0,200,0,0,0,0,0],[0,300,0,0,0,0,0],[0,400,0,0,0,0,0],[0,500,0,0,0,0,0]],"lumber":[[40,0,0,0,0,0,0],[70,0,0,0,0,0,0],[100,0,0,0,0,0,0],[130,0,0,0,0,0,0],[160,0,0,0,0,0,0]],"spice":[[0,0,0,0,75,0,0],[0,0,0,0,125,0,0],[0,0,0,0,175,0,0],[0,0,0,0,225,0,0],[0,0,0,0,250,0,0]],"tools":[[0,100,0,0,0,0,0],[0,200,0,0,0,0,0],[0,300,0,0,0,0,0],[0,400,0,0,0,0,0],[0,500,0,0,0,0,0]],"jade":[[0,50,50,0,0,0,0],[0,100,80,0,0,0,0],[0,150,110,0,0,0,0],[0,200,140,0,0,0,0],[0,250,170,0,0,0,0]],"craftsmen_armour":[[0,0,0,0,0,0,20],[0,0,0,0,0,0,60],[0,0,0,0,0,0,100]],"tea":[[0,0,70,0,0,0,0],[0,0,100,0,0,0,0],[0,0,130,0,0,0,0],[0,0,160,0,0,0,0],[0,0,200,0,0,0,0]],"salt":[[0,100,0,0,0,0,0],[0,200,0,0,0,0,0],[0,300,0,0,0,0,0],[0,400,0,0,0,0,0],[0,550,0,0,0,0,0]],"silk":[[0,0,0,75,0,0,0],[0,0,0,125,0,0,0],[0,0,0,175,0,0,0],[0,0,0,225,0,0,0],[0,0,0,250,0,0,0]],"temple":[[0,0,0,0,0,0,0]],"craftsmen_weapon":[[0,0,0,0,0,0,20],[0,0,0,0,0,0,60],[0,0,0,0,0,0,100]],"craftsmen_mounts":[[0,0,0,0,0,0,20],[0,0,0,0,0,0,60],[0,0,0,0,0,0,100]]}
 assert set(SOURCE_PROFILES)=={v['kind'] for v in cat.values()}-{'city','gate_pass'}
 # Transitional subsistence retained until pooled food. Money /10, food unscaled.
-# Silk/spice grouped with commerce pending trade. Development 0 = source tier 1.
+# Direct silk/spice income remains in base commerce; faction bonus paid separately.
+# July 23 2019 effect scope own_factionwide_silk/spice, exact tier percentages.
+TRADE_MODIFIERS=[15,25,40,50,65]
+# Development 0 = source tier 1.
 def curve(values):
     expr=str(values[-1])
     for i in range(len(values)-2,-1,-1):
@@ -52,6 +55,13 @@ def specialized(kind):
     v=replace(v,'upkeep=4,',f'upkeep=4+int({upkeep}/10),')
     v=replace(v,'memory.foodProductionBase*memory.workforce*memory.farmPercent/100000',f'(memory.foodProductionBase+{food})*memory.workforce*memory.farmPercent/100000')
     return v
+def trade_fields(kind):
+    p=SOURCE_PROFILES.get(kind,[[0]*7])
+    silk=curve([r[3] for r in p])
+    spice=curve([r[4] for r in p])
+    return ', tradeSilk=int('+silk+'*memory.workforce*memory.taxPercent/100000), tradeSpice=int('+spice+'*memory.workforce*memory.taxPercent/100000), tradeSilkMod='+curve(TRADE_MODIFIERS if kind=='silk' else [0])+', tradeSpiceMod='+curve(TRADE_MODIFIERS if kind=='spice' else [0])
+TRADE_KEYS=['tw3k_trade_silk','tw3k_trade_spice','tw3k_trade_silkmod','tw3k_trade_spicemod','tw3k_trade_gdp']
+TRADE_COLLECT=', '+', '.join(k+'=memory.'+v for k,v in zip(TRADE_KEYS,['tradeSilk','tradeSpice','tradeSilkMod','tradeSpiceMod','tradeGDP']))
 # Food transfer: exact faction-wide allocation using prefix differences.
 # 24 counters (8 sites each), plus at most 7 fixed-ID reads per settlement.
 # Stable lexical site order, not native trigger or creation order.
@@ -64,7 +74,7 @@ def resource(name):
 def split_food(value):
     pre,post=value.split(', population=',1)
     post='population='+post
-    pre+=', foodNeed=memory.foodShortfall, foodExport=max(0,memory.foodProduced-memory.foodConsumed-max(0,min(memory.foodCapacity,20)-memory.food)), foodImport=0, econStage=3'
+    pre+=', tradeGDP=memory.agriculture+memory.industry+memory.commerce, foodNeed=memory.foodShortfall, foodExport=max(0,memory.foodProduced-memory.foodConsumed-max(0,min(memory.foodCapacity,20)-memory.food)), foodImport=0, econStage=3'
     post=replace(post,'memory.food+memory.foodProduced-memory.foodConsumed','memory.food+memory.foodProduced-memory.foodConsumed-memory.foodExport+memory.foodImport') if post.count('memory.food+memory.foodProduced-memory.foodConsumed')==1 else post.replace('memory.food+memory.foodProduced-memory.foodConsumed','memory.food+memory.foodProduced-memory.foodConsumed-memory.foodExport+memory.foodImport')
     post=replace(post,'econStage=3','econStage=5')
     return pre,post
@@ -77,32 +87,56 @@ def allocation(prefix):
     # Clamp denominator to one even on zero-demand turns.
     return f'foodPrefix={prefix}, foodImport=int((memory.foodPrefix+memory.foodNeed)*{a}/max(1,{n}))-int(memory.foodPrefix*{a}/max(1,{n})), foodShortfall=memory.foodNeed-memory.foodImport, '+finish
 economy=replace(economy,'@memory settlementwei: float','@memory settlementwei: float\n@memory foodNeed: float\n@memory foodExport: float\n@memory foodImport: float\n@memory foodPrefix: float')
-economy=replace(economy,calc_value,split_food(calc_value)[0])
+economy=replace(economy,'@memory foodPrefix: float','@memory foodPrefix: float\n@memory tradeGDP: float\n@memory tradeSilk: float\n@memory tradeSpice: float\n@memory tradeSilkMod: float\n@memory tradeSpiceMod: float')
+economy=replace(economy,calc_value,split_food(calc_value)[0]+trade_fields('city'))
 post=sections(economy)['hiddenAction_economyPost']
 economy=replace(economy,post,post.replace('memory.econStage == 3','memory.econStage == 5').replace('tw3k_food_balance=memory.foodDelta','tw3k_food_balance=memory.foodDelta, tw3k_food_pool=-memory.foodImport').replace('temporarilyAddTags: tw3k_city_ack','temporarilyAddTags: tw3k_city_ack\ntemporarilyRemoveTags: tw3k_food_prepared'))
-economy+='\n[hiddenAction_foodCollect]\nautoTrigger: '+stage(3)+'\naddResourcesWithLogic: tw3k_food_pool=memory.foodExport, tw3k_food_need=memory.foodNeed, '+group_resources[0]+'=memory.foodNeed\nsetUnitMemory: econStage=4\ntemporarilyAddTags: tw3k_food_prepared\n'
+economy+='\n[hiddenAction_foodCollect]\nautoTrigger: '+stage(3)+'\naddResourcesWithLogic: tw3k_food_pool=memory.foodExport, tw3k_food_need=memory.foodNeed, '+group_resources[0]+'=memory.foodNeed'+TRADE_COLLECT+'\nsetUnitMemory: econStage=4\ntemporarilyAddTags: tw3k_food_prepared\n'
 economy+="\n[hiddenAction_foodAllocate]\nautoTrigger: "+stage(4)+" and self.customTarget2.readUnitMemory('foodRevision',type='float') == memory.applied+1\nsetUnitMemory: "+allocation('0')+'\n'
 economy+='\n[action_foodTransfer]\npos: 10\ntext: Food imported %{memory.foodImport} | Exported %{memory.foodExport}\ndescription: Last completed turn; local reserves are used first, faction allocation covers remaining shortage.\ndisplayType: infoOnly\n'
 (s02/'Campaign/capital.template').write_text(economy)
 faction=(ROOT/'Campaign/faction.ini').read_text()
 faction=replace(faction,'@memory taxLevel: float','@memory taxLevel: float\n@memory foodRevision: float\n@memory foodClosedRevision: float\n@memory foodNeedSnapshot: float\n@memory foodRation: float\n@memory foodSupplySnapshot: float\n@memory foodPoolEnd: float\n@memory foodOverflow: float')
-reset=['tw3k_food_need']+group_resources
+reset=['tw3k_food_need']+group_resources+TRADE_KEYS
 faction=replace(faction,'setUnitMemory: ready=1, readyRevision=memory.applied+1','setUnitMemory: ready=1, readyRevision=memory.applied+1\naddResourcesWithLogic: '+', '.join(k+'=-'+resource(k) for k in reset))
 ack=sections(faction)['hiddenAction_ack']
 ack_guard=re.search(r'(?m)^autoTrigger: (.*)$',ack).group(1)
 all_ack="numberOfUnitsInTeam(withTag='tw3k_city_ack') == numberOfUnitsInTeam(withTag='tw3k_city')"
 plan_guard=replace(ack_guard,all_ack,"numberOfUnitsInTeam(withTag='tw3k_food_prepared') == numberOfUnitsInTeam(withTag='tw3k_city')")
-faction=replace(faction,ack,ack.replace(all_ack,all_ack+' and memory.foodClosedRevision == memory.applied+1').replace('setUnitMemory: ready=0,','addResourcesWithLogic: tw3k_food_pool=-memory.foodOverflow\nsetUnitMemory: ready=0,'))
+faction=replace(faction,ack,ack.replace(all_ack,all_ack+' and memory.foodClosedRevision == memory.applied+1 and memory.tradeRevision == memory.applied+1').replace('setUnitMemory: ready=0,','addResourcesWithLogic: tw3k_food_pool=-memory.foodOverflow\nsetUnitMemory: ready=0,'))
 faction+='\n[hiddenAction_foodPlan]\nautoTrigger: '+plan_guard+' and memory.foodRevision != memory.applied+1\nsetUnitMemory: foodSupplySnapshot='+resource('tw3k_food_pool')+', foodNeedSnapshot='+resource('tw3k_food_need')+', foodRation=min(memory.foodSupplySnapshot,memory.foodNeedSnapshot), foodRevision=memory.applied+1\n'
 cap="100*numberOfUnitsInTeam(withTag='tw3k_city')"
 faction+='\n[hiddenAction_foodClose]\nautoTrigger: '+ack_guard+' and memory.foodClosedRevision != memory.applied+1\nsetUnitMemory: foodPoolEnd=min('+resource('tw3k_food_pool')+','+cap+'), foodOverflow=max(0,'+resource('tw3k_food_pool')+'-'+cap+'), foodClosedRevision=memory.applied+1\n'
 faction+='\n[global_resource_tw3k_food_pool]\ndisplayName: Faction food reserve\ndisplayNameShort: Food reserve\ndisplayWhenZero: true\n'
 for key in reset:faction+='\n[global_resource_'+key+']\ndisplayName: Internal food demand\nhidden: true\n'
 faction+='\n[action_foodReserve]\ntext: Food reserve %{self.resource(type="tw3k_food_pool")}\ndescription: Shared faction reserve; local reserve target 20, shared capacity 100 per settlement. Last unmet demand is total demand minus distributed food.\ndisplayType: infoOnly\n'
+# Trade is resolved on the same faction barrier as food. Offers are locked once ready.
+# Raw source modifiers are additive. Pilot route share = 5% of combined taxable GDP
+# (source trade_route_value_combined_gdp_proportion=10, split equally as adaptation).
+# Bilateral agreement only in the current two-faction scenario; no route claims for >2.
+trade_mem=['tradeOffer','tradeRevision','tradeSilkRaw','tradeSpiceRaw','tradeSilkPercent','tradeSpicePercent','tradeBonus','tradeCorruption','tradeGDP','tradeActive','tradeRoute','tradeIncome','tradeTotal']
+faction=replace(faction,'@memory foodOverflow: float','@memory foodOverflow: float'+''.join('\n@memory '+k+': float' for k in trade_mem))
+ready_guard=re.search(r'(?m)^requireConditional: (.*)$',sections(faction)['action_endTurn']).group(1)
+faction+='\n[action_toggleTrade]\ntext: Trade offer %{memory.tradeOffer} (0/1)\ndescription: Both factions must consent. Pilot bilateral route; change applies next turn.\nisActive: '+ready_guard+'\nrequireConditional: '+ready_guard+'\nbuildSpeed: 0s\nallowMultipleInQueue: false\nai_isDisabled: true\nsetUnitMemory: tradeOffer=1-memory.tradeOffer\n'
+faction+='\n[action_tradeStatus]\ntext: Trade %{memory.tradeIncome} | Route %{memory.tradeRoute} | Silk/spice bonus %{memory.tradeBonus}\ndisplayType: infoOnly\n'
+plan=sections(faction)['hiddenAction_foodPlan']
+plan=plan.replace('foodRevision=memory.applied+1','tradeSilkRaw='+resource(TRADE_KEYS[0])+', tradeSpiceRaw='+resource(TRADE_KEYS[1])+', tradeSilkPercent='+resource(TRADE_KEYS[2])+', tradeSpicePercent='+resource(TRADE_KEYS[3])+', tradeBonus=int((memory.tradeSilkRaw*memory.tradeSilkPercent+memory.tradeSpiceRaw*memory.tradeSpicePercent)/1000), tradeCorruption=int(memory.tradeBonus/10), tradeGDP='+resource(TRADE_KEYS[4])+'+memory.tradeBonus, foodRevision=memory.applied+1\ntemporarilyAddTags: tw3k_trade_snapshot')
+faction=replace(faction,sections(faction)['hiddenAction_foodPlan'],plan)
+# Snapshot tag persists until global controller leaves resolution, even if one faction ACKs first.
+clear=sections(faction)['hiddenAction_clearAck']
+faction=replace(faction,clear,clear.replace('temporarilyRemoveTags: tw3k_faction_ack','temporarilyRemoveTags: tw3k_faction_ack,tw3k_trade_snapshot'))
+enemy="globalSearchForFirstUnit(withTag='tw3k_faction',relation='enemy')"
+trade_guard=plan_guard.split(" and numberOfUnitsInTeam(withTag='tw3k_food_prepared')")[0]
+# Use phase/ready/revision guard from ACK, without requiring prepared tags that can disappear.
+trade_guard=ack_guard.split(" and numberOfUnitsInTeam(withTag='tw3k_city_ack')")[0]
+trade_guard+=" and memory.foodRevision == memory.applied+1 and memory.tradeRevision != memory.applied+1 and numberOfUnitsInAllTeams(withTag='tw3k_trade_snapshot') == numberOfUnitsInAllTeams(withTag='tw3k_faction')"
+consent=f"numberOfUnitsInAllTeams(withTag='tw3k_faction')==2 and {enemy}!=nullUnit and memory.tradeOffer==1 and {enemy}.readUnitMemory('tradeOffer',type='float')==1"
+peer_gdp=f"{enemy}.readUnitMemory('tradeGDP',type='float')"
+faction+='\n[hiddenAction_tradePost]\nautoTrigger: '+trade_guard+'\nsetUnitMemory: tradeActive=select('+consent+',1,0), tradeRoute=select(memory.tradeActive==1,int((memory.tradeGDP+'+peer_gdp+')/20),0), tradeIncome=memory.tradeBonus-memory.tradeCorruption+memory.tradeRoute, tradeTotal=memory.tradeTotal+memory.tradeIncome, tradeRevision=memory.applied+1\naddResourcesWithLogic: tw3k_treasury=memory.tradeIncome\n'
 (s02/'Campaign/faction.ini').write_text(faction)
 # Native parser resolves resource identifiers within each unit's own config at load time.
 for key,value in sections(faction).items():
-    if key.startswith('global_resource_tw3k_food_') and key!='global_resource_tw3k_food_balance':economy+='\n'+value
+    if (key.startswith('global_resource_tw3k_food_') and key!='global_resource_tw3k_food_balance') or key.startswith('global_resource_tw3k_trade_'):economy+='\n'+value
 (s02/'Campaign/capital.template').write_text(economy)
 snap=sections(economy)['hiddenAction_economySnapshot']
 snap_value=re.search(r'(?m)^setUnitMemory: (.*)$',snap).group(1)
@@ -115,7 +149,7 @@ for k,v in cat.items():
         assert cat[parent]['kind']=='city'
         expr=f"globalSearchForFirstUnit(withTag='tw3k_region_{parent}',relation='own').readUnitMemory('taxExempt',type='float')"
         s+=f'\n[hiddenAction_economySnapshot]\nsetUnitMemory: taxExempt={expr}, {snap_value}\n'
-        s+=f'\n[hiddenAction_economyCalculate]\nsetUnitMemory: {split_food(specialized(v["kind"]))[0]}\n'
+        s+=f'\n[hiddenAction_economyCalculate]\nsetUnitMemory: {split_food(specialized(v["kind"]))[0]+trade_fields(v["kind"])}\n'
         s+='\n[action_toggleTaxExempt]\nisVisible: false\nisActive: false\nrequireConditional: false\n'
     ix=named.index(k);bucket=ix//8
     prior=groups[bucket][:ix%8]
@@ -124,7 +158,7 @@ for k,v in cat.items():
         search=f"globalSearchForFirstUnit(withTag='tw3k_region_{previous}',relation='own')"
         terms.append(f"select({search}==nullUnit,0,{search}.readUnitMemory('foodNeed',type='float'))")
     prefix='+'.join(terms) or '0'
-    s+='\n[hiddenAction_foodCollect]\naddResourcesWithLogic: tw3k_food_pool=memory.foodExport, tw3k_food_need=memory.foodNeed, '+group_resources[bucket]+'=memory.foodNeed\n'
+    s+='\n[hiddenAction_foodCollect]\naddResourcesWithLogic: tw3k_food_pool=memory.foodExport, tw3k_food_need=memory.foodNeed, '+group_resources[bucket]+'=memory.foodNeed'+TRADE_COLLECT+'\n'
     s+='\n[hiddenAction_foodAllocate]\nsetUnitMemory: '+allocation(prefix)+'\n'
     p.write_text(s)
 subprocess.run([sys.executable,str(s02/'research/s02_campaign.py'),'--output',str(out)],check=True)
@@ -162,7 +196,7 @@ probe=probe[:start]+'''        // Select a real commandery with at least one cou
         action(city,"queueUpgrade");action(city,"queueUpgrade");
         for(int i=0;i<5;i++)round(all);
         check(value(a,"auditTreasury")==90,"shared reservation once");
-        long[] balance={90,100};StringBuilder report=new StringBuilder("turn,team,treasury,foodBalance,netIncome,foodReserve,foodImports,unmetFood,overflow\\\\n");
+        long[] balance={90,100};StringBuilder report=new StringBuilder("turn,team,treasury,foodBalance,netIncome,foodReserve,foodImports,unmetFood,overflow,tradeBonus,tradeRoute,tradeIncome,tradeActive\\\\n");
         // Independent integer reference: never derives expected income or food
         // from the native calculated fields. Keep state for every settlement.
         Map<String,int[]> model=new LinkedHashMap<>();
@@ -190,6 +224,7 @@ probe=probe[:start]+'''        // Select a real commandery with at least one cou
         int partialTurns=0,fullTurns=0,dryTurns=0,overflowTurns=0,imports=0;
         Random shuffle=new Random(Long.getLong("s03.shuffle",330192L));
         boolean reverseReady=Boolean.getBoolean("s03.reverseReady");
+        int[] offers={0,0};long[] tradeTotals={0,0};int openTurns=0,unilateralTurns=0,closedTurns=0;
         int comparisons=0;
         for(int t=1;t<=20;t++){
           // Remove exemption after 10 turns: verify recovery and no stale county policy.
@@ -210,9 +245,14 @@ probe=probe[:start]+'''        // Select a real commandery with at least one cou
           int ta=(t-1)%5,tb=4-ta;
           action(a,policies[ta]);action(b,policies[tb]);
           check(value(a,"taxLevel")==ta+1&&value(b,"taxLevel")==tb+1,"tax action");
+          if(t==2||t==13||t==16){action(a,"toggleTrade");offers[0]=1-offers[0];}
+          if(t==3||t==6||t==9||t==18){action(b,"toggleTrade");offers[1]=1-offers[1];}
+          check(value(a,"tradeOffer")==offers[0]&&value(b,"tradeOffer")==offers[1],"trade offer action");
           CustomUnit lead=reverseReady?b:a, follower=reverseReady?a:b;
           action(lead,"endTurn");for(int i=0;i<5;i++)round(all);
           check(value(ctrl,"turn")==t-1&&value(ctrl,"phase")==0,"ready barrier");
+          action(lead,"toggleTrade");
+          check(value(lead,"tradeOffer")==offers[reverseReady?1:0],"locked trade offer");
           int leadTax=reverseReady?tb:ta;
           action(lead,policies[(leadTax+1)%5]);check(value(lead,"taxLevel")==leadTax+1,"locked tax");
           if(!reverseReady){action(city,"cancelUpgrade");action(city,"toggleTaxExempt");}
@@ -249,6 +289,8 @@ probe=probe[:start]+'''        // Select a real commandery with at least one cou
           check(value(ctrl,"turn")==t&&value(ctrl,"phase")==0,"turn "+t);
           long[] net={0,0},food={0,0},newLocal={0,0},unmet={0,0},importTotal={0,0},actualProduced={0,0},actualConsumed={0,0};
           Map<String,List<Float>> idleState=new HashMap<>();
+          long[] silkRaw={0,0},spiceRaw={0,0},silkPercent={0,0},spicePercent={0,0},gdp={0,0};
+          int[] modifiers={15,25,40,50,65};
           for(Spawn s:spec){
             if(s.tag.equals("-"))continue;
             CustomUnit c=found.get(s.id);
@@ -270,14 +312,17 @@ probe=probe[:start]+'''        // Select a real commandery with at least one cou
             int ind=(30+profile[offset+1])*workers*tax/1000000;
             int com=(40+20*dev+profile[offset+2]+profile[offset+3]+profile[offset+4])*workers*tax/1000000;
             int upkeep=4+profile[offset+6]/10,gross=agr+ind+com,cor=gross/10,expense=cor+upkeep;
+            int sr=profile[offset+3]*workers*tax/100000,pr=profile[offset+4]*workers*tax/100000;
+            int sm=kinds.get(s.id).equals("silk")?modifiers[Math.min(dev,4)]:0,pm=kinds.get(s.id).equals("spice")?modifiers[Math.min(dev,4)]:0;
+            silkRaw[s.team]+=sr;spiceRaw[s.team]+=pr;silkPercent[s.team]+=sm;spicePercent[s.team]+=pm;gdp[s.team]+=gross;
             int produced=(12+profile[offset+5])*workers*farm/100000,consumed=(m[0]+99)/100;
             int flow=produced-consumed;int[] q=foodPlan.get(s.id);int shortfall=q[0]-q[2];
             int pop=Math.max(0,Math.min(1200,m[0]+(shortfall>0?-20:m[0]>0&&m[2]>=25?10:0)));
             int support=Math.max(0,Math.min(100,m[3]+(shortfall>0?-5:m[2]>=50?1:-1)));
             int publicOrder=Math.max(-100,Math.min(100,m[2]+order-1-(shortfall>0?10:0)));
             int stock=Math.max(0,Math.min(100,m[1]+flow-q[1]+q[2]));
-            String[] fields={"taxPercent","farmPercent","taxOrderEffect","workforce","agriculture","industry","commerce","corruption","upkeep","netIncome","foodProduced","foodConsumed","foodShortfall","foodBalance","population","food","support","publicOrder","development","totalRevenue","totalExpense","foodNeed","foodExport","foodImport","foodPrefix"};
-            int[] expect={tax,farm,order,workers,agr,ind,com,cor,upkeep,gross-expense,produced,consumed,shortfall,flow,pop,stock,support,publicOrder,dev,m[5]+gross,m[6]+expense,q[0],q[1],q[2],q[3]};
+            String[] fields={"taxPercent","farmPercent","taxOrderEffect","workforce","agriculture","industry","commerce","corruption","upkeep","netIncome","foodProduced","foodConsumed","foodShortfall","foodBalance","population","food","support","publicOrder","development","totalRevenue","totalExpense","foodNeed","foodExport","foodImport","foodPrefix","tradeSilk","tradeSpice","tradeSilkMod","tradeSpiceMod","tradeGDP"};
+            int[] expect={tax,farm,order,workers,agr,ind,com,cor,upkeep,gross-expense,produced,consumed,shortfall,flow,pop,stock,support,publicOrder,dev,m[5]+gross,m[6]+expense,q[0],q[1],q[2],q[3],sr,pr,sm,pm,gross};
             for(int i=0;i<fields.length;i++){
               check(value(c,fields[i])==expect[i],"oracle "+t+" "+s.id+" "+fields[i]+" actual="+value(c,fields[i])+" expected="+expect[i]);comparisons++;
             }
@@ -290,8 +335,22 @@ probe=probe[:start]+'''        // Select a real commandery with at least one cou
             List<Float> frozen=new ArrayList<>();for(String field:List.of("applied","development","food","population","publicOrder","support","totalRevenue","totalExpense","foodImport","foodExport"))frozen.add(value(c,field));idleState.put(s.id,frozen);
             net[s.team]+=(long)value(c,"netIncome");food[s.team]+=(long)value(c,"foodBalance");
           }
+          long[] bonus={(silkRaw[0]*silkPercent[0]+spiceRaw[0]*spicePercent[0])/1000,(silkRaw[1]*silkPercent[1]+spiceRaw[1]*spicePercent[1])/1000};
+          boolean active=offers[0]==1&&offers[1]==1;
+          if(active)openTurns++;else if(offers[0]!=offers[1])unilateralTurns++;else closedTurns++;
+          long route=active?(gdp[0]+gdp[1]+bonus[0]+bonus[1])/20:0;
           for(int team=0;team<2;team++){
-            balance[team]+=net[team];CustomUnit f=team==0?a:b;
+            CustomUnit f=team==0?a:b;
+            long income=bonus[team]-bonus[team]/10+route;
+            tradeTotals[team]+=income;
+            check(value(f,"tradeSilkRaw")==silkRaw[team]&&value(f,"tradeSpiceRaw")==spiceRaw[team],"trade base");
+            check(value(f,"tradeSilkPercent")==silkPercent[team]&&value(f,"tradeSpicePercent")==spicePercent[team],"trade source modifier");
+            check(value(f,"tradeBonus")==bonus[team]&&value(f,"tradeCorruption")==bonus[team]/10,"trade bonus");
+            check(value(f,"tradeGDP")==gdp[team]+bonus[team],"trade GDP");
+            check(value(f,"tradeActive")== (active?1:0)&&value(f,"tradeRoute")==route,"trade consent or route");
+            check(value(f,"tradeIncome")==income&&value(f,"tradeTotal")==tradeTotals[team]&&value(f,"tradeRevision")==t,"trade posting");
+            expectedTreasury[team]+=income;
+            balance[team]+=net[team]+income;
             check(value(f,"auditTreasury")==balance[team],"treasury reconciliation "+t+"/"+team+" actual="+value(f,"auditTreasury")+" expected="+balance[team]);
             check(value(f,"auditFood")==food[team],"food reconciliation "+t+"/"+team);
             check(value(f,"auditTreasury")==expectedTreasury[team],"independent faction oracle "+t+"/"+team);
@@ -303,14 +362,16 @@ probe=probe[:start]+'''        // Select a real commandery with at least one cou
             check(value(f,"auditPool")==next&&value(f,"foodPoolEnd")==next&&value(f,"foodOverflow")==overflow,"reserve cap and overflow");
             check(pool[team]+oldLocal[team]+actualProduced[team]-actualConsumed[team]+unmet[team]-(long)value(f,"foodOverflow")==(long)value(f,"auditPool")+newLocal[team],"food conservation "+t+"/"+team);
             pool[team]=next;
-            report.append(t+","+team+","+balance[team]+","+food[team]+","+net[team]+","+pool[team]+","+importTotal[team]+","+unmet[team]+","+overflow+"\\\\n");
+            report.append(t+","+team+","+balance[team]+","+food[team]+","+net[team]+","+pool[team]+","+importTotal[team]+","+unmet[team]+","+overflow+","+bonus[team]+","+route+","+income+","+(active?1:0)+"\\\\n");
           }
           check(value(city,"development")==original+1&&value(city,"pending")==0,"upgrade only once");
           for(int i=0;i<5;i++)round(all);
           check(value(ctrl,"turn")==t&&value(a,"auditTreasury")==balance[0]&&value(b,"auditTreasury")==balance[1]&&value(a,"auditPool")==pool[0]&&value(b,"auditPool")==pool[1],"duplicate post");
           for(Spawn s:ordered){List<Float> after=new ArrayList<>();for(String field:List.of("applied","development","food","population","publicOrder","support","totalRevenue","totalExpense","foodImport","foodExport"))after.add(value(found.get(s.id),field));check(after.equals(idleState.get(s.id)),"idle state changed "+s.id); }
         }
-        check(comparisons==20*192*25,"oracle coverage");
+        check(comparisons==20*192*30,"oracle coverage");
+        check(openTurns>0&&unilateralTurns>0&&closedTurns>0&&tradeTotals[0]>0&&tradeTotals[1]>0,"trade branch coverage");
+        System.out.println("S03_TRADE_PASS open="+openTurns+" unilateral="+unilateralTurns+" closed="+closedTurns+" total="+Arrays.toString(tradeTotals));
         check(partialTurns>0&&fullTurns>0&&dryTurns>0&&overflowTurns>0&&imports>0,"food branch coverage");
         System.out.println("S03_FOOD_POOL_PASS imports="+imports+" partial="+partialTurns+" full="+fullTurns+" dry="+dryTurns+" overflow="+overflowTurns);
         System.out.println("S03_ORACLE_PASS "+comparisons+" independent native field comparisons; 18 specialized upgrades; exact faction food allocation; shuffled turn order; exemption recovery");
