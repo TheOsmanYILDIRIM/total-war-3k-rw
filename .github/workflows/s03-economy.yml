@@ -146,8 +146,8 @@ jobs:
           if [[ -n "$ASSETS" ]]; then ASSET_ARG+=("-Drwx.assetsDir=$ASSETS"); fi
           cd "$RUNNER_TEMP/session"
           timeout 300 java -Xmx4g "-Dlaunch.dir=$RUNNER_TEMP/session" "${ASSET_ARG[@]}" -cp "$RUNNER_TEMP/classes:$CP" S03FullMapProbe "$GITHUB_WORKSPACE/evidence" 2>&1 | tee "$GITHUB_WORKSPACE/evidence/s03-full-map-runtime.log"
-          grep -q S02_NATIVE_SPAWN_PASS "$GITHUB_WORKSPACE/evidence/s02-runtime.log"
-          grep -q S03_FULL_MAP_PASS "$GITHUB_WORKSPACE/evidence/s02-runtime.log"
+          grep -q S02_NATIVE_SPAWN_PASS "$GITHUB_WORKSPACE/evidence/s03-full-map-runtime.log"
+          grep -q S03_FULL_MAP_PASS "$GITHUB_WORKSPACE/evidence/s03-full-map-runtime.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
