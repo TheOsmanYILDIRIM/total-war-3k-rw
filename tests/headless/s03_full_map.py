@@ -100,6 +100,10 @@ faction+='\n[global_resource_tw3k_food_pool]\ndisplayName: Faction food reserve\
 for key in reset:faction+='\n[global_resource_'+key+']\ndisplayName: Internal food demand\nhidden: true\n'
 faction+='\n[action_foodReserve]\ntext: Food reserve %{self.resource(type="tw3k_food_pool")}\ndescription: Shared faction reserve; local reserve target 20, shared capacity 100 per settlement. Last unmet demand is total demand minus distributed food.\ndisplayType: infoOnly\n'
 (s02/'Campaign/faction.ini').write_text(faction)
+# Native parser resolves resource identifiers within each unit's own config at load time.
+for key,value in sections(faction).items():
+    if key.startswith('global_resource_tw3k_food_') and key!='global_resource_tw3k_food_balance':economy+='\n'+value
+(s02/'Campaign/capital.template').write_text(economy)
 snap=sections(economy)['hiddenAction_economySnapshot']
 snap_value=re.search(r'(?m)^setUnitMemory: (.*)$',snap).group(1)
 for k,v in cat.items():
