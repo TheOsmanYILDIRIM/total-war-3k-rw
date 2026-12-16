@@ -2,7 +2,7 @@
 Default is explicitly a two-player technical fixture, NOT historical ownership.
 For a real start, supply an explicit complete commandery owner mapping via --owners.
 """
-import argparse,base64,collections,hashlib,json,re,struct,zlib,zipfile
+import argparse,base64,collections,gzip,hashlib,json,re,struct,zlib,zipfile
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -13,8 +13,8 @@ def require(ok,message):
 def digest(data): return hashlib.sha256(data).hexdigest()
 def decode(layer):
     d=layer.find('data')
-    require(d.get('encoding')=='base64' and d.get('compression')=='zlib','unexpected V65 encoding')
-    raw=zlib.decompress(base64.b64decode(d.text))
+    require(d.get('encoding')=='base64' and d.get('compression') in ('gzip','zlib'),'unexpected V65 encoding')
+    raw=(gzip.decompress if d.get('compression')=='gzip' else zlib.decompress)(base64.b64decode(d.text))
     return struct.unpack('<'+'I'*(len(raw)//4),raw)
 def prop(parent,name,value):
     ET.SubElement(parent,'property',name=name,value=str(value))
