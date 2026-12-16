@@ -17,15 +17,23 @@ jobs:
           - mode: positive
             turns: 20
             order: normal
+            tax_cycle: ''
           - mode: negative
             turns: 20
             order: normal
+            tax_cycle: ''
           - mode: positive
             turns: 100
             order: normal
+            tax_cycle: ''
           - mode: positive
             turns: 100
             order: reverse
+            tax_cycle: ''
+          - mode: positive
+            turns: 20
+            order: normal
+            tax_cycle: '--tax-cycle'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,8 +48,9 @@ jobs:
           MODE: ${{ matrix.mode }}
           TURNS: ${{ matrix.turns }}
           ORDER: ${{ matrix.order }}
+          TAX_CYCLE: ${{ matrix.tax_cycle }}
         run: |
-          python3 tests/headless/s03_pack.py --mode "$MODE" --turns "$TURNS" --order "$ORDER"
+          python3 tests/headless/s03_pack.py --mode "$MODE" --turns "$TURNS" --order "$ORDER" $TAX_CYCLE
           # Extend only sampling time for the long run, without weakening any assertion.
           if [ "$TURNS" = 100 ]; then
             python3 - <<'PY'
@@ -63,7 +72,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: s03-economy-${{ matrix.turns }}-${{ matrix.order }}-${{ matrix.mode }}
+          name: s03-economy-${{ matrix.turns }}-${{ matrix.order }}-${{ matrix.mode }}-${{ strategy.job-index }}
           path: evidence/
           if-no-files-found: error
           retention-days: 7

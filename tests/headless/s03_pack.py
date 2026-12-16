@@ -9,7 +9,10 @@ ap=argparse.ArgumentParser()
 ap.add_argument("--mode", choices=("positive","negative"), required=True)
 ap.add_argument("--turns",type=int,choices=(20,100),default=20)
 ap.add_argument("--order",choices=("normal","reverse"),default="normal")
+ap.add_argument("--tax-cycle",action="store_true")
 a=ap.parse_args()
+cycle=a.tax_cycle
+assert not (cycle and (a.turns!=20 or a.mode!="positive"))
 long=a.turns==100
 assert not (long and a.mode=="negative")
 
@@ -33,6 +36,9 @@ alsoTriggerAction: queueUpgrade,cancelUpgrade,cancelUpgrade,queueUpgrade,queueUp
 guard="memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 0 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and memory.ready == 0 and memory.readyRevision == 0 and numberOfUnitsInTeam(withTag='tw3k_city_initialized') == numberOfUnitsInTeam(withTag='tw3k_city') and numberOfUnitsInTeam(withTag='tw3k_city_ack') == 0 and numberOfUnitsInTeam(withTag='tw3k_faction_ack') == 0 and memory.applied < 20"
 files["faction.ini"] += "\n[hiddenAction_testDrive]\nautoTrigger: if "+guard+" and numberOfUnitsInTeam(withTag='tw3k_order_reserved') == 1\nalsoTriggerAction: endTurn,endTurn\n"
 files["faction_b.ini"] += "\n[hiddenAction_init]\naddResources: tw3k_treasury=50\n[hiddenAction_testDrive]\nautoTrigger: if "+guard+" and self.customTimer(laterThanSeconds=4)\nalsoTriggerAction: endTurn,endTurn\n"
+if long or cycle:
+    # This scenario exercises ordinary taxable production; exemption stays in the 20-turn base fixture.
+    files["capital_b.ini"]=files["capital_b.ini"].split("[hiddenAction_testExempt]")[0]
 if long:
     # A starts with only enough treasury for one order, C attempts a second.
     files["faction.ini"]=files["faction.ini"].replace("tw3k_treasury=100","tw3k_treasury=10")
@@ -57,6 +63,17 @@ setUnitMemory: probeLocked=1
 temporarilyAddTags: tw3k_test_locked_attempted
 alsoTriggerAction: queueUpgrade
 """
+if cycle:
+    # Real faction policy actions; gate ready on the requested policy so every tier executes.
+    names=["Minimal","Low","Normal","High","Extortionate"]
+    for filename,reverse in (("faction.ini",False),("faction_b.ini",True)):
+        policy=[5-t%5 if reverse else 1+t%5 for t in range(20)]
+        guards=" or ".join(f"(memory.applied == {t} and memory.taxLevel == {k})" for t,k in enumerate(policy))
+        before,after=files[filename].split("alsoTriggerAction: endTurn,endTurn",1)
+        before=before.rstrip()+" and ("+guards+")\n"
+        files[filename]=before+"alsoTriggerAction: endTurn,endTurn"+after
+        for t,k in enumerate(policy):
+            files[filename]+=f"\n[hiddenAction_testTax{t}]\nautoTrigger: if memory.initialized == 1 and memory.applied == {t} and memory.ready == 0 and memory.taxLevel != {k} and self.customTarget1 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 0 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied\nalsoTriggerAction: tax{names[k-1]}\n"
 if a.mode=="negative":
     old="tw3k_treasury=memory.netIncome,"
     assert files["capital.template"].count(old)==1
@@ -73,24 +90,33 @@ def expect(id,field,value,op="last_eq"):
 unit("controller","controller",0,400,400,{"turn":"memory.turn","phase":"memory.phase"})
 expect("controller","turn",a.turns);expect("controller","phase",0)
 keys="applied pending pendingRevision development population food publicOrder support foodShortfall foodBalance netIncome totalRevenue totalExpense taxExempt econStage".split()
-for id,t,team,x,y,values in [
-    ("a","capital_a",0,500,500,dict(development=20,population=1200,food=50,publicOrder=40,foodShortfall=0,foodBalance=1,netIncome=47,totalRevenue=660,totalExpense=100,taxExempt=0)),
-    ("b","capital_b",1,800,800,dict(development=0,population=1200,food=50,publicOrder=100,foodShortfall=0,foodBalance=1,netIncome=-4,totalRevenue=0,totalExpense=80,taxExempt=1)),
-    ("c","resource_city",0,600,500,dict(development=0,population=660,food=0,publicOrder=0,foodShortfall=10,foodBalance=-10,netIncome=7,totalRevenue=240,totalExpense=100,taxExempt=0,support=0))]:
+# Independent literal expectations, derived from the documented integer rules before engine execution.
+base_values=[
+    dict(development=20,population=1200,food=32,publicOrder=40,support=62,foodShortfall=0,foodBalance=0,netIncome=43,totalRevenue=660,totalExpense=138,taxExempt=0),
+    dict(development=0,population=630,food=0,publicOrder=100,support=0,foodShortfall=7,foodBalance=-7,netIncome=-4,totalRevenue=0,totalExpense=80,taxExempt=1),
+    dict(development=0,population=630,food=0,publicOrder=-100,support=0,foodShortfall=7,foodBalance=-7,netIncome=2,totalRevenue=172,totalExpense=82,taxExempt=0)]
+if long:
+    base_values[0].update(publicOrder=-40,support=0,totalRevenue=4820,totalExpense=858)
+    base_values[1].update(population=1200,food=100,publicOrder=-40,support=0,foodShortfall=0,foodBalance=8,netIncome=7,totalRevenue=1200,totalExpense=500,taxExempt=0)
+    base_values[2].update(population=0,foodShortfall=0,foodBalance=0,netIncome=-4,totalRevenue=250,totalExpense=402,probeLow=1,probeLocked=1)
+if cycle:
+    base_values[0].update(support=78,foodBalance=6,netIncome=51,totalRevenue=648,totalExpense=136)
+    base_values[1].update(population=1180,food=32,publicOrder=40,support=46,foodShortfall=0,foodBalance=-6,netIncome=5,totalRevenue=220,totalExpense=92,taxExempt=0)
+    base_values[2].update(netIncome=4,totalRevenue=169,totalExpense=83)
+for (id,t,team,x,y),values in zip([("a","capital_a",0,500,500),("b","capital_b",1,800,800),("c","resource_city",0,600,500)],base_values):
     fields={k:"memory."+k for k in keys}
-    if long:
-        if id=="a": values.update(publicOrder=0,foodBalance=0,totalRevenue=4820,totalExpense=500)
-        if id=="b": values.update(food=100,foodBalance=8,totalExpense=400)
-        if id=="c":
-            values.update(population=0,totalRevenue=1200,totalExpense=500,probeLow=1,probeLocked=1)
-            del values["taxExempt"];del fields["taxExempt"]
-            fields.update(probeLow="memory.probeLow",probeLocked="memory.probeLocked")
+    if long and id=="c":
+        # Keep engine query limit at 16, retain the two safety observations.
+        del fields["taxExempt"];del values["taxExempt"]
+        del fields["support"];del values["support"]
+        fields.update(probeLow="memory.probeLow",probeLocked="memory.probeLocked")
     unit(id,t,team,x,y,fields)
     for k,v in dict(applied=a.turns,pending=0,pendingRevision=0,econStage=0,**values).items():expect(id,k,v)
-for id,t,team,x,treasury,balance in [("fa","faction",0,450,600,-9),("fb","faction_b",1,750,-30,1)]:
-    if long: treasury,balance=(4830,-10) if id=="fa" else (-350,8)
-    unit(id,t,team,x,450,{"applied":"memory.applied","ready":"memory.ready","treasury":"self.resource(type='tw3k_treasury')","foodBalance":"self.resource(type='tw3k_food_balance')"})
-    for k,v in dict(applied=a.turns,ready=0,treasury=treasury,foodBalance=balance).items():expect(id,k,v)
+for id,t,team,x,treasury,balance in [("fa","faction",0,450,512,-7),("fb","faction_b",1,750,-30,-7)]:
+    if long: treasury,balance=(3620,0) if id=="fa" else (750,8)
+    if cycle: treasury,balance=(498,-1) if id=="fa" else (178,-6)
+    unit(id,t,team,x,450,{"applied":"memory.applied","ready":"memory.ready","taxLevel":"memory.taxLevel","treasury":"self.resource(type='tw3k_treasury')","foodBalance":"self.resource(type='tw3k_food_balance')"})
+    for k,v in dict(applied=a.turns,ready=0,treasury=treasury,foodBalance=balance,taxLevel=(5 if id=="fa" else 1) if cycle else 3).items():expect(id,k,v)
 for u in spec["units"]:expect(u["id"],"hp",1000,"all_eq")
 if a.order=="reverse": spec["units"].reverse()
 (root/"s03-scenario.json").write_text(json.dumps(spec,indent=2))
