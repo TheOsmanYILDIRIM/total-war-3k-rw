@@ -176,9 +176,9 @@ def solve(root,decode,records,sources,out):
 
 def risk_atlas(root, records, sources, out, audit, arts, wet, block, road, layers):
     """Contact sheet of real V65 tiles and actual centered sprites.
-    Clear sites are omitted only when the largest known footprint + one tile
-    clearance is safe at both original and final anchor. Unknown art is never
-    certified as clear. This is a static composition, not an engine screenshot.
+    Exclude sites with no direct final growth-footprint conflict, except fish
+    shore checks. Unknown physical art is listed separately, never certified
+    clear. This is a static composition, not an engine screenshot.
     """
     from functools import lru_cache
     from PIL import ImageFont
@@ -211,36 +211,36 @@ def risk_atlas(root, records, sources, out, audit, arts, wet, block, road, layer
             p=footprint(r,i==0);fps[r['id'],i]=p
             for x,y in points(p[0],p[1],p[4]):
                 if 0<=x<W and 0<=y<H:counts[i][y,x]+=1
-    def danger(p,i):
+    def direct_risk(p,i):
         x,y,k,flip,f,land=p
-        own=set(points(x,y,f))
-        def near(off,mask,others=False):
-            for tx,ty in points(x,y,off):
-                for dx in (-1,0,1):
-                    for dy in (-1,0,1):
-                        xx,yy=tx+dx,ty+dy
-                        if not (0<=xx<W and 0<=yy<H):return True
-                        if mask[yy,xx] or (others and counts[i][yy,xx]>int((xx,yy) in own)):return True
-            return False
-        return near(f,road,True) or near(land,wet|block)
-    selected=[]
+        full=points(x,y,f);ground=points(x,y,land)
+        def total(mask,pts):
+            return int(sum(not(0<=tx<W and 0<=ty<H) or mask[ty,tx] for tx,ty in pts))
+        return dict(road=total(road,full),water=total(wet,ground),
+                    blocked=total(block,ground),
+                    neighbor=int(sum(0<=tx<W and 0<=ty<H and counts[i][ty,tx]>1 for tx,ty in full)))
+    selected=[];omitted_safe=[];omitted_unknown=[]
     for r in records:
         a=byid[r['id']];reasons=[]
+        a['direct_max_risk']=direct_risk(fps[r['id'],1],1)
+        if r['kind'] not in arts:
+            a['atlas_reasons']=['NO PHYSICAL ART']
+            omitted_unknown.append(r['id'])
+            continue
         if a['status']!='ok':reasons.append('UNRESOLVED')
-        if a.get('shift_px',0)>0:reasons.append('MOVED')
         if not a.get('growth_reserved',False):reasons.append('GROWTH NOT RESERVED')
-        if r['kind'] in ('fish','trade_port'):reasons.append('SHORE')
-        if r['kind'] not in arts:reasons.append('NO PHYSICAL ART')
-        if danger(fps[r['id'],0],0):reasons.append('SOURCE RISK')
-        if danger(fps[r['id'],1],1):reasons.append('FINAL MARGIN')
+        if r['kind']=='fish':reasons.append('SHORE')
+        reasons.extend(k.upper()+' '+str(v) for k,v in a['direct_max_risk'].items() if v)
         a['atlas_reasons']=reasons
         if reasons:selected.append(r)
+        else:omitted_safe.append(r['id'])
+    assert len(selected)+len(omitted_safe)+len(omitted_unknown)==len(records)
     selected.sort(key=lambda r:(byid[r['id']]['status']=='ok',byid[r['id']].get('growth_reserved',False),r['kind'],r['id']))
     # Fixed world crop across all cards; scale only for display. No labels
     # from the game UI: this atlas examines physical model and terrain only.
     span=max(480, max(max(im.size) for group in arts.values() for im in group)+80)
     half=(span+39)//40*20;span=half*2
-    panel=300;cardw=panel*2+12;cardh=panel+64;cols=3
+    panel=300;cardw=panel*2+12;cardh=panel+64;cols=2
     font=ImageFont.load_default()
     def draw_crop(r,maximum):
         x,y,k,flip,_,_=fps[r['id'],1]
@@ -265,7 +265,7 @@ def risk_atlas(root, records, sources, out, audit, arts, wet, block, road, layer
         return im.convert('RGB').resize((panel,panel),Image.Resampling.LANCZOS)
     sheet=Image.new('RGB',(cols*cardw,max(1,math.ceil(len(selected)/cols))*cardh+44),(25,29,33))
     d=ImageDraw.Draw(sheet)
-    d.text((8,6),f'S02 V65 | {len(selected)} review / {len(records)} total | {len(records)-len(selected)} clear omitted',font=font,fill='white')
+    d.text((8,6),f'S02 V65 | {len(selected)} review / {len(records)} total | {len(omitted_safe)} clear / {len(omitted_unknown)} no art omitted',font=font,fill='white')
     d.text((8,23),'Left: current Lv0 | Right: largest known model | amber square: missing physical art | static TMX composition',font=font,fill=(210,210,210))
     for i,r in enumerate(selected):
         a=byid[r['id']];x=(i%cols)*cardw;y=44+(i//cols)*cardh
@@ -275,5 +275,5 @@ def risk_atlas(root, records, sources, out, audit, arts, wet, block, road, layer
         d.text((x+3,y+panel+33),' | '.join(a['atlas_reasons']),font=font,fill=(255,194,90))
     sheet.save(out/'s02_risk_atlas.png')
     with Image.open(out/'s02_risk_atlas.png') as check:check.verify()
-    (out/'s02_risk_atlas_index.json').write_text(json.dumps(dict(total=len(records),selected=[r['id'] for r in selected],omitted=[r['id'] for r in records if not byid[r['id']]['atlas_reasons']],panel_world_px=span,physical_art_only=True),indent=2))
-    print('S02_RISK_ATLAS',len(selected),'review',len(records)-len(selected),'omitted')
+    (out/'s02_risk_atlas_index.json').write_text(json.dumps(dict(total=len(records),selected=[r['id'] for r in selected],omitted_safe=omitted_safe,omitted_unknown_art=omitted_unknown,panel_world_px=span,physical_art_only=True),indent=2))
+    print('S02_RISK_ATLAS',len(selected),'review',len(omitted_safe),'clear omitted',len(omitted_unknown),'no art omitted')
