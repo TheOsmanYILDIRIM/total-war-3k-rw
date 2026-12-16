@@ -754,3 +754,15 @@ Kullanıcının Lv5 AI atlası mevcut Lv4 renk/kontrast eğrisi, %50 grass + %50
 **Doğrulama:** [RWX CI 49838412612](https://github.com/TheOsmanYILDIRIM/total-war-3k-rw/actions/runs/49838412612) başarılı, test commit `ca38c5c559f114a6291c7c6b8427c0f42c3fb3e0`; 24 kaynak sprite hash/ölçü/piksel, Lv0–5 ayrı görünüm, >=5 clamp (6/10), Lv5→4 ve Lv1→0 downgrade, Lv1/Lv5 capture ve owner-only detay, 192 isim ve mevcut Han şehirleri regresyonu geçti. [Motor kanıtları ve aday mod](https://github.com/TheOsmanYILDIRIM/total-war-3k-rw/actions/runs/49838412612/artifacts/17018063000), SHA256 c86b3d280829ebd9566ccb3fa2a2c2c04edc1132eebf071bc233ddf444bb763e. [Lv4–5 kaynak/oyun sprite arşivi](https://drive.google.com/file/d/1I0vRqQMwks01B_bGuLCodzRPZBUQRB5c/view) 12478728 byte, SHA256 09b8456d72a185a9cd20d69f21d948e5b50b8a4baa5eb12e7ad11ddcc143a3ea; ZIP CRC ve Drive SHA256 yerel arşivle doğrulandı.
 
 **Atlas 4 görsel kademeleri tamamlandı.** Sonraki: diğer kaynak yerleşim türleri ve geçitlerin görsel atlasları, mevcut üretim planına göre. Gerçek harita kıyı hizası, Android RW 1.15/multiplayer ve performans doğrulaması açık; PR #1 main'e birleştirilmedi, S02/S03 ayrı çalışmalarına dokunulmadı.
+
+### S00 — Kalıcı Drive kaynak düzeni (2026-12-16)
+
+Kullanıcı isteğiyle Osman Drive'daki mevcut `oyun` klasörü altında [Total War 3K RW](https://drive.google.com/drive/folders/1j6ioTWOfn6vmEEQFnqCCqta5Wj1YHSdM) oluşturuldu. Mevcut 33 dosya silmeden ve dosya kimliklerini değiştirmeden taşındı. Klasörlerin içeriği tekrar listelenerek doğrulandı:
+
+- [01 Harita ve arazi](https://drive.google.com/drive/folders/12rOM0bmaZZfYRLpGGyu-U9_lw9QKdD0f): 7 dosya (V65, yollar/köprüler, arazi, TMX ve koordinatlar).
+- [02 Şehir ve ortak kaynaklar](https://drive.google.com/drive/folders/1MQWD6T70XnkLaCIHABZ6UWPUgSpAterh): 2 birleşik kaynak ZIP; önceki şehir, arazi ve kaynak yerleşim üretim girdileri.
+- [03 Atlas 04 - Tarım ve hayvancılık](https://drive.google.com/drive/folders/1MrYT9p7uMytLck1atu6l_hevrQwVplWu): 8 ZIP (Lv0, Lv2–3 ve Lv4–5 sprite/kaynak paketleri, Lv2–5 3B/ref ve ara Lv4 paketi). Lv0–1 ortak üretim girdileri için 02 klasöründeki Resource Sources arşivine de bak.
+- [90 Aktarım arşivi](https://drive.google.com/drive/folders/1b-NW2dw-RKd0VS6SUmugG39--KM7CUbQ): 11 transfer dosyası.
+- [99 Eski harita sürümleri](https://drive.google.com/drive/folders/1EVfwnnz3HR0RQKPv1NpKzP4eEsUETwab): 5 ZIP (V43–47).
+
+Özgün AI görselleri, 3B modeller, referanslar, işleme betikleri ve oyun sprite'ları mevcut kaynak paketlerinde korunur. Yeni kaynakları ilgili proje alt klasörüne yükle; ana Drive dizinine bırakma. Önceki dosya bağlantıları geçerlidir. Oyun kodu, TMX, diğer oyun projelerinin dosyaları ve paylaşım ayarları değiştirilmedi. Atlas 4 için son başarılı RWX kanıtı 49838412612; main birleştirilmedi.
