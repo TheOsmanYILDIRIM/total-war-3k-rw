@@ -131,9 +131,6 @@ jobs:
               assert hashlib.sha256(path.read_bytes()).hexdigest()==hashes[n]
               source=Image.open(path)
               assert source.mode=='RGBA' and source.size==(w,h)
-              if n>=2:
-                  assert not any(r>200 and g<45 and b<45 and a>0 for r,g,b,a in source.getdata()), filename
-                  assert not any(a==0 and (r or g or b) for r,g,b,a in source.getdata()), filename
               x,y=350-w//2,310-h//2
               region=(x,y,x+w,y+h)
               actual=Image.open(p/('han_wei.png' if n==11 else f'han_level{n}.png')).convert('RGB')
@@ -176,6 +173,9 @@ jobs:
               assert hashlib.sha256(src.read_bytes()).hexdigest()==sha
               source=Image.open(src)
               assert source.mode=='RGBA' and source.size==(w,h)
+              if n>=2:
+                  assert not any(r>200 and g<45 and b<45 and a>0 for r,g,b,a in source.getdata()), filename
+                  assert not any(a==0 and (r or g or b) for r,g,b,a in source.getdata()), filename
               x,y=350-w//2,310-h//2
               region=(x,y,x+w,y+h)
               actual=scene(f'resource_{kind}_{n}')
