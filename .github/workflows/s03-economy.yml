@@ -56,12 +56,7 @@ jobs:
           p=Path("engine-harness/tests/headless/scenario_runner.py")
           s=p.read_text()
           old='  probe.run("docker","pull",probe.IMAGE)'
-          new='''  try:
-            probe.run("docker","pull",probe.IMAGE)
-          except subprocess.CalledProcessError:
-            mirror="public.ecr.aws/docker/library/eclipse-temurin:17-jre"
-            probe.run("docker","pull",mirror)
-            probe.IMAGE=mirror'''
+          new=chr(10).join(['  try:', '   probe.run("docker","pull",probe.IMAGE)', '  except subprocess.CalledProcessError:', '   mirror="public.ecr.aws/docker/library/eclipse-temurin:17-jre"', '   probe.run("docker","pull",mirror)', '   probe.IMAGE=mirror'])
           assert s.count(old)==1
           p.write_text(s.replace(old,new))
           PY
