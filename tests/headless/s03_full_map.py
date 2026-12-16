@@ -132,7 +132,7 @@ trade_guard=ack_guard.split(" and numberOfUnitsInTeam(withTag='tw3k_city_ack')")
 trade_guard+=" and memory.foodRevision == memory.applied+1 and memory.tradeRevision != memory.applied+1 and numberOfUnitsInAllTeams(withTag='tw3k_trade_snapshot') == numberOfUnitsInAllTeams(withTag='tw3k_faction')"
 consent=f"numberOfUnitsInAllTeams(withTag='tw3k_faction')==2 and {enemy}!=nullUnit and memory.tradeOffer==1 and {enemy}.readUnitMemory('tradeOffer',type='float')==1"
 peer_gdp=f"{enemy}.readUnitMemory('tradeGDP',type='float')"
-faction+='\n[hiddenAction_tradeCalculate]\nautoTrigger: '+trade_guard+' and memory.tradeCalcRevision != memory.applied+1\nsetUnitMemory: tradeActive=select('+consent+',1,0), tradeRoute=select(memory.tradeActive==1,int((memory.tradeGDP+'+peer_gdp+')/20),0), tradeIncome=memory.tradeBonus-memory.tradeCorruption+memory.tradeRoute, tradeCalcRevision=memory.applied+1\n'
+faction+='\n[hiddenAction_tradeCalculate]\nautoTrigger: '+trade_guard+' and memory.tradeCalcRevision != memory.applied+1\nsetUnitMemory: tradeActive=select('+consent+',1,0), tradeRoute=select(memory.tradeActive==1,int((memory.tradeGDP+'+peer_gdp+')/20),0), tradeIncome=(memory.tradeBonus-memory.tradeCorruption)+memory.tradeRoute, tradeCalcRevision=memory.applied+1\n'
 faction+='\n[hiddenAction_tradePost]\nautoTrigger: '+trade_guard+' and memory.tradeCalcRevision == memory.applied+1\naddResourcesWithLogic: tw3k_treasury=memory.tradeIncome\nsetUnitMemory: tradeTotal=memory.tradeTotal+memory.tradeIncome, tradeRevision=memory.applied+1\n'
 (s02/'Campaign/faction.ini').write_text(faction)
 # Native parser resolves resource identifiers within each unit's own config at load time.
