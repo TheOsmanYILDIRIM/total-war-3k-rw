@@ -7,7 +7,7 @@ import com.corrodinggames.rts.game.units.custom.CustomUnitCondition;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope;
 import com.corrodinggames.rts.game.units.actions.AbstractUnitAction;
 import com.corrodinggames.rts.gameFramework.GameEngine;
-import android.graphics.PointF;
+import io.github.rwx.geometry.PointF;
 import io.github.rwx.DesktopMain;
 import io.github.rwx.headless.HeadlessGameSession;
 import io.github.rwx.session.GameSession;
