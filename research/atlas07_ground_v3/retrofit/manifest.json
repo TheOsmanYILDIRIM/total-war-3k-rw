@@ -1,0 +1,750 @@
+[
+  {
+    "path": "Campaign/settlement_farms_00.png",
+    "size": [
+      104,
+      104
+    ],
+    "old_size": [
+      100,
+      90
+    ],
+    "sha256": "de881d00061d07027bae1f0140d1317458606dc09dd836deefc087a1ac285c81",
+    "old_sha256": "d1b5dc92f6a9c5196dfb507d7b14669e00b42716dbe32309d12c2f2319dfd59b",
+    "gitsha": "e278d5c886ab99b296f0d2ca1541aa5d17b3b97d",
+    "old_gitsha": "d45bc2ff3816d5090d0c8f8228b71d977741b3dc",
+    "opaque_architecture_pixels": 144,
+    "group": "atlas04_lv0"
+  },
+  {
+    "path": "Campaign/settlement_livestock_00.png",
+    "size": [
+      102,
+      90
+    ],
+    "old_size": [
+      96,
+      82
+    ],
+    "sha256": "a4af295dbd9bdd713944626ae3dbc478f1da56c828e57d1f437a9759a7594b92",
+    "old_sha256": "67f2b3b4a665a055dc06a19f458d6d933ba29b15cf88e8b1c4dd9b5760a4b360",
+    "gitsha": "ac36927781ffb2839f60d704b66bc9ad389150e2",
+    "old_gitsha": "366a762305d33cef93c98679791a8d28edd48e3e",
+    "opaque_architecture_pixels": 134,
+    "group": "atlas04_lv0"
+  },
+  {
+    "path": "Campaign/settlement_horses_00.png",
+    "size": [
+      114,
+      104
+    ],
+    "old_size": [
+      106,
+      98
+    ],
+    "sha256": "086ba8563576e8ced24972ab6c6c33815e38cd7c2d92f1aa7019b7989b4551f4",
+    "old_sha256": "c156e096f1f823bc754e062e7bc3bb37229cb5ffeb2d2ad03bcb4bad8474948b",
+    "gitsha": "fca657e9aa5bd52738ddc26602844374308ae11d",
+    "old_gitsha": "f3aff0c7f4680345c03c227cbbebf0c3540ccdd6",
+    "opaque_architecture_pixels": 184,
+    "group": "atlas04_lv0"
+  },
+  {
+    "path": "Campaign/settlement_fish_00.png",
+    "size": [
+      116,
+      112
+    ],
+    "old_size": [
+      116,
+      106
+    ],
+    "sha256": "5cdfd4b5a131f192772f58ccd8ed9ff41a8f389057d0e32d6eb599c19c575b36",
+    "old_sha256": "351b4d57695b11896bb4e6caead8efd3888cbcd3055f35079b53bebbed648c6a",
+    "gitsha": "041223edec109aea1fe66e6d823963c977c2493f",
+    "old_gitsha": "bca709ff8e015bed8dc52b81efe99a7b8d2ec554",
+    "opaque_architecture_pixels": 159,
+    "group": "atlas04_lv0"
+  },
+  {
+    "path": "Campaign/settlement_farms_01.png",
+    "size": [
+      130,
+      108
+    ],
+    "old_size": [
+      120,
+      94
+    ],
+    "sha256": "1e6a36ca651e048c02dc17bcfe954bc27729d33984187ebf1f1b8568f30aa3ad",
+    "old_sha256": "56136ff765bddf13867b5c2c27c581e0f03817fa89627f56ae14592063feeacb",
+    "gitsha": "2bb2fff4e7fcbce2127b44cfb6210c047e2bb311",
+    "old_gitsha": "1029e2b033b58b28451b15e1d99c8ac5a4202aa2",
+    "opaque_architecture_pixels": 315,
+    "group": "atlas04_lv1"
+  },
+  {
+    "path": "Campaign/settlement_livestock_01.png",
+    "size": [
+      98,
+      82
+    ],
+    "old_size": [
+      94,
+      80
+    ],
+    "sha256": "f5f8f7da82288fc36fa62547ac5744dcb65a894cac3c0d17c457a46ea129d9c4",
+    "old_sha256": "01d8df04fee50576afb0c8fdb16ed39527fca99b8e64b6cbd5b4eacb3a051942",
+    "gitsha": "5f2b268245245728875d16c0d69aa0106f7ca1d4",
+    "old_gitsha": "d547ae1b162446f5a38ee796f95b637871b9d230",
+    "opaque_architecture_pixels": 167,
+    "group": "atlas04_lv1"
+  },
+  {
+    "path": "Campaign/settlement_horses_01.png",
+    "size": [
+      132,
+      110
+    ],
+    "old_size": [
+      120,
+      106
+    ],
+    "sha256": "6760a191b026328fcf3e4977355c9d73b5e8a70ea5a597063d4ab67c2187cbbf",
+    "old_sha256": "fb17af4213d5a1f6074a8c8766a479e7b66f257f092565bff6b3a52f48cb2415",
+    "gitsha": "d0bc0bac741f790a8c2dabd09c8695a4d24c558d",
+    "old_gitsha": "5704d54216823b81fe57cd6a1b8404490770a6e9",
+    "opaque_architecture_pixels": 286,
+    "group": "atlas04_lv1"
+  },
+  {
+    "path": "Campaign/settlement_fish_01.png",
+    "size": [
+      144,
+      102
+    ],
+    "old_size": [
+      144,
+      106
+    ],
+    "sha256": "493a210d2b8ab65a9b768d4bfb69b384e61e5019f93c9c8da4473ff1e118a6d7",
+    "old_sha256": "fdf0a280bf4bfaa03abbfc5860c952f2bb770a310bdc4a8e00bbeafebf650058",
+    "gitsha": "ce64d8bb84ec1151867d30e36700cc9c1f93d5a0",
+    "old_gitsha": "576874edb91f4e5d5738ac332bf935eac7854cb5",
+    "opaque_architecture_pixels": 239,
+    "group": "atlas04_lv1"
+  },
+  {
+    "path": "Campaign/settlement_farms_02.png",
+    "size": [
+      186,
+      132
+    ],
+    "old_size": [
+      174,
+      118
+    ],
+    "sha256": "fd1343bdca77073ae9f7401ff4d31289e124891993dd50f6d5d905bcafe5e900",
+    "old_sha256": "8f4805bbb927d458d12d7207e2cd85c2373d269fcb659735df6f0408c222b036",
+    "gitsha": "620beb9d27526ca7f822da5167bcf0827706d417",
+    "old_gitsha": "0d8f9989db49e07033f7ad5d32e100bd8ba768d1",
+    "opaque_architecture_pixels": 492,
+    "group": "atlas04_lv2"
+  },
+  {
+    "path": "Campaign/settlement_livestock_02.png",
+    "size": [
+      154,
+      140
+    ],
+    "old_size": [
+      148,
+      132
+    ],
+    "sha256": "157350761371208a18437e938d1624e2e0ccd78602aed3a7d4947aa9bf96aeec",
+    "old_sha256": "1e8cdf602f3e6720ee4c00f50681e09f1b0cd253a7d8ff25c7b82d2799f76b3f",
+    "gitsha": "28b4f41bea74cb35dbc8e32f0dbf26468d63cfc8",
+    "old_gitsha": "79feddb23ab929f59927a97bffb823df8c87abf1",
+    "opaque_architecture_pixels": 551,
+    "group": "atlas04_lv2"
+  },
+  {
+    "path": "Campaign/settlement_horses_02.png",
+    "size": [
+      180,
+      124
+    ],
+    "old_size": [
+      166,
+      126
+    ],
+    "sha256": "cea2de50344f8ff6bb09d5345135322d494e3f5d3b92e1eb142fc0d27f4de103",
+    "old_sha256": "36506a1ef838219ea5dea555cad7cb9560dc05d88d44fee42049bd2e52c78b34",
+    "gitsha": "96524d76049d83ae27c8146c6872fb34bbdf9eb2",
+    "old_gitsha": "7612fd0ba4771104d29af988042dff9b2a718df4",
+    "opaque_architecture_pixels": 593,
+    "group": "atlas04_lv2"
+  },
+  {
+    "path": "Campaign/settlement_fish_02.png",
+    "size": [
+      170,
+      124
+    ],
+    "old_size": [
+      170,
+      120
+    ],
+    "sha256": "33a42a6d56286c343bf95dd746bffd5386a377684dd6163216469201d9f1d70a",
+    "old_sha256": "0fb54c891b6c78f6c12949b88b8c1175876c44ea2cfebd76ebba70322d8c8033",
+    "gitsha": "ef9069b08d8d8602a5b21a83aa42a3fdcc768975",
+    "old_gitsha": "e0b00002c9ea05d1eee2f1113b879a4772bd81a6",
+    "opaque_architecture_pixels": 369,
+    "group": "atlas04_lv2"
+  },
+  {
+    "path": "Campaign/settlement_farms_03.png",
+    "size": [
+      208,
+      170
+    ],
+    "old_size": [
+      208,
+      156
+    ],
+    "sha256": "e147367f1fab925800129b7b4604515b9c71abce1d5e77bc405e1feb67102748",
+    "old_sha256": "255fe6ea645f1a122d4605d8b7645eee9eec5635ef4e8eccaad258f231d00ca2",
+    "gitsha": "7d0b110759cf6c90852e55d1236be35f339cec6d",
+    "old_gitsha": "bd407d3e6c98fabe3c15d3ac0e09fb49e60fa0ac",
+    "opaque_architecture_pixels": 488,
+    "group": "atlas04_lv3"
+  },
+  {
+    "path": "Campaign/settlement_livestock_03.png",
+    "size": [
+      212,
+      164
+    ],
+    "old_size": [
+      208,
+      156
+    ],
+    "sha256": "5e51ef15553af4f55a4ea965f3029748309b97abf968b83622a6c1f2f7322606",
+    "old_sha256": "19956fb02500f2e2a782571d4ebc40791b673f75ff4c9e3945a34ed6c1fe7879",
+    "gitsha": "e194a26b72e4e1e244f2e1829f11df0813bd28f1",
+    "old_gitsha": "a3dcfe9fff8b9b4ae892808fa3822e8cba6d4429",
+    "opaque_architecture_pixels": 401,
+    "group": "atlas04_lv3"
+  },
+  {
+    "path": "Campaign/settlement_horses_03.png",
+    "size": [
+      242,
+      176
+    ],
+    "old_size": [
+      228,
+      166
+    ],
+    "sha256": "a512142d93cb491cdb2a9f238878bdc9a189d489e3c9edf6d2e0960206e92e58",
+    "old_sha256": "b695138f055c2d9e3fbad2d2931cba494d478a4d2190d8016724b006cd26ec39",
+    "gitsha": "fbc6fe2373b6c61d60a2d27847d8bfafaa25e002",
+    "old_gitsha": "0d6caf14e91953dbf554550ccb4605ee2a994dc2",
+    "opaque_architecture_pixels": 342,
+    "group": "atlas04_lv3"
+  },
+  {
+    "path": "Campaign/settlement_fish_03.png",
+    "size": [
+      202,
+      184
+    ],
+    "old_size": [
+      188,
+      166
+    ],
+    "sha256": "09dd5eee2f4806cd41054346b91ddb89b52821163cfe19912b38ace7811acb20",
+    "old_sha256": "c958f3a4dc63740e04cef75d3ebb019a930bbd4ae8af095e4220b080decf64e7",
+    "gitsha": "e12b99878ee2608d3635e90ffc9d07151284db8b",
+    "old_gitsha": "26a02fff11ef9559144924cafc25cdde7a112062",
+    "opaque_architecture_pixels": 443,
+    "group": "atlas04_lv3"
+  },
+  {
+    "path": "Campaign/settlement_farms_04.png",
+    "size": [
+      364,
+      230
+    ],
+    "old_size": [
+      358,
+      230
+    ],
+    "sha256": "f8bc2e2a0d86d8c5c5f15ef40b6359eb6024ef94fffd2f77cef9bd92c0a2de62",
+    "old_sha256": "53c82b1a64349de7cb85db4acda627e91247aaba3526c682f138d4366af97d1c",
+    "gitsha": "096e484c79086cfa8482a8989c5dd9f288ccfa95",
+    "old_gitsha": "30aa5ccf35d610e482b2895011dccf4532fa23ec",
+    "opaque_architecture_pixels": 682,
+    "group": "atlas04_lv4"
+  },
+  {
+    "path": "Campaign/settlement_livestock_04.png",
+    "size": [
+      314,
+      218
+    ],
+    "old_size": [
+      302,
+      212
+    ],
+    "sha256": "e7d4eb17679e1c65b51a7b599005076fadb7875cecb1f0d33b73772f230b4568",
+    "old_sha256": "d9240b3a3b7d38ba4fcc0532fc9b7d67fef6e9dd8109833950db32722b49a8ff",
+    "gitsha": "e4ef5838127ed7414d8dc47202a1e37630c2b215",
+    "old_gitsha": "4b61696192386b18e43a2f6ca85b47850a8d6001",
+    "opaque_architecture_pixels": 708,
+    "group": "atlas04_lv4"
+  },
+  {
+    "path": "Campaign/settlement_horses_04.png",
+    "size": [
+      332,
+      224
+    ],
+    "old_size": [
+      326,
+      210
+    ],
+    "sha256": "7b857096bf1b1e2f3edd45c990d0aa4ea6c510fa237f8e5e9d23ee20f2e7054c",
+    "old_sha256": "1137a136a245a4d07d880c1c3cbaeeff8cbb3ad5b55d7f755a27232b0a5ef6b0",
+    "gitsha": "15f38a581fb32c36275e2c6083e60a87c48b747b",
+    "old_gitsha": "cb8e68ca3ff844b237eefadd2170e1187e80160e",
+    "opaque_architecture_pixels": 599,
+    "group": "atlas04_lv4"
+  },
+  {
+    "path": "Campaign/settlement_fish_04.png",
+    "size": [
+      198,
+      228
+    ],
+    "old_size": [
+      186,
+      228
+    ],
+    "sha256": "207d924a087e2d316db55494e16a2f716b322b3a4b45dc57c0d2f02576bbdfcb",
+    "old_sha256": "0d9c57f9bd76dbd7c3a7d9a8ba70e75c047db7e6bc193d589108b8737e6b9fd4",
+    "gitsha": "4a8307e18c43d1f8c1959d5baae0b28e543dc989",
+    "old_gitsha": "496a8b763b8e0cf06c2bd6530e54ee4914164995",
+    "opaque_architecture_pixels": 949,
+    "group": "atlas04_lv4"
+  },
+  {
+    "path": "Campaign/settlement_farms_05.png",
+    "size": [
+      360,
+      238
+    ],
+    "old_size": [
+      348,
+      232
+    ],
+    "sha256": "8d68827b37d71f69d75d130a790b2e2fd82efc56aa726e21d0f23883d01d0016",
+    "old_sha256": "3a242e0a62e906643433d8ed5a7070209e372d1acfb133245a8a179f75d8d819",
+    "gitsha": "c35512cfe15a94f85b08de1cc2092ecf5ce46451",
+    "old_gitsha": "2562927f41bcb0ad8f8a4a2006d2888d88876d68",
+    "opaque_architecture_pixels": 129,
+    "group": "atlas04_lv5"
+  },
+  {
+    "path": "Campaign/settlement_livestock_05.png",
+    "size": [
+      314,
+      198
+    ],
+    "old_size": [
+      302,
+      192
+    ],
+    "sha256": "96e906f8f37e42a477bb494f1e971957b6bf295f462e742ba7238e4f88a811cd",
+    "old_sha256": "559c734887e85b9b743173b69a81df07a2628e9fababd9fdb9b8fb5e0dccc66d",
+    "gitsha": "861a6794e0dc416b40505a370d3b31649764cbf7",
+    "old_gitsha": "e0df42c963860a86585c6f49298f23e976b9eb06",
+    "opaque_architecture_pixels": 326,
+    "group": "atlas04_lv5"
+  },
+  {
+    "path": "Campaign/settlement_horses_05.png",
+    "size": [
+      306,
+      210
+    ],
+    "old_size": [
+      302,
+      194
+    ],
+    "sha256": "4f556ca29d9645abe4a6bcbd3600b6afedb243bd2c7d90da76d373871e1a45a7",
+    "old_sha256": "067cf55369785358342fcf0c5f0558ef75492a2e05a01db0e647316ab4eef99c",
+    "gitsha": "34155510c49f21fcffedcbf1c510ee64186d1c1c",
+    "old_gitsha": "44189ed48c570038492d475a731c2e61ec021539",
+    "opaque_architecture_pixels": 444,
+    "group": "atlas04_lv5"
+  },
+  {
+    "path": "Campaign/settlement_fish_05.png",
+    "size": [
+      208,
+      270
+    ],
+    "old_size": [
+      194,
+      252
+    ],
+    "sha256": "0f6b1e4a13a47661782b127ebf34d5c685acb72ad341175c9f28528b13591b6a",
+    "old_sha256": "dfa8871db24710c5fad5626ff998764d6fa56bfe7826d3f5b3fd92dc9bf16c27",
+    "gitsha": "6d0253f252bad17df01cff917d63e64357a6c29e",
+    "old_gitsha": "3468a8768e0c88d9eafb4581a532f4031dd142c4",
+    "opaque_architecture_pixels": 752,
+    "group": "atlas04_lv5"
+  },
+  {
+    "path": "Campaign/settlement_lumber_fixed.png",
+    "size": [
+      144,
+      138
+    ],
+    "old_size": [
+      136,
+      134
+    ],
+    "sha256": "6a8c2fd4897e2de566a33fc11c2633dd28bebf9abcd091b81e7732b7d71cf13f",
+    "old_sha256": "f098056fbef3f1b0f5ff8555222e7e48e14392716823bd794d741ff7ff8a74f4",
+    "gitsha": "4ea7cefea78f39fa19fd96cceb91d4923212283a",
+    "old_gitsha": "68c901b3bf33671a5e0391b583dd9475a2302fe0",
+    "opaque_architecture_pixels": 326,
+    "group": "atlas05_fixed"
+  },
+  {
+    "path": "Campaign/settlement_tea_fixed.png",
+    "size": [
+      158,
+      130
+    ],
+    "old_size": [
+      152,
+      120
+    ],
+    "sha256": "6356433449f6e41942fb46eb1a3ce2258b024d021b6c2af3e89538a011c492e7",
+    "old_sha256": "ae3d290537a7e5e443d84eb5168621737b2c3d879570f4c090461050d2c284b8",
+    "gitsha": "89f0abe94f361c5177786adc10db7d4d241255be",
+    "old_gitsha": "5aa6b3048d51c9af2b47757774cb0157074e60a9",
+    "opaque_architecture_pixels": 324,
+    "group": "atlas05_fixed"
+  },
+  {
+    "path": "Campaign/settlement_spice_fixed.png",
+    "size": [
+      148,
+      120
+    ],
+    "old_size": [
+      142,
+      120
+    ],
+    "sha256": "042f8f127a2ab8b6dd2623453b26d74313caf4c66cfb010249a2ca0b326cd478",
+    "old_sha256": "996a026afba0a122b958e560e86315f9de3c451c6f9ff03258619e8845ce4ba0",
+    "gitsha": "99f56b245825905bb85bfce9b8a2b3be3f58ca4a",
+    "old_gitsha": "9866b70acd4980b34257f56ba8cefea678ee69be",
+    "opaque_architecture_pixels": 446,
+    "group": "atlas05_fixed"
+  },
+  {
+    "path": "Campaign/settlement_silk_fixed.png",
+    "size": [
+      148,
+      128
+    ],
+    "old_size": [
+      138,
+      116
+    ],
+    "sha256": "479eaff8074a2068237f5b31302ce0a38dc779080694bdbce96d0108ee9b0a28",
+    "old_sha256": "f0b61b980ddc25b3a6c974c7c2c45c19122beb68f2963af5575c8beff5cf626a",
+    "gitsha": "72a823491c36dc41ccbc5d99e88d123079083841",
+    "old_gitsha": "46e3907e5a66ae29231920e98423273d4a3e3846",
+    "opaque_architecture_pixels": 298,
+    "group": "atlas05_fixed"
+  },
+  {
+    "path": "Campaign/settlement_iron_fixed.png",
+    "size": [
+      150,
+      140
+    ],
+    "old_size": [
+      138,
+      126
+    ],
+    "sha256": "4240b193d430ca9b7ed8300044e42fff7cecc099d27f3f287b468eb2917f0bd4",
+    "old_sha256": "64440d24f373bec01bdbbb032d335ed655ff804a04d02be7736e073eb97bf091",
+    "gitsha": "29a64a1042ec554e9906f6ec1fc0235579694f11",
+    "old_gitsha": "8fc7d54e89dc4dfb2b38be5843cd8521cbef9946",
+    "opaque_architecture_pixels": 321,
+    "group": "atlas06_fixed"
+  },
+  {
+    "path": "Campaign/settlement_copper_fixed.png",
+    "size": [
+      144,
+      134
+    ],
+    "old_size": [
+      140,
+      130
+    ],
+    "sha256": "cf884a49160259859b48c77b6798afe727370c68be6de4442686be6297c9ea77",
+    "old_sha256": "81aa9c09ac6ca5f02946a3dc82f134f3c4c88b545a5ffe40dd7579d701caec96",
+    "gitsha": "c2c4d9e6148ee45b371a36aa3410014ad1555a88",
+    "old_gitsha": "aa9c50dff7a678ca8407615faeabcad375a51b7c",
+    "opaque_architecture_pixels": 370,
+    "group": "atlas06_fixed"
+  },
+  {
+    "path": "Campaign/settlement_jade_fixed.png",
+    "size": [
+      146,
+      118
+    ],
+    "old_size": [
+      140,
+      120
+    ],
+    "sha256": "f23f5f578866b26f00bab631da2fe1bb29bfb3087a9817f9f0a98bbf9da36fed",
+    "old_sha256": "42a5f5d4e3265c9c353ade7177fb9d7a3271ea6cac437e32f0b3b734ba01220d",
+    "gitsha": "a1acc5eee46fb5b8029e2383be4d85fd8c08d0f6",
+    "old_gitsha": "2bab30589eccea0bd2511bd768e870e23ebbff45",
+    "opaque_architecture_pixels": 407,
+    "group": "atlas06_fixed"
+  },
+  {
+    "path": "Campaign/settlement_salt_fixed.png",
+    "size": [
+      164,
+      130
+    ],
+    "old_size": [
+      152,
+      120
+    ],
+    "sha256": "1c59f54a1991f19d0c7820dc320a5044f840268fce40d354d7cfc523e5fc99b9",
+    "old_sha256": "252a7a5eb16384f2cda8bbe23c8bd27a3e99f041b2db26312949afe1fc9323dd",
+    "gitsha": "4c6df15bb0a9ae18576d800736d4add6de286997",
+    "old_gitsha": "eea1befac4117a218989a338b21914e6812b3455",
+    "opaque_architecture_pixels": 564,
+    "group": "atlas06_fixed"
+  },
+  {
+    "path": "Campaign/settlement_han_00.png",
+    "size": [
+      122,
+      92
+    ],
+    "old_size": [
+      116,
+      92
+    ],
+    "sha256": "403482dd8c9fcfea88bfe273e6ad220b2f21418e39b979fb45bb5ae9b2e23d37",
+    "old_sha256": "9bbd4d184370142ebf33b3c5c0336190d6aca665459d7c3fe28f527f5bbd2bde",
+    "gitsha": "f0ec7043ecd7b1787f9b421e72341b69658eeff1",
+    "old_gitsha": "017daf911429ab556467ace78e29cbc72bc23412",
+    "opaque_architecture_pixels": 92,
+    "group": "cities"
+  },
+  {
+    "path": "Campaign/settlement_han_01.png",
+    "size": [
+      150,
+      110
+    ],
+    "old_size": [
+      150,
+      110
+    ],
+    "sha256": "5852b1ae5656a1c550e1b6ae8715846c9bdcdad90b6d89d1b4d814537a8525d4",
+    "old_sha256": "95e5fb5d1579c8dcec036220824ed4f2affb02f635833e42ef71fd6e126b5d9d",
+    "gitsha": "9229ab6bffa8c7adc8792e9969fe6dce63572760",
+    "old_gitsha": "2533a5ea3ff9e345316532303a630dfa880ed177",
+    "opaque_architecture_pixels": 182,
+    "group": "cities"
+  },
+  {
+    "path": "Campaign/settlement_han_02.png",
+    "size": [
+      188,
+      142
+    ],
+    "old_size": [
+      192,
+      138
+    ],
+    "sha256": "ded5b344013bd2b25ad0af6048e6d38eae2043f1e59806494bfbb51af0b33722",
+    "old_sha256": "72b9162fd2be355bdee9a5f939fd48c1f29f13815cb578a6606c3cefafab8d40",
+    "gitsha": "0a815d6835a415306a6c0bfb11a4d6de786a2be6",
+    "old_gitsha": "90578f094ae5617a6ac9e58537faf6bacdc90f46",
+    "opaque_architecture_pixels": 353,
+    "group": "cities"
+  },
+  {
+    "path": "Campaign/settlement_han_03.png",
+    "size": [
+      218,
+      144
+    ],
+    "old_size": [
+      206,
+      140
+    ],
+    "sha256": "08540bb2d520fa758d8a678384bf9ad5f2bebbae078d414033c8ae67eef81e05",
+    "old_sha256": "e997ed22eb6f37377792ab524c1eb080ce893815f77ec1d6404ab60d35842464",
+    "gitsha": "44db4e1f6d93abaadfd5f397638253625e9681a2",
+    "old_gitsha": "2bd924ca5a272ca3f607a1826fc79415dd4e98f0",
+    "opaque_architecture_pixels": 999,
+    "group": "cities"
+  },
+  {
+    "path": "Campaign/settlement_han_04.png",
+    "size": [
+      248,
+      198
+    ],
+    "old_size": [
+      242,
+      198
+    ],
+    "sha256": "c6da81410f332c3ad4122954821a8e25346bc7a5487a4bb4dcb9f79b275ad9c4",
+    "old_sha256": "517f18c30ccb03287b617434392060cb428260220a8058606d4053194556d4ab",
+    "gitsha": "225fb877decd1ad8ec2e4a07ba6c06390c4554ca",
+    "old_gitsha": "3ba206b1992be6576abf80220313e7bfa72114d0",
+    "opaque_architecture_pixels": 540,
+    "group": "cities"
+  },
+  {
+    "path": "Campaign/settlement_han_05.png",
+    "size": [
+      300,
+      212
+    ],
+    "old_size": [
+      300,
+      212
+    ],
+    "sha256": "b42dd0a3568e0ffd627d35f4b0a17cd34b7e2babbce06fbb271fccedc2a64e87",
+    "old_sha256": "a72ef96d82fbc5e2097931b890a9396342657493357e107fe12ae317c0493f38",
+    "gitsha": "43af1787d4cebf6fe0a5525d41262d842faed8ee",
+    "old_gitsha": "30a2e949ad7e4c5daa6b32511e5515b898946bc6",
+    "opaque_architecture_pixels": 711,
+    "group": "cities"
+  },
+  {
+    "path": "Campaign/settlement_han_06.png",
+    "size": [
+      352,
+      232
+    ],
+    "old_size": [
+      352,
+      232
+    ],
+    "sha256": "f1835f79565afade81ea943cb2323c38c1d41a2c6ed1367b748cf9d3a04f234c",
+    "old_sha256": "582ddf223a5bc4f0232e788d014d111d2e86fa29132d3cface9b1cb019c69a7c",
+    "gitsha": "ec3bf25e4e14e4053b5f0847b6f7df16ac11ff77",
+    "old_gitsha": "ecdd5bf05801599cbdc630b533039919556c37b0",
+    "opaque_architecture_pixels": 776,
+    "group": "cities"
+  },
+  {
+    "path": "Campaign/settlement_han_07.png",
+    "size": [
+      388,
+      270
+    ],
+    "old_size": [
+      374,
+      266
+    ],
+    "sha256": "26d495d207232ef02a1ef1f5912d07f3a7b6891787dbed6abd91693373c49e63",
+    "old_sha256": "2fd02cfd12ece310cf46b2140ad3cda97984ec0f2165e5d2c386407d631b0129",
+    "gitsha": "c84417259d0df05668f0e92c65db807c9f6a77d9",
+    "old_gitsha": "38cdd828d4bb50b44c1244ac693ae45a09c9eb6e",
+    "opaque_architecture_pixels": 882,
+    "group": "cities"
+  },
+  {
+    "path": "Campaign/settlement_han_08.png",
+    "size": [
+      430,
+      304
+    ],
+    "old_size": [
+      430,
+      304
+    ],
+    "sha256": "4c6521c7cc183928ecadb37d8b563efad33a4d98d268ebb7fe710715c4efe153",
+    "old_sha256": "847cf96c937cc2b5d9eb7ebc703c1cba81a3abf6aec8b9e449030eadf627cb96",
+    "gitsha": "3cc08e17c7915357c7d20c59c2148cc3161a78b1",
+    "old_gitsha": "113444d76ceb9b7fe19d329b405845d8419ddd9a",
+    "opaque_architecture_pixels": 168,
+    "group": "cities"
+  },
+  {
+    "path": "Campaign/settlement_han_09.png",
+    "size": [
+      482,
+      346
+    ],
+    "old_size": [
+      482,
+      346
+    ],
+    "sha256": "449e4d53ad87c331fb18bb9d4efa452804e4606cc4f4692b5316deca398dba70",
+    "old_sha256": "10a5c2e22f4c44cd3c777b69b289100da4296d77fb844a44256d8deafb69eb9b",
+    "gitsha": "3e8285b5658f118e70edf03970cfc91a6f8bd351",
+    "old_gitsha": "c4227682d4fe2d608e5805d94de2427260d067ab",
+    "opaque_architecture_pixels": 203,
+    "group": "cities"
+  },
+  {
+    "path": "Campaign/settlement_han_10.png",
+    "size": [
+      532,
+      392
+    ],
+    "old_size": [
+      532,
+      392
+    ],
+    "sha256": "679b4fdf23669fc9dd02c3c358e796fa23a86c2613ddf551bf5d904a6b01abf4",
+    "old_sha256": "7b31bc07fa4b6b0c9590ce2b5c3147d2c57f064a26ef717f97b5b05ae5fadf51",
+    "gitsha": "73c131733d9e8bd6b18342225bd3920686520a8e",
+    "old_gitsha": "203651350e2a03e3828b9e043c2e01fc18750297",
+    "opaque_architecture_pixels": 293,
+    "group": "cities"
+  },
+  {
+    "path": "Campaign/settlement_han_10_wei.png",
+    "size": [
+      534,
+      398
+    ],
+    "old_size": [
+      534,
+      398
+    ],
+    "sha256": "d65a423c83605440000a6c7cb58fd20323d75a946b82122a00a5c02cb79edcf0",
+    "old_sha256": "f0749de66e7bf90d48613bfc07384e67b8669b526cdd99d3698bde021aaf6116",
+    "gitsha": "7f177f809c6a62a8acdb3cdab5284d26d6e32b44",
+    "old_gitsha": "3157eb1685d66a6d88c7db658967e9a6530265b0",
+    "opaque_architecture_pixels": 268,
+    "group": "cities"
+  }
+]

@@ -133,8 +133,8 @@ jobs:
           import hashlib
           terrain=Image.open(p/'han_terrain.png').convert('RGB')
           assert terrain.size==(700,620) and len(terrain.getcolors(700*620))>100
-          shapes=[[116,92],[150,110],[192,138],[206,140],[242,198],[300,212],[352,232],[374,266],[430,304],[482,346],[532,392],[534,398]]
-          hashes=["9bbd4d184370142ebf33b3c5c0336190d6aca665459d7c3fe28f527f5bbd2bde","95e5fb5d1579c8dcec036220824ed4f2affb02f635833e42ef71fd6e126b5d9d","72b9162fd2be355bdee9a5f939fd48c1f29f13815cb578a6606c3cefafab8d40","e997ed22eb6f37377792ab524c1eb080ce893815f77ec1d6404ab60d35842464","517f18c30ccb03287b617434392060cb428260220a8058606d4053194556d4ab","a72ef96d82fbc5e2097931b890a9396342657493357e107fe12ae317c0493f38","582ddf223a5bc4f0232e788d014d111d2e86fa29132d3cface9b1cb019c69a7c","2fd02cfd12ece310cf46b2140ad3cda97984ec0f2165e5d2c386407d631b0129","847cf96c937cc2b5d9eb7ebc703c1cba81a3abf6aec8b9e449030eadf627cb96","10a5c2e22f4c44cd3c777b69b289100da4296d77fb844a44256d8deafb69eb9b","7b31bc07fa4b6b0c9590ce2b5c3147d2c57f064a26ef717f97b5b05ae5fadf51","f0749de66e7bf90d48613bfc07384e67b8669b526cdd99d3698bde021aaf6116"]
+          shapes=[[122,92],[150,110],[188,142],[218,144],[248,198],[300,212],[352,232],[388,270],[430,304],[482,346],[532,392],[534,398]]
+          hashes=["403482dd8c9fcfea88bfe273e6ad220b2f21418e39b979fb45bb5ae9b2e23d37","5852b1ae5656a1c550e1b6ae8715846c9bdcdad90b6d89d1b4d814537a8525d4","ded5b344013bd2b25ad0af6048e6d38eae2043f1e59806494bfbb51af0b33722","08540bb2d520fa758d8a678384bf9ad5f2bebbae078d414033c8ae67eef81e05","c6da81410f332c3ad4122954821a8e25346bc7a5487a4bb4dcb9f79b275ad9c4","b42dd0a3568e0ffd627d35f4b0a17cd34b7e2babbce06fbb271fccedc2a64e87","f1835f79565afade81ea943cb2323c38c1d41a2c6ed1367b748cf9d3a04f234c","26d495d207232ef02a1ef1f5912d07f3a7b6891787dbed6abd91693373c49e63","4c6521c7cc183928ecadb37d8b563efad33a4d98d268ebb7fe710715c4efe153","449e4d53ad87c331fb18bb9d4efa452804e4606cc4f4692b5316deca398dba70","679b4fdf23669fc9dd02c3c358e796fa23a86c2613ddf551bf5d904a6b01abf4","d65a423c83605440000a6c7cb58fd20323d75a946b82122a00a5c02cb79edcf0"]
           areas=[]
           for n,(w,h) in enumerate(shapes):
               path=Path('Campaign')/('settlement_han_10_wei.png' if n==11 else f'settlement_han_{n:02d}.png')
@@ -153,14 +153,11 @@ jobs:
               delta=ImageChops.difference(actual.crop(region),terrain.crop(region))
               bounds=delta.getbbox()
               assert bounds,(n,bounds)
-              if n<8:
-                  assert bounds[2]-bounds[0]>=w-18,(n,bounds)
-              else:
-                  expected_bounds=ImageChops.difference(expected.convert('RGB'),terrain.crop(region)).getbbox()
-                  assert expected_bounds and all(abs(a-b)<=3 for a,b in zip(bounds,expected_bounds)),(n,bounds,expected_bounds)
+              expected_bounds=ImageChops.difference(expected.convert('RGB'),terrain.crop(region)).getbbox()
+              assert expected_bounds and all(abs(a-b)<=3 for a,b in zip(bounds,expected_bounds)),(n,bounds,expected_bounds)
               areas.append(sum(1 for pixel in delta.getdata() if max(pixel)>8))
               # Model stays centered and the label starts strictly below its full canvas.
-              label_y=310+[62,72,82,92,116,123,133,150,170,190,216,216][n]
+              label_y=310+[62,72,88,92,116,123,133,150,170,190,216,216][n]
               assert label_y-13>=y+h,(n,y+h)
               label_box=(280,label_y-13,420,label_y+13)
               assert ImageChops.difference(actual.crop(label_box),terrain.crop(label_box)).getbbox(),('label missing',n)
@@ -174,7 +171,7 @@ jobs:
           assert ImageChops.difference(scene('han_wei_downgrade'),scene('han_level9')).getbbox() is None,'Wei flag affected lower tier'
           assert ImageChops.difference(scene('han_county').crop((247,240,453,336)),terrain.crop((247,240,453,336))).getbbox() is None,'county must not use generic city art'
           print('HAN_SPRITE_PIXEL_PASS',areas)
-          assets=[["farms_00.png",[100,90],"d1b5dc92f6a9c5196dfb507d7b14669e00b42716dbe32309d12c2f2319dfd59b"],["livestock_00.png",[96,82],"67f2b3b4a665a055dc06a19f458d6d933ba29b15cf88e8b1c4dd9b5760a4b360"],["horses_00.png",[106,98],"c156e096f1f823bc754e062e7bc3bb37229cb5ffeb2d2ad03bcb4bad8474948b"],["fish_00.png",[116,106],"351b4d57695b11896bb4e6caead8efd3888cbcd3055f35079b53bebbed648c6a"],["farms_01.png",[120,94],"56136ff765bddf13867b5c2c27c581e0f03817fa89627f56ae14592063feeacb"],["livestock_01.png",[94,80],"01d8df04fee50576afb0c8fdb16ed39527fca99b8e64b6cbd5b4eacb3a051942"],["horses_01.png",[120,106],"fb17af4213d5a1f6074a8c8766a479e7b66f257f092565bff6b3a52f48cb2415"],["fish_01.png",[144,106],"fdf0a280bf4bfaa03abbfc5860c952f2bb770a310bdc4a8e00bbeafebf650058"],["livestock_02.png",[148,132],"1e8cdf602f3e6720ee4c00f50681e09f1b0cd253a7d8ff25c7b82d2799f76b3f"],["farms_02.png",[174,118],"8f4805bbb927d458d12d7207e2cd85c2373d269fcb659735df6f0408c222b036"],["horses_02.png",[166,126],"36506a1ef838219ea5dea555cad7cb9560dc05d88d44fee42049bd2e52c78b34"],["fish_02.png",[170,120],"0fb54c891b6c78f6c12949b88b8c1175876c44ea2cfebd76ebba70322d8c8033"],["horses_03.png",[228,166],"b695138f055c2d9e3fbad2d2931cba494d478a4d2190d8016724b006cd26ec39"],["fish_03.png",[188,166],"c958f3a4dc63740e04cef75d3ebb019a930bbd4ae8af095e4220b080decf64e7"],["livestock_03.png",[208,156],"19956fb02500f2e2a782571d4ebc40791b673f75ff4c9e3945a34ed6c1fe7879"],["farms_03.png",[208,156],"255fe6ea645f1a122d4605d8b7645eee9eec5635ef4e8eccaad258f231d00ca2"],["farms_04.png",[358,230],"53c82b1a64349de7cb85db4acda627e91247aaba3526c682f138d4366af97d1c"],["livestock_04.png",[302,212],"d9240b3a3b7d38ba4fcc0532fc9b7d67fef6e9dd8109833950db32722b49a8ff"],["horses_04.png",[326,210],"1137a136a245a4d07d880c1c3cbaeeff8cbb3ad5b55d7f755a27232b0a5ef6b0"],["fish_04.png",[186,228],"0d9c57f9bd76dbd7c3a7d9a8ba70e75c047db7e6bc193d589108b8737e6b9fd4"],["farms_05.png",[348,232],"3a242e0a62e906643433d8ed5a7070209e372d1acfb133245a8a179f75d8d819"],["livestock_05.png",[302,192],"559c734887e85b9b743173b69a81df07a2628e9fababd9fdb9b8fb5e0dccc66d"],["horses_05.png",[302,194],"067cf55369785358342fcf0c5f0558ef75492a2e05a01db0e647316ab4eef99c"],["fish_05.png",[194,252],"dfa8871db24710c5fad5626ff998764d6fa56bfe7826d3f5b3fd92dc9bf16c27"]]
+          assets=[["farms_00.png",[104,104],"de881d00061d07027bae1f0140d1317458606dc09dd836deefc087a1ac285c81"],["livestock_00.png",[102,90],"a4af295dbd9bdd713944626ae3dbc478f1da56c828e57d1f437a9759a7594b92"],["horses_00.png",[114,104],"086ba8563576e8ced24972ab6c6c33815e38cd7c2d92f1aa7019b7989b4551f4"],["fish_00.png",[116,112],"5cdfd4b5a131f192772f58ccd8ed9ff41a8f389057d0e32d6eb599c19c575b36"],["farms_01.png",[130,108],"1e6a36ca651e048c02dc17bcfe954bc27729d33984187ebf1f1b8568f30aa3ad"],["livestock_01.png",[98,82],"f5f8f7da82288fc36fa62547ac5744dcb65a894cac3c0d17c457a46ea129d9c4"],["horses_01.png",[132,110],"6760a191b026328fcf3e4977355c9d73b5e8a70ea5a597063d4ab67c2187cbbf"],["fish_01.png",[144,102],"493a210d2b8ab65a9b768d4bfb69b384e61e5019f93c9c8da4473ff1e118a6d7"],["livestock_02.png",[154,140],"157350761371208a18437e938d1624e2e0ccd78602aed3a7d4947aa9bf96aeec"],["farms_02.png",[186,132],"fd1343bdca77073ae9f7401ff4d31289e124891993dd50f6d5d905bcafe5e900"],["horses_02.png",[180,124],"cea2de50344f8ff6bb09d5345135322d494e3f5d3b92e1eb142fc0d27f4de103"],["fish_02.png",[170,124],"33a42a6d56286c343bf95dd746bffd5386a377684dd6163216469201d9f1d70a"],["horses_03.png",[242,176],"a512142d93cb491cdb2a9f238878bdc9a189d489e3c9edf6d2e0960206e92e58"],["fish_03.png",[202,184],"09dd5eee2f4806cd41054346b91ddb89b52821163cfe19912b38ace7811acb20"],["livestock_03.png",[212,164],"5e51ef15553af4f55a4ea965f3029748309b97abf968b83622a6c1f2f7322606"],["farms_03.png",[208,170],"e147367f1fab925800129b7b4604515b9c71abce1d5e77bc405e1feb67102748"],["farms_04.png",[364,230],"f8bc2e2a0d86d8c5c5f15ef40b6359eb6024ef94fffd2f77cef9bd92c0a2de62"],["livestock_04.png",[314,218],"e7d4eb17679e1c65b51a7b599005076fadb7875cecb1f0d33b73772f230b4568"],["horses_04.png",[332,224],"7b857096bf1b1e2f3edd45c990d0aa4ea6c510fa237f8e5e9d23ee20f2e7054c"],["fish_04.png",[198,228],"207d924a087e2d316db55494e16a2f716b322b3a4b45dc57c0d2f02576bbdfcb"],["farms_05.png",[360,238],"8d68827b37d71f69d75d130a790b2e2fd82efc56aa726e21d0f23883d01d0016"],["livestock_05.png",[314,198],"96e906f8f37e42a477bb494f1e971957b6bf295f462e742ba7238e4f88a811cd"],["horses_05.png",[306,210],"4f556ca29d9645abe4a6bcbd3600b6afedb243bd2c7d90da76d373871e1a45a7"],["fish_05.png",[208,270],"0f6b1e4a13a47661782b127ebf34d5c685acb72ad341175c9f28528b13591b6a"]]
           resource_areas={}
           for filename,(w,h),sha in assets:
               kind,level=filename[:-4].split('_')
@@ -196,7 +193,7 @@ jobs:
               assert err<4,(filename,err)
               expected_full=terrain.convert('RGBA')
               expected_full.alpha_composite(source,(x,y))
-              label_y=310+[72,72,88,106,136,146][n]
+              label_y=310+[72,72,88,112,136,154][n]
               art_box=(150,160,550,label_y-13)
               delta=ImageChops.difference(actual.crop(art_box),expected_full.convert('RGB').crop(art_box))
               assert sum(sum(px) for px in delta.getdata())/(delta.width*delta.height*3)<4,(filename,'unexpected extra art')
@@ -216,7 +213,7 @@ jobs:
               for n in (6,10):
                   assert ImageChops.difference(five,scene(f'resource_{kind}_{n}')).getbbox() is None,(kind,n)
               assert ImageChops.difference(four,scene(f'resource_{kind}_5_downgrade')).getbbox() is None,kind
-              high_art=(150,160,550,443)
+              high_art=(150,160,550,451)
               high_capture=scene(f'resource_{kind}_5_capture')
               assert ImageChops.difference(five.crop(high_art),high_capture.crop(high_art)).getbbox() is None,kind
               assert ImageChops.difference(five,high_capture).getbbox(),kind
@@ -228,7 +225,7 @@ jobs:
               assert ImageChops.difference(o,scene(f'resource_{kind}_enemy')).getbbox() is None,kind
               assert ImageChops.difference(o,scene(f'resource_{kind}_own')).getbbox(),kind
           print('RESOURCE_SPRITE_PIXEL_PASS',resource_areas)
-          fixed_assets=[["silk",[138,116],"f0b61b980ddc25b3a6c974c7c2c45c19122beb68f2963af5575c8beff5cf626a"],["lumber",[136,134],"f098056fbef3f1b0f5ff8555222e7e48e14392716823bd794d741ff7ff8a74f4"],["spice",[142,120],"996a026afba0a122b958e560e86315f9de3c451c6f9ff03258619e8845ce4ba0"],["tea",[152,120],"ae3d290537a7e5e443d84eb5168621737b2c3d879570f4c090461050d2c284b8"],["iron",[138,126],"64440d24f373bec01bdbbb032d335ed655ff804a04d02be7736e073eb97bf091"],["copper",[140,130],"81aa9c09ac6ca5f02946a3dc82f134f3c4c88b545a5ffe40dd7579d701caec96"],["jade",[140,120],"42a5f5d4e3265c9c353ade7177fb9d7a3271ea6cac437e32f0b3b734ba01220d"],["salt",[152,120],"252a7a5eb16384f2cda8bbe23c8bd27a3e99f041b2db26312949afe1fc9323dd"],["tools",[156,132],"7a8ce667e689bc13dc0d04fe928c36c63c1c8eb87798e9a1683c021febb39420"],["craftsmen_armour",[134,130],"bba0958ea9c3b4d63244294c63383e1f04fb5aae9b644c11e8431c2e9d60c8b1"],["craftsmen_weapon",[148,122],"e3f0ef615b1637d31140c4027f65172304f72575cc80787b3ebeabaae0cb7206"],["craftsmen_mounts",[158,128],"6af50df8e34bb4f8d29ecb3a758c7270526771717dcd9eb4436d2dfc3a7df888"]]
+          fixed_assets=[["silk",[148,128],"479eaff8074a2068237f5b31302ce0a38dc779080694bdbce96d0108ee9b0a28"],["lumber",[144,138],"6a8c2fd4897e2de566a33fc11c2633dd28bebf9abcd091b81e7732b7d71cf13f"],["spice",[148,120],"042f8f127a2ab8b6dd2623453b26d74313caf4c66cfb010249a2ca0b326cd478"],["tea",[158,130],"6356433449f6e41942fb46eb1a3ce2258b024d021b6c2af3e89538a011c492e7"],["iron",[150,140],"4240b193d430ca9b7ed8300044e42fff7cecc099d27f3f287b468eb2917f0bd4"],["copper",[144,134],"cf884a49160259859b48c77b6798afe727370c68be6de4442686be6297c9ea77"],["jade",[146,118],"f23f5f578866b26f00bab631da2fe1bb29bfb3087a9817f9f0a98bbf9da36fed"],["salt",[164,130],"1c59f54a1991f19d0c7820dc320a5044f840268fce40d354d7cfc523e5fc99b9"],["tools",[156,132],"7a8ce667e689bc13dc0d04fe928c36c63c1c8eb87798e9a1683c021febb39420"],["craftsmen_armour",[134,130],"bba0958ea9c3b4d63244294c63383e1f04fb5aae9b644c11e8431c2e9d60c8b1"],["craftsmen_weapon",[148,122],"e3f0ef615b1637d31140c4027f65172304f72575cc80787b3ebeabaae0cb7206"],["craftsmen_mounts",[158,128],"6af50df8e34bb4f8d29ecb3a758c7270526771717dcd9eb4436d2dfc3a7df888"]]
           fixed_errors={}
           for kind,(w,h),sha in fixed_assets:
               src=Path('Campaign')/f'settlement_{kind}_fixed.png'
