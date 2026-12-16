@@ -697,3 +697,14 @@ RWX testine 48 birimin katalog/etiket kontrolü, dört türün her iki kademe ge
 - Önceki `atlas04_3d_v2_models.zip` bu runtime'da bulunamadı; V3 arşivindeki güncel mimari kodu ve büyüme koordinatlarından devam et. Geçici dosya yollarının yeni oturumda mevcut olduğunu varsayma.
 
 **Açık:** Atlas 4 Lv2–5, sonraki kaynak türleri ve geçitler; gerçek V65 kıyı/yol ve kampanya spawn, Android RW 1.15, multiplayer, cihaz performansı. Bu devir yalnız kayıt güncellemesidir; yeni model üretimi veya oyun kodu değişikliği yapılmadı.
+
+### S00 — Kalıcı kaynak arşivi / sohbet bağımlılığını kaldırma (16.12.2026)
+
+Önceki devir kaydında sohbet dosyası olarak belirtilen erişilebilir üretim kaynakları artık Osman hesabındaki Drive'da iki arşiv halinde saklanıyor. Önceki geçici dosya yolları yerine aşağıdaki kalıcı dosya kimliklerini kullan. Her arşivde `SOURCE_MANIFEST.json` dosya yolu, boyut ve SHA256 envanterini içerir. Yerelde 141 dosyanın tamamı arşivden geri okunarak SHA256 eşitliği, iç ZIP'lerin CRC bütünlüğü ve yükleme sonrası Drive SHA256/boyut eşitliği doğrulandı.
+
+| Kalıcı arşiv | İçerik | Boyut / SHA256 |
+|---|---|---|
+| [TW3K_Resource_Sources_20261216.zip](https://drive.google.com/file/d/1ewQL_ypHzhGqg3ouN9O7VP89UnlvH6pv/view) | 53 dosya: Atlas 4 büyüme krokileri, 24 ilk 3B model, V3 bağımsız mimari/kompakt render kodu, Lv0 ve Lv1 paketleri, eşleştirilmiş atlaslar, ışıklandırma referansı ve özgün AI girdileri/çıktıları | 35306691 byte; `2b5106900b40a56efa893471f00f54716182728535a576e3aa6a1870e0cca705` |
+| [TW3K_City_Terrain_Sources_20261216.zip](https://drive.google.com/file/d/1o9yIQFU6vhVBE5_p_9ZzyhelY2tX8nIz/view) | 88 dosya: ana şehir 3B modelleri, kroki/kod/koordinatlar, mevcut sprite paketleri, terrain dokuları, kaynak atlasları, RWX pilot kanıtı, önceki tasarım sürümleri | 83132631 byte; `45780c7ca9595ead7fca165437e3e15a914d8bb81246d9f596670b233a89acca` |
+
+**Devam için:** İlk arşivden `atlas04_gelisim_krokileri.zip`, `atlas04_lv0_v3.zip`, `atlas04_3d_models.zip` ve `atlas04_lv1_game_v2.zip` çıkar. Güncel üretim kuralları üstteki son devir kaydındadır. Eski tasarımlar arşiv amaçlıdır, kabul edilmiş sprite'ların yerine kullanılmaz. Orijinal `atlas04_3d_v2_models.zip` erişilebilir değildi; mevcut V3 mimari kaynağı ve koordinatlar onun yerine kullanılacak. Arşiv, erişilebilir kaynakların kalıcı kopyasıdır; geçmişte kaybolmuş dosyaların geri getirildiği veya tüm ara üretimlerin yeniden çalıştırıldığı anlamına gelmez. Kanonik oyun kodu ve onaylanmış sprite'lar GitHub'dadır. Yeni geliştirme veya main birleştirmesi yapılmadı. Sıradaki iş değişmedi: Atlas 4 Lv2.
