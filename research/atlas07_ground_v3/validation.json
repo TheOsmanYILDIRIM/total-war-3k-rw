@@ -1,0 +1,58 @@
+[
+  {
+    "kind": "tools",
+    "old_size": [
+      148,
+      122
+    ],
+    "new_size": [
+      156,
+      132
+    ],
+    "opaque_object_pixels_unchanged": 335,
+    "alpha_changed_pixels": 6703,
+    "label_clearance_px": 6.0
+  },
+  {
+    "kind": "craftsmen_armour",
+    "old_size": [
+      132,
+      124
+    ],
+    "new_size": [
+      134,
+      130
+    ],
+    "opaque_object_pixels_unchanged": 392,
+    "alpha_changed_pixels": 5205,
+    "label_clearance_px": 7.0
+  },
+  {
+    "kind": "craftsmen_weapon",
+    "old_size": [
+      146,
+      124
+    ],
+    "new_size": [
+      148,
+      122
+    ],
+    "opaque_object_pixels_unchanged": 319,
+    "alpha_changed_pixels": 6843,
+    "label_clearance_px": 11.0
+  },
+  {
+    "kind": "craftsmen_mounts",
+    "old_size": [
+      146,
+      120
+    ],
+    "new_size": [
+      158,
+      128
+    ],
+    "opaque_object_pixels_unchanged": 316,
+    "alpha_changed_pixels": 6851,
+    "label_clearance_px": 8.0
+  }
+]

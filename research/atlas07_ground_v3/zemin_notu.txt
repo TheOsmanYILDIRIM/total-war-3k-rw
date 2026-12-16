@@ -1,0 +1,1 @@
+V3: sabit tohumlu üç ölçekli noise (sigma 6, 2.3, 0.8), sapma ±7 dünya pikseli. 19 px smoothstep sınır geçişi; avlu ve yol maskeleri de yumuşatıldı. %50 grass + %50 sol alt toprak korunur. Opak obje pikselleri ve mimari kadraj birebir aynı.

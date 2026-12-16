@@ -1,0 +1,114 @@
+[
+  {
+    "kind": "tools",
+    "level": null,
+    "architecture_size": [
+      105,
+      89
+    ],
+    "reference_world_width": 104.57040516618639,
+    "sprite_size": [
+      156,
+      132
+    ],
+    "anchor": [
+      78,
+      66
+    ],
+    "alpha_removed": 33645,
+    "sha256": "7a8ce667e689bc13dc0d04fe928c36c63c1c8eb87798e9a1683c021febb39420",
+    "source_bbox": [
+      39,
+      81,
+      590,
+      548
+    ],
+    "source_to_native_scale": 0.18978294948491178,
+    "projected_height_delta": 2.19,
+    "shore": null
+  },
+  {
+    "kind": "craftsmen_armour",
+    "level": null,
+    "architecture_size": [
+      105,
+      92
+    ],
+    "reference_world_width": 104.89638366670476,
+    "sprite_size": [
+      134,
+      130
+    ],
+    "anchor": [
+      67,
+      65
+    ],
+    "alpha_removed": 34314,
+    "sha256": "bba0958ea9c3b4d63244294c63383e1f04fb5aae9b644c11e8431c2e9d60c8b1",
+    "source_bbox": [
+      31,
+      69,
+      593,
+      563
+    ],
+    "source_to_native_scale": 0.18664836951370956,
+    "projected_height_delta": 0.24,
+    "shore": null
+  },
+  {
+    "kind": "craftsmen_weapon",
+    "level": null,
+    "architecture_size": [
+      116,
+      98
+    ],
+    "reference_world_width": 116.0084570634467,
+    "sprite_size": [
+      148,
+      122
+    ],
+    "anchor": [
+      74,
+      61
+    ],
+    "alpha_removed": 63531,
+    "sha256": "e3f0ef615b1637d31140c4027f65172304f72575cc80787b3ebeabaae0cb7206",
+    "source_bbox": [
+      25,
+      68,
+      595,
+      548
+    ],
+    "source_to_native_scale": 0.2035236088832398,
+    "projected_height_delta": 1.63,
+    "shore": null
+  },
+  {
+    "kind": "craftsmen_mounts",
+    "level": null,
+    "architecture_size": [
+      124,
+      89
+    ],
+    "reference_world_width": 123.68542050420328,
+    "sprite_size": [
+      158,
+      128
+    ],
+    "anchor": [
+      79,
+      64
+    ],
+    "alpha_removed": 59284,
+    "sha256": "6af50df8e34bb4f8d29ecb3a758c7270526771717dcd9eb4436d2dfc3a7df888",
+    "source_bbox": [
+      26,
+      105,
+      599,
+      519
+    ],
+    "source_to_native_scale": 0.21585588220628846,
+    "projected_height_delta": 0.88,
+    "shore": null
+  }
+]

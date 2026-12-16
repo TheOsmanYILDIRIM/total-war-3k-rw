@@ -1,0 +1,601 @@
+{
+  "plans": [
+    {
+      "kind": "tools",
+      "title": "Alet üretimi",
+      "catalog_count": 8,
+      "subtitle": "Açık demirci avlusu ve hammadde deposu",
+      "buildings": [
+        {
+          "kind": "forge_workshop",
+          "x": 90,
+          "y": 65,
+          "w": 44,
+          "h": 22,
+          "angle": 0
+        },
+        {
+          "kind": "warehouse",
+          "x": 156,
+          "y": 117,
+          "w": 30,
+          "h": 19,
+          "angle": 90
+        }
+      ],
+      "zones": [
+        {
+          "kind": "forge_yard",
+          "points": [
+            [
+              62,
+              85
+            ],
+            [
+              119,
+              85
+            ],
+            [
+              119,
+              137
+            ],
+            [
+              62,
+              137
+            ]
+          ]
+        }
+      ],
+      "props": [
+        {
+          "kind": "furnace",
+          "x": 74,
+          "y": 96,
+          "w": 13,
+          "h": 13,
+          "angle": 0
+        },
+        {
+          "kind": "anvil_bench",
+          "x": 100,
+          "y": 97,
+          "w": 20,
+          "h": 12,
+          "angle": 0
+        },
+        {
+          "kind": "tool_rack",
+          "x": 80,
+          "y": 120,
+          "w": 25,
+          "h": 10,
+          "angle": 0
+        },
+        {
+          "kind": "charcoal_stack",
+          "x": 154,
+          "y": 65,
+          "w": 19,
+          "h": 13,
+          "angle": 0
+        },
+        {
+          "kind": "cart",
+          "x": 108,
+          "y": 143,
+          "w": 14,
+          "h": 8,
+          "angle": 0
+        }
+      ],
+      "paths": [
+        {
+          "points": [
+            [
+              130,
+              153
+            ],
+            [
+              130,
+              110
+            ],
+            [
+              130,
+              53
+            ]
+          ],
+          "width": 5
+        },
+        {
+          "points": [
+            [
+              130,
+              109
+            ],
+            [
+              119,
+              109
+            ]
+          ],
+          "width": 4
+        }
+      ],
+      "world_size": [
+        400,
+        360
+      ],
+      "view_origin": [
+        -80,
+        -80
+      ],
+      "anchor": [
+        120,
+        100
+      ],
+      "fences": [],
+      "water": null,
+      "gates": [],
+      "level": null
+    },
+    {
+      "kind": "craftsmen_armour",
+      "title": "Zırh üretimi",
+      "catalog_count": 2,
+      "subtitle": "L biçimli atölyeler ve zırh sergi avlusu",
+      "buildings": [
+        {
+          "kind": "armour_hall",
+          "x": 104,
+          "y": 63,
+          "w": 48,
+          "h": 24,
+          "angle": 0
+        },
+        {
+          "kind": "warehouse",
+          "x": 157,
+          "y": 94,
+          "w": 43,
+          "h": 20,
+          "angle": 90
+        }
+      ],
+      "zones": [
+        {
+          "kind": "armour_yard",
+          "points": [
+            [
+              69,
+              83
+            ],
+            [
+              135,
+              83
+            ],
+            [
+              135,
+              135
+            ],
+            [
+              69,
+              135
+            ]
+          ]
+        }
+      ],
+      "props": [
+        {
+          "kind": "armour_rack",
+          "x": 82,
+          "y": 94,
+          "w": 12,
+          "h": 20,
+          "angle": 0
+        },
+        {
+          "kind": "armour_rack",
+          "x": 101,
+          "y": 94,
+          "w": 12,
+          "h": 20,
+          "angle": 0
+        },
+        {
+          "kind": "plate_table",
+          "x": 114,
+          "y": 121,
+          "w": 30,
+          "h": 13,
+          "angle": 0
+        },
+        {
+          "kind": "leather_bales",
+          "x": 76,
+          "y": 122,
+          "w": 14,
+          "h": 12,
+          "angle": 0
+        },
+        {
+          "kind": "cart",
+          "x": 155,
+          "y": 139,
+          "w": 14,
+          "h": 8,
+          "angle": 0
+        }
+      ],
+      "paths": [
+        {
+          "points": [
+            [
+              140,
+              154
+            ],
+            [
+              140,
+              122
+            ],
+            [
+              140,
+              56
+            ]
+          ],
+          "width": 5
+        },
+        {
+          "points": [
+            [
+              140,
+              112
+            ],
+            [
+              126,
+              112
+            ]
+          ],
+          "width": 4
+        }
+      ],
+      "world_size": [
+        400,
+        360
+      ],
+      "view_origin": [
+        -80,
+        -80
+      ],
+      "anchor": [
+        120,
+        100
+      ],
+      "fences": [],
+      "water": null,
+      "gates": [],
+      "level": null
+    },
+    {
+      "kind": "craftsmen_weapon",
+      "title": "Silah üretimi",
+      "catalog_count": 2,
+      "subtitle": "Uzun dövme salonları ve sıralı sergi alanı",
+      "buildings": [
+        {
+          "kind": "weapon_hall",
+          "x": 83,
+          "y": 80,
+          "w": 55,
+          "h": 25,
+          "angle": 90
+        },
+        {
+          "kind": "forge_workshop",
+          "x": 83,
+          "y": 132,
+          "w": 40,
+          "h": 20,
+          "angle": 0
+        }
+      ],
+      "zones": [
+        {
+          "kind": "weapon_yard",
+          "points": [
+            [
+              112,
+              58
+            ],
+            [
+              170,
+              58
+            ],
+            [
+              170,
+              135
+            ],
+            [
+              112,
+              135
+            ]
+          ]
+        }
+      ],
+      "props": [
+        {
+          "kind": "weapon_rack",
+          "x": 123,
+          "y": 80,
+          "w": 10,
+          "h": 35,
+          "angle": 0
+        },
+        {
+          "kind": "weapon_rack",
+          "x": 143,
+          "y": 80,
+          "w": 10,
+          "h": 35,
+          "angle": 0
+        },
+        {
+          "kind": "weapon_rack",
+          "x": 163,
+          "y": 80,
+          "w": 10,
+          "h": 35,
+          "angle": 0
+        },
+        {
+          "kind": "furnace",
+          "x": 122,
+          "y": 120,
+          "w": 14,
+          "h": 14,
+          "angle": 0
+        },
+        {
+          "kind": "anvil_bench",
+          "x": 155,
+          "y": 120,
+          "w": 20,
+          "h": 12,
+          "angle": 0
+        },
+        {
+          "kind": "cart",
+          "x": 157,
+          "y": 144,
+          "w": 14,
+          "h": 8,
+          "angle": 0
+        }
+      ],
+      "paths": [
+        {
+          "points": [
+            [
+              107,
+              154
+            ],
+            [
+              107,
+              112
+            ],
+            [
+              107,
+              53
+            ]
+          ],
+          "width": 5
+        },
+        {
+          "points": [
+            [
+              107,
+              105
+            ],
+            [
+              171,
+              105
+            ]
+          ],
+          "width": 4
+        }
+      ],
+      "world_size": [
+        400,
+        360
+      ],
+      "view_origin": [
+        -80,
+        -80
+      ],
+      "anchor": [
+        120,
+        100
+      ],
+      "fences": [],
+      "water": null,
+      "gates": [],
+      "level": null
+    },
+    {
+      "kind": "craftsmen_mounts",
+      "title": "Binek donanımı",
+      "catalog_count": 1,
+      "subtitle": "Ahır, eyer atölyesi ve küçük eğitim alanı",
+      "buildings": [
+        {
+          "kind": "stable",
+          "x": 154,
+          "y": 67,
+          "w": 38,
+          "h": 21,
+          "angle": 0
+        },
+        {
+          "kind": "saddle_workshop",
+          "x": 157,
+          "y": 117,
+          "w": 31,
+          "h": 19,
+          "angle": 90
+        }
+      ],
+      "zones": [
+        {
+          "kind": "training_paddock",
+          "points": [
+            [
+              61,
+              53
+            ],
+            [
+              121,
+              53
+            ],
+            [
+              121,
+              129
+            ],
+            [
+              61,
+              129
+            ]
+          ]
+        }
+      ],
+      "props": [
+        {
+          "kind": "horse",
+          "x": 77,
+          "y": 74,
+          "w": 14,
+          "h": 8,
+          "angle": 10
+        },
+        {
+          "kind": "horse",
+          "x": 101,
+          "y": 94,
+          "w": 14,
+          "h": 8,
+          "angle": -15
+        },
+        {
+          "kind": "horse",
+          "x": 79,
+          "y": 113,
+          "w": 14,
+          "h": 8,
+          "angle": 5
+        },
+        {
+          "kind": "saddle_rack",
+          "x": 151,
+          "y": 91,
+          "w": 20,
+          "h": 10,
+          "angle": 0
+        },
+        {
+          "kind": "hay_stack",
+          "x": 68,
+          "y": 143,
+          "w": 12,
+          "h": 9,
+          "angle": 0
+        },
+        {
+          "kind": "cart",
+          "x": 104,
+          "y": 144,
+          "w": 14,
+          "h": 8,
+          "angle": 0
+        }
+      ],
+      "paths": [
+        {
+          "points": [
+            [
+              131,
+              154
+            ],
+            [
+              131,
+              104
+            ],
+            [
+              131,
+              52
+            ]
+          ],
+          "width": 5
+        },
+        {
+          "points": [
+            [
+              131,
+              102
+            ],
+            [
+              116,
+              102
+            ]
+          ],
+          "width": 4
+        }
+      ],
+      "world_size": [
+        400,
+        360
+      ],
+      "view_origin": [
+        -80,
+        -80
+      ],
+      "anchor": [
+        120,
+        100
+      ],
+      "fences": [
+        [
+          [
+            121,
+            96
+          ],
+          [
+            121,
+            53
+          ],
+          [
+            61,
+            53
+          ],
+          [
+            61,
+            129
+          ],
+          [
+            121,
+            129
+          ],
+          [
+            121,
+            108
+          ]
+        ]
+      ],
+      "water": null,
+      "gates": [
+        {
+          "x": 121,
+          "y": 102,
+          "width": 12
+        }
+      ],
+      "level": null
+    }
+  ]
+}

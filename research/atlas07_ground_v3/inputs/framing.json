@@ -1,0 +1,118 @@
+[
+  {
+    "kind": "tools",
+    "level": null,
+    "camera": {
+      "elevation": 60,
+      "azimuth_east_of_south": 10,
+      "roll": 0,
+      "projection": "orthographic"
+    },
+    "reference_pixels_per_world_pixel": 8.519427639055113,
+    "camera_xy_relative_to_plan_anchor": [
+      -4.086061787386944,
+      6.482855104128124
+    ],
+    "projected_bbox": [
+      64,
+      139,
+      960,
+      885
+    ],
+    "world_projected_extent": [
+      104.57040516618639,
+      86.8144872816541
+    ],
+    "triangles": 2132,
+    "source_glb_sha256": "c1dbfd2738cc4b09c4defdf926531144c475b2be142dce587f097f38d9843c64",
+    "building_count": 2,
+    "prop_count": 5
+  },
+  {
+    "kind": "craftsmen_armour",
+    "level": null,
+    "camera": {
+      "elevation": 60,
+      "azimuth_east_of_south": 10,
+      "roll": 0,
+      "projection": "orthographic"
+    },
+    "reference_pixels_per_world_pixel": 8.492952462790905,
+    "camera_xy_relative_to_plan_anchor": [
+      -2.4174570917203355,
+      5.389662860866265
+    ],
+    "projected_bbox": [
+      64,
+      120,
+      960,
+      904
+    ],
+    "world_projected_extent": [
+      104.89638366670476,
+      91.7610494110169
+    ],
+    "triangles": 1656,
+    "source_glb_sha256": "06750f76ec0577753d3a38c1a18f25a07cf9335abecc7af9667b4d86833d10ce",
+    "building_count": 2,
+    "prop_count": 5
+  },
+  {
+    "kind": "craftsmen_weapon",
+    "level": null,
+    "camera": {
+      "elevation": 60,
+      "azimuth_east_of_south": 10,
+      "roll": 0,
+      "projection": "orthographic"
+    },
+    "reference_pixels_per_world_pixel": 7.67944012489335,
+    "camera_xy_relative_to_plan_anchor": [
+      -5.824553518970007,
+      2.136224018302586
+    ],
+    "projected_bbox": [
+      64,
+      139,
+      960,
+      885
+    ],
+    "world_projected_extent": [
+      116.0084570634467,
+      96.36650220442544
+    ],
+    "triangles": 2009,
+    "source_glb_sha256": "08f61acf75dea42927078df06a453c775bd7707941a037560d38db199cd5999e",
+    "building_count": 2,
+    "prop_count": 6
+  },
+  {
+    "kind": "craftsmen_mounts",
+    "level": null,
+    "camera": {
+      "elevation": 60,
+      "azimuth_east_of_south": 10,
+      "roll": 0,
+      "projection": "orthographic"
+    },
+    "reference_pixels_per_world_pixel": 7.202789111023191,
+    "camera_xy_relative_to_plan_anchor": [
+      -3.4322413651463166,
+      7.071606006044781
+    ],
+    "projected_bbox": [
+      64,
+      192,
+      960,
+      832
+    ],
+    "world_projected_extent": [
+      123.68542050420328,
+      88.12476080306988
+    ],
+    "triangles": 3488,
+    "source_glb_sha256": "80ff0fb81df126a0bf3357def462caee4a3e553dd9d1642764d24dcd82bbb05e",
+    "building_count": 2,
+    "prop_count": 6
+  }
+]
