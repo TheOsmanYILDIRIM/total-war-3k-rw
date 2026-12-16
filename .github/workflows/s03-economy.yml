@@ -60,7 +60,6 @@ jobs:
           for old,new in [("<=50000","<=120000"),("range(75)","range(150)")]:
               assert s.count(old)==1
               s=s.replace(old,new)
-          s+="\n[action_testSeedFood]\ntext: Test seed food\nbuildSpeed: 0s\naddResources: tw3k_food_pool=100\n[action_testSeedFull]\ntext: Test seed full\nbuildSpeed: 0s\naddResourcesWithLogic: tw3k_food_pool=100*numberOfUnitsInTeam(withTag='tw3k_city')-1\n"
           p.write_text(s)
           PY
           fi
@@ -131,6 +130,7 @@ jobs:
           p=Path(os.environ["RUNNER_TEMP"])/"session/mods/units/S02/Campaign/s02_faction.ini"
           s=p.read_text().replace("@memory taxLevel: float","@memory taxLevel: float\n@memory auditTreasury: float\n@memory auditFood: float\n@memory auditPool: float")
           s+="\n[hiddenAction_auditReadOnly]\nautoTrigger: if memory.initialized == 1\nsetUnitMemory: auditTreasury=self.resource(type='tw3k_treasury'), auditFood=self.resource(type='tw3k_food_balance'), auditPool=self.resource(type='tw3k_food_pool')\n"
+          s+="\n[action_testSeedFood]\ntext: Test seed food\nbuildSpeed: 0s\naddResources: tw3k_food_pool=100\n[action_testSeedFull]\ntext: Test seed full\nbuildSpeed: 0s\naddResourcesWithLogic: tw3k_food_pool=100*numberOfUnitsInTeam(withTag='tw3k_city')-1\n"
           p.write_text(s)
           PY
           CP=$(paste -sd: "$RUNNER_TEMP/jars.txt")
