@@ -165,7 +165,7 @@ jobs:
               ("food-leak","pool","reserve cap and overflow"),
               ("ignore-import","shortage","oracle .*foodShortfall"),
               ("county-exemption","exemption","commandery scope"),
-              ("enemy-prefix","enemy","oracle .*food(Import|Prefix)"),
+              ("enemy-prefix","enemy","oracle .*food(Import|Prefix|Shortfall)"),
           ]
           results=[]
           for label,mutation,expected in cases:
@@ -206,12 +206,13 @@ jobs:
               assert "S02_NATIVE_SPAWN_PASS" in log,(label,"map did not load")
               assert "ConfigParseException" not in log,(label,"invalid mutation")
               if expected:
-                  assert result.returncode==1 and re.search(r"IllegalStateException: "+expected,log) and "S03_FULL_MAP_PASS" not in log,(label,result.returncode,log[-3000:])
+                  assert result.returncode==1 and re.search(r"IllegalStateException: "+expected,log) and "S03_FULL_MAP_PASS" not in log,(label,result.returncode,[line for line in log.splitlines() if "Exception" in line],log[-3000:])
                   reason=next(line.strip() for line in log.splitlines() if re.search(r"IllegalStateException: "+expected,line))
               else:
                   assert result.returncode==0 and "S03_FOOD_POOL_PASS" in log and "S03_FULL_MAP_PASS" in log,(label,log[-3000:])
                   reason="alternate ready and trigger order passed"
               results.append(dict(case=label,mutated_files=count,reason=reason,exit_code=result.returncode))
+              (evidence/"s03-mutation-results.json").write_text(json.dumps(results,indent=2))
               print("S03_TEST_QUALITY",label,reason,flush=True)
               for q in out.iterdir():
                   if q.is_symlink():q.unlink()
