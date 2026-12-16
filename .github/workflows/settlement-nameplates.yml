@@ -151,10 +151,17 @@ jobs:
               err=sum(sum(pixel) for pixel in diff.getdata())/(w*h*3)
               assert err<4,(n,err)
               delta=ImageChops.difference(actual.crop(region),terrain.crop(region))
-              bounds=delta.getbbox()
-              assert bounds,(n,bounds)
-              expected_bounds=ImageChops.difference(expected.convert('RGB'),terrain.crop(region)).getbbox()
-              assert expected_bounds and all(abs(a-b)<=3 for a,b in zip(bounds,expected_bounds)),(n,bounds,expected_bounds)
+              # Measure the visible silhouette, not isolated 1-LSB Skia/Pillow rounding at feathered edges.
+              def visible_bounds(d):
+                  r,g,b=d.split()
+                  return ImageChops.lighter(ImageChops.lighter(r,g),b).point(lambda v:255 if v>8 else 0).getbbox()
+              bounds=visible_bounds(delta)
+              expected_delta=ImageChops.difference(expected.convert('RGB'),terrain.crop(region))
+              expected_bounds=visible_bounds(expected_delta)
+              assert bounds and expected_bounds and all(abs(a-b)<=3 for a,b in zip(bounds,expected_bounds)),(n,bounds,expected_bounds)
+              # Pixels outside the source alpha support must remain identical to terrain.
+              outside=source.getchannel('A').point(lambda v:255 if v==0 else 0)
+              assert not any(max(px)>2 and mask for px,mask in zip(delta.getdata(),outside.getdata())),(n,'art outside source alpha')
               areas.append(sum(1 for pixel in delta.getdata() if max(pixel)>8))
               # Model stays centered and the label starts strictly below its full canvas.
               label_y=310+[62,72,88,92,116,123,133,150,170,190,216,216][n]
