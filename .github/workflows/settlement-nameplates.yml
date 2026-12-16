@@ -61,6 +61,16 @@ jobs:
               frames.append(f)
               assert ('[decal_settlementTier0]\nisVisible: false' in s)==(v['kind']!='city')
           assert sorted(frames)==list(range(192))
+          counts={k:0 for k in ["farms","livestock","horses","fish"]}
+          for rid,v in named.items():
+              if v['kind'] in counts:
+                  s=(p/(rid+'.ini')).read_text()
+                  assert 'copyFrom: capital.template' in s
+                  assert 'tw3k_kind_'+v['kind'] in s
+                  assert not any('tw3k_kind_'+k in s for k in counts if k!=v['kind'])
+                  counts[v['kind']]+=1
+          assert counts=={'farms':25,'livestock':11,'horses':4,'fish':8},counts
+          print('RESOURCE_CATALOG_PASS',counts)
           for f,shape in [('settlement_icons.png',(144,72)),('settlement_team_badge.png',(24,24)),('settlement_plate.png',(120,24)),('settlement_names.png',(752,550)),('settlement_digits.png',(60,10)),('settlement_tier_numbers.png',(176,12)),('settlement_plate_compact.png',(280,52)),('settlement_plate_expanded.png',(552,52))]:
               im=Image.open(p/f)
               assert im.size==shape,(f,im.size)
@@ -154,6 +164,45 @@ jobs:
           assert ImageChops.difference(scene('han_wei_downgrade'),scene('han_level9')).getbbox() is None,'Wei flag affected lower tier'
           assert ImageChops.difference(scene('han_county').crop((247,240,453,336)),terrain.crop((247,240,453,336))).getbbox() is None,'county must not use generic city art'
           print('HAN_SPRITE_PIXEL_PASS',areas)
+          assets=[["farms_00.png",[100,90],"d1b5dc92f6a9c5196dfb507d7b14669e00b42716dbe32309d12c2f2319dfd59b"],["livestock_00.png",[96,82],"67f2b3b4a665a055dc06a19f458d6d933ba29b15cf88e8b1c4dd9b5760a4b360"],["horses_00.png",[106,98],"c156e096f1f823bc754e062e7bc3bb37229cb5ffeb2d2ad03bcb4bad8474948b"],["fish_00.png",[116,106],"351b4d57695b11896bb4e6caead8efd3888cbcd3055f35079b53bebbed648c6a"],["farms_01.png",[120,94],"56136ff765bddf13867b5c2c27c581e0f03817fa89627f56ae14592063feeacb"],["livestock_01.png",[94,80],"01d8df04fee50576afb0c8fdb16ed39527fca99b8e64b6cbd5b4eacb3a051942"],["horses_01.png",[120,106],"fb17af4213d5a1f6074a8c8766a479e7b66f257f092565bff6b3a52f48cb2415"],["fish_01.png",[144,106],"fdf0a280bf4bfaa03abbfc5860c952f2bb770a310bdc4a8e00bbeafebf650058"]]
+          resource_areas={}
+          for filename,(w,h),sha in assets:
+              kind,level=filename[:-4].split('_')
+              n=int(level)
+              src=Path('Campaign')/('settlement_'+filename)
+              assert hashlib.sha256(src.read_bytes()).hexdigest()==sha
+              source=Image.open(src)
+              assert source.mode=='RGBA' and source.size==(w,h)
+              x,y=350-w//2,310-h//2
+              region=(x,y,x+w,y+h)
+              actual=scene(f'resource_{kind}_{n}')
+              expected=terrain.crop(region).convert('RGBA')
+              expected.alpha_composite(source)
+              delta=ImageChops.difference(actual.crop(region),expected.convert('RGB'))
+              err=sum(sum(px) for px in delta.getdata())/(w*h*3)
+              assert err<4,(filename,err)
+              expected_full=terrain.convert('RGBA')
+              expected_full.alpha_composite(source,(x,y))
+              art_box=(270,245,430,370)
+              delta=ImageChops.difference(actual.crop(art_box),expected_full.convert('RGB').crop(art_box))
+              assert sum(sum(px) for px in delta.getdata())/(160*125*3)<4,(filename,'unexpected extra art')
+              assert 382-13>=y+h
+              label_box=(280,369,420,395)
+              assert ImageChops.difference(actual.crop(label_box),terrain.crop(label_box)).getbbox(),(filename,'missing label')
+              resource_areas[filename]=round(err,3)
+          for kind in ["farms","livestock","horses","fish"]:
+              z,o=scene(f'resource_{kind}_0'),scene(f'resource_{kind}_1')
+              art_box=(270,245,430,365)
+              assert ImageChops.difference(z.crop(art_box),o.crop(art_box)).getbbox(),(kind,'tier unchanged')
+              assert ImageChops.difference(z,scene(f'resource_{kind}_downgrade')).getbbox() is None,kind
+              for n in (2,5,10):
+                  assert ImageChops.difference(o,scene(f'resource_{kind}_{n}')).getbbox() is None,(kind,n)
+              capture=scene(f'resource_{kind}_capture')
+              assert ImageChops.difference(capture.crop(art_box),o.crop(art_box)).getbbox() is None,kind
+              assert ImageChops.difference(capture,o).getbbox(),(kind,'badge did not change')
+              assert ImageChops.difference(o,scene(f'resource_{kind}_enemy')).getbbox() is None,kind
+              assert ImageChops.difference(o,scene(f'resource_{kind}_own')).getbbox(),kind
+          print('RESOURCE_SPRITE_PIXEL_PASS',resource_areas)
           PY
       - uses: actions/upload-artifact@v4
         if: always()

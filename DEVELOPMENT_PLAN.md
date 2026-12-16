@@ -664,3 +664,18 @@ Alternatif modeller yeni kaynak türü değildir; gerçek konum, arazi, özgün 
 - Renk/alfa kalibrasyonu ve %50 grass + %50 yerleşim materyali tek birleşik native RGBA olarak devam eder. Balıkçı sprite'ında su yok; kıyı önizlemesi şematik, gerçek V65 kıyı/yol bağlantısı daha sonra doğrulanmalı.
 
 **Kabul edilen entegrasyon girdileri:** Lv0 `atlas04_lv0_game.zip` SHA256 `4b14f1719609216b1e7026b7a1023cfe244e8019cc754df818ae5869a817a3bc` ([Drive](https://drive.google.com/file/d/1xBvzwgWXEAi0Fs3p-Rkk74EkHc9BOX5R/view)); Lv1 son ışıklandırmalı sürüm `atlas04_lv1_game_v2.zip` SHA256 `658aa2fcd3d0702e863ba5cc843422bf190be454b7ae4791c4e655f8d1f5a770`. Her paketin ZIP CRC, dört PNG RGBA ve boyutları yerelde kontrol edildi. Kullanıcı iki seviyenin entegrasyonunu istedi; bu kayıt anında henüz motor test edilmedi. Sonraki görsel aşama Lv2 yakın kadraj + düzeltilmiş ışıkla referans ve kısa prompt.
+
+### S00 — Atlas 4 Lv0–1 entegrasyonu (2026-12-16)
+
+48 mevcut kaynak birimi (25 farms, 11 livestock, 4 horses, 8 fish) merkezi `capital.template` içindeki tür etiketi ve gelişim belleği ile sekiz kullanıcı kabulü PNG'den birini seçer. Lv0 (<1), Lv1 (>=1); Lv2–5 henüz üretilmediği için **geçici Lv1 fallback** (pilot development 5 üstünde de aynı). Tek etkin birleşik decal, 1:1 native pixel, merkez anchor; mevcut şehir modelleri, S02 mekanikleri, county tür ikonları, diğer kaynaklar ve V65 TMX değişmedi. Dört yeni türde isim levhası 72 px (eski county 42 px); diğer hizalar +30 px, diğer türler değişmez. Balıkçı modelleri sabit yönlü görsel pilot; gerçek su/kıyı/yol ve başlangıç yerleşimi henüz hizalanmadı, su gömülü değil. Lv1 işçi figürleri eksik ve küçük açı sapmaları kabul edilen mevcut dosyada kalır.
+
+- `Campaign/settlement_farms_00.png` 100×90 px; blob `d45bc2ff3816d5090d0c8f8228b71d977741b3dc`, SHA256 `d1b5dc92f6a9c5196dfb507d7b14669e00b42716dbe32309d12c2f2319dfd59b`.
+- `Campaign/settlement_livestock_00.png` 96×82 px; blob `366a762305d33cef93c98679791a8d28edd48e3e`, SHA256 `67f2b3b4a665a055dc06a19f458d6d933ba29b15cf88e8b1c4dd9b5760a4b360`.
+- `Campaign/settlement_horses_00.png` 106×98 px; blob `f3aff0c7f4680345c03c227cbbebf0c3540ccdd6`, SHA256 `c156e096f1f823bc754e062e7bc3bb37229cb5ffeb2d2ad03bcb4bad8474948b`.
+- `Campaign/settlement_fish_00.png` 116×106 px; blob `bca709ff8e015bed8dc52b81efe99a7b8d2ec554`, SHA256 `351b4d57695b11896bb4e6caead8efd3888cbcd3055f35079b53bebbed648c6a`.
+- `Campaign/settlement_farms_01.png` 120×94 px; blob `1029e2b033b58b28451b15e1d99c8ac5a4202aa2`, SHA256 `56136ff765bddf13867b5c2c27c581e0f03817fa89627f56ae14592063feeacb`.
+- `Campaign/settlement_livestock_01.png` 94×80 px; blob `d547ae1b162446f5a38ee796f95b637871b9d230`, SHA256 `01d8df04fee50576afb0c8fdb16ed39527fca99b8e64b6cbd5b4eacb3a051942`.
+- `Campaign/settlement_horses_01.png` 120×106 px; blob `5704d54216823b81fe57cd6a1b8404490770a6e9`, SHA256 `fb17af4213d5a1f6074a8c8766a479e7b66f257f092565bff6b3a52f48cb2415`.
+- `Campaign/settlement_fish_01.png` 144×106 px; blob `576874edb91f4e5d5738ac332bf935eac7854cb5`, SHA256 `fdf0a280bf4bfaa03abbfc5860c952f2bb770a310bdc4a8e00bbeafebf650058`.
+
+RWX testine 48 birimin katalog/etiket kontrolü, dört türün her iki kademe gerçek terrain piksel kıyası, fallback, downgrade, capture, isim levhası/gizlilik regresyonu eklendi. Sonuç ayrı doğrulanır. Sonraki: Atlas 4 Lv2 yakın kadraj/ön ışık/dolgu ve kısa prompt; Lv2–5 üretim ve entegrasyon. Android, tam kampanya spawn, kıyı hizası ve multiplayer açık.
