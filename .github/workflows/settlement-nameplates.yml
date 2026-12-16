@@ -2,7 +2,7 @@ name: Settlement nameplates — RWX render
 on:
   push:
     branches: [feature/settlement-nameplates]
-    paths: ['research/SettlementNameplateProbe.java', 'research/han_sprite_fixture.py', 'research/test_atlas08.py', 'research/atlas08_placement.json', 'research/atlas08_port_architecture.png', 'maps/Three_Kingdoms_V65_Full.tmx', 'Campaign/**', '.github/workflows/settlement-nameplates.yml']
+    paths: ['research/SettlementNameplateProbe.java', 'research/han_sprite_fixture.py', 'research/test_atlas08.py', 'research/atlas08_placement.json', 'research/atlas08_fixed_front.py', 'research/atlas08_port_base.png', 'research/atlas08_port_architecture.png', 'maps/Three_Kingdoms_V65_Full.tmx', 'Campaign/**', '.github/workflows/settlement-nameplates.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -41,7 +41,7 @@ jobs:
           echo "$RUNNER_TEMP/skiko-native.jar" >> "$RUNNER_TEMP/jars.txt"
       - name: Assemble actual campaign source fixture
         run: |
-          python3 -m pip install Pillow==12.3.0
+          python3 -m pip install Pillow==12.3.0 numpy==2.3.5 scipy==1.17.0
           mkdir -p "$RUNNER_TEMP/session/mods/units/NameplateCandidate" "$RUNNER_TEMP/classes"
           cp Campaign/*.ini Campaign/*.template Campaign/*.png "$RUNNER_TEMP/session/mods/units/NameplateCandidate/"
           printf '[mod]\ntitle: 3K Nameplate Candidate\nminVersion: 1.15\n' > "$RUNNER_TEMP/session/mods/units/NameplateCandidate/mod-info.txt"

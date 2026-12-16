@@ -1,10 +1,7 @@
 {
   "map": "maps/Three_Kingdoms_V65_Full.tmx",
-  "tile_size": 20,
-  "sample_radius_tiles": 8,
   "source_model_count": 3,
-  "method": "one fixed decal per site; pre-rotated native artwork, coast ground clipped to water-class tile mask; no unit owner or coordinate changes",
-  "metric_limit": "20px tile classes and projected plan footprints are proxies, not exact shoreline or collision proof",
+  "camera": "fixed 60 elevation / 10 azimuth; no image rotation or mirroring",
   "records": [
     {
       "id": "3k_dlc06_gu_pass",
@@ -13,25 +10,21 @@
         399,
         176
       ],
-      "angle": 70,
-      "dx": 0,
-      "dy": 0,
-      "metrics": {
-        "land_footprint_water_fraction": 0.0,
-        "road_tile_corridor_coverage": 0.81481,
-        "corridor_mean_distance_px": 1.18519,
-        "center_mean_road_center_distance_px": 10.95225,
-        "building_near_road_center_fraction": 0.0
-      },
+      "angle": 0,
+      "dx": -35,
+      "dy": 11,
       "water_rows": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
       "road_rows": "1,1,0,f,8,18,70,c0,6c0,478,1c3e,1f003,12001,2000,2000,3000,1000",
-      "asset": "settlement_3k_dlc06_gu_pass_atlas08.png",
+      "road_corridor_coverage": 0.66667,
+      "requires_local_road_review": true,
+      "asset": "settlement_gate_pass_fixed.png",
       "size": [
-        168,
-        192
+        160,
+        120
       ],
-      "sha256": "7f387b1b54c8d321bcf2938e464f0f34e991c2d25e6064ff3590782d743be7b6",
-      "ground_water_pixels_removed": 0
+      "sha256": "51dbe0a855f4d78346fcae8b6805e07d47aa3f28bc02bd1a4fe60697f249805e",
+      "visual_water_mask_zlib_b64": "eNrtwQEBAAAAgJD+r+4ICgAAAAAAAAAAAAAAAABgOHIAAQ==",
+      "gate_road_review": "local route adjustment needed"
     },
     {
       "id": "3k_dlc06_hangu_pass",
@@ -40,25 +33,21 @@
         385,
         224
       ],
-      "angle": 250,
-      "dx": 25,
-      "dy": -20,
-      "metrics": {
-        "land_footprint_water_fraction": 0.0,
-        "road_tile_corridor_coverage": 0.77778,
-        "corridor_mean_distance_px": 1.22222,
-        "center_mean_road_center_distance_px": 6.05176,
-        "building_near_road_center_fraction": 0.01778
-      },
+      "angle": 0,
+      "dx": 31,
+      "dy": 9,
       "water_rows": "1f8ff,11ff4,700,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
       "road_rows": "0,0,0,7,c,1e018,1f870,10ec0,c00,0,0,0,0,0,0,0,0",
-      "asset": "settlement_3k_dlc06_hangu_pass_atlas08.png",
+      "road_corridor_coverage": 0.44444,
+      "requires_local_road_review": true,
+      "asset": "settlement_gate_pass_fixed.png",
       "size": [
-        168,
-        192
+        160,
+        120
       ],
-      "sha256": "c0b606a62b0a4da9f721d319edb00eba9ec82518a43f70cb7cedaf8e07b71679",
-      "ground_water_pixels_removed": 0
+      "sha256": "51dbe0a855f4d78346fcae8b6805e07d47aa3f28bc02bd1a4fe60697f249805e",
+      "visual_water_mask_zlib_b64": "eNrtlTlyhDAQRVulQKFuYI7C0cTROApHkMuBCSjJaBk8M25aHTr4L6EKvh50ayHnNxJ18pilJf04mfTSXS3Nm1qa9dJdL13V0oNoyjo2MtztwBbFSb+Ye5EsJ53ZSeXufrJFOU7q2aK4ZOSKWthGcT1JbOejy1rUc3L2T23VrIhYI5HGq2JvkbLOwniLhSYtzUpOXLemS/1tx6/N4Ju0yDfhI3qkXGxZG1aovkaqdCoLbhKlU9+99Wvks6BLfRnhxbPId2koA4MoDU1qyya2otR26Vw6PIsn0dykptRkhD7Vp/XqkrCyHsdbGzIt98ulJc6ndGFEqXkMqR8hSt2T9G5SH0+fpOe4dC8lR39wN/8shok7snkC9x9gMWxNLJ77Yynef0hJy/2GFfVHKUnalr4VtZK2qJ3URYnJ371FI4yu9JeihsmrqKh//1jq1NJrUsdJst9JKe2VJWXSjGb+ubJdmTwr0yZJ3kwv7z/U0nnRJk1USz/USVoJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/gs/weI3Pw==",
+      "gate_road_review": "local route adjustment needed"
     },
     {
       "id": "3k_dlc06_hulao_pass",
@@ -67,25 +56,21 @@
         443,
         220
       ],
-      "angle": 260,
-      "dx": 25,
-      "dy": 0,
-      "metrics": {
-        "land_footprint_water_fraction": 0.0,
-        "road_tile_corridor_coverage": 0.77778,
-        "corridor_mean_distance_px": 1.18519,
-        "center_mean_road_center_distance_px": 5.71153,
-        "building_near_road_center_fraction": 0.0
-      },
+      "angle": 0,
+      "dx": -19,
+      "dy": -31,
       "water_rows": "0,182ff,1ffff,7d00,0,0,0,0,0,0,0,0,0,0,0,0,0",
       "road_rows": "0,0,0,0,0,0,10000,180e0,deff,7c01,0,0,0,0,0,0,0",
-      "asset": "settlement_3k_dlc06_hulao_pass_atlas08.png",
+      "road_corridor_coverage": 0.44444,
+      "requires_local_road_review": true,
+      "asset": "settlement_gate_pass_fixed.png",
       "size": [
-        146,
-        180
+        160,
+        120
       ],
-      "sha256": "a618756331f1bb93427e5aea06b6e3b365f7d83df9f74d050774a95214dedf43",
-      "ground_water_pixels_removed": 0
+      "sha256": "51dbe0a855f4d78346fcae8b6805e07d47aa3f28bc02bd1a4fe60697f249805e",
+      "visual_water_mask_zlib_b64": "eNrtlkFqw0AMRSd44aV7gs41sij4Wt15DlLoVVJ6EUOh6ywNMaPankCqyVetZVv+W5gQPpa/PNZXCOQvcPBLH9zKJrmlT25lO7qlg1vZTe5Gibv+IF7/UcT7oLJx+ZSXeMnb74x7L4iEiwPQXVuolAl1CbP2LqaqS5i1XkbeUf2DfgirvJxC6NfLjd5QzmsL5/2OFlODPhWWJ9lMeDzJOYTtcsNSLi816jcbxTTViDJlelr8DKJMDXb9KMqU6Ulyq4+L+Z6+HZfd8vXJjjtKcTwo+Y0MbuWHWzn3bumbWzn5T1ZwmxoP7vLWpEZTPr77pMsH1rxuiXO72MlxxLkFPsQ2OfKoaM73CWuMjEcUSLkFsdWcUMSmCCbGM0j4Mifr8h2K41lP2+sYHlEeJ92EhD1dE6JKjdXsCe0N1Uso/x/R2jLqzo7WMteUlLzzBOhL9KokthasSQeDvZpt+0GHJvt9U5M+LuPelucoXy9F2bHm/bCHVXctX1kOhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYT8Z74AM0CKaw==",
+      "gate_road_review": "local route adjustment needed"
     },
     {
       "id": "3k_dlc06_jiameng_pass",
@@ -94,25 +79,21 @@
         233,
         261
       ],
-      "angle": 25,
-      "dx": -15,
-      "dy": -5,
-      "metrics": {
-        "land_footprint_water_fraction": 0.0,
-        "road_tile_corridor_coverage": 0.85185,
-        "corridor_mean_distance_px": 0.22222,
-        "center_mean_road_center_distance_px": 7.26069,
-        "building_near_road_center_fraction": 0.0
-      },
+      "angle": 0,
+      "dx": -5,
+      "dy": -35,
       "water_rows": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
       "road_rows": "4000,7c00,400,700,100,100,100,100,c0,40,60,20,20,20,30,30,60",
-      "asset": "settlement_3k_dlc06_jiameng_pass_atlas08.png",
+      "road_corridor_coverage": 1.0,
+      "requires_local_road_review": false,
+      "asset": "settlement_gate_pass_fixed.png",
       "size": [
-        196,
-        178
+        160,
+        120
       ],
-      "sha256": "1b6e004d8e2b31b21daa1fde7a14af9527469d8b1ff5cf357f78afdf2efc2ef0",
-      "ground_water_pixels_removed": 0
+      "sha256": "51dbe0a855f4d78346fcae8b6805e07d47aa3f28bc02bd1a4fe60697f249805e",
+      "visual_water_mask_zlib_b64": "eNrtwQEBAAAAgJD+r+4ICgAAAAAAAAAAAAAAAABgOHIAAQ==",
+      "gate_road_review": "tile corridor alignment proxy passes"
     },
     {
       "id": "3k_dlc06_kui_pass",
@@ -121,25 +102,21 @@
         348,
         305
       ],
-      "angle": 55,
-      "dx": -25,
-      "dy": 20,
-      "metrics": {
-        "land_footprint_water_fraction": 0.0,
-        "road_tile_corridor_coverage": 0.77778,
-        "corridor_mean_distance_px": 1.2963,
-        "center_mean_road_center_distance_px": 6.7266,
-        "building_near_road_center_fraction": 0.00889
-      },
+      "angle": 0,
+      "dx": -35,
+      "dy": 31,
       "water_rows": "0,0,0,0,0,0,0,0,0,0,0,0,1400,17fc0,1ebf4,80ff,b",
       "road_rows": "0,0,0,0,0,0,0,0,600,ec0,1f860,1c030,1f,0,0,0,0",
-      "asset": "settlement_3k_dlc06_kui_pass_atlas08.png",
+      "road_corridor_coverage": 0.44444,
+      "requires_local_road_review": true,
+      "asset": "settlement_gate_pass_fixed.png",
       "size": [
-        192,
-        200
+        160,
+        120
       ],
-      "sha256": "87c12dcbc3fcc71aabda65311cd76bcb207f0819f494944ea2c91d3fce033528",
-      "ground_water_pixels_removed": 0
+      "sha256": "51dbe0a855f4d78346fcae8b6805e07d47aa3f28bc02bd1a4fe60697f249805e",
+      "visual_water_mask_zlib_b64": "eNrtlzGSwyAMRe1J4ZIj+Cg5mn2zzVF8g7h0sWOtB8iuAGH9Ysv/ChUZ8rGAj8QwEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhPwb4/EJLsv2CR6zrDl4POQ7B5envHLwmOTMwUVkz8EjiOTgLqnIkQKQ05VPDH5OVz4xADnJcU0PJDVfo7blCiswfeIEss8cwIdm+p+6fL2lZPPmFe8LFmPo1l2ghvV2gTSn6S1rZFyBxlvm9Ka3HuZI01tPc6jlLTMn21vSS6rZ22APNbw12iOjt3Ykp+QtJKfkrR3JKXkL2afkrR2Z/rMGfvaWXwQVXQQUvZ28FL3X1KJzuzgpaNFol8lY8WOsRaNdjG089f91PWrPxkudnF3Vo/bAHXpNdD2yTnEoRXM9Mq1RiVa/ab9NpWg1UWHiZyFaf72+GR6laLUkxXUzF6L1Ohd3WClabV5xMU6F6FydiOK2nbXodHuFL0r0vi6MWtQpCwvuyDtLHgPq83MY0Mtj7VV270PN7emUemvPfw+e3dj4Jdk6ncZ12DvynfbB8FGnfYneCkhOyVt2mbXa2gD1DtFbUE7RWwHJKXkLbV1M0c3t2bw2rxF9b34j6DWtwZ+3FfV61vBXj1ZEFOqug6pHiCj0DgiqHiGi0Isl9Fo1WxR7W4VeU2mLYq/A0Gt/bdEdeq+GbqNuigKP2iy6QSMHgV6KSfQNag4/MO7iyQ==",
+      "gate_road_review": "local route adjustment needed"
     },
     {
       "id": "3k_dlc06_qi_pass",
@@ -148,25 +125,21 @@
         395,
         212
       ],
-      "angle": 90,
-      "dx": 25,
-      "dy": -5,
-      "metrics": {
-        "land_footprint_water_fraction": 0.0,
-        "road_tile_corridor_coverage": 0.77778,
-        "corridor_mean_distance_px": 1.18519,
-        "center_mean_road_center_distance_px": 8.16679,
-        "building_near_road_center_fraction": 0.00889
-      },
+      "angle": 0,
+      "dx": -31,
+      "dy": -29,
       "water_rows": "0,0,0,0,0,0,0,0,0,0,0,38,28fe,1ffc7,1d701,0,0",
       "road_rows": "3000,1000,3000,1e000,1c001,7,4,dc,1fe70,13000,0,0,0,0,0,0,0",
-      "asset": "settlement_3k_dlc06_qi_pass_atlas08.png",
+      "road_corridor_coverage": 0.44444,
+      "requires_local_road_review": true,
+      "asset": "settlement_gate_pass_fixed.png",
       "size": [
-        120,
-        160
+        160,
+        120
       ],
-      "sha256": "82be96d87918c93b691a0dd93510402439245460eed644edc7ac4362c2b72fda",
-      "ground_water_pixels_removed": 0
+      "sha256": "51dbe0a855f4d78346fcae8b6805e07d47aa3f28bc02bd1a4fe60697f249805e",
+      "visual_water_mask_zlib_b64": "eNrtl8HR4yAMhZ3xwUd3sC4lpUFp7uBvIR2sj57ZjPkDCHASybzDHt93YKIZ5QmBQWIYCCGEEEIIIYQQQgghhBBCCCGEEEIIIeS/MP0LB+a5hBce0oyekOoteoYdcXXJ9QF4zskzwOGh+PfsuvYi+2HMns9e5L3k1EnqHkUlp9Bb91dU8dwuXVMqi7j6zrYfJafrpMYUVXK6Tio6+RI+dDdzKp57fzMDEP/+7uo7n/KJ6yV94+h9oMgMAqz6LbrDom2xFl8GQ7SuwHSUwRLd68bsMpiia92YVQZDs36BY/w1VlPRrEm5+MtVU/EMTUUGU3SrKpsMpqivB8jnoV2jelJj/DWeTTMpF3+5s2klNZejZuckWxMP0DG9mVZ8Z5jf+S+W+TXV2TTjMs8BYzdjaCfJYa6rtRrqSoJTHeD4m/Ux6KJY/g/rs9WvnBkXdbDoiKb0dWWb6wTu1MVh0A+8g0VvuOgEiyKbug2o6nFRNYybuT+D/bNX6+Z0Xqx08RyTWZhOU023mV+MwnCO/6j3pFVtW2NTLl91Sc/5+3qjm3W5/VsGY0mHU19Xao9ZwVuzKAUt8VdpTFoHKlUym1r/0tpaKb2JH6V/bL2y1PNsaqKtAU/9gZiz1pS2rj41HWJqoh9PBTFV0Y/3h5hq+/bxqMmmKvqSOZ7vZq4g4PMpznhFH2XYkyjPGH7qQY+nHP8Ji9496nnbYNE/+Pt1HQghhBj8AnErZLA=",
+      "gate_road_review": "local route adjustment needed"
     },
     {
       "id": "3k_dlc06_san_pass",
@@ -175,25 +148,21 @@
         265,
         221
       ],
-      "angle": 255,
-      "dx": -5,
-      "dy": 20,
-      "metrics": {
-        "land_footprint_water_fraction": 0.0,
-        "road_tile_corridor_coverage": 1.0,
-        "corridor_mean_distance_px": 0.0,
-        "center_mean_road_center_distance_px": 5.02,
-        "building_near_road_center_fraction": 0.04444
-      },
+      "angle": 0,
+      "dx": 0,
+      "dy": 0,
       "water_rows": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
       "road_rows": "0,0,0,0,0,0,1,f,18,7f0,5e0,400,400,2c00,1f800,0,0",
-      "asset": "settlement_3k_dlc06_san_pass_atlas08.png",
+      "road_corridor_coverage": 0.40741,
+      "requires_local_road_review": true,
+      "asset": "settlement_gate_pass_fixed.png",
       "size": [
-        158,
-        186
+        160,
+        120
       ],
-      "sha256": "df27a21836c40c0fbae43db184a1a9c0e1439f28986096240e925e3f0b710f8a",
-      "ground_water_pixels_removed": 0
+      "sha256": "51dbe0a855f4d78346fcae8b6805e07d47aa3f28bc02bd1a4fe60697f249805e",
+      "visual_water_mask_zlib_b64": "eNrtwQEBAAAAgJD+r+4ICgAAAAAAAAAAAAAAAABgOHIAAQ==",
+      "gate_road_review": "local route adjustment needed"
     },
     {
       "id": "3k_dlc06_tong_pass",
@@ -202,25 +171,21 @@
         344,
         224
       ],
-      "angle": 290,
-      "dx": 5,
-      "dy": -15,
-      "metrics": {
-        "land_footprint_water_fraction": 0.0,
-        "road_tile_corridor_coverage": 0.96296,
-        "corridor_mean_distance_px": 0.03704,
-        "center_mean_road_center_distance_px": 7.66086,
-        "building_near_road_center_fraction": 0.00444
-      },
+      "angle": 0,
+      "dx": -23,
+      "dy": -17,
       "water_rows": "1000c,1c01c,f578,3fe0,a80,0,0,0,0,0,0,0,0,0,0,0,0",
       "road_rows": "38,30,3,6,1e00c,20f8,38e0,980,e00,0,0,0,0,0,0,0,1e000",
-      "asset": "settlement_3k_dlc06_tong_pass_atlas08.png",
+      "road_corridor_coverage": 0.59259,
+      "requires_local_road_review": true,
+      "asset": "settlement_gate_pass_fixed.png",
       "size": [
-        168,
-        192
+        160,
+        120
       ],
-      "sha256": "6e8b5986f837c8ae3e3467750b08b1d2be7ad6a551440d37541958222996e3e7",
-      "ground_water_pixels_removed": 0
+      "sha256": "51dbe0a855f4d78346fcae8b6805e07d47aa3f28bc02bd1a4fe60697f249805e",
+      "visual_water_mask_zlib_b64": "eNrtl8HNnDAQhQdx4BKJVBBa+AuIREspIBJ09lNAiqAEjpaCmGR3MZ7B+LHSf32ftHNgvW/8xoO9FpFWH8zVIpBf/z/PkSotHFipRNEgH3DosByiUwVHdkl0k+9oZKNJ9MaSJlEdb9In0RWOrK3oBIvaG9FN2hF5MqJBfkNPSVSnei6PbK3oKj1aUScqAXlyM20m5MmIjvIDeXKioKjdaablojYv0SaWX34C90/RPvZUNYGJ6v6LB3/KjR+7c8+vM0j+Eo35FWo+RWP+tVylKNQepSpWaRcdh6NURe8v0W+1wtevS98uLTRVp2/btY/rX2q8KNr/VfRONyalfkJT1kcNV8r5gCtVWdEKVsrpwEo1TmdAlVKrU6Pl75xoByrVOFGUPxreRVGnqBeN/vMFGPSkcjwIheTHF7UWVA+J7VyNc1tdPFf74yrEcFQp2fWPhjkGzdIfzfDM05mg5zVMNteHwxTysrT2170JmnWbnVJjQubJP7Mh8+QStTZkfWlnX9mQ73W2JL0N+fqZOTU25G2ZHobKhfy1SPnnwYW8fdLTK+bL3r0iXO4bV0yllwclxzMI5f3gxFbeZM6MYEPwLPJu/g3ssTdlKvsP4DQ4gbbjW08FU5u8bWoCJ6xnRcfB7ToVTC3yrqlN3s4/gr9CN/1cXNQA/2Dda15UYIF/rt9JnhdrwxcWu/GM+BZkdrMFX63cPinwbuM2X3hddDs6Ih4O4353ubsGpQBNuQMNm3KnJLwFuqMXr5Q7z+F1eXYBFTW4QAghhBBCCCGEEEIIIYQQQgghhBBCCCGEEPIV/gGZ9RzH",
+      "gate_road_review": "local route adjustment needed"
     },
     {
       "id": "3k_dlc06_wu_pass",
@@ -229,25 +194,21 @@
         336,
         234
       ],
-      "angle": 255,
+      "angle": 0,
       "dx": -25,
-      "dy": 20,
-      "metrics": {
-        "land_footprint_water_fraction": 0.0,
-        "road_tile_corridor_coverage": 0.77778,
-        "corridor_mean_distance_px": 1.18519,
-        "center_mean_road_center_distance_px": 5.37631,
-        "building_near_road_center_fraction": 0.01778
-      },
+      "dy": 5,
       "water_rows": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
       "road_rows": "0,0,0,0,0,0,0,6,f,6f8,fc60,e000,18000,0,0,0,0",
-      "asset": "settlement_3k_dlc06_wu_pass_atlas08.png",
+      "road_corridor_coverage": 0.44444,
+      "requires_local_road_review": true,
+      "asset": "settlement_gate_pass_fixed.png",
       "size": [
-        158,
-        186
+        160,
+        120
       ],
-      "sha256": "df27a21836c40c0fbae43db184a1a9c0e1439f28986096240e925e3f0b710f8a",
-      "ground_water_pixels_removed": 0
+      "sha256": "51dbe0a855f4d78346fcae8b6805e07d47aa3f28bc02bd1a4fe60697f249805e",
+      "visual_water_mask_zlib_b64": "eNrtwQEBAAAAgJD+r+4ICgAAAAAAAAAAAAAAAABgOHIAAQ==",
+      "gate_road_review": "local route adjustment needed"
     },
     {
       "id": "3k_main_changsha_resource_1",
@@ -256,27 +217,45 @@
         437,
         366
       ],
-      "angle": 170,
-      "dx": -30,
-      "dy": 15,
-      "metrics": {
-        "land_footprint_water_fraction": 0.0,
-        "boat_footprint_water_fraction": 1.0,
-        "minimum_boat_water_fraction": 1.0,
-        "unclipped_ground_water_fraction": 0.00736,
-        "pier_water_fraction": 1.0,
-        "approach_mean_distance_px": 0.4
-      },
+      "angle": 0,
+      "dx": 0,
+      "dy": 0,
       "water_rows": "7000,3800,1800,1e00,600,780,1f8,1fe,6,6,6,6,7,1,0,0,0",
       "road_rows": "0,0,0,0,0,0,0,0,fe00,1b180,100c0,60,20,30,10,1c,6",
+      "label_y": 95,
+      "parts": {
+        "land": [
+          -24,
+          39
+        ],
+        "dock": [
+          -10,
+          -43
+        ],
+        "boat1": [
+          27,
+          -78
+        ],
+        "boat2": [
+          -96,
+          -66
+        ]
+      },
+      "land_arch_water_fraction": 0.0,
+      "dock_water_fraction": 0.60219,
+      "dock_land_group_gap_px": 2.0,
+      "boat_water_fractions": {
+        "boat1": 1.0,
+        "boat2": 1.0
+      },
+      "ground_on_water": 0,
       "asset": "settlement_3k_main_changsha_resource_1_atlas08.png",
       "size": [
-        168,
+        194,
         152
       ],
-      "sha256": "988aaa6905ea60856410c2eb68d9c8564386a97638cb8efd99d914dab3b6dd7c",
-      "ground_water_pixels_removed": 136,
-      "label_y": 110
+      "sha256": "4279b85241fccedb19ae14a71fbcce0b399ca7c917215bad07ce087f9d74795b",
+      "visual_water_mask_zlib_b64": "eNrtmkluwzAMRWl44V11BB0lR5OO5qPoCFoKqCEV8JBmtF4CG0kbck08+uuTZmREZDUOZYwo1eimzFzPbKbM0tdT5/IJly/1TJkzQz3TTplDPbOdoR5rii/SZLCmD/fJ7XCkLVfv3kJ9xOozd7THmhLvUtly8lquyWFNHfZpgXoMjRhKNHVYk2Cf5j4h5YWXN1i98PIGlxesfoYKhgYMzRzaYyjp0nn2PEm1+KBaDj1g8zt++g5DuaUNb1OHoRZDDX1FLts5wuIEujDr0OVVDjraFfrrwHBowVCLoQ2HHpbMgY0IGujjQSXsU332HLa0e8LSHkMTtjQL7hNPoXnDwVugHk9zwFBdT7qedD39+fX0zCbJrJsR1OH1ZPh6KvhVbvF6+tUUsaaynaaGa3LYJ66eNFT3nctJoLq14t15ZiAHVD0ld56K/HmwfCZzVHW+Pc8cuCaPNSUyR1XohaMRaypcU8SaCvZpDeow1GLo5YMW2PgrUHuVWTDzHrS5zsysm1fGxHBowVCLoQ2H3tA0sG5eGWh3nZmwT/dmz2FLb0EFQwOGJmxpFtwnvg4dd0/Oemd6xzvT1FIeQxN/Ug6NHCoKVeiroIFP1B5PmtUohX4iVCdKoQplH0ERtNkD2vKJ0i/lG38pF/yl/HiJ2wP6wJ+Cwj+EDhzaY2jiUI+hEUMzb9MeQ3f5/xD+LsBv2yhxhHqh0ICh7K49QgVDA4YOHOoxNHKoYGjA0IFDewxNHCoYGjAUlzdZMJQ6Kl+ioaGhoaGhoaGhcRI/QaltoQ=="
     },
     {
       "id": "3k_main_guangling_resource_2",
@@ -285,27 +264,45 @@
         631,
         301
       ],
-      "angle": 20,
-      "dx": 20,
-      "dy": 10,
-      "metrics": {
-        "land_footprint_water_fraction": 0.0,
-        "boat_footprint_water_fraction": 1.0,
-        "minimum_boat_water_fraction": 1.0,
-        "unclipped_ground_water_fraction": 0.06197,
-        "pier_water_fraction": 1.0,
-        "approach_mean_distance_px": 35.86828
-      },
+      "angle": 0,
+      "dx": 0,
+      "dy": 0,
       "water_rows": "0,0,0,0,3,3,f,c,1c,b8,183f0,1efc0,7d00,1000,0,0,0",
       "road_rows": "c,18,1f0,1c0,100,180,80,180,100,0,0,0,1f,1f,7f0,1f7c0,1c00",
+      "label_y": 89,
+      "parts": {
+        "land": [
+          21,
+          9
+        ],
+        "dock": [
+          11,
+          11
+        ],
+        "boat1": [
+          9,
+          12
+        ],
+        "boat2": [
+          6,
+          12
+        ]
+      },
+      "land_arch_water_fraction": 0.0,
+      "dock_water_fraction": 0.59781,
+      "dock_land_group_gap_px": 3.16,
+      "boat_water_fractions": {
+        "boat1": 1.0,
+        "boat2": 1.0
+      },
+      "ground_on_water": 0,
       "asset": "settlement_3k_main_guangling_resource_2_atlas08.png",
       "size": [
-        184,
-        172
+        176,
+        140
       ],
-      "sha256": "59abcf6c0840a107c0c29b6cdf445f4b352c2c1a22c12dda539c7daa86c4492b",
-      "ground_water_pixels_removed": 427,
-      "label_y": 115
+      "sha256": "2cd736b4c5785e5f7e53f5a9f6dca9e440234b0cfaeb7c33dc8d0402d876f0d7",
+      "visual_water_mask_zlib_b64": "eNrtmlGO4yAMhot44GWlHIGj5GjkAHuoHCVHyGNWquJVu9OmQAxfVzNa7ch+mgf6wW9sY8hcLmZmZmZmZmZmZmZm39kmPPIHhy545MChG4fy+QXrH4RDZcdQoSsQTL1BNwyVGUOFQ1cOnTB049AZQ68cumDo/h2hK4aKQf8T6ISh21dArxw6Y+jOoQuGCoduHLpgKHLqH6hwKPHVB5SsQDA1PIb2nZUeQxcMFQ5dOXTC0K4o/4R2w3p8jOzmihPsqch3St53fx86Yqj7i5jq17+IA+VJXT83/yKGfoQVGek49I2iljA0cOiIoZ6fKRGXX2cH1VsH1YyhO4euGIrmH/j8gvUHPn/C8wdeUhI+/QM8Jo7yO9PkQ6JGLMrh4vso1BveUyJq4KISFuVxl/QQdeXzL3x+fkx9zfyfq/+lTYgTOqdvf+4oUrdbJG4oUufbj2boVN9TdohKHc8eoobezh7p1wvXY6dib7ueO+UFi0oCRU1RoKg9dGvA0fwKnR+E6/g6FPbJp6XF//q5ns5frSBzytiihtfC5HLoVjunvtCdOStl1S7lQxsvgr4xv8tLaMyHzpXDFafmEehzaEtUyqENUcXzSSFqbbzJjPqmxvy3ThflC2hDVNmU66LKrlCPlOr6ENT5qztJ1PTXF52gLHXQgqxMgPMr2dkKlHteqqnK5fHEWU4pCCebpb0y1Js1KNA6rZwo0DqtRq10VRHoNWgtKmnQStSgQeu0UotslVZRg1Zp5VVoJSpp0FLUFFVoMf8eRIUWCdA6Y6I6cr1gauNNr3++na1g6rx/dU9iV3iocbwPhdsbB3HK97LRCPgiQBrdTcyjrtUy3EU09+hFVLEJjQ58yT276H3dNc+ta6OvmfPcmvW+astjW2/D7m33gBqmey+faMP2On/vJhgEPxhG/rIb+HP5O68wkX//TPirnuOffwf8Tbff1ee5daH6JziUftUCN6Uit6Aoqql7USxyi1mg/1HQvSebmZmZmZmZmZmZ/TP7DSsk+gA="
     },
     {
       "id": "3k_main_hedong_resource_1",
@@ -314,27 +311,45 @@
         343,
         207
       ],
-      "angle": 95,
-      "dx": 20,
-      "dy": -5,
-      "metrics": {
-        "land_footprint_water_fraction": 0.0,
-        "boat_footprint_water_fraction": 1.0,
-        "minimum_boat_water_fraction": 1.0,
-        "unclipped_ground_water_fraction": 0.04786,
-        "pier_water_fraction": 1.0,
-        "approach_mean_distance_px": 25.51255
-      },
+      "angle": 0,
+      "dx": 0,
+      "dy": 0,
       "water_rows": "700,300,380,180,180,180,1e0,e0,e0,e0,c0,c0,e0,60,78,18,18",
       "road_rows": "0,0,0,0,6000,1f000,11c00,600,0,0,0,0,0,0,c,1c,38",
+      "label_y": 98,
+      "parts": {
+        "land": [
+          48,
+          18
+        ],
+        "dock": [
+          -7,
+          -64
+        ],
+        "boat1": [
+          21,
+          -99
+        ],
+        "boat2": [
+          -39,
+          -42
+        ]
+      },
+      "land_arch_water_fraction": 0.0,
+      "dock_water_fraction": 0.61967,
+      "dock_land_group_gap_px": 2.24,
+      "boat_water_fractions": {
+        "boat1": 1.0,
+        "boat2": 1.0
+      },
+      "ground_on_water": 0,
       "asset": "settlement_3k_main_hedong_resource_1_atlas08.png",
       "size": [
-        142,
-        160
+        230,
+        158
       ],
-      "sha256": "fc13301f37537535451ac0abe49e2e17901e13cd0f92020202516bb190874cc4",
-      "ground_water_pixels_removed": 423,
-      "label_y": 94
+      "sha256": "6825294ddbac6af843faf82e5ec7721345da3d2ee23df43e7f4443b29b6d10ca",
+      "visual_water_mask_zlib_b64": "eNrtmj3O3yAMhx0x0M1HyFFyrW7kaDlIB46QMUMUSsjHu1TlQUr0f6s6M3oc/2wwYET+8A1p/35J/fNl5ApGdmVkimDoYX7D5hE0YahiaMehPYa6hDU9hEoTFmoB0HAMHTF05tBnQxqwUB77JNy8YvOCvT+hEUNXDh0xdMZQkvonNGLoyqGT0LlHUv+c0EioAUMdDv6R0Uh9z6E8pD2GOg4Njbk/Y/OJm5+x94mb52vUs2VH3ig7DbWMl52GWtZcdhpqGa8Q86Mh9Vgo4T4pNi/cPJ96ws0rX6Kx9yf0jbLTUMsmDGW1LOCy47FQwmuZ4uALV9+gBv0cNGCoN00NalC2P0TQHkMdr7vDG0ej0HbaTVyoh49GPYYq3fKem1MAPQ8RAHox69DuGrmxyKOtnOfQhKE9hnYcevu0oinCNp3hGrlgoer7w4BD+gUVDOUhXXlIRzhHyOGAm1fsvXDzis0L9v6Gzhi64XWHnLe4T5rwETbgE7THQjVAFQdfuPoGNejnoAFDffOfRguUpdRDKfU9oA0X5wDq+J82X/ETqPLr8PTGHfuAoR2Het41GhrvwxHUc+jwxnFTP9yIHNruBZ6+bOgar0Wi4PDbVZNB/8Pru65x7seH5749l7DnErhC23MJCn12K2fPJey5BF5N0XOJhld6/Ruv9KwV9S+1oiJTCWU071voq12jjWUzggbc4lDeikq4FdW/0YpyvBU1tOdJTagfX0rVfJpup2rm9XaqGqflFrUa0QlfyKbLqXqarJeo1Yim2ME00YSXkwyDu1hNk6P94u0UFcz8WXATevQUeopKoFHYspsFLcsk6gMeoiJoERVBD1ERtIjKOpbFKQRddlEZtGQqq3nH7xJocQpCHf7TXVQE3fY1lf6px3+aRWXQZV9TGXQq8wptN39mp+DmZHQUumZR8X0M7qzn6Q+hefpTaM5UvIlUCs3TH59g3F+hvwE1Eap/"
     },
     {
       "id": "3k_main_luoyang_resource_1",
@@ -343,27 +358,45 @@
         358,
         220
       ],
-      "angle": 175,
-      "dx": 20,
-      "dy": -5,
-      "metrics": {
-        "land_footprint_water_fraction": 0.0,
-        "boat_footprint_water_fraction": 1.0,
-        "minimum_boat_water_fraction": 1.0,
-        "unclipped_ground_water_fraction": 0.06592,
-        "pier_water_fraction": 1.0,
-        "approach_mean_distance_px": 4.89443
-      },
+      "angle": 0,
+      "dx": 0,
+      "dy": 0,
       "water_rows": "0,0,0,10040,1f1fc,ffbf,f03,200,0,0,0,0,0,0,0,0,0",
       "road_rows": "0,0,0,0,0,0,0,c000,1ffff,7d8,180,e0,20,20,e0,80,c0",
+      "label_y": 100,
+      "parts": {
+        "land": [
+          27,
+          30
+        ],
+        "dock": [
+          41,
+          -58
+        ],
+        "boat1": [
+          90,
+          -90
+        ],
+        "boat2": [
+          -18,
+          -108
+        ]
+      },
+      "land_arch_water_fraction": 0.0,
+      "dock_water_fraction": 0.61421,
+      "dock_land_group_gap_px": 2.0,
+      "boat_water_fractions": {
+        "boat1": 1.0,
+        "boat2": 1.0
+      },
+      "ground_on_water": 0,
       "asset": "settlement_3k_main_luoyang_resource_1_atlas08.png",
       "size": [
-        160,
-        142
+        188,
+        162
       ],
-      "sha256": "b0b3647f3507bea33f0ef10797ec08fb8cb0c6348a45b40ad1343d2b85126b5d",
-      "ground_water_pixels_removed": 355,
-      "label_y": 85
+      "sha256": "4ea03d776f587f4a514f11e6f328458b79d0e01f11e45d5ef77d0ff4ef71fbd9",
+      "visual_water_mask_zlib_b64": "eNrtl8GRrDAMRE3NwXtah0AopPQzgMyWUMhgOHKYQjvzPzMGdavKVf/a74hFy20bJKckhBBCCCFE5U9rYGfNmuPaGtl70W4LIrN50XEJQs0gyxSld6I3e/DIG4gONvPQwYtm2yNPBlNfI09uoFiwHzDQmW3BjnrRwQJTgxd9Tn2PPK1+6oEp86L988nE98lJPLPw/NmLPk1y/x3M6xVJp2pVdLQT5wM4/tyPp2vNW9muEzogmmfV08D6WaAz03nlLqLZRe7nBbqKusi6AuZFffpP/t6/fvORj/odOdHBh871zF1FvaePqQyiFpmCZwVC63d0fdZB5IY7+k8UPL1NDV4UPL1NZRC1yBTMvsfQCTdwpemP/NmLovvDfwdTIpHMARz8iJUmNz6hRs0dVmmJ3pz8Km1dONHks+TW9DM5NMfAzZvsQveDn3rhobDzK9826ikwtcPHNKfA1OxFH+SX8R4ocJL7YJ+SNZ3F10CBM58DTwk/pCFIX+A/Tndq8aJbCvJv7j90X/gv8xgwrGBBuSoGZTHTanUo7L4bgLryEZ2g+vpixUttIRXo/diV+pGmT5fqAeVm9qIbNh/oPp1LAi4qGMAuzYJd8e3LSD0V9HQyNXvRB/Zt1/pbRSdsh3CfEmuJCvVUWEs2Mk+JpK+mJi+6kG4Q2q+/otjmjWRHX6Iza/DJUtvCO2yyKLTHHtms9uCCgctXom4Y2+SwxYaB76hvx3mFlwEY+IpuGFvjTTC8zzTchULCmxczNTdGhndEtlNT8515ab6Ity6pEEIIIYQQQgghhBBCCCGEEEII8R/8AuME5sg="
     },
     {
       "id": "3k_main_nanhai_resource_2",
@@ -372,27 +405,45 @@
         538,
         518
       ],
-      "angle": 252,
-      "dx": -1,
-      "dy": 45,
-      "metrics": {
-        "land_footprint_water_fraction": 0.00503,
-        "boat_footprint_water_fraction": 1.0,
-        "minimum_boat_water_fraction": 1.0,
-        "unclipped_ground_water_fraction": 0.06872,
-        "pier_water_fraction": 1.0,
-        "approach_mean_distance_px": 20.8
-      },
+      "angle": 0,
+      "dx": 0,
+      "dy": 0,
       "water_rows": "0,0,0,10000,18000,10000,10000,10000,1f400,1fe00,1fc00,1fc00,1fc00,1fe01,1ff17,1ffff,1ffff",
       "road_rows": "c000,6000,2000,3800,c00,600,20f,388,b8,e0,0,0,0,0,0,0,0",
+      "label_y": 124,
+      "parts": {
+        "land": [
+          -21,
+          72
+        ],
+        "dock": [
+          32,
+          -10
+        ],
+        "boat1": [
+          69,
+          21
+        ],
+        "boat2": [
+          30,
+          -9
+        ]
+      },
+      "land_arch_water_fraction": 0.0,
+      "dock_water_fraction": 0.60437,
+      "dock_land_group_gap_px": 2.0,
+      "boat_water_fractions": {
+        "boat1": 1.0,
+        "boat2": 1.0
+      },
+      "ground_on_water": 0,
       "asset": "settlement_3k_main_nanhai_resource_2_atlas08.png",
       "size": [
-        168,
-        182
+        188,
+        210
       ],
-      "sha256": "ef710c9772e8ad8358d295728a9a60a0408439d32864c0e7ad6805cdb313580f",
-      "ground_water_pixels_removed": 697,
-      "label_y": 155
+      "sha256": "1625bfbc2a0a7043a90f3f43eabd2e24eae1633f3d81f53d800d544e71d91cd7",
+      "visual_water_mask_zlib_b64": "eNrtmkFu5CAQRUFZsOQG4QqznJ2vNTv6JrmKj9I3GEaziBeRaxrjpOME4zdSo1ai+mv0qj9VmKLUxqhUKpVKpVKpVFf9oAutYGZMdGXAUCcYKsLDU+gDhw4Y6jhUMNRjqOXQgUEfFk8I+it7YtDxkicGfcx5YvYnEyHUnTyF/szh4Z5GCs3uITSHF5xRCHUcGjHUc6h8Q2iXPe2Sfcuhjhf/gKGGQx2HDhhqOdTz72nEUHfzj3SpFAoNPa4Tf9+LT6EKvR/U6Z4qVKE3hIY7Pnn+7zbtcu/zDiV06KUsb9BIKzk8/ZaiBBrTVaCFZtBAoHZ67eAPofG82j6EBjltw6f9cntZe/1D6CBj6bUPoU7mrSdpn0sh0OWwewK9JHPaZHQferEzbjxJo4bnrafUqMxpE15aFXKOBLpJURsaP61MrdcoglbCJxxewPloQyvhpfEYZFDHoRFDPYfKN4R22dMu2bcc6njxD/yYcqjj0AFDLYd6DK0k1WBTiZsy+DOVDP74GLxTie+UwelXqEK/NNTpnipUoTeEdrmjutymXe593qEEDNV31EctAwjWni8DCPSQ8HkAgXruP3kAgRppCXkAgTz9zQMI5Enqf7CoeXquJ6CyUqJMLE8ZOjJPF+gMPT1XC8DXoZVM1fKUNbM8ZU3oabhTq7KrMwz/+Rc4oVTbWPlhsxrhl826nq1W+GUHrmdLDuKHtx8RWitf1uHefkG9aVyHe4eeylxvJp7KXC8RT/J+ku+bK6cy3DvO0zrXG4GnMtebiacy10vEU5nrnY7ztDlbDqws/i1ZWX6qqFQqlUr1xfQPL2uyFw=="
     },
     {
       "id": "3k_main_taishan_resource_1",
@@ -401,27 +452,45 @@
         578,
         158
       ],
-      "angle": 240,
-      "dx": 15,
-      "dy": 20,
-      "metrics": {
-        "land_footprint_water_fraction": 0.0,
-        "boat_footprint_water_fraction": 1.0,
-        "minimum_boat_water_fraction": 1.0,
-        "unclipped_ground_water_fraction": 0.07011,
-        "pier_water_fraction": 1.0,
-        "approach_mean_distance_px": 0.0
-      },
+      "angle": 0,
+      "dx": 0,
+      "dy": 0,
       "water_rows": "1c003,1c001,1f000,1f800,1fc00,1f800,1f800,1fc00,1fc00,1fc00,1f800,1f800,1f800,1e000,0,0,0",
       "road_rows": "0,0,0,1,1,0,0,0,180,80,c0,40,c0,80,80,380,200",
+      "label_y": 119,
+      "parts": {
+        "land": [
+          -6,
+          63
+        ],
+        "dock": [
+          41,
+          -19
+        ],
+        "boat1": [
+          93,
+          -6
+        ],
+        "boat2": [
+          27,
+          -63
+        ]
+      },
+      "land_arch_water_fraction": 0.0,
+      "dock_water_fraction": 0.5541,
+      "dock_land_group_gap_px": 2.0,
+      "boat_water_fractions": {
+        "boat1": 1.0,
+        "boat2": 1.0
+      },
+      "ground_on_water": 0,
       "asset": "settlement_3k_main_taishan_resource_1_atlas08.png",
       "size": [
-        186,
-        194
+        188,
+        200
       ],
-      "sha256": "be63b0259578904467019d3c56a1c8180067d0dfead8ee901fb431703abd20dd",
-      "ground_water_pixels_removed": 471,
-      "label_y": 136
+      "sha256": "24b5417581211b3fa380ac21fbe5f4da738473ded91fb1bd44b5b38007d1bee2",
+      "visual_water_mask_zlib_b64": "eNrt2sttxCAQgOFBHDiSDmghHdBSOmBL21LSQTjuIdpJckmWlYJ/LDtonZnz6MPD07JR/Yoqv4c2celkhibz2smU3KSeOpmuyew9qETcvJTb1LPQoi6Ci+pmelyTJFyTwzU1PfXezRQ6Ti1aMdqvqUHPGL1gdKF54c1HXL3w5iNuXnD1t6hg9BWjV46eMbowS28n/2khNeGOGkAzHnzPe79gNKwZ0oo7SnnzFXep8qVXt9l3B86S5oBQukH30fZ8VLrr9tGEUc9P8vZ47k3+wFHFTxrxQep0+1nS1lTx6aj4HO+jnqNl3buR8ub/fJF4vkgKRiNGHV95ee3Kq7gm5TXVTVZewqjnaMFoxOjdOPXQjNHAUcVoxmjA6H31HTRj1HO0YDRwVDEaj4ju0qe7jH7ik79g1HM08mVaMOo5mvjWx9Gwx346sElnjLo9jpO1b4eGGvrwqJv8gpbn7lL21jfxrW/yC5rjaMKo52jGaOBoOSAaOaqGHg2dPU9toB4ELf97P81zz6hdTtPZnzvsy4R9mbAvE4YaOgEt1qeGzppS4YjoLr+N+S2QgR/c/K/5wK/4gUsw/NLAwE2EgTtArSr94JcfB65A8XtVA5e1Bm6ADVwr4xfgHEcjRoWjgaMZo56jCaPC0cDRhNGfBbCY6Tj6qb4x9LsbKs10HA0YlYQzhaOBoy8403P0GWc6jj7tgVpYWFhYWFg8enwAmlT40w=="
     },
     {
       "id": "3k_main_youbeiping_resource_1",
@@ -430,27 +499,45 @@
         588,
         92
       ],
-      "angle": 315,
+      "angle": 0,
       "dx": 0,
-      "dy": -15,
-      "metrics": {
-        "land_footprint_water_fraction": 0.0,
-        "boat_footprint_water_fraction": 1.0,
-        "minimum_boat_water_fraction": 1.0,
-        "unclipped_ground_water_fraction": 0.03339,
-        "pier_water_fraction": 1.0,
-        "approach_mean_distance_px": 0.4
-      },
+      "dy": 0,
       "water_rows": "0,0,0,0,0,15000,1f000,1f800,1fc00,1ff00,1ff00,1ffc0,1ffc0,1ffc0,1ffe0,1ffe0,1ffe0",
       "road_rows": "e200,2200,3300,1980,c80,680,280,3c0,60,2c,3f,0,0,0,0,0,0",
+      "label_y": 92,
+      "parts": {
+        "land": [
+          -15,
+          -9
+        ],
+        "dock": [
+          2,
+          -1
+        ],
+        "boat1": [
+          45,
+          6
+        ],
+        "boat2": [
+          27,
+          -39
+        ]
+      },
+      "land_arch_water_fraction": 0.0,
+      "dock_water_fraction": 0.59344,
+      "dock_land_group_gap_px": 5.1,
+      "boat_water_fractions": {
+        "boat1": 1.0,
+        "boat2": 1.0
+      },
+      "ground_on_water": 0,
       "asset": "settlement_3k_main_youbeiping_resource_1_atlas08.png",
       "size": [
-        196,
-        196
+        176,
+        146
       ],
-      "sha256": "dde49b07adf9ffa175227d781ac04c4ae10cf65b96a6f3f5d94c856b6670e2b4",
-      "ground_water_pixels_removed": 226,
-      "label_y": 102
+      "sha256": "c99e79d8c943fe7cdcbc4367496d593a052e55f64a458b2491fb9827778e55f5",
+      "visual_water_mask_zlib_b64": "eNrt1kFOwzAQheFaXszS3MBX4Aa+EjcwR+MoHMHLLhCPpFElCon9VyIConlSZ2V907HdJqeTx+PxeDwej8fj8Xg8/yUPeGXYA40cfcQrjaNPeGXiG9Xw0sJn4qh4e4waRoMwWgZoOF+LjdD6ei0aoEnPp1NeShtM8jZd0KUM0KyXeZxL6aNR7/M4l6LR9rR5nGvpno7mwa6lu1E6T4MtZYi+TN9hKSP0fV5+KUP0PHVeygjV6/S5lDY40k8Z/DY+xdG/iwaO5j3QgtHI0YpR46gwmjEaOVoxmjB6277h9sLTd9Hb9uLtG55e9Jb20YLRyNGK0cRRYTRjNHK0YjRh9Ms59dCCUeOoMFowahj9On0HLRg1jgqjGaORowWjxlFhNGE0cLRg1DgqjGaMGka/T7+JiqJVEF1pvoWumetoxmgURitGE0bXpxefqeGZxG7zFmocrQdEE0fl6NHQjNHA0YLRyNGKUeOoMJoxahjd2NI1VBStguhW8xV00/yGZoxGYVQYTRgNHM0YjRwtGDWO1gOiiaNy9Gio+Z466ugPohmjgaMFo5GjFaPGUWE0YzRytGI0YbTbvuH2wtPfot324u0bnl74RG/RjNHA0YLRyNGKUTsiKowmRw+HVt9TR3/rSv2f/9M7Hie7PKN2eZru8tw3jvLXnjvepQJHu+oHktrVNA=="
     },
     {
       "id": "3k_main_yulin_resource_1",
@@ -459,27 +546,45 @@
         333,
         508
       ],
-      "angle": 225,
-      "dx": -35,
-      "dy": -20,
-      "metrics": {
-        "land_footprint_water_fraction": 0.0,
-        "boat_footprint_water_fraction": 1.0,
-        "minimum_boat_water_fraction": 1.0,
-        "unclipped_ground_water_fraction": 0.02687,
-        "pier_water_fraction": 1.0,
-        "approach_mean_distance_px": 0.6
-      },
+      "angle": 0,
+      "dx": 0,
+      "dy": 0,
       "water_rows": "180,180,180,180,180,380,f00,3f00,1f000,1c000,0,0,0,0,0,0,0",
       "road_rows": "0,0,0,0,0,0,0,0,98,fe,c3,3,1,7,4,4,4",
+      "label_y": 103,
+      "parts": {
+        "land": [
+          -45,
+          21
+        ],
+        "dock": [
+          -1,
+          -64
+        ],
+        "boat1": [
+          42,
+          -57
+        ],
+        "boat2": [
+          -33,
+          -111
+        ]
+      },
+      "land_arch_water_fraction": 0.0,
+      "dock_water_fraction": 0.57486,
+      "dock_land_group_gap_px": 4.12,
+      "boat_water_fractions": {
+        "boat1": 1.0,
+        "boat2": 1.0
+      },
+      "ground_on_water": 0,
       "asset": "settlement_3k_main_yulin_resource_1_atlas08.png",
       "size": [
-        196,
-        196
+        236,
+        168
       ],
-      "sha256": "ffcb2b297f289a21f4080e6ecfd561e70565c25e6e276b446d4b647fd3dfc403",
-      "ground_water_pixels_removed": 152,
-      "label_y": 97
+      "sha256": "1ee0724482ebfdf7b625eb8b04d63beb1038cd763b6b8e4908be80a89944d782",
+      "visual_water_mask_zlib_b64": "eNrtmEFuwyAQRUFe0B1H4CgcjdyslnoRH4ElUi1P06Z17VQVz1LUSM3/69Eb/gwDxs5dKdpZ1RG9RxqKvC/0iUNHDI2uUKi9UOhgzxQaX3lN8zlyQZHh/3Vf0MeG4jHV5hf0waHTfSdqUaMEFVRQQQX9Ddr4HXW6MfRjpSOGzhw6YejCoRVDWaUMm4rclOH2R57fcP4LFPkvOH/g+Qv2/wltHDpiKDGVsanBsKlkdKd6w52K3JRhU4GbyrhT/nj+E85v3D84Vb7ygxVkTPUrtMGmkmKVNZSbathUd6yGNXKG2x+Y+q6U8UpV2v5+UyM3ZdhU5KYMdyry/Ib9b6DGoZ1abaGdFewiF7alu8Uqu9AJQ41DG4eOGDqj4euaytiU30dWNNHdpho2Ff7AVLtN/gP+gy3Gx+rHvFSHl+Hwhq0OV4wvtfL88GLpQhOvLIdGDi0YOnBoxlDPoRFDd6bwbd2DBj4CCUO3VD5W/a/wxIe1YKg/fgJUnp8/VwA0Hf6yrtwUf9hVboo/Vw68wfi7unJTDucn0MD/KyT+s+RyZTlJkiRJkiRJkiRJkiRJkiRJkq70Bt/h9Xk="
     },
     {
       "id": "3k_main_zangke_resource_2",
@@ -488,27 +593,50 @@
         274,
         456
       ],
-      "angle": 220,
-      "dx": 30,
-      "dy": 30,
-      "metrics": {
-        "land_footprint_water_fraction": 0.0,
-        "boat_footprint_water_fraction": 1.0,
-        "minimum_boat_water_fraction": 1.0,
-        "unclipped_ground_water_fraction": 0.04836,
-        "pier_water_fraction": 1.0,
-        "approach_mean_distance_px": 12.12413
-      },
+      "angle": 0,
+      "dx": 0,
+      "dy": 0,
       "water_rows": "0,0,0,0,0,0,1000,1c00,1c00,3800,7000,6000,1e000,18000,18000,0,0",
       "road_rows": "2200,3e00,3000,7800,4e00,4200,c300,8100,18180,10080,100c0,60,20,60,c0,80,c0",
+      "label_y": 125,
+      "parts": {
+        "land": [
+          18,
+          69
+        ],
+        "dock": [
+          59,
+          -16
+        ],
+        "boat1": [
+          108,
+          -6
+        ],
+        "boat2": [
+          39,
+          -60
+        ]
+      },
+      "land_arch_water_fraction": 0.0,
+      "dock_water_fraction": 0.59126,
+      "dock_land_group_gap_px": 4.0,
+      "boat_water_fractions": {
+        "boat1": 1.0,
+        "boat2": 1.0
+      },
+      "ground_on_water": 0,
       "asset": "settlement_3k_main_zangke_resource_2_atlas08.png",
       "size": [
-        196,
-        194
+        224,
+        212
       ],
-      "sha256": "d6c38ae1bee98b378b02affc3af6b4720d85b50c9e8c730f564aa3e60082770d",
-      "ground_water_pixels_removed": 278,
-      "label_y": 146
+      "sha256": "7fde037171ca1fb66f404aacf15129000eca49582d6b1d56d008d580bb289ead",
+      "visual_water_mask_zlib_b64": "eNrtmMFxwyAQRdEwY46kA1pwB24lJaQDVJpKoQQdOWi0sR3i8yMjjR35//POW/4uC0jOSZIkSZIkSZIkSZIkSW+jTxx5EvSNoU/WUHFoLjQyGY30hvNfbISRwRYKNZtgZLSVltSsYE8r9oShhqEJQ6/pDbu3mS4UQrNB6C05hN6ZCJow1BuGZgyNGNrcG/c0Y0+GdjOFhp/IlReKQ+31oZFD7YDQ/9OofmjlEzXiiap89ic8+wvvacEbZduJ7qhUh6mMTXWcfXHP/OOTmhq6z/5td2p8DVOzOrXhhc6L6vbMv8tO3ef44++5yos67nGmTdhUR6cK7hSBRgxtpgjUc2ja4xPFc2jE0Jbf4fwImjDUcWiw7b8lmyn4HQ+Hr+3UEVeq8kpNuP0LhxYMXTfuaeSVwnPaoBVD0VIjv6dbJFjB740OqNnomf6ALhxaMNQ4tHLoiIYPmfIP6MSOKbKtBsOVihjaUX7PoekPewq/ksioZP6i6Zi/jr9+QRcVhA4cmjDUcWgU9HDQjKHhiNALhnoOTRg6cGjE0HulZl4ph03NPL/D/iH0RnVUGHpdAYYGDHUJRzoODRz6hSM9h55x5MChH06SJOkg+gY+Tk55"
     }
-  ]
+  ],
+  "tile_size": 20,
+  "sample_radius_tiles": 8,
+  "method": "fixed camera front-facing. Port parts integer translations only; gates use same canonical sprite without modification. Ground-only alpha clipped to V65 visual/tile water. Existing roads unchanged; gate road alignment remains separately reported.",
+  "port_architecture_sha256": "7dcf0ee38edfdd198ea305715d06438a53a0adaec2f0f2b284aef89d1fd51011",
+  "port_base_sha256": "5bb3f647650a9755c3efa0d88cb8bdf0136bcfa5f68a23a9d096a47c24c00c20"
 }
