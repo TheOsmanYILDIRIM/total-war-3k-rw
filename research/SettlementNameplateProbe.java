@@ -98,7 +98,7 @@ public final class SettlementNameplateProbe {
         c.setUnitTeam(a);e.playerTeam=a;
         seed(c,"development",4);image(e,c,"tier4");
         seed(c,"development",8);image(e,c,"tier8");
-        var county=make("tw3k_campaign_3k_dlc06_hedong_resource_2",a,180,100);image(e,county,"county");county.isSelected=true;image(e,county,"county_own");
+        var county=make("tw3k_campaign_3k_main_anding_resource_2",a,180,100);image(e,county,"county");county.isSelected=true;image(e,county,"county_own");
         System.out.println("NAMEPLATE_PROBE_PASS");
         e.tileMap=new TileMap();
         try(var in=Files.newInputStream(output.resolve("han_terrain.tmx"))){e.tileMap.loadMapFromStream(in,false);}
@@ -115,7 +115,7 @@ public final class SettlementNameplateProbe {
         terrainImage(e,city,"han_wei");
         city.setUnitTeam(b);terrainImage(e,city,"han_wei_capture");
         city.setUnitTeam(a);seed(city,"development",9);terrainImage(e,city,"han_wei_downgrade");
-        var resource=make("tw3k_campaign_3k_dlc06_hedong_resource_2",a,350,310);
+        var resource=make("tw3k_campaign_3k_main_anding_resource_2",a,350,310);
         terrainImage(e,resource,"han_county");
         System.out.println("HAN_SPRITE_RENDER_PASS");
         String[] kinds={"farms","livestock","horses","fish"};
@@ -141,8 +141,8 @@ public final class SettlementNameplateProbe {
           e.playerTeam=a;r.isSelected=false;seed(r,"development",4);terrainImage(e,r,"resource_"+kinds[i]+"_5_downgrade");
         }
         System.out.println("RESOURCE_SPRITE_RENDER_PASS");
-        String[] fixedKinds={"lumber","tea","spice","silk"};
-        String[] fixedIds={"tw3k_campaign_3k_main_chenjun_resource_3","tw3k_campaign_3k_main_changsha_resource_3","tw3k_campaign_3k_main_jianning_resource_2","tw3k_campaign_3k_main_hanzhong_resource_1"};
+        String[] fixedKinds={"lumber","tea","spice","silk","iron","copper","jade","salt"};
+        String[] fixedIds={"tw3k_campaign_3k_main_chenjun_resource_3","tw3k_campaign_3k_main_changsha_resource_3","tw3k_campaign_3k_main_jianning_resource_2","tw3k_campaign_3k_main_hanzhong_resource_1","tw3k_campaign_3k_dlc06_hedong_resource_2","tw3k_campaign_3k_dlc06_jianning_resource_3","tw3k_campaign_3k_main_changan_resource_1","tw3k_campaign_3k_main_chengdu_resource_3"};
         for(int i=0;i<fixedKinds.length;i++){
           var r=make(fixedIds[i],a,350,310);
           for(int level:new int[]{0,1,2,3,4,5,10}){
