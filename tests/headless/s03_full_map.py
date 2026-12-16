@@ -105,7 +105,7 @@ ack=sections(faction)['hiddenAction_ack']
 ack_guard=re.search(r'(?m)^autoTrigger: (.*)$',ack).group(1)
 all_ack="numberOfUnitsInTeam(withTag='tw3k_city_ack') == numberOfUnitsInTeam(withTag='tw3k_city')"
 plan_guard=replace(ack_guard,all_ack,"numberOfUnitsInTeam(withTag='tw3k_food_prepared') == numberOfUnitsInTeam(withTag='tw3k_city')")
-faction=replace(faction,ack,ack.replace(all_ack,all_ack+' and memory.foodClosedRevision == memory.applied+1 and memory.tradeRevision == memory.applied+1').replace('setUnitMemory: ready=0,','addResourcesWithLogic: tw3k_food_pool=-memory.foodOverflow\nsetUnitMemory: ready=0,'))
+faction=replace(faction,ack,ack.replace(all_ack,all_ack+' and memory.foodClosedRevision == memory.applied+1 and memory.tradeRevision == memory.applied+1').replace('addResourcesWithLogic: tw3k_treasury=','addResourcesWithLogic: tw3k_food_pool=-memory.foodOverflow, tw3k_treasury='))
 faction+='\n[hiddenAction_foodPlan]\nautoTrigger: '+plan_guard+' and memory.foodRevision != memory.applied+1\nsetUnitMemory: foodSupplySnapshot='+resource('tw3k_food_pool')+', foodNeedSnapshot='+resource('tw3k_food_need')+', foodRation=min(memory.foodSupplySnapshot,memory.foodNeedSnapshot), foodRevision=memory.applied+1\n'
 cap="100*numberOfUnitsInTeam(withTag='tw3k_city')"
 faction+='\n[hiddenAction_foodClose]\nautoTrigger: '+ack_guard+' and memory.foodClosedRevision != memory.applied+1\nsetUnitMemory: foodPoolEnd=min('+resource('tw3k_food_pool')+','+cap+'), foodOverflow=max(0,'+resource('tw3k_food_pool')+'-'+cap+'), foodClosedRevision=memory.applied+1\n'
@@ -252,9 +252,17 @@ probe=probe[:start]+'''        // Select a real commandery with at least one cou
         Random shuffle=new Random(Long.getLong("s03.shuffle",330192L));
         boolean reverseReady=Boolean.getBoolean("s03.reverseReady");
         int[] offers={0,0};long[] tradeTotals={0,0};int openTurns=0,unilateralTurns=0,closedTurns=0;
+        String[] rosterNames={"Sabre","Ji","Archer","Cavalry","Noble","Governor","Minister"};
+        String[] rosterFields={"sabreCount","jiCount","archerCount","cavalryCount","nobleCount","governorCount","ministerCount"};
+        int[] recruitPrice={75,75,41,100,0,0,0};
+        int[][] roster=new int[2][7];
+        long[] recruitTotal={0,0},staffTotal={0,0};
+        // Insufficient funds and release of an empty ledger cannot mutate it.
+        action(a,"registerCavalry");action(a,"releaseSabre");
+        check(value(a,"cavalryCount")==0&&value(a,"sabreCount")==0&&value(a,"recruitmentTotal")==0,"staff insufficient funds / empty release");
         int comparisons=0;
         StringBuilder raw=new StringBuilder("turn,team,id,kind,population,publicOrder,support,food,foodProduced,foodConsumed,foodNeed,foodImport,foodExport,foodShortfall,development,netIncome,totalRevenue,totalExpense"+(char)10);
-        StringBuilder factionEvents=new StringBuilder("turn,team,treasury,foodReserve,foodBalance,foodShortfall,starving,population,minOrder,minSupport,tradeIncome"+(char)10);
+        StringBuilder factionEvents=new StringBuilder("turn,team,treasury,foodReserve,foodBalance,foodShortfall,starving,population,minOrder,minSupport,tradeIncome,armyUpkeep,characterSalary,recruitmentTotal,staffTotal,sabre,ji,archer,cavalry,noble,governor,minister"+(char)10);
         for(int t=1;t<=turns;t++){
           // Remove exemption after 10 turns: verify recovery and no stale county policy.
           if(!baseline&&t==11){action(city,"toggleTaxExempt");check(value(city,"taxExempt")==0,"remove exemption");}
@@ -278,9 +286,31 @@ probe=probe[:start]+'''        // Select a real commandery with at least one cou
           if(t==2||t==13||t==16){action(a,"toggleTrade");offers[0]=1-offers[0];}
           if(t==3||t==6||t==9||t==18){action(b,"toggleTrade");offers[1]=1-offers[1];}
           check(value(a,"tradeOffer")==offers[0]&&value(b,"tradeOffer")==offers[1],"trade offer action");
+          // Exercise paid roster changes in real native actions, not injected expenses.
+          // One 18-regiment financial roster by turn 5; expand on turn 21 in 100-turn runs.
+          int[] desired=t==2?new int[]{1,1,1,1,1,1,1}:t==5?new int[]{6,6,4,2,2,1,1}:t==10?new int[]{6,6,4,1,2,0,1}:t==21?new int[]{12,12,8,4,4,2,1}:t==51?new int[]{6,6,4,2,2,1,1}:null;
+          if(desired!=null)for(int team=0;team<2;team++){
+            CustomUnit payer=team==0?a:b;
+            for(int k=0;k<7;k++){
+              while(roster[team][k]>desired[k]){
+                action(payer,"release"+rosterNames[k]);roster[team][k]--;
+                check(value(payer,rosterFields[k])==roster[team][k],"staff release "+k);
+              }
+              while(roster[team][k]<desired[k]){
+                if(balance[team]<recruitPrice[k]){action(payer,"register"+rosterNames[k]);check(value(payer,rosterFields[k])==roster[team][k],"staff insufficient treasury "+k);break;}
+                action(payer,"register"+rosterNames[k]);roster[team][k]++;
+                check(value(payer,rosterFields[k])==roster[team][k],"staff registration "+k);
+                balance[team]-=recruitPrice[k];expectedTreasury[team]-=recruitPrice[k];recruitTotal[team]+=recruitPrice[k];
+              }
+            }
+            check(value(payer,"recruitmentTotal")==recruitTotal[team],"recruitment ledger");
+          }
           CustomUnit lead=reverseReady?b:a, follower=reverseReady?a:b;
           action(lead,"endTurn");for(int i=0;i<5;i++)round(all);
           check(value(ctrl,"turn")==t-1&&value(ctrl,"phase")==0,"ready barrier");
+          int leadTeam=reverseReady?1:0;
+          action(lead,"registerArcher");action(lead,"releaseSabre");action(lead,"registerNoble");
+          for(int k=0;k<7;k++)check(value(lead,rosterFields[k])==roster[leadTeam][k],"locked staff roster");
           action(lead,"toggleTrade");
           check(value(lead,"tradeOffer")==offers[reverseReady?1:0],"locked trade offer");
           int leadTax=reverseReady?tb:ta;
@@ -386,8 +416,13 @@ probe=probe[:start]+'''        // Select a real commandery with at least one cou
             check(value(f,"tradeGDP")==gdp[team]+bonus[team],"trade GDP");
             check(value(f,"tradeActive")== (active?1:0)&&value(f,"tradeRoute")==route,"trade consent or route");
             check(value(f,"tradeIncome")==income&&value(f,"tradeTotal")==tradeTotals[team]&&value(f,"tradeRevision")==t,"trade posting "+t+"/"+team+" income="+value(f,"tradeIncome")+"/"+income+" total="+value(f,"tradeTotal")+"/"+tradeTotals[team]+" revision="+value(f,"tradeRevision"));
-            expectedTreasury[team]+=income;
-            balance[team]+=net[team]+income;
+            long army=(160L*roster[team][0]+160L*roster[team][1]+85L*roster[team][2]+130L*roster[team][3]+9)/10;
+            long salary=10L*roster[team][4]+20L*roster[team][5]+35L*roster[team][6];
+            staffTotal[team]+=army+salary;
+            check(value(f,"armyUpkeep")==army&&value(f,"characterSalary")==salary&&value(f,"staffExpense")==army+salary,"staff expense");
+            check(value(f,"staffTotal")==staffTotal[team]&&value(f,"recruitmentTotal")==recruitTotal[team],"staff cumulative ledger");
+            expectedTreasury[team]+=income-army-salary;
+            balance[team]+=net[team]+income-army-salary;
             check(value(f,"auditTreasury")==balance[team],"treasury reconciliation "+t+"/"+team+" actual="+value(f,"auditTreasury")+" expected="+balance[team]);
             check(value(f,"auditFood")==food[team],"food reconciliation "+t+"/"+team);
             check(value(f,"auditTreasury")==expectedTreasury[team],"independent faction oracle "+t+"/"+team);
@@ -400,7 +435,8 @@ probe=probe[:start]+'''        // Select a real commandery with at least one cou
             check(pool[team]+oldLocal[team]+actualProduced[team]-actualConsumed[team]+unmet[team]-(long)value(f,"foodOverflow")==(long)value(f,"auditPool")+newLocal[team],"food conservation "+t+"/"+team);
             check(unmet[team]==0||value(f,"auditPool")==0,"stranded reserve during famine");
             check(newLocal[team]==0,"stranded local food");
-            factionEvents.append(t+","+team+","+(long)value(f,"auditTreasury")+","+(long)value(f,"auditPool")+","+(long)value(f,"auditFood")+","+unmet[team]+","+starving[team]+","+actualPopulation[team]+","+minOrder[team]+","+minSupport[team]+","+(long)value(f,"tradeIncome")+(char)10);
+            factionEvents.append(t+","+team+","+(long)value(f,"auditTreasury")+","+(long)value(f,"auditPool")+","+(long)value(f,"auditFood")+","+unmet[team]+","+starving[team]+","+actualPopulation[team]+","+minOrder[team]+","+minSupport[team]+","+(long)value(f,"tradeIncome")+","+(long)value(f,"armyUpkeep")+","+(long)value(f,"characterSalary")+","+(long)value(f,"recruitmentTotal")+","+(long)value(f,"staffTotal"));
+            for(String k:rosterFields)factionEvents.append(","+(long)value(f,k));factionEvents.append((char)10);
             pool[team]=next;
             report.append(t+","+team+","+balance[team]+","+food[team]+","+net[team]+","+pool[team]+","+importTotal[team]+","+unmet[team]+","+overflow+","+bonus[team]+","+route+","+income+","+(active?1:0)+"\\\\n");
           }
@@ -411,6 +447,8 @@ probe=probe[:start]+'''        // Select a real commandery with at least one cou
         }
         check(comparisons==turns*192*30,"oracle coverage");
         check(openTurns>0&&unilateralTurns>0&&closedTurns>0&&tradeTotals[0]>0&&tradeTotals[1]>0,"trade branch coverage");
+        check(staffTotal[0]>0&&staffTotal[1]>0&&recruitTotal[0]>0&&recruitTotal[1]>0,"staff coverage");
+        System.out.println("S03_STAFF_PASS upkeepSalary="+Arrays.toString(staffTotal)+" recruitment="+Arrays.toString(recruitTotal));
         System.out.println("S03_TRADE_PASS open="+openTurns+" unilateral="+unilateralTurns+" closed="+closedTurns+" total="+Arrays.toString(tradeTotals));
         if(!baseline)check(partialTurns>0&&fullTurns>0&&dryTurns>0&&overflowTurns>0&&imports>0,"food branch coverage");
         System.out.println("S03_FOOD_POOL_PASS imports="+imports+" partial="+partialTurns+" full="+fullTurns+" dry="+dryTurns+" overflow="+overflowTurns);

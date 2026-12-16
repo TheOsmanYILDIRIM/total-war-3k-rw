@@ -158,6 +158,7 @@ jobs:
           cd "$RUNNER_TEMP/session"
           timeout 300 java -Xmx4g "-Dlaunch.dir=$RUNNER_TEMP/session" "${ASSET_ARG[@]}" -cp "$RUNNER_TEMP/classes:$CP" S03FullMapProbe "$GITHUB_WORKSPACE/evidence" 2>&1 | tee "$GITHUB_WORKSPACE/evidence/s03-full-map-runtime.log"
           grep -q S02_NATIVE_SPAWN_PASS "$GITHUB_WORKSPACE/evidence/s03-full-map-runtime.log"
+          grep -q S03_STAFF_PASS "$GITHUB_WORKSPACE/evidence/s03-full-map-runtime.log"
           grep -q S03_TRADE_PASS "$GITHUB_WORKSPACE/evidence/s03-full-map-runtime.log"
           grep -q S03_FOOD_POOL_PASS "$GITHUB_WORKSPACE/evidence/s03-full-map-runtime.log"
           grep -q S03_FULL_MAP_PASS "$GITHUB_WORKSPACE/evidence/s03-full-map-runtime.log"
@@ -181,6 +182,7 @@ jobs:
               ("enemy-prefix","enemy","oracle .*food(Import|Prefix|Shortfall)"),
               ("unilateral-trade","trade-consent","trade consent or route"),
               ("duplicate-trade","trade-post","treasury reconciliation"),
+              ("missing-payroll","staff-post","treasury reconciliation"),
           ]
           results=[]
           for label,mutation,expected in cases:
@@ -198,11 +200,14 @@ jobs:
                   old,new=("tw3k_treasury=memory.netIncome","tw3k_treasury=memory.netIncome*2") if mutation=="income" else ("tw3k_food_pool=-memory.foodImport","tw3k_food_pool=-memory.foodImport-1")
                   assert src.count(old)==1,(label,src.count(old))
                   p.write_text(src.replace(old,new));count=1
-              elif mutation in ("trade-consent","trade-post"):
+              elif mutation in ("trade-consent","trade-post","staff-post"):
                   p=mod/"Campaign"/"s02_faction.ini"
                   src=p.read_text()
                   old=" and memory.tradeOffer==1" if mutation=="trade-consent" else "tw3k_treasury=memory.tradeIncome"
                   new="" if mutation=="trade-consent" else "tw3k_treasury=memory.tradeIncome*2"
+                  if mutation=="staff-post":
+                      old="tw3k_treasury=-("+src.split("tw3k_treasury=-(",1)[1].split("\n",1)[0]
+                      new="tw3k_treasury=0"
                   assert src.count(old)==1,(label,src.count(old))
                   p.write_text(src.replace(old,new));count=1
               elif mutation:
@@ -242,7 +247,7 @@ jobs:
                   if q.is_symlink():q.unlink()
               shutil.rmtree(session)
           (evidence/"s03-mutation-results.json").write_text(json.dumps(results,indent=2))
-          print("S03_MUTATION_PASS 7/7 semantic faults rejected; alternate ready order passed")
+          print("S03_MUTATION_PASS 8/8 semantic faults rejected; alternate ready order passed")
           PY
       - uses: actions/upload-artifact@v4
         if: always()
