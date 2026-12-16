@@ -65,11 +65,15 @@ public final class S02CampaignProbe {
         PlayerTeam.resetTeamRegistry();
         int max=spec.stream().mapToInt(Spawn::team).max().orElseThrow();
         for(int i=0;i<=max;i++){var t=new GameTeam(i,true);t.assignedTeamColorIndex=i;}
+        PlayerTeam.refreshTeamInstances();
         e.playerTeam=PlayerTeam.k(0);
         e.tileMap=new TileMap();
         try(var in=Files.newInputStream(out.resolve("Three_Kingdoms_S02.tmx"))){e.tileMap.loadMapFromStream(in,false);}
         check(e.tileMap.getWorldWidth()==17840&&e.tileMap.getWorldHeight()==14040,"native map dimensions");
         e.tileMap.fogEnabled=false;
+        // Direct TileMap loading omits GameEngine's normal team-cache initialization.
+        // Rebuild the real native registry/statistics, not synthetic unit counts.
+        for(PlayerTeam t:PlayerTeam.getTeamInstances())t.d(true);
         Map<String,CustomUnit> found=new LinkedHashMap<>();
         int actual=0;
         for(BaseUnit bu:BaseUnit.getGlobalUnitList()){
