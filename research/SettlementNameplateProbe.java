@@ -36,9 +36,12 @@ public final class SettlementNameplateProbe {
     if(u.unitVariables==null)u.unitVariables=new VariableScope();
     u.unitVariables.setDataRaw(VariableScope.VariableName.get(k),new VariableScope.VariableDataNumber(v));
   }
-  static CustomUnit make(String name,PlayerTeam t,float x,float y){
+  static CustomUnit makeBare(String name,PlayerTeam t,float x,float y){
     var cfg=CustomUnitConfig.findConfigByName(name);check(cfg!=null,"missing "+name);
-    CustomUnit u=(CustomUnit)cfg.createCustomUnit(false);u.setUnitTeam(t);u.posX=x;u.posY=y;u.posZ=0;u.rotationSpeed=-90;
+    CustomUnit u=(CustomUnit)cfg.createCustomUnit(false);u.setUnitTeam(t);u.posX=x;u.posY=y;u.posZ=0;u.rotationSpeed=-90;return u;
+  }
+  static CustomUnit make(String name,PlayerTeam t,float x,float y){
+    CustomUnit u=makeBare(name,t,x,y);
     seed(u,"initialized",1);seed(u,"population",1000);seed(u,"food",20);seed(u,"treasury",100);return u;
   }
   static void image(GameEngine e,CustomUnit c,String name)throws Exception{
@@ -98,7 +101,7 @@ public final class SettlementNameplateProbe {
         c.setUnitTeam(a);e.playerTeam=a;
         seed(c,"development",4);image(e,c,"tier4");
         seed(c,"development",8);image(e,c,"tier8");
-        var county=make("tw3k_campaign_3k_main_penchang_resource_1",a,180,100);image(e,county,"county");county.isSelected=true;image(e,county,"county_own");
+        var county=make("tw3k_campaign_resource_city",a,180,100);image(e,county,"county");county.isSelected=true;image(e,county,"county_own");
         System.out.println("NAMEPLATE_PROBE_PASS");
         e.tileMap=new TileMap();
         try(var in=Files.newInputStream(output.resolve("han_terrain.tmx"))){e.tileMap.loadMapFromStream(in,false);}
@@ -115,7 +118,7 @@ public final class SettlementNameplateProbe {
         terrainImage(e,city,"han_wei");
         city.setUnitTeam(b);terrainImage(e,city,"han_wei_capture");
         city.setUnitTeam(a);seed(city,"development",9);terrainImage(e,city,"han_wei_downgrade");
-        var resource=make("tw3k_campaign_3k_main_penchang_resource_1",a,350,310);
+        var resource=make("tw3k_campaign_resource_city",a,350,310);
         terrainImage(e,resource,"han_county");
         System.out.println("HAN_SPRITE_RENDER_PASS");
         String[] kinds={"farms","livestock","horses","fish"};
@@ -141,8 +144,8 @@ public final class SettlementNameplateProbe {
           e.playerTeam=a;r.isSelected=false;seed(r,"development",4);terrainImage(e,r,"resource_"+kinds[i]+"_5_downgrade");
         }
         System.out.println("RESOURCE_SPRITE_RENDER_PASS");
-        String[] fixedKinds={"lumber","tea","spice","silk","iron","copper","jade","salt","tools","craftsmen_armour","craftsmen_weapon","craftsmen_mounts"};
-        String[] fixedIds={"tw3k_campaign_3k_main_chenjun_resource_3","tw3k_campaign_3k_main_changsha_resource_3","tw3k_campaign_3k_main_jianning_resource_2","tw3k_campaign_3k_main_hanzhong_resource_1","tw3k_campaign_3k_dlc06_hedong_resource_2","tw3k_campaign_3k_dlc06_jianning_resource_3","tw3k_campaign_3k_main_changan_resource_1","tw3k_campaign_3k_main_chengdu_resource_3","tw3k_campaign_3k_main_anding_resource_2","tw3k_campaign_3k_main_changsha_resource_2","tw3k_campaign_3k_main_poyang_resource_3","tw3k_campaign_3k_main_shoufang_resource_2"};
+        String[] fixedKinds={"lumber","tea","spice","silk","iron","copper","jade","salt","tools","craftsmen_armour","craftsmen_weapon","craftsmen_mounts","temple"};
+        String[] fixedIds={"tw3k_campaign_3k_main_chenjun_resource_3","tw3k_campaign_3k_main_changsha_resource_3","tw3k_campaign_3k_main_jianning_resource_2","tw3k_campaign_3k_main_hanzhong_resource_1","tw3k_campaign_3k_dlc06_hedong_resource_2","tw3k_campaign_3k_dlc06_jianning_resource_3","tw3k_campaign_3k_main_changan_resource_1","tw3k_campaign_3k_main_chengdu_resource_3","tw3k_campaign_3k_main_anding_resource_2","tw3k_campaign_3k_main_changsha_resource_2","tw3k_campaign_3k_main_poyang_resource_3","tw3k_campaign_3k_main_shoufang_resource_2","tw3k_campaign_3k_main_penchang_resource_1"};
         for(int i=0;i<fixedKinds.length;i++){
           var r=make(fixedIds[i],a,350,310);
           for(int level:new int[]{0,1,2,3,4,5,10}){
@@ -155,6 +158,34 @@ public final class SettlementNameplateProbe {
           e.playerTeam=b;terrainImage(e,r,"fixed_"+fixedKinds[i]+"_enemy");e.playerTeam=a;
         }
         System.out.println("FIXED_RESOURCE_RENDER_PASS");
+        // Render all 18 oriented sites on their own actual V65 terrain crops, not the Chenjun proxy.
+        java.util.List<Path> atlas8Maps;
+        try(var files=Files.list(output)){
+          atlas8Maps=files.filter(p->p.getFileName().toString().startsWith("atlas08_")&&p.getFileName().toString().endsWith(".tmx")).sorted().toList();
+        }
+        check(atlas8Maps.size()==18,"Atlas 8 site count");
+        for(var map:atlas8Maps){
+          String stem=map.getFileName().toString().replace(".tmx","");
+          String id=stem.substring("atlas08_".length());
+          boolean gate=id.endsWith("_pass");
+          e.tileMap=new TileMap();
+          try(var in=Files.newInputStream(map)){e.tileMap.loadMapFromStream(in,false);}
+          e.tileMap.fogEnabled=false;
+          terrainImage(e,null,stem+"_terrain");
+          e.playerTeam=a;
+          var site=gate?makeBare("tw3k_campaign_"+id,a,350,310):make("tw3k_campaign_"+id,a,350,310);
+          terrainImage(e,site,stem+"_0");
+          if(gate){
+            site.setUnitTeam(b);site.isSelected=true;e.playerTeam=b;
+            terrainImage(e,site,stem+"_team");e.playerTeam=a;
+          }else{
+            seed(site,"development",10);terrainImage(e,site,stem+"_10");
+            seed(site,"development",0);site.setUnitTeam(b);terrainImage(e,site,stem+"_capture");
+            site.setUnitTeam(a);site.isSelected=true;terrainImage(e,site,stem+"_own");
+            e.playerTeam=b;terrainImage(e,site,stem+"_enemy");e.playerTeam=a;
+          }
+        }
+        System.out.println("ATLAS08_SITE_RENDER_PASS");
       }
       System.exit(0);
     }catch(Throwable t){t.printStackTrace();System.exit(1);}

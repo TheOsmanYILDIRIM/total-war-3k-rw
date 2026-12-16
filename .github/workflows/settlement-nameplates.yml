@@ -2,7 +2,7 @@ name: Settlement nameplates — RWX render
 on:
   push:
     branches: [feature/settlement-nameplates]
-    paths: ['research/SettlementNameplateProbe.java', 'research/han_sprite_fixture.py', 'Campaign/**', '.github/workflows/settlement-nameplates.yml']
+    paths: ['research/SettlementNameplateProbe.java', 'research/han_sprite_fixture.py', 'research/test_atlas08.py', 'research/atlas08_placement.json', 'research/atlas08_port_architecture.png', 'maps/Three_Kingdoms_V65_Full.tmx', 'Campaign/**', '.github/workflows/settlement-nameplates.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -41,7 +41,7 @@ jobs:
           echo "$RUNNER_TEMP/skiko-native.jar" >> "$RUNNER_TEMP/jars.txt"
       - name: Assemble actual campaign source fixture
         run: |
-          python3 -m pip install Pillow
+          python3 -m pip install Pillow==12.3.0
           mkdir -p "$RUNNER_TEMP/session/mods/units/NameplateCandidate" "$RUNNER_TEMP/classes"
           cp Campaign/*.ini Campaign/*.template Campaign/*.png "$RUNNER_TEMP/session/mods/units/NameplateCandidate/"
           printf '[mod]\ntitle: 3K Nameplate Candidate\nminVersion: 1.15\n' > "$RUNNER_TEMP/session/mods/units/NameplateCandidate/mod-info.txt"
@@ -71,7 +71,7 @@ jobs:
                   counts[v['kind']]+=1
           assert counts=={'farms':25,'livestock':11,'horses':4,'fish':8},counts
           print('RESOURCE_CATALOG_PASS',counts)
-          fixed_counts={k:0 for k in ["lumber","tea","spice","silk","iron","copper","jade","salt","tools","craftsmen_armour","craftsmen_weapon","craftsmen_mounts"]}
+          fixed_counts={k:0 for k in ["lumber","tea","spice","silk","iron","copper","jade","salt","tools","craftsmen_armour","craftsmen_weapon","craftsmen_mounts","trade_port","temple"]}
           for rid,v in named.items():
               if v['kind'] in fixed_counts:
                   s=(p/(rid+'.ini')).read_text()
@@ -79,7 +79,7 @@ jobs:
                   assert 'tw3k_kind_'+v['kind'] in s
                   assert not any('tw3k_kind_'+k in s for k in fixed_counts if k!=v['kind'])
                   fixed_counts[v['kind']]+=1
-          assert fixed_counts=={'lumber':16,'tea':3,'spice':3,'silk':3,'iron':9,'copper':6,'jade':2,'salt':6,'tools':8,'craftsmen_armour':2,'craftsmen_weapon':2,'craftsmen_mounts':1},fixed_counts
+          assert fixed_counts=={'lumber':16,'tea':3,'spice':3,'silk':3,'iron':9,'copper':6,'jade':2,'salt':6,'tools':8,'craftsmen_armour':2,'craftsmen_weapon':2,'craftsmen_mounts':1,'trade_port':9,'temple':1},fixed_counts
           print('FIXED_RESOURCE_CATALOG_PASS',fixed_counts)
           for f,shape in [('settlement_icons.png',(144,72)),('settlement_team_badge.png',(24,24)),('settlement_plate.png',(120,24)),('settlement_names.png',(752,550)),('settlement_digits.png',(60,10)),('settlement_tier_numbers.png',(176,12)),('settlement_plate_compact.png',(280,52)),('settlement_plate_expanded.png',(552,52))]:
               im=Image.open(p/f)
@@ -87,6 +87,7 @@ jobs:
               im.verify()
           print('192 name frames + eight PNG layouts verified')
           PY
+          python3 research/test_atlas08.py
           (cd "$RUNNER_TEMP/session/mods/units/NameplateCandidate" && zip -q "$GITHUB_WORKSPACE/evidence/3K_Nameplate_Candidate.rwmod" *)
           python3 research/han_sprite_fixture.py evidence
           CP=$(paste -sd: "$RUNNER_TEMP/jars.txt")
@@ -232,7 +233,7 @@ jobs:
               assert ImageChops.difference(o,scene(f'resource_{kind}_enemy')).getbbox() is None,kind
               assert ImageChops.difference(o,scene(f'resource_{kind}_own')).getbbox(),kind
           print('RESOURCE_SPRITE_PIXEL_PASS',resource_areas)
-          fixed_assets=[["silk",[148,128],"479eaff8074a2068237f5b31302ce0a38dc779080694bdbce96d0108ee9b0a28"],["lumber",[144,138],"6a8c2fd4897e2de566a33fc11c2633dd28bebf9abcd091b81e7732b7d71cf13f"],["spice",[148,120],"042f8f127a2ab8b6dd2623453b26d74313caf4c66cfb010249a2ca0b326cd478"],["tea",[158,130],"6356433449f6e41942fb46eb1a3ce2258b024d021b6c2af3e89538a011c492e7"],["iron",[150,140],"4240b193d430ca9b7ed8300044e42fff7cecc099d27f3f287b468eb2917f0bd4"],["copper",[144,134],"cf884a49160259859b48c77b6798afe727370c68be6de4442686be6297c9ea77"],["jade",[146,118],"f23f5f578866b26f00bab631da2fe1bb29bfb3087a9817f9f0a98bbf9da36fed"],["salt",[164,130],"1c59f54a1991f19d0c7820dc320a5044f840268fce40d354d7cfc523e5fc99b9"],["tools",[156,132],"7a8ce667e689bc13dc0d04fe928c36c63c1c8eb87798e9a1683c021febb39420"],["craftsmen_armour",[134,130],"bba0958ea9c3b4d63244294c63383e1f04fb5aae9b644c11e8431c2e9d60c8b1"],["craftsmen_weapon",[148,122],"e3f0ef615b1637d31140c4027f65172304f72575cc80787b3ebeabaae0cb7206"],["craftsmen_mounts",[158,128],"6af50df8e34bb4f8d29ecb3a758c7270526771717dcd9eb4436d2dfc3a7df888"]]
+          fixed_assets=[["silk",[148,128],"479eaff8074a2068237f5b31302ce0a38dc779080694bdbce96d0108ee9b0a28"],["lumber",[144,138],"6a8c2fd4897e2de566a33fc11c2633dd28bebf9abcd091b81e7732b7d71cf13f"],["spice",[148,120],"042f8f127a2ab8b6dd2623453b26d74313caf4c66cfb010249a2ca0b326cd478"],["tea",[158,130],"6356433449f6e41942fb46eb1a3ce2258b024d021b6c2af3e89538a011c492e7"],["iron",[150,140],"4240b193d430ca9b7ed8300044e42fff7cecc099d27f3f287b468eb2917f0bd4"],["copper",[144,134],"cf884a49160259859b48c77b6798afe727370c68be6de4442686be6297c9ea77"],["jade",[146,118],"f23f5f578866b26f00bab631da2fe1bb29bfb3087a9817f9f0a98bbf9da36fed"],["salt",[164,130],"1c59f54a1991f19d0c7820dc320a5044f840268fce40d354d7cfc523e5fc99b9"],["tools",[156,132],"7a8ce667e689bc13dc0d04fe928c36c63c1c8eb87798e9a1683c021febb39420"],["craftsmen_armour",[134,130],"bba0958ea9c3b4d63244294c63383e1f04fb5aae9b644c11e8431c2e9d60c8b1"],["craftsmen_weapon",[148,122],"e3f0ef615b1637d31140c4027f65172304f72575cc80787b3ebeabaae0cb7206"],["craftsmen_mounts",[158,128],"6af50df8e34bb4f8d29ecb3a758c7270526771717dcd9eb4436d2dfc3a7df888"],["temple",[144,128],"ef02ca44f61ad622f617be69192d9576caab3affbed7536abc56d4094a6aad2b"]]
           fixed_errors={}
           for kind,(w,h),sha in fixed_assets:
               src=Path('Campaign')/f'settlement_{kind}_fixed.png'
@@ -264,6 +265,8 @@ jobs:
               fixed_errors[kind]=round(err,3)
           print('FIXED_RESOURCE_PIXEL_PASS',fixed_errors)
           PY
+          grep -q ATLAS08_SITE_RENDER_PASS evidence/nameplates.log
+          python3 research/test_atlas08.py evidence
       - uses: actions/upload-artifact@v4
         if: always()
         with:

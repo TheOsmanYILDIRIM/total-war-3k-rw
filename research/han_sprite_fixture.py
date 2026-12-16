@@ -37,29 +37,33 @@ for el in root.findall('layer'):
     assert len(vals)==w*h
     layers.append((name,vals))
 assert layers and layers[0][0].lower()=='ground'
-r=next(x for x in json.loads(Path('research/settlements_v47.json').read_text()) if x['region_id']=='3k_main_chenjun_capital')
-cw,ch=35,31
-x0,y0=r['cell_x']-cw//2,r['cell_y']-ch//2
-assert x0>=0 and y0>=0 and x0+cw<=w and y0+ch<=h
-atlas=Image.new('RGBA',(cw*20,ch*20)); ids=[]; seen={}
-for y in range(ch):
-    for x in range(cw):
-        j=(y0+y)*w+x0+x
-        im=Image.new('RGBA',(20,20))
-        for _,vals in layers:
-            if vals[j]&0x0fffffff:im.alpha_composite(tile(vals[j]))
-        key=im.tobytes()
-        if key not in seen:
-            k=len(seen);seen[key]=k+1;atlas.paste(im,(k%cw*20,k//cw*20))
-        ids.append(seen[key])
-buf=io.BytesIO();atlas.save(buf,format='PNG')
-m=ET.Element('map',version='1.0',orientation='orthogonal',width=str(cw),height=str(ch),tilewidth='20',tileheight='20')
-ts=ET.SubElement(m,'tileset',firstgid='1',name='v65_crop',tilewidth='20',tileheight='20',tilecount=str(cw*ch),columns=str(cw))
-ps=ET.SubElement(ts,'properties');ET.SubElement(ps,'property',name='embedded_png',value=base64.b64encode(buf.getvalue()).decode())
-ET.SubElement(ts,'image',source='v65_crop.png',width=str(cw*20),height=str(ch*20))
-for name,values in [('Ground',ids),('Items',[0]*(cw*ch))]:
-    layer=ET.SubElement(m,'layer',name=name,width=str(cw),height=str(ch))
-    data=ET.SubElement(layer,'data',encoding='base64',compression='zlib')
-    data.text=base64.b64encode(zlib.compress(struct.pack('<'+'I'*len(values),*values))).decode()
-ET.ElementTree(m).write(out/'han_terrain.tmx',encoding='utf-8',xml_declaration=True)
-print('HAN_TERRAIN_CROP',x0,y0,cw,ch,'unique terrain tiles',len(seen))
+coords={x['region_id']:x for x in json.loads(Path('research/settlements_v47.json').read_text())}
+def write_crop(r,filename):
+    cw,ch=35,31
+    x0,y0=r['cell_x']-cw//2,r['cell_y']-ch//2
+    assert x0>=0 and y0>=0 and x0+cw<=w and y0+ch<=h
+    atlas=Image.new('RGBA',(cw*20,ch*20)); ids=[]; seen={}
+    for y in range(ch):
+        for x in range(cw):
+            j=(y0+y)*w+x0+x
+            im=Image.new('RGBA',(20,20))
+            for _,vals in layers:
+                if vals[j]&0x0fffffff:im.alpha_composite(tile(vals[j]))
+            key=im.tobytes()
+            if key not in seen:
+                k=len(seen);seen[key]=k+1;atlas.paste(im,(k%cw*20,k//cw*20))
+            ids.append(seen[key])
+    buf=io.BytesIO();atlas.save(buf,format='PNG')
+    m=ET.Element('map',version='1.0',orientation='orthogonal',width=str(cw),height=str(ch),tilewidth='20',tileheight='20')
+    ts=ET.SubElement(m,'tileset',firstgid='1',name='v65_crop',tilewidth='20',tileheight='20',tilecount=str(cw*ch),columns=str(cw))
+    ps=ET.SubElement(ts,'properties');ET.SubElement(ps,'property',name='embedded_png',value=base64.b64encode(buf.getvalue()).decode())
+    ET.SubElement(ts,'image',source='v65_crop.png',width=str(cw*20),height=str(ch*20))
+    for name,values in [('Ground',ids),('Items',[0]*(cw*ch))]:
+        layer=ET.SubElement(m,'layer',name=name,width=str(cw),height=str(ch))
+        data=ET.SubElement(layer,'data',encoding='base64',compression='zlib')
+        data.text=base64.b64encode(zlib.compress(struct.pack('<'+'I'*len(values),*values))).decode()
+    ET.ElementTree(m).write(out/filename,encoding='utf-8',xml_declaration=True)
+    print('V65_TERRAIN_CROP',filename,x0,y0,cw,ch,'unique terrain tiles',len(seen))
+write_crop(coords['3k_main_chenjun_capital'],'han_terrain.tmx')
+for site in json.loads(Path('research/atlas08_placement.json').read_text())['records']:
+    write_crop(coords[site['id']],f"atlas08_{site['id']}.tmx")
