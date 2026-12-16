@@ -6,6 +6,7 @@ import com.corrodinggames.rts.game.units.custom.CustomUnit;
 import com.corrodinggames.rts.game.units.custom.CustomUnitCondition;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope;
 import com.corrodinggames.rts.game.units.actions.AbstractUnitAction;
+import com.corrodinggames.rts.game.units.custom.logic.CustomAction;
 import com.corrodinggames.rts.gameFramework.GameEngine;
 import io.github.rwx.geometry.PointF;
 import io.github.rwx.DesktopMain;
@@ -35,9 +36,9 @@ public final class S02CampaignProbe {
     }
   }
   static void action(CustomUnit u,String name){
-    for(Object o:u.getAvailableActions())if(o instanceof AbstractUnitAction a){
-      String id=a.getActionIdString();
-      if(id.equalsIgnoreCase(name)||id.toLowerCase(Locale.ROOT).startsWith(name.toLowerCase(Locale.ROOT)+"_")||id.equalsIgnoreCase("c_"+name)){
+    for(Object o:u.getAvailableActions())if(o instanceof CustomAction a){
+      // The parser stores the action section suffix in displayName, not the generated ActionId.
+      if(name.equalsIgnoreCase(a.actionDef.displayName)){
         u.a(a,new PointF(u.posX,u.posY),null,0,0);return;
       }
     }
