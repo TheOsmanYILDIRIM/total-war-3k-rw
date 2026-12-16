@@ -141,6 +141,20 @@ public final class SettlementNameplateProbe {
           e.playerTeam=a;r.isSelected=false;seed(r,"development",4);terrainImage(e,r,"resource_"+kinds[i]+"_5_downgrade");
         }
         System.out.println("RESOURCE_SPRITE_RENDER_PASS");
+        String[] fixedKinds={"lumber","tea","spice","silk"};
+        String[] fixedIds={"tw3k_campaign_3k_main_chenjun_resource_3","tw3k_campaign_3k_main_changsha_resource_3","tw3k_campaign_3k_main_jianning_resource_2","tw3k_campaign_3k_main_hanzhong_resource_1"};
+        for(int i=0;i<fixedKinds.length;i++){
+          var r=make(fixedIds[i],a,350,310);
+          for(int level:new int[]{0,1,2,3,4,5,10}){
+            seed(r,"development",level);
+            terrainImage(e,r,"fixed_"+fixedKinds[i]+"_"+level);
+          }
+          seed(r,"development",0);terrainImage(e,r,"fixed_"+fixedKinds[i]+"_downgrade");
+          r.setUnitTeam(b);terrainImage(e,r,"fixed_"+fixedKinds[i]+"_capture");
+          r.setUnitTeam(a);r.isSelected=true;terrainImage(e,r,"fixed_"+fixedKinds[i]+"_own");
+          e.playerTeam=b;terrainImage(e,r,"fixed_"+fixedKinds[i]+"_enemy");e.playerTeam=a;
+        }
+        System.out.println("FIXED_RESOURCE_RENDER_PASS");
       }
       System.exit(0);
     }catch(Throwable t){t.printStackTrace();System.exit(1);}

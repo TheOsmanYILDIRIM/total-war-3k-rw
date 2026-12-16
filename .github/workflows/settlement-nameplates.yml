@@ -71,6 +71,16 @@ jobs:
                   counts[v['kind']]+=1
           assert counts=={'farms':25,'livestock':11,'horses':4,'fish':8},counts
           print('RESOURCE_CATALOG_PASS',counts)
+          fixed_counts={k:0 for k in ["lumber","tea","spice","silk"]}
+          for rid,v in named.items():
+              if v['kind'] in fixed_counts:
+                  s=(p/(rid+'.ini')).read_text()
+                  assert 'copyFrom: capital.template' in s
+                  assert 'tw3k_kind_'+v['kind'] in s
+                  assert not any('tw3k_kind_'+k in s for k in fixed_counts if k!=v['kind'])
+                  fixed_counts[v['kind']]+=1
+          assert fixed_counts=={'lumber':16,'tea':3,'spice':3,'silk':3},fixed_counts
+          print('FIXED_RESOURCE_CATALOG_PASS',fixed_counts)
           for f,shape in [('settlement_icons.png',(144,72)),('settlement_team_badge.png',(24,24)),('settlement_plate.png',(120,24)),('settlement_names.png',(752,550)),('settlement_digits.png',(60,10)),('settlement_tier_numbers.png',(176,12)),('settlement_plate_compact.png',(280,52)),('settlement_plate_expanded.png',(552,52))]:
               im=Image.open(p/f)
               assert im.size==shape,(f,im.size)
@@ -218,6 +228,37 @@ jobs:
               assert ImageChops.difference(o,scene(f'resource_{kind}_enemy')).getbbox() is None,kind
               assert ImageChops.difference(o,scene(f'resource_{kind}_own')).getbbox(),kind
           print('RESOURCE_SPRITE_PIXEL_PASS',resource_areas)
+          fixed_assets=[["silk",[138,116],"f0b61b980ddc25b3a6c974c7c2c45c19122beb68f2963af5575c8beff5cf626a"],["lumber",[136,134],"f098056fbef3f1b0f5ff8555222e7e48e14392716823bd794d741ff7ff8a74f4"],["spice",[142,120],"996a026afba0a122b958e560e86315f9de3c451c6f9ff03258619e8845ce4ba0"],["tea",[152,120],"ae3d290537a7e5e443d84eb5168621737b2c3d879570f4c090461050d2c284b8"]]
+          fixed_errors={}
+          for kind,(w,h),sha in fixed_assets:
+              src=Path('Campaign')/f'settlement_{kind}_fixed.png'
+              assert hashlib.sha256(src.read_bytes()).hexdigest()==sha
+              source=Image.open(src)
+              assert source.mode=='RGBA' and source.size==(w,h)
+              assert not any(r>200 and g<45 and b<45 and a>0 for r,g,b,a in source.getdata()),kind
+              assert not any(a==0 and (r or g or b) for r,g,b,a in source.getdata()),kind
+              x,y=350-w//2,310-h//2
+              region=(x,y,x+w,y+h)
+              expected=terrain.convert('RGBA')
+              expected.alpha_composite(source,(x,y))
+              expected=expected.convert('RGB')
+              art_box=(150,160,550,382)
+              original=scene(f'fixed_{kind}_0')
+              delta=ImageChops.difference(original.crop(region),expected.crop(region))
+              err=sum(sum(px) for px in delta.getdata())/(w*h*3)
+              assert err<4,(kind,err)
+              delta=ImageChops.difference(original.crop(art_box),expected.crop(art_box))
+              assert sum(sum(px) for px in delta.getdata())/(delta.width*delta.height*3)<4,(kind,'extra art')
+              assert 382>=y+h
+              assert ImageChops.difference(original.crop((280,382,420,408)),terrain.crop((280,382,420,408))).getbbox(),(kind,'label')
+              for n in (1,2,3,4,5,10,'downgrade','enemy'):
+                  assert ImageChops.difference(original,scene(f'fixed_{kind}_{n}')).getbbox() is None,(kind,n)
+              capture=scene(f'fixed_{kind}_capture')
+              assert ImageChops.difference(original.crop(art_box),capture.crop(art_box)).getbbox() is None,kind
+              assert ImageChops.difference(original,capture).getbbox(),kind
+              assert ImageChops.difference(original,scene(f'fixed_{kind}_own')).getbbox(),kind
+              fixed_errors[kind]=round(err,3)
+          print('FIXED_RESOURCE_PIXEL_PASS',fixed_errors)
           PY
       - uses: actions/upload-artifact@v4
         if: always()
