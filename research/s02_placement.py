@@ -247,6 +247,7 @@ def solve(root,decode,records,sources,out):
     arts=load_art(sources)
     audit,variant,occupied=fit(records,arts,wet,block,road)
     for r in records:apply_fit(r,arts,variant,sources)
+    (out/'s02_placement_audit.json').write_text(json.dumps(audit,indent=2))
     risk_atlas(root,records,sources,out,audit,arts,wet,block,road,layers,variant)
     (out/'s02_placement_audit.json').write_text(json.dumps(audit,indent=2))
     print('S02_PLACEMENT_PASS',len(audit),'all known physical growth tiers, proxy anchors, zero road/water/block/settlement conflicts')
@@ -279,7 +280,7 @@ def risk_atlas(root, records, sources, out, audit, arts, wet, block, road, layer
     H,W=wet.shape
     # Count all maximum footprints including those that could not be reserved.
     # Keep a separate original occupancy so relocations cannot hide earlier risk.
-    def footprint(r, original=False):
+    def site_footprint(r, original=False):
         a=byid[r['id']]; x,y=a['original' if original else 'placed']
         k=r['kind'] if r['kind'] in arts else 'proxy'
         flip=not original and r.get('shore_facing')=='west'
@@ -289,7 +290,7 @@ def risk_atlas(root, records, sources, out, audit, arts, wet, block, road, layer
     fps={}
     for r in records:
         for i in range(2):
-            p=footprint(r,i==0);fps[r['id'],i]=p
+            p=site_footprint(r,i==0);fps[r['id'],i]=p
             for x,y in points(p[0],p[1],p[4]):
                 if 0<=x<W and 0<=y<H:counts[i][y,x]+=1
     def direct_risk(p,i):
