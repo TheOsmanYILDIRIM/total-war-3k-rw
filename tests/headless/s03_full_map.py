@@ -254,7 +254,7 @@ probe=probe[:start]+'''        // Select a real commandery with at least one cou
         int[] offers={0,0};long[] tradeTotals={0,0};int openTurns=0,unilateralTurns=0,closedTurns=0;
         int comparisons=0;
         StringBuilder raw=new StringBuilder("turn,team,id,kind,population,publicOrder,support,food,foodProduced,foodConsumed,foodNeed,foodImport,foodExport,foodShortfall,development,netIncome,totalRevenue,totalExpense"+(char)10);
-        StringBuilder actual=new StringBuilder("turn,team,treasury,foodReserve,foodBalance,foodShortfall,starving,population,minOrder,minSupport,tradeIncome"+(char)10);
+        StringBuilder factionEvents=new StringBuilder("turn,team,treasury,foodReserve,foodBalance,foodShortfall,starving,population,minOrder,minSupport,tradeIncome"+(char)10);
         for(int t=1;t<=turns;t++){
           // Remove exemption after 10 turns: verify recovery and no stale county policy.
           if(!baseline&&t==11){action(city,"toggleTaxExempt");check(value(city,"taxExempt")==0,"remove exemption");}
@@ -400,7 +400,7 @@ probe=probe[:start]+'''        // Select a real commandery with at least one cou
             check(pool[team]+oldLocal[team]+actualProduced[team]-actualConsumed[team]+unmet[team]-(long)value(f,"foodOverflow")==(long)value(f,"auditPool")+newLocal[team],"food conservation "+t+"/"+team);
             check(unmet[team]==0||value(f,"auditPool")==0,"stranded reserve during famine");
             check(newLocal[team]==0,"stranded local food");
-            actual.append(t+","+team+","+(long)value(f,"auditTreasury")+","+(long)value(f,"auditPool")+","+(long)value(f,"auditFood")+","+unmet[team]+","+starving[team]+","+actualPopulation[team]+","+minOrder[team]+","+minSupport[team]+","+(long)value(f,"tradeIncome")+(char)10);
+            factionEvents.append(t+","+team+","+(long)value(f,"auditTreasury")+","+(long)value(f,"auditPool")+","+(long)value(f,"auditFood")+","+unmet[team]+","+starving[team]+","+actualPopulation[team]+","+minOrder[team]+","+minSupport[team]+","+(long)value(f,"tradeIncome")+(char)10);
             pool[team]=next;
             report.append(t+","+team+","+balance[team]+","+food[team]+","+net[team]+","+pool[team]+","+importTotal[team]+","+unmet[team]+","+overflow+","+bonus[team]+","+route+","+income+","+(active?1:0)+"\\\\n");
           }
@@ -414,9 +414,9 @@ probe=probe[:start]+'''        // Select a real commandery with at least one cou
         System.out.println("S03_TRADE_PASS open="+openTurns+" unilateral="+unilateralTurns+" closed="+closedTurns+" total="+Arrays.toString(tradeTotals));
         if(!baseline)check(partialTurns>0&&fullTurns>0&&dryTurns>0&&overflowTurns>0&&imports>0,"food branch coverage");
         System.out.println("S03_FOOD_POOL_PASS imports="+imports+" partial="+partialTurns+" full="+fullTurns+" dry="+dryTurns+" overflow="+overflowTurns);
-        System.out.println("S03_ORACLE_PASS "+comparisons+" independent native field comparisons; 18 specialized upgrades; exact faction food allocation; shuffled turn order; exemption recovery");
+        System.out.println("S03_ORACLE_PASS "+comparisons+" independent native field comparisons; 17 specialized upgrades + blocked temple; exact faction food allocation; shuffled turn order; exemption recovery");
         Files.writeString(out.resolve("s03-settlement-events.csv"),raw.toString());
-        Files.writeString(out.resolve("s03-faction-events.csv"),actual.toString());
+        Files.writeString(out.resolve("s03-faction-events.csv"),factionEvents.toString());
         Files.writeString(out.resolve("s03-full-map-ledger.csv"),report.toString());
         System.out.println("S03_FULL_MAP_PASS "+turns+" turns, 192 settlement ACKs each, shared treasury, food, five taxes, commandery exemption, locked orders");
 '''+probe[stop:]
