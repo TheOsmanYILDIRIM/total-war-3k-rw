@@ -74,6 +74,12 @@ if cycle:
         files[filename]=before+"alsoTriggerAction: endTurn,endTurn"+after
         for t,k in enumerate(policy):
             files[filename]+=f"\n[hiddenAction_testTax{t}]\nautoTrigger: if memory.initialized == 1 and memory.applied == {t} and memory.ready == 0 and memory.taxLevel != {k} and self.customTarget1 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 0 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied\nalsoTriggerAction: tax{names[k-1]}\n"
+# The real queue stops at the city chain cap. Keep advancing idle turns afterwards.
+files["capital_a.ini"]=files["capital_a.ini"].replace("memory.applied < 20","memory.applied < 10")
+if long:
+    files["faction.ini"]=files["faction.ini"].replace("memory.applied < 20 and numberOfUnitsInTeam(withTag='tw3k_order_reserved')","memory.applied < 10 and numberOfUnitsInTeam(withTag='tw3k_order_reserved')").replace("memory.applied >= 20 and numberOfUnitsInTeam(withTag='tw3k_order_reserved')","memory.applied >= 10 and numberOfUnitsInTeam(withTag='tw3k_order_reserved')")
+else:
+    files["faction.ini"]=files["faction.ini"].replace("memory.applied < 20 and numberOfUnitsInTeam(withTag='tw3k_order_reserved') == 1","memory.applied < 20 and ((memory.applied < 10 and numberOfUnitsInTeam(withTag='tw3k_order_reserved') == 1) or (memory.applied >= 10 and numberOfUnitsInTeam(withTag='tw3k_order_reserved') == 0))")
 if a.mode=="negative":
     old="tw3k_treasury=memory.netIncome,"
     assert files["capital.template"].count(old)==1
@@ -92,16 +98,16 @@ expect("controller","turn",a.turns);expect("controller","phase",0)
 keys="applied pending pendingRevision development population food publicOrder support foodShortfall foodBalance netIncome totalRevenue totalExpense taxExempt econStage".split()
 # Independent literal expectations, derived from the documented integer rules before engine execution.
 base_values=[
-    dict(development=20,population=1200,food=32,publicOrder=40,support=62,foodShortfall=0,foodBalance=0,netIncome=43,totalRevenue=660,totalExpense=138,taxExempt=0),
+    dict(development=10,population=1200,food=32,publicOrder=60,support=80,foodShortfall=0,foodBalance=0,netIncome=25,totalRevenue=550,totalExpense=129,taxExempt=0),
     dict(development=0,population=630,food=0,publicOrder=100,support=0,foodShortfall=7,foodBalance=-7,netIncome=-4,totalRevenue=0,totalExpense=80,taxExempt=1),
     dict(development=0,population=630,food=0,publicOrder=-100,support=0,foodShortfall=7,foodBalance=-7,netIncome=2,totalRevenue=172,totalExpense=82,taxExempt=0)]
 if long:
-    base_values[0].update(publicOrder=-40,support=0,totalRevenue=4820,totalExpense=858)
-    base_values[1].update(population=1200,food=100,publicOrder=-40,support=0,foodShortfall=0,foodBalance=8,netIncome=7,totalRevenue=1200,totalExpense=500,taxExempt=0)
-    base_values[2].update(population=0,foodShortfall=0,foodBalance=0,netIncome=-4,totalRevenue=250,totalExpense=402,probeLow=1,probeLocked=1)
+    base_values[0].update(publicOrder=60,support=100,totalRevenue=3110,totalExpense=689)
+    base_values[1].update(population=1200,food=100,publicOrder=60,support=100,foodShortfall=0,foodBalance=8,netIncome=7,totalRevenue=1200,totalExpense=500,taxExempt=0)
+    base_values[2].update(population=100,foodShortfall=1,foodBalance=-1,netIncome=-4,totalRevenue=250,totalExpense=402,probeLow=1,probeLocked=1)
 if cycle:
-    base_values[0].update(support=78,foodBalance=6,netIncome=51,totalRevenue=648,totalExpense=136)
-    base_values[1].update(population=1180,food=32,publicOrder=40,support=46,foodShortfall=0,foodBalance=-6,netIncome=5,totalRevenue=220,totalExpense=92,taxExempt=0)
+    base_values[0].update(publicOrder=43,support=76,foodBalance=6,netIncome=30,totalRevenue=534,totalExpense=124)
+    base_values[1].update(population=1200,food=32,publicOrder=77,support=70,foodShortfall=0,foodBalance=-6,netIncome=5,totalRevenue=220,totalExpense=92,taxExempt=0)
     base_values[2].update(netIncome=4,totalRevenue=169,totalExpense=83)
 for (id,t,team,x,y),values in zip([("a","capital_a",0,500,500),("b","capital_b",1,800,800),("c","resource_city",0,600,500)],base_values):
     fields={k:"memory."+k for k in keys}
@@ -112,9 +118,9 @@ for (id,t,team,x,y),values in zip([("a","capital_a",0,500,500),("b","capital_b",
         fields.update(probeLow="memory.probeLow",probeLocked="memory.probeLocked")
     unit(id,t,team,x,y,fields)
     for k,v in dict(applied=a.turns,pending=0,pendingRevision=0,econStage=0,**values).items():expect(id,k,v)
-for id,t,team,x,treasury,balance in [("fa","faction",0,450,512,-7),("fb","faction_b",1,750,-30,-7)]:
-    if long: treasury,balance=(3620,0) if id=="fa" else (750,8)
-    if cycle: treasury,balance=(498,-1) if id=="fa" else (178,-6)
+for id,t,team,x,treasury,balance in [("fa","faction",0,450,511,-7),("fb","faction_b",1,750,-30,-7)]:
+    if long: treasury,balance=(2179,-1) if id=="fa" else (750,8)
+    if cycle: treasury,balance=(496,-1) if id=="fa" else (178,-6)
     unit(id,t,team,x,450,{"applied":"memory.applied","ready":"memory.ready","taxLevel":"memory.taxLevel","treasury":"self.resource(type='tw3k_treasury')","foodBalance":"self.resource(type='tw3k_food_balance')"})
     for k,v in dict(applied=a.turns,ready=0,treasury=treasury,foodBalance=balance,taxLevel=(5 if id=="fa" else 1) if cycle else 3).items():expect(id,k,v)
 for u in spec["units"]:expect(u["id"],"hp",1000,"all_eq")

@@ -172,6 +172,8 @@ jobs:
           assets=next((temp/"rwx").rglob("assets"),None)
           cases=[
               ("reverse-ready",None,None),
+              ("normal-100",None,None),
+              ("recovery-100",None,None),
               ("duplicate-income","income","treasury reconciliation"),
               ("food-leak","pool","reserve cap and overflow"),
               ("ignore-import","shortage","oracle .*foodShortfall"),
@@ -219,6 +221,8 @@ jobs:
               cmd=["java","-Xmx4g","-Dlaunch.dir="+str(session)]
               if assets:cmd.append("-Drwx.assetsDir="+str(assets))
               if label=="reverse-ready":cmd.extend(["-Ds03.reverseReady=true","-Ds03.shuffle=77421"])
+              if label in ("normal-100","recovery-100"):cmd.append("-Ds03.turns=100")
+              if label=="normal-100":cmd.append("-Ds03.baseline=true")
               cmd.extend(["-cp",cp,"S03FullMapProbe",str(out)])
               with (out/"runtime.log").open("w") as log:
                   result=subprocess.run(cmd,cwd=session,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=120)
@@ -230,7 +234,7 @@ jobs:
                   reason=next(line.strip() for line in log.splitlines() if re.search(r"IllegalStateException: "+expected,line))
               else:
                   assert result.returncode==0 and "S03_FOOD_POOL_PASS" in log and "S03_FULL_MAP_PASS" in log,(label,log[-3000:])
-                  reason="alternate ready and trigger order passed"
+                  reason="native observation passed: "+label
               results.append(dict(case=label,mutated_files=count,reason=reason,exit_code=result.returncode))
               (evidence/"s03-mutation-results.json").write_text(json.dumps(results,indent=2))
               print("S03_TEST_QUALITY",label,reason,flush=True)
