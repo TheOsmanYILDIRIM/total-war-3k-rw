@@ -122,7 +122,7 @@ public final class SettlementNameplateProbe {
         String[] ids={"tw3k_campaign_3k_main_chenjun_resource_2","tw3k_campaign_3k_main_chenjun_resource_1","tw3k_campaign_3k_main_daijun_resource_1","tw3k_campaign_3k_main_bohai_resource_1"};
         for(int i=0;i<kinds.length;i++){
           var r=make(ids[i],a,350,310);
-          for(int level:new int[]{0,1,2,5,10}){
+          for(int level:new int[]{0,1,2,3,5,10}){
             seed(r,"development",level);
             terrainImage(e,r,"resource_"+kinds[i]+"_"+level);
           }
