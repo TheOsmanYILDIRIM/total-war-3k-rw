@@ -766,3 +766,31 @@ Kullanıcı isteğiyle Osman Drive'daki mevcut `oyun` klasörü altında [Total 
 - [99 Eski harita sürümleri](https://drive.google.com/drive/folders/1EVfwnnz3HR0RQKPv1NpKzP4eEsUETwab): 5 ZIP (V43–47).
 
 Özgün AI görselleri, 3B modeller, referanslar, işleme betikleri ve oyun sprite'ları mevcut kaynak paketlerinde korunur. Yeni kaynakları ilgili proje alt klasörüne yükle; ana Drive dizinine bırakma. Önceki dosya bağlantıları geçerlidir. Oyun kodu, TMX, diğer oyun projelerinin dosyaları ve paylaşım ayarları değiştirilmedi. Atlas 4 için son başarılı RWX kanıtı 49838412612; main birleştirilmedi.
+
+
+### S00 — Kalan 15 tür — tek model / kroki üretim kararı (2026-12-16)
+
+**Kullanıcı kararı:** Kalan bütün yerleşim türlerine şimdilik birer sabit fiziksel model üret. Lv0–5 veya uzmanlaşma dalı başına ayrı görsel yapılmayacak; ekonomi ve gelişim mantığı görsel modelden bağımsız kalır. Atlas 1–3 (12 şehir sprite'ı) ve Atlas 4 (24 kaynak sprite'ı) korunur. Orijinal TW3K DB şeması bina seviyesi ve model kimliğini ayrı tutuyor; gerçek vanilla model eşleme satırları bulunmadığından bu karar özgün model sayısı iddiası değil, kullanıcı onaylı üretim sadeleştirmesidir. Eski Atlas 5–9 alternatif/kademe önerisi yerine aşağıdaki 4 atlas ve 15 model uygulanacak.
+
+| Atlas/hücre | Tür (katalog anahtarı) | Adet | Kroki: ana silüet ve işlevsel alan |
+|---|---|---:|---|
+| 5 ÜS | Kereste (lumber) | 16 | Arka kenarda birkaç ağaç, yanlarda kütük yığınları, merkez açık kesim/işleme avlusu, bir uzun depo, önde yükleme girişi. |
+| 5 ÜSa | Çay (tea) | 3 | Geniş kavisli tarla şeritleri, yan kenarda yaprak kurutma/işleme yapısı, küçük depo ve yol girişi. |
+| 5 AS | Baharat (spice) | 3 | Pazar/kurutma avlusu, birkaç geniş kurutma örtüsü ve çuval yığını, ticaret deposu; çiftlik gibi görünmemeli. |
+| 5 ASa | İpek (silk) | 3 | Uzun dokuma atölyesi ve ticaret deposu, avluda kumaş sergisi ve balyalar; yoğun küçük detay yerine okunabilir kumaş yüzeyleri. |
+| 6 ÜS | Demir (iron) | 9 | Arka yanda alçak kayalık ve maden girişi, yanda fırın/işleme yapısı, önde cevher ve yükleme alanı. |
+| 6 ÜSa | Bakır (copper) | 6 | Küçük açık kazı ocağı, bakır tonlu cevher yığınları ve işleme barakası, yükleme yolu. |
+| 6 AS | Yeşim (jade) | 2 | Açık taş çıkarma alanı, az sayıda büyük yeşim bloğu ve yontma atölyesi. |
+| 6 ASa | Tuz (salt) | 6 | Geniş sığ geometrik tuz havuzları, beyaz tuz yığınları, kenarda depo. Su/zemin bağlantısı gerçek haritada doğrulanacak. |
+| 7 ÜS | Alet (tools) | 8 | Demirci atölyeleri, açık üretim avlusu, tezgâh ve hammadde depolama. |
+| 7 ÜSa | Zırh (craftsmen_armour) | 2 | Zırh atölyesi, avluda iri zırh/levha rafları ve depo. |
+| 7 AS | Silah (craftsmen_weapon) | 2 | Uzun dövme atölyesi, silah rafları, açık üretim alanı. |
+| 7 ASa | Binek (craftsmen_mounts) | 1 | Ahır ve eyer/donanım atölyesi, küçük açık eğitim alanı; Atlas 4 at çiftliği kadar geniş mera yok. |
+| 8 ÜS | Ticaret limanı (trade_port) | 9 | Kıyı boyunca depo, geniş yükleme iskelesi ve ticaret gemileri; balıkçılıktan yük hacmiyle ayrılır. |
+| 8 ÜSa | Tapınak (temple) | 1 | Merkezi büyük tapınak, merdivenli giriş, çevresinde düzenli avlu ve yardımcı yapı. |
+| 8 AS | Askerî geçit (gate_pass) | 9 | Merkezi kapı, iki kule ve kısa sur; yol koridorunu kapatmadan oturur, yön/hizalama ayrıca kontrol edilir. |
+| 8 ASa | Boş | 0 | Yeni tür veya dekor ekleme. |
+
+Toplam 80 katalog yerleşimi, 15 yeni model; 51 farklı onaylanmış sprite hedefi (12+24 mevcut, 15 planlanan). Katalogdaki 201 yerleşim kapsamıdır; gerçek spawn tamamlandı iddiası değildir. Kroki fikirleri bizim tasarım önerilerimizdir; ölçüler ve gerçek orijinal görseller sonraki kroki aşamasında doğrulanacaktır. Mevcut 60°/10° ortografik, native ölçek, tek birleşik RGBA, uyumlu zemin ve macro okunabilirlik kuralları korunur. Bütün tipler önce ortak ölçekli 2B plan olarak karşılaştırılır; tek baskın işlevsel alan, 1–2 yardımcı yapı, boşluk ve yol girişi. Başlangıç boyutu için Atlas 4 Lv2 referansı kullanılır; liman/geçit/tapınak işlevsel gereksinimlerine göre boyut ayrı belirlenir. Liman ve geçit yönü harita bağlamında çözülür, yeni gelişim varyantı üretilmez. Kroki kabulü → 3B referans → AI materyal → temizleme ve kullanıcı kabulü → GitHub entegrasyonu/RWX test. Tür başına tek decal, gelişim değişse de fiziksel model sabit; mevcut 36 sprite regresyonu korunur. Yeni kaynaklar mevcut Drive proje düzenine göre saklanır.
+
+Sonraki iş: Atlas 5 ortak ölçekli dört 2B kroki. Bu oturum yalnız plan değişikliğidir; oyun kodu, görsel dosyalar ve TMX değişmedi.
