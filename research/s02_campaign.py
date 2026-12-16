@@ -5,6 +5,7 @@ For a real start, supply an explicit complete commandery owner mapping via --own
 import argparse,base64,collections,gzip,hashlib,json,re,struct,zlib,zipfile
 from pathlib import Path
 import xml.etree.ElementTree as ET
+from s02_placement import solve as solve_placement
 
 ROOT=Path(__file__).resolve().parents[1]
 MAP=ROOT/'maps/Three_Kingdoms_V65_Full.tmx'
@@ -74,6 +75,7 @@ def main():
         require(n==1,'missing tags '+k);sources[file]=s.encode()
         records.append(dict(id=k,unit='tw3k_campaign_'+k,kind=v['kind'],commandery=parent,tag=tag,team=owners[parent],x=r['world_x'],y=r['world_y'],initial_development=0))
     require(len({r['unit'] for r in records})==len(records),'duplicate unit identity')
+    wet,blocked,roads,reserved=solve_placement(root,decode,records,sources,out)
     # Dedicated scenario controller and selectable faction control; do not change shared economy.
     controller=sources['controller.ini'].decode().replace('name: tw3k_campaign_controller\n','name: tw3k_s02_controller\n').replace('expectedFactions=2, expectedCities=3',f'expectedFactions={len(teams)}, expectedCities={len(named)}')
     require('expectedCities=192' in controller,'controller contract changed')
@@ -86,7 +88,7 @@ def main():
         for d in (120,140,160,180,200,220,240,260,280):
             for dx,dy in ((d,0),(-d,0),(0,d),(0,-d)):
                 p=x+dx,y+dy
-                if p not in occupied and 20<p[0]<W*20-20 and 20<p[1]<H*20-20:
+                if p not in occupied and 20<p[0]<W*20-20 and 20<p[1]<H*20-20 and not (wet|blocked|roads|reserved)[p[1]//20,p[0]//20]:
                     occupied.add(p);return p
         raise ValueError('no free control anchor '+k)
     for t in teams:

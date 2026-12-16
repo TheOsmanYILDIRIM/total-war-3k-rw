@@ -40,6 +40,7 @@ jobs:
           echo "$RUNNER_TEMP/skiko-native.jar" >> "$RUNNER_TEMP/jars.txt"
       - name: Assemble and validate native map package
         run: |
+          python3 -m pip install 'numpy==2.2.6' 'scipy==1.15.3' 'Pillow==11.2.1'
           python3 research/s02_campaign.py --output evidence
           mkdir -p "$RUNNER_TEMP/session/mods/units/S02" "$RUNNER_TEMP/classes"
           python3 -m zipfile -e evidence/Three_Kingdoms_S02.rwmod "$RUNNER_TEMP/session/mods/units/S02"
