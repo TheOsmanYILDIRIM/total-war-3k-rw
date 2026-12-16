@@ -3,7 +3,9 @@ Conservative 20px native tile occupancy of visible sprite alpha >= 32.
 Coordinates may move in 10px increments; preserve source coordinates and IDs.
 No 90-degree sprite rotation: fish variants face east/west by horizontal mirror.
 """
-import io, json, math
+import io, json, math, re
+from functools import lru_cache
+from scipy.signal import correlate
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
@@ -73,111 +75,189 @@ def tally(arr,cx,cy,off):
 def points(x,y,off):
     return [(x//T+dx,y//T+dy) for dx,dy in off]
 
-def solve(root,decode,records,sources,out):
-    wet,block,road,layers=masks(root,decode)
-    H,W=wet.shape
-    drybad=wet|block|road
-    road_dist=distance_transform_edt(~road)*T
-    water_dist=distance_transform_edt(~wet)*T
-    arts=load_art(sources)
-    occupied=np.zeros_like(wet)
-    # Keep other canonical centers clear while relocating; no cross-site overwrite.
-    original=np.zeros_like(wet)
+# Reusable per-site art fits: exact PNG dimensions, not an approximate
+# imageScale collision box. Compress the growth curve while preserving tiers.
+def fit_sizes(ims,kind,cap):
+    if cap==1000:return [1.0]*len(ims)
+    if kind=='city':
+        start=ims[0].width;maxw=max(im.width for im in ims)
+        base=min(start,cap*0.64)
+        return [(base+(cap-base)*(im.width-start)/(maxw-start))/im.width for im in ims]
+    return [cap/100]*len(ims)
+
+def fit_variant(ims,kind,cap,flip):
+    result=[];land=[];boats=[]
+    for im,scale in zip(ims,fit_sizes(ims,kind,cap)):
+        w,h=max(1,round(im.width*scale)),max(1,round(im.height*scale))
+        art=im.resize((w,h),Image.Resampling.LANCZOS) if (w,h)!=im.size else im
+        if kind=='fish':
+            cut={116:82,144:100}[im.width];border=math.ceil(cut*w/im.width)
+            a=np.array(art.getchannel('A'));a[:,border:]=0
+            landim=Image.fromarray(a)
+            bx,by=((106,72) if im.width==116 else (128,63))
+            tipx,tipy=((104,56) if im.width==116 else (136,50))
+            for xx,yy in ((bx,by),(tipx,tipy)):
+                xx=min(w-1,int((xx+.5)*w/im.width));yy=min(h-1,int((yy+.5)*h/im.height))
+                boats.append((w-1-xx-w//2 if flip else xx-w//2,yy-h//2))
+        else:landim=art.getchannel('A')
+        if flip:art=art.transpose(Image.Transpose.FLIP_LEFT_RIGHT);landim=landim.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+        result.append(art);land.append(landim)
+    return result,land,boats
+
+def footprint(images,px,py):
+    points=set()
+    for im in images:
+        alpha=np.array(im if im.mode=='L' else im.getchannel('A'))
+        y,x=np.where(alpha>=CUTOFF)
+        points.update(zip(((x-im.width//2+px)//T).tolist(),((y-im.height//2+py)//T).tolist()))
+    return sorted(points)
+
+def valid_grid(mask,cx,cy,off):
+    # Correlation on only the local candidate bounding box; exact integer
+    # overlap is checked independently again after all sites are assigned.
+    if not off:return np.ones(len(cx),bool)
+    ax,bx=int(cx.min()),int(cx.max());ay,by=int(cy.min()),int(cy.max())
+    dx0=min(x for x,y in off);dx1=max(x for x,y in off);dy0=min(y for x,y in off);dy1=max(y for x,y in off)
+    x0,x1=ax+dx0,bx+dx1+1;y0,y1=ay+dy0,by+dy1+1
+    crop=np.ones((y1-y0,x1-x0),np.float32);h,w=mask.shape
+    l,r=max(0,x0),min(w,x1);t,b=max(0,y0),min(h,y1)
+    if l<r and t<b:crop[t-y0:b-y0,l-x0:r-x0]=mask[t:b,l:r]
+    kernel=np.zeros((dy1-dy0+1,dx1-dx0+1),np.float32)
+    for dx,dy in off:kernel[dy-dy0,dx-dx0]=1
+    counts=correlate(crop,kernel,mode='valid',method='fft')
+    return counts[cy-ay,cx-ax]<0.5
+
+def fit(records,arts,wet,block,road):
+    H,W=wet.shape;occupied=np.zeros_like(wet);original=np.zeros_like(wet)
     for r in records:original[r['y']//T,r['x']//T]=True
+    rd=distance_transform_edt(~road)*T;wd=distance_transform_edt(~wet)*T
+    @lru_cache(None)
+    def variant(k,cap,flip):return fit_variant(arts[k],k,cap,flip)
+    @lru_cache(None)
+    def footprints(k,cap,flip,px,py):
+        a,l,b=variant(k,cap,flip)
+        return footprint(a,px,py),footprint(l,px,py),[((x+px)//T,(y+py)//T) for x,y in b]
     audit=[]
     order=sorted(records,key=lambda r:(0 if r['kind']=='fish' else 1 if r['kind']=='trade_port' else 2 if r['kind']=='city' else 3,r['id']))
     for r in order:
-        x,y=r['x'],r['y'];k=r['kind'];kind=k if k in arts else 'proxy'
-        original[y//T,x//T]=False
-        ims=arts[kind]
-        old_foot=offsets(ims[:1],x%T,y%T,kind)
-        old_land=offsets(ims[:1],x%T,y%T,kind,part='land')
-        old=dict(road=int(tally(road,np.array([x//T]),np.array([y//T]),old_foot)[0]),water=int(tally(wet,np.array([x//T]),np.array([y//T]),old_land)[0]),blocked=int(tally(block,np.array([x//T]),np.array([y//T]),old_land)[0]))
-        radius=600 if k in ('fish','trade_port') else 400
-        X,Y,D=candidates(x,y,radius)
-        good=(X>=20)&(Y>=20)&(X<W*T-20)&(Y<H*T-20);X,Y,D=X[good],Y[good],D[good]
+        x,y=r['x'],r['y'];k=r['kind'] if r['kind'] in arts else 'proxy';original[y//T,x//T]=False
+        caps=(1000,420,340,280,220,180,150,120,100) if k=='city' else (1000,90,80,70,60,50) if k!='proxy' else (1000,)
         best=None
-        # Attempt to reserve all known growth sprites before falling back to current
-        # level. A failure to reserve growth is explicit in the audit, not hidden.
-        for full in (True,False):
-            if not full and kind in ('fish','proxy'):break
-            use=ims if full else ims[:1]
-            for px in (0,10):
-              for py in (0,10):
-                sel=(X%T==px)&(Y%T==py);xx,yy,dd=X[sel],Y[sel],D[sel];cx,cy=xx//T,yy//T
-                for flip in ((False,True) if k=='fish' else (False,)):
-                    foot=offsets(use,px,py,kind,flip)
-                    land=offsets(use,px,py,kind,flip,'land')
-                    ok=(tally(road|occupied|original,cx,cy,foot)==0)&(tally(wet|block,cx,cy,land)==0)
-                    if k=='fish':
-                        # Both known tiers: require boat center and outer pier in water.
-                        # Land/dock can share a transition tile; never require land pixels wet.
-                        for im in use:
-                            bx,by=((106,72) if im.width==116 else (128,63))
-                            tipx,tipy=((104,56) if im.width==116 else (136,50))
-                            if flip:bx=im.width-1-bx;tipx=im.width-1-tipx
-                            bo=[((bx-im.width//2+px)//T,(by-im.height//2+py)//T),((tipx-im.width//2+px)//T,(tipy-im.height//2+py)//T)]
-                            ok &= tally(wet,cx,cy,bo)==len(bo)
-                    if k=='trade_port':ok &= water_dist[cy,cx]<=40
-                    if not np.any(ok):continue
-                    # Prefer minimal move; modest proximity-to-road tie breaker.
-                    score=dd.astype(float)+0.1*road_dist[cy,cx]**2
-                    score[~ok]=np.inf
-                    i=int(np.argmin(score))
-                    item=(float(score[i]),int(xx[i]),int(yy[i]),flip,foot,land,full)
-                    if best is None or item[:4]<best[:4]:best=item
+        radius=600 if k=='fish' else 400
+        for search in (radius,600,1000):
+            xx,yy=np.meshgrid(np.arange(x-search,x+search+1,10),np.arange(y-search,y+search+1,10))
+            d=(xx-x)**2+(yy-y)**2;v=(d<=search**2)&(xx>=20)&(yy>=20)&(xx<W*T-20)&(yy<H*T-20);X,Y,D=xx[v],yy[v],d[v]
+            fullbad=road|occupied|original;landbad=wet|block
+            for cap in caps:
+                maxdim=max(im.width for im in arts[k]);shrink=0 if cap==1000 else (1-cap/maxdim) if k=='city' else (1-cap/100)
+                penalty=(350*shrink)**2
+                if best is not None and penalty>best[0]:continue
+                for px in (0,10):
+                  for py in (0,10):
+                    sel=(X%T==px)&(Y%T==py);a,b,dd=X[sel],Y[sel],D[sel]
+                    if not len(a):continue
+                    cx,cy=a//T,b//T
+                    for flip in ((False,True) if k=='fish' else (False,)):
+                        f,l,bo=footprints(k,cap,flip,px,py)
+                        ok=valid_grid(fullbad,cx,cy,f)&valid_grid(landbad,cx,cy,l)
+                        if bo:ok &= valid_grid(~wet,cx,cy,bo)
+                        if r['kind']=='trade_port':ok &= wd[cy,cx]<=40
+                        if not np.any(ok):continue
+                        score=dd.astype(float)+0.10*rd[cy,cx]**2+penalty;score[~ok]=np.inf;i=int(np.argmin(score));item=(float(score[i]),cap!=1000,-cap,int(a[i]),int(b[i]),flip,cap)
+                        if best is None or item<best:best=item
             if best is not None:break
-        if best is None:
-            # Keep original id and source anchor. Fail acceptance gate below; do
-            # not manufacture a plausible but unverified coastline.
-            audit.append(dict(id=r['id'],kind=k,original=[x,y],placed=[x,y],status='unresolved',old=old))
-            occupied[y//T,x//T]=True
-            continue
-        _,nx,ny,flip,foot,land,full=best
-        for tx,ty in points(nx,ny,foot):occupied[ty,tx]=True
-        r['source_x']=x;r['source_y']=y;r['x']=nx;r['y']=ny
-        r['placement_growth_reserved']=full
-        if flip:
-            file=r['id']+'.ini'
-            s=sources[file].decode()
-            for lvl in ('00','01'):
-                name='s02_fish_w_'+lvl+'.png'
-                if name not in sources:
-                    im=arts['fish'][int(lvl)].transpose(Image.Transpose.FLIP_LEFT_RIGHT)
-                    buf=io.BytesIO();im.save(buf,format='PNG');sources[name]=buf.getvalue()
-                s+='\n[decal_resource_fish_'+lvl+']\nimage: '+name+'\n'
-            sources[file]=s.encode()
-        r['shore_facing']='west' if flip else 'east' if k=='fish' else None
-        audit.append(dict(id=r['id'],kind=k,original=[x,y],placed=[nx,ny],shift_px=round(math.hypot(nx-x,ny-y),2),old=old,status='ok',growth_reserved=full,shore_facing=r['shore_facing'],road_distance_px=round(float(road_dist[ny//T,nx//T]),2),water_distance_px=round(float(water_dist[ny//T,nx//T]),2)))
-    # Independent final footprint checks over the chosen position & orientation.
-    final_occ=np.zeros_like(wet)
+        if best is None:raise ValueError('unresolved '+r['id'])
+        _,_,_,nx,ny,flip,cap=best
+        f,l,bo=footprints(k,cap,flip,nx%T,ny%T)
+        for dx,dy in f:occupied[ny//T+dy,nx//T+dx]=True
+        r.update(source_x=x,source_y=y,x=nx,y=ny,scale_cap=cap,shore_facing='west' if flip else 'east' if k=='fish' else None,placement_growth_reserved=True)
+        oldf,oldl,_=footprints(k,1000,False,x%T,y%T)
+        old={key:int(tally(mask,np.array([x//T]),np.array([y//T]),off)[0]) for key,mask,off in (('road',road,oldf),('water',wet,oldl),('blocked',block,oldl))}
+        audit.append(dict(id=r['id'],kind=r['kind'],original=[x,y],placed=[nx,ny],scale_cap=cap,shore_facing=r['shore_facing'],shift_px=round(math.hypot(nx-x,ny-y),2),status='ok',growth_reserved=True,old=old,road_distance_px=round(float(rd[ny//T,nx//T]),2),water_distance_px=round(float(wd[ny//T,nx//T]),2),physical_art=k!='proxy'))
+    # Exact independent pixel-alpha/tile check on every known tier and
+    # all four fishing boat/pier sample points; no Lv0-only fallback.
+    occ=np.zeros_like(wet);byid={a['id']:a for a in audit}
     for r in records:
-        a=next(a for a in audit if a['id']==r['id'])
-        if a['status']!='ok':continue
-        x,y=r['x'],r['y'];k=r['kind'];kind=k if k in arts else 'proxy';use=arts[kind] if a['growth_reserved'] else arts[kind][:1]
-        flip=r['shore_facing']=='west'
-        f=offsets(use,x%T,y%T,kind,flip);l=offsets(use,x%T,y%T,kind,flip,'land')
-        cx,cy=np.array([x//T]),np.array([y//T])
-        a['final_road_tiles']=int(tally(road,cx,cy,f)[0])
-        a['final_water_land_tiles']=int(tally(wet,cx,cy,l)[0])
-        a['final_blocked_land_tiles']=int(tally(block,cx,cy,l)[0])
-        a['final_overlap_tiles']=int(tally(final_occ,cx,cy,f)[0])
-        for tx,ty in points(x,y,f):final_occ[ty,tx]=True
-        assert not any(a[z] for z in ('final_road_tiles','final_water_land_tiles','final_blocked_land_tiles','final_overlap_tiles')),a
-    risk_atlas(root,records,sources,out,audit,arts,wet,block,road,layers)
+        k=r['kind'] if r['kind'] in arts else 'proxy';x,y=r['x'],r['y'];flip=r['shore_facing']=='west';a=byid[r['id']]
+        images,land,boats=variant(k,r['scale_cap'],flip)
+        f=footprint(images,x%T,y%T);l=footprint(land,x%T,y%T)
+        bo=[((bx+x%T)//T,(by+y%T)//T) for bx,by in boats]
+        for key,off,mask,want in (('final_road_tiles',f,road,False),('final_overlap_tiles',f,occ,False),('final_water_land_tiles',l,wet,False),('final_blocked_land_tiles',l,block,False),('final_dock_dry_samples',bo,wet,True)):
+            bad=0
+            for dx,dy in off:
+                tx,ty=x//T+dx,y//T+dy
+                bad+=int(not (0<=tx<W and 0<=ty<H) or bool(mask[ty,tx])!=want)
+            a[key]=bad
+            if bad:raise ValueError('final placement '+str(a))
+        if r['kind']=='trade_port' and wd[y//T,x//T]>40:raise ValueError('port shore '+r['id'])
+        for dx,dy in f:occ[y//T+dy,x//T+dx]=True
+        r['placement_sprite_sizes']=[list(im.size) for im in images] if k!='proxy' else None
+        a['sprite_sizes']=r['placement_sprite_sizes']
+    return audit,variant,occ
+
+def set_decal(text,section,key,value):
+    # Preserve the per-unit nameplate frame override, never duplicate sections.
+    header='['+section+']'
+    pattern=r'(?m)^'+re.escape(header)+r'\s*$'
+    m=re.search(pattern,text)
+    if m is None:return text.rstrip()+'\n\n'+header+'\n'+key+': '+str(value)+'\n'
+    end=re.search(r'(?m)^\[',text[m.end():]);stop=m.end()+end.start() if end else len(text)
+    old=text[m.end():stop];line=key+': '+str(value)
+    new,n=re.subn(r'(?m)^'+re.escape(key)+r':.*$',lambda _:line,old)
+    if not n:new='\n'+line+old
+    return text[:m.end()]+new+text[stop:]
+
+def level_expr(values):
+    expr=str(values[-1])
+    for i in range(len(values)-2,-1,-1):expr=f'select(memory.development < {i+1}, {values[i]}, {expr})'
+    return expr
+
+def apply_fit(r,arts,variant,sources):
+    k=r['kind'];cap=r['scale_cap'];flip=r['shore_facing']=='west'
+    if k not in arts or k=='proxy' or (cap==1000 and not flip):return
+    imgs,_,_=variant(k,cap,flip)
+    names=sorted(n for n in sources if n.startswith('settlement_han_') and n.endswith('.png')) if k=='city' else ['settlement_'+k+'_'+v+'.png' for v in ('00','01')]
+    sections=['decal_settlementPhysical'+str(i) for i in range(11)]+['decal_settlementPhysical10_wei'] if k=='city' else ['decal_resource_'+k+'_'+v for v in ('00','01')]
+    file=r['id']+'.ini';s=sources[file].decode()
+    for name,section,img in zip(names,sections,imgs):
+        new='s02_fit_'+str(cap)+('_w_' if flip else '_')+name
+        if new not in sources:
+            buf=io.BytesIO();img.save(buf,format='PNG');sources[new]=buf.getvalue()
+        s=set_decal(s,section,'image',new)
+    # Keep the existing compact/expanded strip and all digit positions in
+    # sync with the actual resized sprite. Only vertical anchor changes.
+    if cap!=1000:
+        original=arts[k]
+        if k=='city':
+            base=[62,72,82,92,116,123,133,150,170,190,216]
+            delta=[round((original[i].height-imgs[i].height)/2) for i in range(11)]
+            normal=[max(18,v-d) for v,d in zip(base,delta)]
+        else:normal=[max(18,72-round((o.height-n.height)/2)) for o,n in zip(original,imgs)]
+        current=None
+        for line in sources['capital.template'].decode().splitlines():
+            if line.startswith('['):current=line[1:-1]
+            if line.startswith('yOffsetAbsolute:') and current and current.startswith('decal_settlement'):
+                # The two number decals are seven pixels above the strip.
+                values=[v-7 for v in normal] if '55 + 10' in line else normal
+                s=set_decal(s,current,'yOffsetAbsolute',level_expr(values))
+    sources[file]=s.encode()
+
+def solve(root,decode,records,sources,out):
+    wet,block,road,layers=masks(root,decode)
+    arts=load_art(sources)
+    audit,variant,occupied=fit(records,arts,wet,block,road)
+    for r in records:apply_fit(r,arts,variant,sources)
+    risk_atlas(root,records,sources,out,audit,arts,wet,block,road,layers,variant)
     (out/'s02_placement_audit.json').write_text(json.dumps(audit,indent=2))
-    unresolved=[(a['id'],a['kind'],a['old']) for a in audit if a['status']!='ok']
-    growth=[a['id'] for a in audit if a['status']=='ok' and not a['growth_reserved']]
-    print('S02_PLACEMENT_AUDIT',len(audit),'moved',sum(a.get('shift_px',0)>0 for a in audit),'old_road',sum(a['old']['road']>0 for a in audit),'old_water',sum(a['old']['water']>0 for a in audit),'unresolved',unresolved,'growth_unreserved',growth)
-    print('S02_SHORE_AUDIT',[(a['id'],a.get('shift_px'),a.get('shore_facing'),a.get('water_distance_px')) for a in audit if a['kind'] in ('fish','trade_port')])
-    if unresolved:raise ValueError('Unresolved placement: '+str(unresolved))
-    print('S02_PLACEMENT_PASS',len(audit),'current footprints, zero native road/water/block/settlement conflicts')
+    print('S02_PLACEMENT_PASS',len(audit),'all known physical growth tiers, proxy anchors, zero road/water/block/settlement conflicts')
+    print('S02_PLACEMENT_SUMMARY','moved',sum(a['shift_px']>0 for a in audit),'fitted',sum(a['scale_cap']!=1000 for a in audit),'physical',sum(a['physical_art'] for a in audit),'max_shift',max(a['shift_px'] for a in audit))
+    print('S02_SHORE_AUDIT',[(a['id'],a['shift_px'],a['shore_facing'],a['water_distance_px']) for a in audit if a['kind'] in ('fish','trade_port')])
     return wet,block,road,occupied
 
-def risk_atlas(root, records, sources, out, audit, arts, wet, block, road, layers):
+def risk_atlas(root, records, sources, out, audit, arts, wet, block, road, layers, variant):
     """Contact sheet of real V65 tiles and actual centered sprites.
-    Exclude sites with no direct final growth-footprint conflict, except fish
-    shore checks. Unknown physical art is listed separately, never certified
+    Show repaired physical models and shoreline placements at their actual
+    fitted sizes. Unknown physical art is listed separately, never certified
     clear. This is a static composition, not an engine screenshot.
     """
     from functools import lru_cache
@@ -203,7 +283,8 @@ def risk_atlas(root, records, sources, out, audit, arts, wet, block, road, layer
         a=byid[r['id']]; x,y=a['original' if original else 'placed']
         k=r['kind'] if r['kind'] in arts else 'proxy'
         flip=not original and r.get('shore_facing')=='west'
-        return x,y,k,flip,offsets(arts[k],x%T,y%T,k,flip),offsets(arts[k],x%T,y%T,k,flip,'land')
+        ims,land,_=variant(k,1000 if original else r['scale_cap'],flip)
+        return x,y,k,flip,footprint(ims,x%T,y%T),footprint(land,x%T,y%T)
     counts=[np.zeros((H,W),np.int16) for _ in range(2)]
     fps={}
     for r in records:
@@ -229,16 +310,17 @@ def risk_atlas(root, records, sources, out, audit, arts, wet, block, road, layer
             continue
         if a['status']!='ok':reasons.append('UNRESOLVED')
         if not a.get('growth_reserved',False):reasons.append('GROWTH NOT RESERVED')
-        if r['kind']=='fish':reasons.append('SHORE')
+        if r['kind']=='fish':reasons.append('SHORE VERIFIED')
+        if r['scale_cap']!=1000:reasons.append('FITTED '+str(r['scale_cap'])+('px max width' if r['kind']=='city' else '%'))
         reasons.extend(k.upper()+' '+str(v) for k,v in a['direct_max_risk'].items() if v)
         a['atlas_reasons']=reasons
         if reasons:selected.append(r)
         else:omitted_safe.append(r['id'])
     assert len(selected)+len(omitted_safe)+len(omitted_unknown)==len(records)
-    selected.sort(key=lambda r:(byid[r['id']]['status']=='ok',byid[r['id']].get('growth_reserved',False),r['kind'],r['id']))
+    selected.sort(key=lambda r:(r['kind']!='fish',r['scale_cap'],r['id']))
     # Fixed world crop across all cards; scale only for display. No labels
     # from the game UI: this atlas examines physical model and terrain only.
-    span=max(480, max(max(im.size) for group in arts.values() for im in group)+80)
+    span=max(480,max(max(im.size) for r in records for im in variant(r['kind'] if r['kind'] in arts else 'proxy',r['scale_cap'],r['shore_facing']=='west')[0])+80)
     half=(span+39)//40*20;span=half*2
     panel=300;cardw=panel*2+12;cardh=panel+64;cols=2
     font=ImageFont.load_default()
@@ -255,17 +337,17 @@ def risk_atlas(root, records, sources, out, audit, arts, wet, block, road, layer
         for other in records:
             ox,oy,ok,of,_,_=fps[other['id'],1]
             if abs(ox-x)>span or abs(oy-y)>span:continue
-            sprites=arts[ok]
+            sprites,_,_=variant(ok,other['scale_cap'],of)
             art=max(sprites,key=lambda v:v.width*v.height) if maximum and other['id']==r['id'] else sprites[0]
-            if of:art=art.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
             if ok=='proxy':
                 art=Image.new('RGBA',(20,20),(0,0,0,0))
                 ImageDraw.Draw(art).rectangle((0,0,19,19),outline=(255,195,60,255),width=2)
             im.alpha_composite(art,(ox-left-art.width//2,oy-top-art.height//2))
         return im.convert('RGB').resize((panel,panel),Image.Resampling.LANCZOS)
+    if any(any(a['direct_max_risk'].values()) for a in audit):raise ValueError('atlas max footprint conflicts')
     sheet=Image.new('RGB',(cols*cardw,max(1,math.ceil(len(selected)/cols))*cardh+44),(25,29,33))
     d=ImageDraw.Draw(sheet)
-    d.text((8,6),f'S02 V65 | {len(selected)} review / {len(records)} total | {len(omitted_safe)} clear / {len(omitted_unknown)} no art omitted',font=font,fill='white')
+    d.text((8,6),f'S02 V65 | {len(selected)} fitted or shore / {len(records)} total | {len(omitted_safe)} clear / {len(omitted_unknown)} no art omitted',font=font,fill='white')
     d.text((8,23),'Left: current Lv0 | Right: largest known model | amber square: missing physical art | static TMX composition',font=font,fill=(210,210,210))
     for i,r in enumerate(selected):
         a=byid[r['id']];x=(i%cols)*cardw;y=44+(i//cols)*cardh
