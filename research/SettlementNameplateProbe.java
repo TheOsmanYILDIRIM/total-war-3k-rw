@@ -292,10 +292,10 @@ public final class SettlementNameplateProbe {
           check(cu.unitConfig==CustomUnitConfig.findConfigByName(p[0]),"sandbox wrong config "+key);
           int slot=Integer.parseInt(p[1]);check(cu.team==(slot<0?PlayerTeam.k(-1):slots[slot]),"sandbox wrong owner "+key);
           switch(p[4]){
-            case "settlement" -> {owned++;teamCities[slot]++;check(cu.getTags().a(com.corrodinggames.rts.game.units.custom.AnimationTag.a("tw3k_city")),"sandbox city tag");}
+            case "settlement" -> {owned++;teamCities[slot]++;check(com.corrodinggames.rts.game.units.custom.AnimationTag.a(com.corrodinggames.rts.game.units.custom.AnimationTag.c("tw3k_city"),cu.getTags()),"sandbox city tag");}
             case "gate" -> neutral++;
-            case "faction" -> {teamFactions[slot]++;check(cu.getTags().a(com.corrodinggames.rts.game.units.custom.AnimationTag.a("tw3k_faction")),"sandbox faction tag");}
-            case "controller" -> {controllers++;check(cu.getTags().a(com.corrodinggames.rts.game.units.custom.AnimationTag.a("tw3k_controller")),"sandbox controller tag");}
+            case "faction" -> {teamFactions[slot]++;check(com.corrodinggames.rts.game.units.custom.AnimationTag.a(com.corrodinggames.rts.game.units.custom.AnimationTag.c("tw3k_faction"),cu.getTags()),"sandbox faction tag");}
+            case "controller" -> {controllers++;check(com.corrodinggames.rts.game.units.custom.AnimationTag.a(com.corrodinggames.rts.game.units.custom.AnimationTag.c("tw3k_controller"),cu.getTags()),"sandbox controller tag");}
             default -> throw new IllegalStateException("bad sandbox type");
           }
           actualScenario.put(key,String.join("\t",p));
