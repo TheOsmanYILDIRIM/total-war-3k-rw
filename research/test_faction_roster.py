@@ -19,10 +19,32 @@ assert '[action_endTurn]' in base and '[hiddenAction_ack]' in base
 for f in factions:
     assert cities[f['proposed_capital']]['kind']=='city'
     text=Path('Campaign',f"faction_{f['id']}.ini").read_text()
-    assert text.split('[core]')[1].strip().splitlines()==[
+    assert text.split('[core]')[1].split('[decal_factionBanner]')[0].strip().splitlines()==[
         'copyFrom: faction.ini','name: '+f['unit'],'displayText: '+f['display_name'],
         'displayDescription: Campaign faction - '+f['proposed_region'],
         'tags: tw3k_faction,'+f['identity_tag']]
+# Validate asset dimensions, all frames and immutable content hashes.
+import hashlib
+from PIL import Image
+manifest=json.loads(Path('research/atlas09_manifest.json').read_text())
+assert [r['id'] for r in manifest['records']]==[f['id'] for f in factions]
+for name,info in manifest['sheets'].items():
+    p=Path('Campaign')/name
+    assert hashlib.sha256(p.read_bytes()).hexdigest()==info['sha256']
+    im=Image.open(p);assert im.mode=='RGBA' and im.size==tuple(info['size'])
+    assert all((a!=0 or (r,g,b)==(0,0,0)) for r,g,b,a in im.getdata())
+    fw=im.width//8
+    frames=[im.crop((i*fw,0,(i+1)*fw,im.height)) for i in range(8)]
+    assert len({f.tobytes() for f in frames})==8
+    assert all(f.getbbox() and f.getchannel('A').getextrema()==(0,255) for f in frames)
+for i,f in enumerate(factions):
+    s=Path('Campaign',f"faction_{f['id']}.ini").read_text()
+    assert f['art']['atlas_frame']==i
+    for key in ('Banner','Emblem'):
+        section=s.split('[decal_faction'+key+']')[1].split('[decal_')[0]
+        assert f'frame: {i}\n' in section and 'teamColors: false' in section
+    assert 'teamColors: true' in s.split('[decal_factionTeamBadge]')[1]
+print('ATLAS09_ASSET_PASS',16)
 for variant in (0,1):
     root=ET.parse(out/'han_terrain.tmx').getroot()
     assert not root.findall("./objectgroup[@name='UnitObjects']")

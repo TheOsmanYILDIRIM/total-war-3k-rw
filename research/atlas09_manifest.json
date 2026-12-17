@@ -1,0 +1,249 @@
+{
+  "source_sha256": "85cf213ac45fbf9cd2b668d27c27c6fe6b247eddeb611d2a171dc9f49fd08a3e",
+  "source_size": [
+    1774,
+    887
+  ],
+  "records": [
+    {
+      "id": "cao_cao",
+      "frame": 0,
+      "banner": {
+        "size": [
+          56,
+          96
+        ],
+        "bbox": [
+          1,
+          2,
+          55,
+          93
+        ]
+      },
+      "emblem": {
+        "size": [
+          32,
+          32
+        ],
+        "bbox": [
+          1,
+          1,
+          30,
+          31
+        ]
+      }
+    },
+    {
+      "id": "yuan_shao",
+      "frame": 1,
+      "banner": {
+        "size": [
+          56,
+          96
+        ],
+        "bbox": [
+          1,
+          2,
+          55,
+          93
+        ]
+      },
+      "emblem": {
+        "size": [
+          32,
+          32
+        ],
+        "bbox": [
+          1,
+          1,
+          30,
+          31
+        ]
+      }
+    },
+    {
+      "id": "liu_bei",
+      "frame": 2,
+      "banner": {
+        "size": [
+          56,
+          96
+        ],
+        "bbox": [
+          1,
+          2,
+          55,
+          94
+        ]
+      },
+      "emblem": {
+        "size": [
+          32,
+          32
+        ],
+        "bbox": [
+          1,
+          1,
+          30,
+          31
+        ]
+      }
+    },
+    {
+      "id": "sun_clan",
+      "frame": 3,
+      "banner": {
+        "size": [
+          56,
+          96
+        ],
+        "bbox": [
+          1,
+          2,
+          55,
+          93
+        ]
+      },
+      "emblem": {
+        "size": [
+          32,
+          32
+        ],
+        "bbox": [
+          1,
+          1,
+          30,
+          31
+        ]
+      }
+    },
+    {
+      "id": "liu_biao",
+      "frame": 4,
+      "banner": {
+        "size": [
+          56,
+          96
+        ],
+        "bbox": [
+          1,
+          2,
+          55,
+          94
+        ]
+      },
+      "emblem": {
+        "size": [
+          32,
+          32
+        ],
+        "bbox": [
+          1,
+          1,
+          30,
+          31
+        ]
+      }
+    },
+    {
+      "id": "ma_teng",
+      "frame": 5,
+      "banner": {
+        "size": [
+          56,
+          96
+        ],
+        "bbox": [
+          1,
+          2,
+          55,
+          93
+        ]
+      },
+      "emblem": {
+        "size": [
+          32,
+          32
+        ],
+        "bbox": [
+          1,
+          1,
+          30,
+          31
+        ]
+      }
+    },
+    {
+      "id": "yi_province",
+      "frame": 6,
+      "banner": {
+        "size": [
+          56,
+          96
+        ],
+        "bbox": [
+          1,
+          2,
+          55,
+          94
+        ]
+      },
+      "emblem": {
+        "size": [
+          32,
+          32
+        ],
+        "bbox": [
+          1,
+          1,
+          30,
+          31
+        ]
+      }
+    },
+    {
+      "id": "shi_xie",
+      "frame": 7,
+      "banner": {
+        "size": [
+          56,
+          96
+        ],
+        "bbox": [
+          1,
+          2,
+          55,
+          94
+        ]
+      },
+      "emblem": {
+        "size": [
+          32,
+          32
+        ],
+        "bbox": [
+          1,
+          1,
+          30,
+          31
+        ]
+      }
+    }
+  ],
+  "sheets": {
+    "faction_banners_atlas09.png": {
+      "size": [
+        448,
+        96
+      ],
+      "sha256": "ccd4e5a4bf850d43c37e3f2bb5345885c9d21e720bf7de1c6bb58ac51c4b5377"
+    },
+    "faction_emblems_atlas09.png": {
+      "size": [
+        256,
+        32
+      ],
+      "sha256": "cefa3420c867b57d0151b4e00dd1f6efd1541cf5d674e0fcc414ac48da9a8b91"
+    }
+  }
+}

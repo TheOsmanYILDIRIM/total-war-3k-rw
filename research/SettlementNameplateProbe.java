@@ -239,6 +239,10 @@ public final class SettlementNameplateProbe {
             var Tag=com.corrodinggames.rts.game.units.custom.AnimationTag.a("tw3k_faction,"+row[1]);
             check(tags.a(Tag),"wrong native faction tags "+tags);
             check(results.put(row[0],String.join("\t",row))==null,"duplicate faction identity");
+            float oldX=cu.posX,oldY=cu.posY;cu.posX=180;cu.posY=100;
+            image(e,cu,"atlas09_"+row[0]+"_"+variant);
+            cu.posX=oldX;cu.posY=oldY;
+
           }
           check(exp.isEmpty()&&results.size()==8&&foundSlots.size()==8,"faction map count");
           Files.write(output.resolve("faction_identity_actual_"+variant+".tsv"),results.values());
