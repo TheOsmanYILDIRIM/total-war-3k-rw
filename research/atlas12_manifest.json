@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "asset_size": 128,
+  "recommended_display_size": 96,
+  "archives": {
+    "A": {
+      "id": "1e4Z-zdRPOL2jqEVQj3cGaqMuNmoKfjZI",
+      "sha256": "e6c628ebe3bf124cf7caa86f2fd9042d38241fa8ee51e9fac3eb13300f9cf1d7"
+    },
+    "B": {
+      "id": "1R6pqYXtS_xk_DAHaIKzLEtltraGt7wsT",
+      "sha256": "2dd33326c385d0ce0556f6fa865907fe35b81c86ec4f19202cd2e27408eb0701"
+    },
+    "C": {
+      "id": "11GeTiqTewoHwUAgb-du02gJH1Isf6Be-",
+      "sha256": "0f99f12cf7d5042d3c99b01d217896b2749a7610d5304b9796d25c5b58692829"
+    }
+  },
+  "assets": [
+    {
+      "kind": "inn",
+      "tier": 1,
+      "building_key": "3k_district_market_inn_1",
+      "path": "Campaign/secondary_building_inn_1.png",
+      "atlas": "A",
+      "git_blob_sha": "a59aaeb3cd3e3a14b0412366e31bec54e5235860"
+    },
+    {
+      "kind": "inn",
+      "tier": 2,
+      "building_key": "3k_district_market_inn_2",
+      "path": "Campaign/secondary_building_inn_2.png",
+      "atlas": "A",
+      "git_blob_sha": "7e3d1dfe644b9861f2ddd303e38745bd9bf30e92"
+    },
+    {
+      "kind": "inn",
+      "tier": 3,
+      "building_key": "3k_district_market_inn_3",
+      "path": "Campaign/secondary_building_inn_3.png",
+      "atlas": "A",
+      "git_blob_sha": "f85bdc611629ec6963bffe49fee4b4550e46ed65"
+    },
+    {
+      "kind": "inn",
+      "tier": 4,
+      "building_key": "3k_district_market_inn_4",
+      "path": "Campaign/secondary_building_inn_4.png",
+      "atlas": "A",
+      "git_blob_sha": "9a69e17591cdd6ec6588e2712a96a5d3509709b9"
+    },
+    {
+      "kind": "inn",
+      "tier": 5,
+      "building_key": "3k_district_market_inn_5",
+      "path": "Campaign/secondary_building_inn_5.png",
+      "atlas": "A",
+      "git_blob_sha": "75bb469ca2947d4df3db36861ad02a824be74814"
+    },
+    {
+      "kind": "farm",
+      "tier": 1,
+      "building_key": "3k_district_residential_landlords_1",
+      "path": "Campaign/secondary_building_farm_1.png",
+      "atlas": "A",
+      "git_blob_sha": "307140f89b90aa61e98ac00bd2c17442b60042af"
+    },
+    {
+      "kind": "farm",
+      "tier": 2,
+      "building_key": "3k_district_residential_landlords_2",
+      "path": "Campaign/secondary_building_farm_2.png",
+      "atlas": "A",
+      "git_blob_sha": "352e9142834798966c333311e45da5153dcd1b84"
+    },
+    {
+      "kind": "farm",
+      "tier": 3,
+      "building_key": "3k_district_residential_landlords_3",
+      "path": "Campaign/secondary_building_farm_3.png",
+      "atlas": "A",
+      "git_blob_sha": "c7665707b75d4602b66c2103478e6d13b9c74beb"
+    },
+    {
+      "kind": "farm",
+      "tier": 4,
+      "building_key": "3k_district_residential_landlords_4",
+      "path": "Campaign/secondary_building_farm_4.png",
+      "atlas": "A",
+      "git_blob_sha": "c33cc7aae82c6834d3ab4a9c38b8cc56ff019a88"
+    },
+    {
+      "kind": "farm",
+      "tier": 5,
+      "building_key": "3k_district_residential_landlords_5",
+      "path": "Campaign/secondary_building_farm_5.png",
+      "atlas": "B",
+      "git_blob_sha": "fe1cc0c4b4e19a65a1fc98923295c6a04239947a"
+    },
+    {
+      "kind": "support",
+      "tier": 1,
+      "building_key": "3k_district_residential_government_support_1",
+      "path": "Campaign/secondary_building_support_1.png",
+      "atlas": "B",
+      "git_blob_sha": "75239b6d8b02b88bd73a88fd51fcbb19729a0de9"
+    },
+    {
+      "kind": "support",
+      "tier": 2,
+      "building_key": "3k_district_residential_government_support_2",
+      "path": "Campaign/secondary_building_support_2.png",
+      "atlas": "B",
+      "git_blob_sha": "c9d35f3c6d2a32c8ea1524d1bb8cd075a8b9d15d"
+    },
+    {
+      "kind": "support",
+      "tier": 3,
+      "building_key": "3k_district_residential_government_support_3",
+      "path": "Campaign/secondary_building_support_3.png",
+      "atlas": "B",
+      "git_blob_sha": "201b9c7666018d2f0a319971db520c54947fba2e"
+    },
+    {
+      "kind": "support",
+      "tier": 4,
+      "building_key": "3k_district_residential_government_support_4",
+      "path": "Campaign/secondary_building_support_4.png",
+      "atlas": "C",
+      "git_blob_sha": "4ec6e80ad32976c57a8135fce4e19ee84afbc8ab"
+    },
+    {
+      "kind": "support",
+      "tier": 5,
+      "building_key": "3k_district_residential_government_support_5",
+      "path": "Campaign/secondary_building_support_5.png",
+      "atlas": "C",
+      "git_blob_sha": "3901bd7385594594a0b538308499493c4f41e023"
+    },
+    {
+      "kind": "workshop",
+      "tier": 1,
+      "building_key": "3k_district_artisan_workshop_private_1",
+      "path": "Campaign/secondary_building_workshop_1.png",
+      "atlas": "B",
+      "git_blob_sha": "0ce986d208e2bb9f1dd04f05347914420af6251b"
+    },
+    {
+      "kind": "workshop",
+      "tier": 2,
+      "building_key": "3k_district_artisan_workshop_private_2",
+      "path": "Campaign/secondary_building_workshop_2.png",
+      "atlas": "B",
+      "git_blob_sha": "390ff48ea47e77092d6cd08c866c49d251f276a1"
+    },
+    {
+      "kind": "workshop",
+      "tier": 3,
+      "building_key": "3k_district_artisan_workshop_private_3",
+      "path": "Campaign/secondary_building_workshop_3.png",
+      "atlas": "B",
+      "git_blob_sha": "40ae086ef921c4aa154b0ef92be31a46c943027a"
+    },
+    {
+      "kind": "workshop",
+      "tier": 4,
+      "building_key": "3k_district_artisan_workshop_private_4",
+      "path": "Campaign/secondary_building_workshop_4.png",
+      "atlas": "B",
+      "git_blob_sha": "edbb8bf4c80961860c6062c7a9fff996f264b8e6"
+    },
+    {
+      "kind": "workshop",
+      "tier": 5,
+      "building_key": "3k_district_artisan_workshop_private_5",
+      "path": "Campaign/secondary_building_workshop_5.png",
+      "atlas": "B",
+      "git_blob_sha": "f9d28584fcef029b0781e3eda5b302ace2c2a213"
+    },
+    {
+      "kind": "admin",
+      "tier": 1,
+      "building_key": "3k_district_government_administration_1",
+      "path": "Campaign/secondary_building_admin_1.png",
+      "atlas": "C",
+      "git_blob_sha": "07e822e3e5bd85216ee388a9dc837d9cb5efd565"
+    },
+    {
+      "kind": "admin",
+      "tier": 2,
+      "building_key": "3k_district_government_administration_2",
+      "path": "Campaign/secondary_building_admin_2.png",
+      "atlas": "C",
+      "git_blob_sha": "1edbee45a3c4f5048a094f3d0458945387225a24"
+    },
+    {
+      "kind": "admin",
+      "tier": 3,
+      "building_key": "3k_district_government_administration_3",
+      "path": "Campaign/secondary_building_admin_3.png",
+      "atlas": "C",
+      "git_blob_sha": "465070209d79cee15bc3ccb4e69d48573de9d27d"
+    },
+    {
+      "kind": "admin",
+      "tier": 4,
+      "building_key": "3k_district_government_administration_4",
+      "path": "Campaign/secondary_building_admin_4.png",
+      "atlas": "C",
+      "git_blob_sha": "bf5c8bb9dcfe9b006bcd90170da2ca167efd8b9d"
+    },
+    {
+      "kind": "admin",
+      "tier": 5,
+      "building_key": "3k_district_government_administration_5",
+      "path": "Campaign/secondary_building_admin_5.png",
+      "atlas": "C",
+      "git_blob_sha": "1dc10f3ee034405fc6cccca0f302ec5daabadb6b"
+    }
+  ],
+  "ui_integration": "pending"
+}
