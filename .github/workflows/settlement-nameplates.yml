@@ -2,7 +2,7 @@ name: Settlement nameplates — RWX render
 on:
   push:
     branches: [feature/settlement-nameplates]
-    paths: ['research/SettlementNameplateProbe.java', 'research/han_sprite_fixture.py', 'research/test_atlas08.py', 'research/atlas08_placement.json', 'research/atlas08_fixed_front.py', 'research/atlas08_port_base.png', 'research/atlas08_port_architecture.png', 'maps/Three_Kingdoms_V65_Full.tmx', 'Campaign/**', '.github/workflows/settlement-nameplates.yml']
+    paths: ['research/SettlementNameplateProbe.java', 'research/han_sprite_fixture.py', 'research/test_atlas08.py', 'research/test_atlas08_gate_roads.py', 'research/atlas08_gate_roads.json', 'research/atlas08_gate_architecture.png', 'maps/tilesets/v65_gate_roads.png', 'research/atlas08_placement.json', 'research/atlas08_fixed_front.py', 'research/atlas08_port_base.png', 'research/atlas08_port_architecture.png', 'maps/Three_Kingdoms_V65_Full.tmx', 'Campaign/**', '.github/workflows/settlement-nameplates.yml']
   workflow_dispatch:
 permissions:
   contents: read

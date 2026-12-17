@@ -1,12 +1,13 @@
 """Atlas 8 fixed-camera regression and V65 placement evidence.
-Road coverage is still measured; it is deliberately reported as unresolved rather than
-rotating a 60-degree projection to satisfy the road metric. No map/pathing mutation.
+Eight local road routes are verified against exact V65 terrain cells and original gate architecture.
+Only visual road art and ground transparency change; navigation/pathing is not certified.
 """
 from pathlib import Path
 from PIL import Image,ImageChops
 import base64,gzip,hashlib,json,math,struct,sys,xml.etree.ElementTree as ET
 import numpy as np
 from atlas08_fixed_front import build_port,split_source,stored_water,visual_water,tile_mask
+from test_atlas08_gate_roads import verify_gate_roads,verify_rendered_route
 p=Path('Campaign'); research=Path('research')
 manifest=json.loads((research/'atlas08_placement.json').read_text());records=manifest['records']
 meta=json.loads((research/'settlement_types_v47.json').read_text())['settlements']
@@ -48,6 +49,7 @@ assert water_ids
 def tilewater(x,y):return (ground[y*mw+x]&0x0fffffff) in water_ids
 def tileroad(x,y):return bool(roads[y*mw+x] or bridges[y*mw+x])
 def rows_for(x,y,predicate):return ','.join(format(sum(1<<i for i in range(17) if predicate(x+i-8,y+j-8)),'x') for j in range(17))
+local_routes=verify_gate_roads(root,records,source['gate_pass'])
 images={};review=[];water_checks={};gate_coverage={}
 for rec in records:
     rid,k=rec['id'],rec['kind'];x,y=rec['tile'];dx,dy=rec['dx'],rec['dy'];c=coords[rid]
@@ -66,21 +68,26 @@ for rec in records:
         water_checks[rid]=metrics
     else:
         assert 'copyFrom: gate_pass.template' in s and 'tw3k_city' not in s
-        assert rec['asset']=='settlement_gate_pass_fixed.png' and im.tobytes()==source[k].tobytes(),(rid,'gate pixels changed')
+        if rid in local_routes:
+            assert rec['road_route_mode']=='local_pixel_route' and not rec['requires_local_road_review']
+        else:
+            assert rec['asset']=='settlement_gate_pass_fixed.png' and im.tobytes()==source[k].tobytes(),(rid,'gate pixels changed')
         # Preserve actual road metrics as an explicit open design constraint. A rotating bitmap is not an acceptable way to pass it.
         a=math.radians(10);e=math.radians(60);road=tile_mask(rec['road_rows'])
         q=[(math.floor(-v*math.sin(a)+dx+170),math.floor(v*math.cos(a)*math.sin(e)+dy+170)) for v in range(-52,56,4)]
         coverage=sum(bool(road[yy,xx]) for xx,yy in q)/len(q)
         assert abs(coverage-rec['road_corridor_coverage'])<.00002,(rid,coverage)
-        assert rec['requires_local_road_review']==(coverage<.75)
+        if rid not in local_routes:
+            assert rec['requires_local_road_review']==(coverage<.75)
+            if coverage<.75:review.append(rid)
         gate_coverage[rid]=round(coverage,5)
-        if coverage<.75:review.append(rid)
         water=stored_water(rec)|tile_mask(rec['water_rows']);x0=170+dx-w//2;y0=170+dy-h//2
         assert not (np.asarray(alpha)>0)[water[y0:y0+h,x0:x0+w]].any(),(rid,'gate over water')
 assert not list(p.glob('settlement_3k_dlc06_*_pass_atlas08.png')), 'obsolete rotated gate textures still present'
-print('ATLAS08_FIXED_CAMERA_PASS',len(records),'9 ports reconstructed without rotation; nine gates share original pixels')
+print('ATLAS08_FIXED_CAMERA_PASS',len(records),'nine ports fixed-facing; gate architecture unchanged; eight local roadground derivatives')
 print('ATLAS08_PORT_WATER_PASS',water_checks)
-print('ATLAS08_GATE_ROAD_REVIEW_REQUIRED',review,gate_coverage)
+assert not review,review
+print('ATLAS08_GATE_ROAD_ALIGNMENT_PASS',len(local_routes),'pixel-connected local routes; Jiameng original',gate_coverage)
 if len(sys.argv)>1:
     evidence=Path(sys.argv[1]);errors={}
     def scene(stem,suffix):return Image.open(evidence/f'{stem}_{suffix}.png').convert('RGB')
@@ -95,6 +102,7 @@ if len(sys.argv)>1:
         if rec['kind']=='gate_pass':
             full=ImageChops.difference(actual,expected);assert sum(sum(px) for px in full.getdata())/(700*620*3)<1,(rid,'unexpected UI/art')
             assert ImageChops.difference(actual,scene(stem,'team')).getbbox() is None,(rid,'gate team/selection changed art')
+            if rid in local_routes:verify_rendered_route(local_routes[rid],terrain,actual)
         else:
             ly=310+rec['label_y'];lx=350+rec['dx'];label_box=(lx-70,ly-13,lx+70,ly+13);assert ly-13>=y+h+6
             assert ImageChops.difference(actual.crop(label_box),terrain.crop(label_box)).getbbox(),(rid,'nameplate missing')
