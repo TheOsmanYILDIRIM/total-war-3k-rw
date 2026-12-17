@@ -1,0 +1,110 @@
+{
+  "source_sha256": "ca4197ee2ea9a291ea3d72ee56bbea61ee80e03dcd776e5c81ed5cdbd6e1d234",
+  "records": [
+    {
+      "id": "cao_cao",
+      "frame": 0,
+      "crop": [
+        6,
+        6,
+        438,
+        438
+      ]
+    },
+    {
+      "id": "yuan_shao",
+      "frame": 1,
+      "crop": [
+        450,
+        6,
+        881,
+        438
+      ]
+    },
+    {
+      "id": "liu_bei",
+      "frame": 2,
+      "crop": [
+        893,
+        6,
+        1324,
+        438
+      ]
+    },
+    {
+      "id": "sun_clan",
+      "frame": 3,
+      "crop": [
+        1336,
+        6,
+        1768,
+        438
+      ]
+    },
+    {
+      "id": "liu_biao",
+      "frame": 4,
+      "crop": [
+        6,
+        450,
+        438,
+        881
+      ]
+    },
+    {
+      "id": "ma_teng",
+      "frame": 5,
+      "crop": [
+        450,
+        450,
+        881,
+        881
+      ]
+    },
+    {
+      "id": "yi_province",
+      "frame": 6,
+      "crop": [
+        893,
+        450,
+        1324,
+        881
+      ]
+    },
+    {
+      "id": "shi_xie",
+      "frame": 7,
+      "crop": [
+        1336,
+        450,
+        1768,
+        881
+      ]
+    }
+  ],
+  "sheets": {
+    "faction_portraits_atlas10_48.png": {
+      "size": [
+        384,
+        48
+      ],
+      "sha256": "9518ed356a8579a82a8da67e8d0cb99e0b3e1394da77ff0e8f3abc72c8f8b03f"
+    },
+    "faction_portraits_atlas10_128.png": {
+      "size": [
+        1024,
+        128
+      ],
+      "sha256": "c9f825ee4865c97aadeae899d9d82321412c62dd2ae167f03764898395028c69"
+    },
+    "faction_portraits_atlas10_256.png": {
+      "size": [
+        2048,
+        256
+      ],
+      "sha256": "4662557a8886cce905e366af53442ad7077741f3413e4dc2edd465e8a4cf15f4"
+    }
+  },
+  "runtime_sheet": "faction_portraits_atlas10_48.png",
+  "archive_url": "https://drive.google.com/file/d/1VtOOzhQ7AzxT2xvUOC4tykpZ7Wh052Q3/view"
+}

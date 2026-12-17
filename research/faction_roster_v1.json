@@ -12,7 +12,7 @@
     "ownership": "not assigned",
     "leader_and_capital": "proposed sandbox identities, not verified 200 startpos",
     "bonuses": "none yet",
-    "art": "Approved Atlas 9 fixed faction palettes; independent native RW team badge; portraits pending"
+    "art": "Approved Atlas 9 fixed faction palettes; independent native RW team badge; approved Atlas 10 portrait on own selected faction controller"
   },
   "factions": [
     {
@@ -36,7 +36,9 @@
       "art": {
         "atlas_frame": 0,
         "banner": "faction_banners_atlas09.png",
-        "emblem": "faction_emblems_atlas09.png"
+        "emblem": "faction_emblems_atlas09.png",
+        "portrait": "faction_portraits_atlas10_48.png",
+        "portrait_frame": 0
       }
     },
     {
@@ -60,7 +62,9 @@
       "art": {
         "atlas_frame": 1,
         "banner": "faction_banners_atlas09.png",
-        "emblem": "faction_emblems_atlas09.png"
+        "emblem": "faction_emblems_atlas09.png",
+        "portrait": "faction_portraits_atlas10_48.png",
+        "portrait_frame": 1
       }
     },
     {
@@ -84,7 +88,9 @@
       "art": {
         "atlas_frame": 2,
         "banner": "faction_banners_atlas09.png",
-        "emblem": "faction_emblems_atlas09.png"
+        "emblem": "faction_emblems_atlas09.png",
+        "portrait": "faction_portraits_atlas10_48.png",
+        "portrait_frame": 2
       }
     },
     {
@@ -108,7 +114,9 @@
       "art": {
         "atlas_frame": 3,
         "banner": "faction_banners_atlas09.png",
-        "emblem": "faction_emblems_atlas09.png"
+        "emblem": "faction_emblems_atlas09.png",
+        "portrait": "faction_portraits_atlas10_48.png",
+        "portrait_frame": 3
       }
     },
     {
@@ -132,7 +140,9 @@
       "art": {
         "atlas_frame": 4,
         "banner": "faction_banners_atlas09.png",
-        "emblem": "faction_emblems_atlas09.png"
+        "emblem": "faction_emblems_atlas09.png",
+        "portrait": "faction_portraits_atlas10_48.png",
+        "portrait_frame": 4
       }
     },
     {
@@ -156,7 +166,9 @@
       "art": {
         "atlas_frame": 5,
         "banner": "faction_banners_atlas09.png",
-        "emblem": "faction_emblems_atlas09.png"
+        "emblem": "faction_emblems_atlas09.png",
+        "portrait": "faction_portraits_atlas10_48.png",
+        "portrait_frame": 5
       }
     },
     {
@@ -180,7 +192,9 @@
       "art": {
         "atlas_frame": 6,
         "banner": "faction_banners_atlas09.png",
-        "emblem": "faction_emblems_atlas09.png"
+        "emblem": "faction_emblems_atlas09.png",
+        "portrait": "faction_portraits_atlas10_48.png",
+        "portrait_frame": 6
       }
     },
     {
@@ -204,7 +218,9 @@
       "art": {
         "atlas_frame": 7,
         "banner": "faction_banners_atlas09.png",
-        "emblem": "faction_emblems_atlas09.png"
+        "emblem": "faction_emblems_atlas09.png",
+        "portrait": "faction_portraits_atlas10_48.png",
+        "portrait_frame": 7
       }
     }
   ]

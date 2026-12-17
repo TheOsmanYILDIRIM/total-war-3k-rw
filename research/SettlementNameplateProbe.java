@@ -241,6 +241,15 @@ public final class SettlementNameplateProbe {
             check(results.put(row[0],String.join("\t",row))==null,"duplicate faction identity");
             float oldX=cu.posX,oldY=cu.posY;cu.posX=180;cu.posY=100;
             image(e,cu,"atlas09_"+row[0]+"_"+variant);
+            PlayerTeam viewer=e.playerTeam;
+            e.playerTeam=slots[slot];cu.isSelected=false;
+            image(e,cu,"atlas10_"+row[0]+"_"+variant+"_idle");
+            cu.isSelected=true;
+            image(e,cu,"atlas10_"+row[0]+"_"+variant+"_own");
+            e.playerTeam=slots[(slot+1)%8];
+            image(e,cu,"atlas10_"+row[0]+"_"+variant+"_enemy");
+            cu.isSelected=false;e.playerTeam=viewer;
+
             cu.posX=oldX;cu.posY=oldY;
 
           }

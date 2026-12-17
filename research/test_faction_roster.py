@@ -45,6 +45,20 @@ for i,f in enumerate(factions):
         assert f'frame: {i}\n' in section and 'teamColors: false' in section
     assert 'teamColors: true' in s.split('[decal_factionTeamBadge]')[1]
 print('ATLAS09_ASSET_PASS',16)
+m10=json.loads(Path('research/atlas10_manifest.json').read_text())
+assert [rec['id'] for rec in m10['records']]==[f['id'] for f in factions]
+name=m10['runtime_sheet']; p=Path('Campaign')/name
+assert hashlib.sha256(p.read_bytes()).hexdigest()==m10['sheets'][name]['sha256']
+im=Image.open(p); assert im.mode=='RGBA' and im.size==(384,48)
+assert im.getchannel('A').getextrema()==(255,255)
+assert len({im.crop((i*48,0,(i+1)*48,48)).tobytes() for i in range(8)})==8
+for i,f in enumerate(factions):
+    assert f['art']['portrait']==name and f['art']['portrait_frame']==i
+    s=Path('Campaign',f"faction_{f['id']}.ini").read_text().split('[decal_factionPortrait]')[1]
+    for expected in (f'frame: {i}',f'image: {name}','onlyTeam: own','onlyWhenSelectedByOwnPlayer: true','teamColors: false','frame_width: 48','frame_height: 48'):
+        assert expected in s.splitlines(),(f['id'],expected)
+print('ATLAS10_ASSET_PASS 8 approved portraits')
+
 for variant in (0,1):
     root=ET.parse(out/'han_terrain.tmx').getroot()
     assert not root.findall("./objectgroup[@name='UnitObjects']")
