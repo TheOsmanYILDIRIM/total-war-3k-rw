@@ -119,7 +119,7 @@ public final class Sandbox8DistrictProbe {
         Site iconSite=sites.stream().filter(s->s.kind.equals("city")).findFirst().orElseThrow();
         var iconCity=SettlementNameplateProbe.makeBare("tw3k_campaign_"+iconSite.id,PlayerTeam.k(iconSite.unit.team.teamId),0,0);
         Set<Object> iconTextures=Collections.newSetFromMap(new IdentityHashMap<>());
-        StringBuilder iconReport=new StringBuilder("chain,current,action,visible,icon_loaded\\n");
+        StringBuilder iconReport=new StringBuilder("chain,current,action,visible,icon_loaded\n");
         for(String k:List.of("inn","farm","workshop","support","admin")){
           Object last=null;
           for(int level=0;level<=5;level++){
@@ -138,7 +138,7 @@ public final class Sandbox8DistrictProbe {
                   else check(texture==last,"max icon mismatch "+name);
                   last=texture;
                   if(level==5)check(!a.canAfford(iconCity,false),"max action active "+name);
-                  iconReport.append(k+","+level+","+name+",1,1\\n");
+                  iconReport.append(k+","+level+","+name+",1,1\n");
                 }
               }
             }
