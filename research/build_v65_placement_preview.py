@@ -44,6 +44,8 @@ def build(out):
         rid=c['region_id'];v=meta[rid];x,y=c['world_x'],c['world_y']
         assert re.fullmatch(r'3k_[a-z0-9_]+',rid)
         assert x==20*c['cell_x']+10 and y==20*c['cell_y']+10
+        assert x==int(x) and y==int(y)
+        x,y=int(x),int(y)
         assert 0<x<892*20 and 0<y<702*20
         unit='tw3k_campaign_'+rid
         ini=(ROOT/'Campaign'/f'{rid}.ini').read_text()
