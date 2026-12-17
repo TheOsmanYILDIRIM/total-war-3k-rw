@@ -20,7 +20,7 @@ for f in factions:
     assert cities[f['proposed_capital']]['kind']=='city'
     text=Path('Campaign',f"faction_{f['id']}.ini").read_text()
     assert text.split('[core]')[1].split('[decal_factionBanner]')[0].strip().splitlines()==[
-        'copyFrom: faction.ini','name: '+f['unit'],'displayText: '+f['display_name'],
+        'copyFrom: faction_presentation.template','name: '+f['unit'],'displayText: '+f['display_name'],
         'displayDescription: Campaign faction - '+f['proposed_region'],
         'tags: tw3k_faction,'+f['identity_tag']]
 # Validate asset dimensions, all frames and immutable content hashes.
@@ -37,8 +37,24 @@ for name,info in manifest['sheets'].items():
     frames=[im.crop((i*fw,0,(i+1)*fw,im.height)) for i in range(8)]
     assert len({f.tobytes() for f in frames})==8
     assert all(f.getbbox() and f.getchannel('A').getextrema()==(0,255) for f in frames)
+# Independently resolve the shared presentation plus the three frame overrides.
+import configparser
+shared=Path('Campaign/faction_presentation.template').read_text()
+def resolved_art(f):
+    base=configparser.ConfigParser(interpolation=None,strict=True);base.optionxform=str
+    base.read_string(shared)
+    own=configparser.ConfigParser(interpolation=None,strict=True);own.optionxform=str
+    own.read_string(Path('Campaign',f"faction_{f['id']}.ini").read_text())
+    assert own['core']['copyFrom']=='faction_presentation.template'
+    assert base['core']['copyFrom']=='faction.ini'
+    assert set(own.sections())=={'core','decal_factionBanner','decal_factionEmblem','decal_factionPortrait'}
+    for name in own.sections():
+        if name!='core':
+            assert set(own[name])=={'frame'}
+            base[name].update(own[name])
+    return '\n'.join('['+n+']\n'+'\n'.join(k+': '+v for k,v in base[n].items())+'\n' for n in base.sections())
 for i,f in enumerate(factions):
-    s=Path('Campaign',f"faction_{f['id']}.ini").read_text()
+    s=resolved_art(f)
     assert f['art']['atlas_frame']==i
     for key in ('Banner','Emblem'):
         section=s.split('[decal_faction'+key+']')[1].split('[decal_')[0]
@@ -54,7 +70,7 @@ assert im.getchannel('A').getextrema()==(255,255)
 assert len({im.crop((i*48,0,(i+1)*48,48)).tobytes() for i in range(8)})==8
 for i,f in enumerate(factions):
     assert f['art']['portrait']==name and f['art']['portrait_frame']==i
-    s=Path('Campaign',f"faction_{f['id']}.ini").read_text().split('[decal_factionPortrait]')[1]
+    s=resolved_art(f).split('[decal_factionPortrait]')[1].split('[decal_')[0]
     for expected in (f'frame: {i}',f'image: {name}','onlyTeam: own','onlyWhenSelectedByOwnPlayer: true','teamColors: false','frame_width: 48','frame_height: 48'):
         assert expected in s.splitlines(),(f['id'],expected)
 print('ATLAS10_ASSET_PASS 8 approved portraits')

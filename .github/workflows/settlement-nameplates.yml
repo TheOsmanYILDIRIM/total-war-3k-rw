@@ -2,7 +2,7 @@ name: Settlement nameplates — RWX render
 on:
   push:
     branches: [feature/settlement-nameplates]
-    paths: ['research/SettlementNameplateProbe.java', 'research/build_v65_placement_preview.py', 'research/faction_roster_v1.json', 'research/atlas09_manifest.json', 'research/atlas10_manifest.json', 'research/build_atlas10.py', 'research/test_atlas10_render.py', 'research/build_atlas09.py', 'research/test_atlas09_render.py', 'research/test_faction_roster.py', 'research/settlements_v47.json', 'research/settlement_types_v47.json', 'maps/tilesets/**', 'research/han_sprite_fixture.py', 'research/test_atlas08.py', 'research/test_atlas08_gate_roads.py', 'research/atlas08_gate_roads.json', 'research/atlas08_gate_architecture.png', 'maps/tilesets/v65_gate_roads.png', 'research/atlas08_placement.json', 'research/atlas08_fixed_front.py', 'research/atlas08_port_base.png', 'research/atlas08_port_architecture.png', 'maps/Three_Kingdoms_V65_Full.tmx', 'Campaign/**', '.github/workflows/settlement-nameplates.yml']
+    paths: ['research/SettlementNameplateProbe.java', 'research/build_v65_placement_preview.py', 'research/faction_roster_v1.json', 'research/atlas09_manifest.json', 'research/atlas10_manifest.json', 'research/build_atlas10.py', 'research/test_atlas10_render.py', 'research/test_atlas11_render.py', 'research/build_atlas09.py', 'research/test_atlas09_render.py', 'research/test_faction_roster.py', 'research/settlements_v47.json', 'research/settlement_types_v47.json', 'maps/tilesets/**', 'research/han_sprite_fixture.py', 'research/test_atlas08.py', 'research/test_atlas08_gate_roads.py', 'research/atlas08_gate_roads.json', 'research/atlas08_gate_architecture.png', 'maps/tilesets/v65_gate_roads.png', 'research/atlas08_placement.json', 'research/atlas08_fixed_front.py', 'research/atlas08_port_base.png', 'research/atlas08_port_architecture.png', 'maps/Three_Kingdoms_V65_Full.tmx', 'Campaign/**', '.github/workflows/settlement-nameplates.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -273,6 +273,7 @@ jobs:
           python3 research/test_atlas08.py evidence
           python3 research/test_atlas09_render.py
           python3 research/test_atlas10_render.py
+          python3 research/test_atlas11_render.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

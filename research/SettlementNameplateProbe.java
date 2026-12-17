@@ -248,6 +248,19 @@ public final class SettlementNameplateProbe {
             image(e,cu,"atlas10_"+row[0]+"_"+variant+"_own");
             e.playerTeam=slots[(slot+1)%8];
             image(e,cu,"atlas10_"+row[0]+"_"+variant+"_enemy");
+            // Probe presentation of the real faction memory without advancing the turn state machine.
+            e.playerTeam=slots[slot];seed(cu,"initialized",1);seed(cu,"ready",1);
+            image(e,cu,"atlas11_"+row[0]+"_"+variant+"_ready");
+            e.playerTeam=slots[(slot+1)%8];
+            image(e,cu,"atlas11_"+row[0]+"_"+variant+"_enemy");
+            e.playerTeam=slots[slot];cu.isSelected=false;
+            image(e,cu,"atlas11_"+row[0]+"_"+variant+"_idle");
+            cu.isSelected=true;seed(cu,"initialized",0);
+            image(e,cu,"atlas11_"+row[0]+"_"+variant+"_uninitialized");
+            seed(cu,"initialized",1);seed(cu,"ready",0);
+            image(e,cu,"atlas11_"+row[0]+"_"+variant+"_cleared");
+            seed(cu,"initialized",0);
+
             cu.isSelected=false;e.playerTeam=viewer;
 
             cu.posX=oldX;cu.posY=oldY;
