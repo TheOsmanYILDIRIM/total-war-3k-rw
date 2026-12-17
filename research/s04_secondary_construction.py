@@ -23,7 +23,7 @@ def apply_secondary(root,staging,starts,cat,out):
     # county can see next-turn building effects early.
     snapshot=section(base,'hiddenAction_economySnapshot')
     calc=section(base,'hiddenAction_economyCalculate')
-    post=section(base,'hiddenAction_economyPost')
+    # Keep the original stage-5 guard for district completion; only economy posting waits for completion.
     effects={}
     effect_names={'abs_a':'economy_gdp_abs_peasantry','abs_i':'economy_gdp_abs_industry','abs_c':'economy_gdp_abs_commerce','mod_a':'economy_gdp_mod_peasantry','mod_i':'economy_gdp_mod_industry','mod_c':'economy_gdp_mod_commerce','mod_all':'economy_gdp_mod_all','food':'province_food_abs_farming','foodmod':'province_food_mod'}
     for k,d in kinds.items():
