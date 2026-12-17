@@ -1,0 +1,2832 @@
+{
+  "schema": 1,
+  "scenario_id": "v65_sandbox8_candidate",
+  "status": "candidate_ownership_not_historical_or_playable_certification",
+  "era": "circa_200_inspired_sandbox_not_fates_divided_startpos",
+  "source": {
+    "repository": "TheOsmanYILDIRIM/total-war-3k-rw",
+    "commit": "e4a6fb7b0fcb923adfcaed0bd3fc700bd364d39d",
+    "path": "research/campaign-startpos-2019.json",
+    "blob": "774231b22e147a799e7289e5bd5216850a871529",
+    "notes": "2019 mixed-date Assembly Kit. Source owner null is not evidence of neutral gameplay. Missing rows remain null."
+  },
+  "rules": {
+    "ownership": "Explicit geographic commandery allocation; inherited resources; gates visual-only neutral. No historical 200 claim.",
+    "balance": "Asymmetric provisional city/resource counts, not economy balance; no starting army or treasury changes.",
+    "controller": "one 8-faction/192-settlement pilot controller; no turn-playability certification",
+    "placement": "on non-water/non-blocking cells near own capital; actual pathing not verified"
+  },
+  "factions": [
+    {
+      "id": "cao_cao",
+      "team": 0,
+      "capital": "3k_main_yingchuan_capital",
+      "unit": "tw3k_campaign_faction_cao_cao",
+      "source_key": "3k_main_faction_cao_cao",
+      "source_treasury": 2000
+    },
+    {
+      "id": "yuan_shao",
+      "team": 1,
+      "capital": "3k_main_weijun_capital",
+      "unit": "tw3k_campaign_faction_yuan_shao",
+      "source_key": "3k_main_faction_yuan_shao",
+      "source_treasury": 2000
+    },
+    {
+      "id": "liu_bei",
+      "team": 2,
+      "capital": "3k_main_penchang_capital",
+      "unit": "tw3k_campaign_faction_liu_bei",
+      "source_key": "3k_main_faction_liu_bei",
+      "source_treasury": 3500
+    },
+    {
+      "id": "sun_clan",
+      "team": 3,
+      "capital": "3k_main_jianye_capital",
+      "unit": "tw3k_campaign_faction_sun_clan",
+      "source_key": "3k_main_faction_sun_jian",
+      "source_treasury": 2000
+    },
+    {
+      "id": "liu_biao",
+      "team": 4,
+      "capital": "3k_main_xiangyang_capital",
+      "unit": "tw3k_campaign_faction_liu_biao",
+      "source_key": "3k_main_faction_liu_biao",
+      "source_treasury": 2000
+    },
+    {
+      "id": "ma_teng",
+      "team": 5,
+      "capital": "3k_main_jincheng_capital",
+      "unit": "tw3k_campaign_faction_ma_teng",
+      "source_key": "3k_main_faction_ma_teng",
+      "source_treasury": 2000
+    },
+    {
+      "id": "yi_province",
+      "team": 6,
+      "capital": "3k_main_chengdu_capital",
+      "unit": "tw3k_campaign_faction_yi_province",
+      "source_key": "3k_main_faction_liu_yan",
+      "source_treasury": 2000
+    },
+    {
+      "id": "shi_xie",
+      "team": 7,
+      "capital": "3k_main_jiaozhi_capital",
+      "unit": "tw3k_campaign_faction_shi_xie",
+      "source_key": "3k_main_faction_shi_xie",
+      "source_treasury": 2000
+    }
+  ],
+  "commandery_owners": {
+    "3k_dlc06_jiuzhen_capital": "shi_xie",
+    "3k_dlc06_liaodong_capital": "yuan_shao",
+    "3k_dlc06_xiapi_capital": "liu_bei",
+    "3k_dlc06_yongchang_capital": "yi_province",
+    "3k_dlc06_yunnan_capital": "yi_province",
+    "3k_main_anding_capital": "ma_teng",
+    "3k_main_anping_capital": "yuan_shao",
+    "3k_main_badong_capital": "liu_biao",
+    "3k_main_bajun_capital": "yi_province",
+    "3k_main_baxi_capital": "yi_province",
+    "3k_main_beihai_capital": "liu_bei",
+    "3k_main_bohai_capital": "yuan_shao",
+    "3k_main_cangwu_capital": "shi_xie",
+    "3k_main_changan_capital": "ma_teng",
+    "3k_main_changsha_capital": "liu_biao",
+    "3k_main_chengdu_capital": "yi_province",
+    "3k_main_chenjun_capital": "cao_cao",
+    "3k_main_daijun_capital": "yuan_shao",
+    "3k_main_donghai_capital": "liu_bei",
+    "3k_main_dongjun_capital": "cao_cao",
+    "3k_main_donglai_capital": "liu_bei",
+    "3k_main_dongou_capital": "sun_clan",
+    "3k_main_fuling_capital": "yi_province",
+    "3k_main_gaoliang_capital": "shi_xie",
+    "3k_main_guangling_capital": "liu_bei",
+    "3k_main_hanzhong_capital": "yi_province",
+    "3k_main_hedong_capital": "cao_cao",
+    "3k_main_henei_capital": "cao_cao",
+    "3k_main_hepu_capital": "shi_xie",
+    "3k_main_jianan_capital": "sun_clan",
+    "3k_main_jiangxia_capital": "liu_biao",
+    "3k_main_jiangyang_capital": "yi_province",
+    "3k_main_jianning_capital": "yi_province",
+    "3k_main_jianye_capital": "sun_clan",
+    "3k_main_jiaozhi_capital": "shi_xie",
+    "3k_main_jincheng_capital": "ma_teng",
+    "3k_main_jingzhou_capital": "liu_biao",
+    "3k_main_kuaiji_capital": "sun_clan",
+    "3k_main_langye_capital": "liu_bei",
+    "3k_main_lingling_capital": "liu_biao",
+    "3k_main_lujiang_capital": "sun_clan",
+    "3k_main_luling_capital": "sun_clan",
+    "3k_main_luoyang_capital": "cao_cao",
+    "3k_main_nanhai_capital": "shi_xie",
+    "3k_main_nanyang_capital": "cao_cao",
+    "3k_main_penchang_capital": "liu_bei",
+    "3k_main_pingyuan_capital": "yuan_shao",
+    "3k_main_poyang_capital": "sun_clan",
+    "3k_main_runan_capital": "cao_cao",
+    "3k_main_shangdang_capital": "cao_cao",
+    "3k_main_shangyong_capital": "liu_biao",
+    "3k_main_shoufang_capital": "ma_teng",
+    "3k_main_taishan_capital": "liu_bei",
+    "3k_main_taiyuan_capital": "yuan_shao",
+    "3k_main_tongan_capital": "sun_clan",
+    "3k_main_weijun_capital": "yuan_shao",
+    "3k_main_wudu_capital": "ma_teng",
+    "3k_main_wuling_capital": "liu_biao",
+    "3k_main_wuwei_capital": "ma_teng",
+    "3k_main_xiangyang_capital": "liu_biao",
+    "3k_main_xihe_capital": "ma_teng",
+    "3k_main_xindu_capital": "sun_clan",
+    "3k_main_yangzhou_capital": "cao_cao",
+    "3k_main_yanmen_capital": "yuan_shao",
+    "3k_main_yingchuan_capital": "cao_cao",
+    "3k_main_yizhou_island_capital": "sun_clan",
+    "3k_main_youbeiping_capital": "yuan_shao",
+    "3k_main_youzhou_capital": "yuan_shao",
+    "3k_main_yu_capital": "yuan_shao",
+    "3k_main_yulin_capital": "shi_xie",
+    "3k_main_yuzhang_capital": "sun_clan",
+    "3k_main_zangke_capital": "shi_xie",
+    "3k_main_zhongshan_capital": "yuan_shao"
+  },
+  "settlements": [
+    {
+      "id": "3k_dlc06_gu_pass",
+      "commandery": "3k_dlc06_gu_pass",
+      "kind": "gate_pass",
+      "owner": null,
+      "source_2019": null,
+      "assignment_basis": "visual_only_neutral"
+    },
+    {
+      "id": "3k_dlc06_hangu_pass",
+      "commandery": "3k_dlc06_hangu_pass",
+      "kind": "gate_pass",
+      "owner": null,
+      "source_2019": null,
+      "assignment_basis": "visual_only_neutral"
+    },
+    {
+      "id": "3k_dlc06_hedong_resource_2",
+      "commandery": "3k_main_hedong_capital",
+      "kind": "iron",
+      "owner": "cao_cao",
+      "source_2019": null,
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_dlc06_hulao_pass",
+      "commandery": "3k_dlc06_hulao_pass",
+      "kind": "gate_pass",
+      "owner": null,
+      "source_2019": null,
+      "assignment_basis": "visual_only_neutral"
+    },
+    {
+      "id": "3k_dlc06_jiameng_pass",
+      "commandery": "3k_dlc06_jiameng_pass",
+      "kind": "gate_pass",
+      "owner": null,
+      "source_2019": null,
+      "assignment_basis": "visual_only_neutral"
+    },
+    {
+      "id": "3k_dlc06_jianning_resource_3",
+      "commandery": "3k_main_jianning_capital",
+      "kind": "copper",
+      "owner": "yi_province",
+      "source_2019": null,
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_dlc06_jiaozhi_resource_3",
+      "commandery": "3k_main_jiaozhi_capital",
+      "kind": "lumber",
+      "owner": "shi_xie",
+      "source_2019": null,
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_dlc06_jiuzhen_capital",
+      "commandery": "3k_dlc06_jiuzhen_capital",
+      "kind": "city",
+      "owner": "shi_xie",
+      "source_2019": null,
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_dlc06_jiuzhen_resource_1",
+      "commandery": "3k_dlc06_jiuzhen_capital",
+      "kind": "lumber",
+      "owner": "shi_xie",
+      "source_2019": null,
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_dlc06_kui_pass",
+      "commandery": "3k_dlc06_kui_pass",
+      "kind": "gate_pass",
+      "owner": null,
+      "source_2019": null,
+      "assignment_basis": "visual_only_neutral"
+    },
+    {
+      "id": "3k_dlc06_liaodong_capital",
+      "commandery": "3k_dlc06_liaodong_capital",
+      "kind": "city",
+      "owner": "yuan_shao",
+      "source_2019": null,
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_dlc06_liaodong_resource_1",
+      "commandery": "3k_dlc06_liaodong_capital",
+      "kind": "lumber",
+      "owner": "yuan_shao",
+      "source_2019": null,
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_dlc06_qi_pass",
+      "commandery": "3k_dlc06_qi_pass",
+      "kind": "gate_pass",
+      "owner": null,
+      "source_2019": null,
+      "assignment_basis": "visual_only_neutral"
+    },
+    {
+      "id": "3k_dlc06_san_pass",
+      "commandery": "3k_dlc06_san_pass",
+      "kind": "gate_pass",
+      "owner": null,
+      "source_2019": null,
+      "assignment_basis": "visual_only_neutral"
+    },
+    {
+      "id": "3k_dlc06_shangdang_resource_2",
+      "commandery": "3k_main_shangdang_capital",
+      "kind": "farms",
+      "owner": "cao_cao",
+      "source_2019": null,
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_dlc06_tong_pass",
+      "commandery": "3k_dlc06_tong_pass",
+      "kind": "gate_pass",
+      "owner": null,
+      "source_2019": null,
+      "assignment_basis": "visual_only_neutral"
+    },
+    {
+      "id": "3k_dlc06_wu_pass",
+      "commandery": "3k_dlc06_wu_pass",
+      "kind": "gate_pass",
+      "owner": null,
+      "source_2019": null,
+      "assignment_basis": "visual_only_neutral"
+    },
+    {
+      "id": "3k_dlc06_xiapi_capital",
+      "commandery": "3k_dlc06_xiapi_capital",
+      "kind": "city",
+      "owner": "liu_bei",
+      "source_2019": null,
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_dlc06_xiapi_resource_1",
+      "commandery": "3k_dlc06_xiapi_capital",
+      "kind": "farms",
+      "owner": "liu_bei",
+      "source_2019": null,
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_dlc06_yongchang_capital",
+      "commandery": "3k_dlc06_yongchang_capital",
+      "kind": "city",
+      "owner": "yi_province",
+      "source_2019": null,
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_dlc06_yongchang_resource_1",
+      "commandery": "3k_dlc06_yongchang_capital",
+      "kind": "spice",
+      "owner": "yi_province",
+      "source_2019": null,
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_dlc06_yunnan_capital",
+      "commandery": "3k_dlc06_yunnan_capital",
+      "kind": "city",
+      "owner": "yi_province",
+      "source_2019": null,
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_dlc06_yunnan_resource_1",
+      "commandery": "3k_dlc06_yunnan_capital",
+      "kind": "iron",
+      "owner": "yi_province",
+      "source_2019": null,
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_dlc06_yunnan_resource_2",
+      "commandery": "3k_dlc06_yunnan_capital",
+      "kind": "lumber",
+      "owner": "yi_province",
+      "source_2019": null,
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_anding_capital",
+      "commandery": "3k_main_anding_capital",
+      "kind": "city",
+      "owner": "ma_teng",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_dong_zhuo",
+        "owner_startpos_id": "2120137582",
+        "primary_building": "3k_city_3",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_anding_resource_1",
+      "commandery": "3k_main_anding_capital",
+      "kind": "farms",
+      "owner": "ma_teng",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_resource_wood_farms_grain_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_anding_resource_2",
+      "commandery": "3k_main_anding_capital",
+      "kind": "tools",
+      "owner": "ma_teng",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_yellow_turban_generic",
+        "owner_startpos_id": "563926470",
+        "primary_building": "3k_resource_metal_tools_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_anding_resource_3",
+      "commandery": "3k_main_anding_capital",
+      "kind": "livestock",
+      "owner": "ma_teng",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_wood_livestock_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_anping_capital",
+      "commandery": "3k_main_anping_capital",
+      "kind": "city",
+      "owner": "yuan_shao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_fu",
+        "owner_startpos_id": "2120137640",
+        "primary_building": "3k_city_4",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_anping_resource_1",
+      "commandery": "3k_main_anping_capital",
+      "kind": "farms",
+      "owner": "yuan_shao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_fu",
+        "owner_startpos_id": "2120137640",
+        "primary_building": "3k_resource_wood_farms_grain_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_badong_capital",
+      "commandery": "3k_main_badong_capital",
+      "kind": "city",
+      "owner": "liu_biao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_city_4",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_badong_resource_1",
+      "commandery": "3k_main_badong_capital",
+      "kind": "iron",
+      "owner": "liu_biao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_fire_iron_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_badong_resource_2",
+      "commandery": "3k_main_badong_capital",
+      "kind": "lumber",
+      "owner": "liu_biao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_wood_lumber_bamboo_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_bajun_capital",
+      "commandery": "3k_main_bajun_capital",
+      "kind": "city",
+      "owner": "yi_province",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_city_3",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_bajun_resource_1",
+      "commandery": "3k_main_bajun_capital",
+      "kind": "farms",
+      "owner": "yi_province",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_wood_farms_grain_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_baxi_capital",
+      "commandery": "3k_main_baxi_capital",
+      "kind": "city",
+      "owner": "yi_province",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_city_3",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_baxi_resource_1",
+      "commandery": "3k_main_baxi_capital",
+      "kind": "tools",
+      "owner": "yi_province",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_metal_tools_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_baxi_resource_2",
+      "commandery": "3k_main_baxi_capital",
+      "kind": "farms",
+      "owner": "yi_province",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_liu_yan",
+        "owner_startpos_id": "2120137699",
+        "primary_building": "3k_resource_wood_livestock_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_beihai_capital",
+      "commandery": "3k_main_beihai_capital",
+      "kind": "city",
+      "owner": "liu_bei",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_kong_rong",
+        "owner_startpos_id": "2120137681",
+        "primary_building": "3k_city_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_beihai_resource_1",
+      "commandery": "3k_main_beihai_capital",
+      "kind": "livestock",
+      "owner": "liu_bei",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_yellow_turban_generic",
+        "owner_startpos_id": "563926470",
+        "primary_building": "3k_resource_wood_livestock_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_bohai_capital",
+      "commandery": "3k_main_bohai_capital",
+      "kind": "city",
+      "owner": "yuan_shao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_city_5",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_bohai_resource_1",
+      "commandery": "3k_main_bohai_capital",
+      "kind": "fish",
+      "owner": "yuan_shao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_wood_fish_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_cangwu_capital",
+      "commandery": "3k_main_cangwu_capital",
+      "kind": "city",
+      "owner": "shi_xie",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_city_3",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_cangwu_resource_1",
+      "commandery": "3k_main_cangwu_capital",
+      "kind": "farms",
+      "owner": "shi_xie",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_wood_farms_rice_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_cangwu_resource_2",
+      "commandery": "3k_main_cangwu_capital",
+      "kind": "lumber",
+      "owner": "shi_xie",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_wood_lumber_bamboo_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_cangwu_resource_3",
+      "commandery": "3k_main_cangwu_capital",
+      "kind": "livestock",
+      "owner": "shi_xie",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_resource_wood_livestock_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_changan_capital",
+      "commandery": "3k_main_changan_capital",
+      "kind": "city",
+      "owner": "ma_teng",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_dong_zhuo",
+        "owner_startpos_id": "2120137582",
+        "primary_building": "3k_city_5",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_changan_resource_1",
+      "commandery": "3k_main_changan_capital",
+      "kind": "jade",
+      "owner": "ma_teng",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_dong_zhuo",
+        "owner_startpos_id": "2120137582",
+        "primary_building": "3k_resource_metal_jade_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_changsha_capital",
+      "commandery": "3k_main_changsha_capital",
+      "kind": "city",
+      "owner": "liu_biao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_sun_jian",
+        "owner_startpos_id": "2120137601",
+        "primary_building": "3k_city_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_changsha_resource_1",
+      "commandery": "3k_main_changsha_capital",
+      "kind": "trade_port",
+      "owner": "liu_biao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_water_trading_port_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_changsha_resource_2",
+      "commandery": "3k_main_changsha_capital",
+      "kind": "craftsmen_armour",
+      "owner": "liu_biao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_metal_craftsmen_armour_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_changsha_resource_3",
+      "commandery": "3k_main_changsha_capital",
+      "kind": "tea",
+      "owner": "liu_biao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_wood_tea_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_chengdu_capital",
+      "commandery": "3k_main_chengdu_capital",
+      "kind": "city",
+      "owner": "yi_province",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_liu_yan",
+        "owner_startpos_id": "2120137699",
+        "primary_building": "3k_city_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_chengdu_resource_1",
+      "commandery": "3k_main_chengdu_capital",
+      "kind": "craftsmen_armour",
+      "owner": "yi_province",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_resource_metal_craftsmen_armour_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_chengdu_resource_2",
+      "commandery": "3k_main_chengdu_capital",
+      "kind": "farms",
+      "owner": "yi_province",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_liu_yan",
+        "owner_startpos_id": "2120137699",
+        "primary_building": "3k_resource_wood_farms_grain_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_chengdu_resource_3",
+      "commandery": "3k_main_chengdu_capital",
+      "kind": "salt",
+      "owner": "yi_province",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_jia_long",
+        "owner_startpos_id": "2120137675",
+        "primary_building": "3k_resource_water_salt_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_chenjun_capital",
+      "commandery": "3k_main_chenjun_capital",
+      "kind": "city",
+      "owner": "cao_cao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_cao_cao",
+        "owner_startpos_id": "2120137566",
+        "primary_building": "3k_city_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_chenjun_resource_1",
+      "commandery": "3k_main_chenjun_capital",
+      "kind": "livestock",
+      "owner": "cao_cao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_wood_livestock_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_chenjun_resource_2",
+      "commandery": "3k_main_chenjun_capital",
+      "kind": "farms",
+      "owner": "cao_cao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_wood_farms_grain_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_chenjun_resource_3",
+      "commandery": "3k_main_luoyang_capital",
+      "kind": "lumber",
+      "owner": "cao_cao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_wood_lumber_pine_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_daijun_capital",
+      "commandery": "3k_main_daijun_capital",
+      "kind": "city",
+      "owner": "yuan_shao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_liu_yu",
+        "owner_startpos_id": "2120137706",
+        "primary_building": "3k_city_3",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_daijun_resource_1",
+      "commandery": "3k_main_daijun_capital",
+      "kind": "horses",
+      "owner": "yuan_shao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_liu_yu",
+        "owner_startpos_id": "2120137706",
+        "primary_building": "3k_resource_fire_northern_horses_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_donghai_capital",
+      "commandery": "3k_main_donghai_capital",
+      "kind": "city",
+      "owner": "liu_bei",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_tao_qian",
+        "owner_startpos_id": "2120137724",
+        "primary_building": "3k_city_4",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_donghai_resource_1",
+      "commandery": "3k_main_donghai_capital",
+      "kind": "fish",
+      "owner": "liu_bei",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_wood_fish_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_dongjun_capital",
+      "commandery": "3k_main_dongjun_capital",
+      "kind": "city",
+      "owner": "cao_cao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_yellow_turban_taishan",
+        "owner_startpos_id": "817420729",
+        "primary_building": "3k_city_4",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_dongjun_resource_1",
+      "commandery": "3k_main_dongjun_capital",
+      "kind": "iron",
+      "owner": "cao_cao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_yellow_turban_generic",
+        "owner_startpos_id": "563926470",
+        "primary_building": "3k_resource_fire_iron_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_donglai_capital",
+      "commandery": "3k_main_donglai_capital",
+      "kind": "city",
+      "owner": "liu_bei",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_city_5",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_donglai_resource_1",
+      "commandery": "3k_main_donglai_capital",
+      "kind": "farms",
+      "owner": "liu_bei",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_wood_farms_grain_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_dongou_capital",
+      "commandery": "3k_main_dongou_capital",
+      "kind": "city",
+      "owner": "sun_clan",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_city_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_dongou_resource_1",
+      "commandery": "3k_main_dongou_capital",
+      "kind": "salt",
+      "owner": "sun_clan",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_resource_water_salt_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_fuling_capital",
+      "commandery": "3k_main_fuling_capital",
+      "kind": "city",
+      "owner": "yi_province",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_city_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_fuling_resource_1",
+      "commandery": "3k_main_fuling_capital",
+      "kind": "livestock",
+      "owner": "yi_province",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_resource_wood_farms_rice_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_gaoliang_capital",
+      "commandery": "3k_main_gaoliang_capital",
+      "kind": "city",
+      "owner": "shi_xie",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_city_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_gaoliang_resource_1",
+      "commandery": "3k_main_gaoliang_capital",
+      "kind": "salt",
+      "owner": "shi_xie",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_water_salt_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_guangling_capital",
+      "commandery": "3k_main_guangling_capital",
+      "kind": "city",
+      "owner": "liu_bei",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_zhang_chao",
+        "owner_startpos_id": "2120137745",
+        "primary_building": "3k_city_3",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_guangling_resource_1",
+      "commandery": "3k_main_guangling_capital",
+      "kind": "farms",
+      "owner": "liu_bei",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_zhai_rong",
+        "owner_startpos_id": "1570674462",
+        "primary_building": "3k_resource_wood_farms_grain_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_guangling_resource_2",
+      "commandery": "3k_main_guangling_capital",
+      "kind": "trade_port",
+      "owner": "liu_bei",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_water_trading_port_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_hanzhong_capital",
+      "commandery": "3k_main_hanzhong_capital",
+      "kind": "city",
+      "owner": "yi_province",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_zhang_lu",
+        "owner_startpos_id": "2120137618",
+        "primary_building": "3k_city_3",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_hanzhong_resource_1",
+      "commandery": "3k_main_hanzhong_capital",
+      "kind": "silk",
+      "owner": "yi_province",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_dong_zhuo",
+        "owner_startpos_id": "2120137582",
+        "primary_building": "3k_resource_water_silk_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_hedong_capital",
+      "commandery": "3k_main_hedong_capital",
+      "kind": "city",
+      "owner": "cao_cao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_city_5",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_hedong_resource_1",
+      "commandery": "3k_main_hedong_capital",
+      "kind": "trade_port",
+      "owner": "cao_cao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_wang_kuang",
+        "owner_startpos_id": "2120137726",
+        "primary_building": "3k_resource_metal_copper_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_henei_capital",
+      "commandery": "3k_main_henei_capital",
+      "kind": "city",
+      "owner": "cao_cao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_city_5",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_henei_resource_1",
+      "commandery": "3k_main_henei_capital",
+      "kind": "farms",
+      "owner": "cao_cao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_yellow_turban_taishan",
+        "owner_startpos_id": "817420729",
+        "primary_building": "3k_resource_wood_farms_grain_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_hepu_capital",
+      "commandery": "3k_main_hepu_capital",
+      "kind": "city",
+      "owner": "shi_xie",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_shi_xie",
+        "owner_startpos_id": "2120137592",
+        "primary_building": "3k_city_4",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_hepu_resource_1",
+      "commandery": "3k_main_hepu_capital",
+      "kind": "fish",
+      "owner": "shi_xie",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_wood_fish_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_hepu_resource_2",
+      "commandery": "3k_main_hepu_capital",
+      "kind": "lumber",
+      "owner": "shi_xie",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_resource_wood_lumber_bamboo_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_jianan_capital",
+      "commandery": "3k_main_jianan_capital",
+      "kind": "city",
+      "owner": "sun_clan",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_city_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_jianan_resource_1",
+      "commandery": "3k_main_jianan_capital",
+      "kind": "farms",
+      "owner": "sun_clan",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_resource_wood_farms_rice_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_jianan_resource_2",
+      "commandery": "3k_main_jianan_capital",
+      "kind": "lumber",
+      "owner": "sun_clan",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_resource_wood_lumber_bamboo_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_jiangxia_capital",
+      "commandery": "3k_main_jiangxia_capital",
+      "kind": "city",
+      "owner": "liu_biao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_huang_zu",
+        "owner_startpos_id": "2120137667",
+        "primary_building": "3k_city_5",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_jiangxia_resource_1",
+      "commandery": "3k_main_jiangxia_capital",
+      "kind": "farms",
+      "owner": "liu_biao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_huang_zu",
+        "owner_startpos_id": "2120137667",
+        "primary_building": "3k_resource_wood_farms_grain_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_jiangyang_capital",
+      "commandery": "3k_main_jiangyang_capital",
+      "kind": "city",
+      "owner": "yi_province",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_jia_long",
+        "owner_startpos_id": "2120137675",
+        "primary_building": "3k_city_3",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_jiangyang_resource_1",
+      "commandery": "3k_main_jiangyang_capital",
+      "kind": "farms",
+      "owner": "yi_province",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_resource_wood_farms_grain_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_jiangyang_resource_2",
+      "commandery": "3k_main_jiangyang_capital",
+      "kind": "lumber",
+      "owner": "yi_province",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_resource_wood_lumber_pine_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_jiangyang_resource_3",
+      "commandery": "3k_main_jiangyang_capital",
+      "kind": "copper",
+      "owner": "yi_province",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_resource_metal_copper_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_jianning_capital",
+      "commandery": "3k_main_jianning_capital",
+      "kind": "city",
+      "owner": "yi_province",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_city_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_jianning_resource_1",
+      "commandery": "3k_main_jianning_capital",
+      "kind": "iron",
+      "owner": "yi_province",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_resource_fire_iron_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_jianning_resource_2",
+      "commandery": "3k_main_jianning_capital",
+      "kind": "spice",
+      "owner": "yi_province",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_resource_water_spice_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_jianye_capital",
+      "commandery": "3k_main_jianye_capital",
+      "kind": "city",
+      "owner": "sun_clan",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_liu_yao",
+        "owner_startpos_id": "2120137703",
+        "primary_building": "3k_city_4",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_jianye_resource_1",
+      "commandery": "3k_main_jianye_capital",
+      "kind": "salt",
+      "owner": "sun_clan",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_water_salt_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_jianye_resource_2",
+      "commandery": "3k_main_jianye_capital",
+      "kind": "copper",
+      "owner": "sun_clan",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_metal_copper_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_jiaozhi_capital",
+      "commandery": "3k_main_jiaozhi_capital",
+      "kind": "city",
+      "owner": "shi_xie",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_shi_xie",
+        "owner_startpos_id": "2120137592",
+        "primary_building": "3k_city_3",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_jiaozhi_resource_1",
+      "commandery": "3k_main_jiaozhi_capital",
+      "kind": "farms",
+      "owner": "shi_xie",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_shi_xie",
+        "owner_startpos_id": "2120137592",
+        "primary_building": "3k_resource_wood_farms_rice_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_jiaozhi_resource_2",
+      "commandery": "3k_main_jiaozhi_capital",
+      "kind": "tea",
+      "owner": "shi_xie",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_resource_water_spice_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_jincheng_capital",
+      "commandery": "3k_main_jincheng_capital",
+      "kind": "city",
+      "owner": "ma_teng",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_sui",
+        "owner_startpos_id": "2120137647",
+        "primary_building": "3k_city_4",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_jincheng_resource_1",
+      "commandery": "3k_main_jincheng_capital",
+      "kind": "silk",
+      "owner": "ma_teng",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_sui",
+        "owner_startpos_id": "2120137647",
+        "primary_building": "3k_resource_water_silk_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_jincheng_resource_2",
+      "commandery": "3k_main_jincheng_capital",
+      "kind": "horses",
+      "owner": "ma_teng",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_ma_teng",
+        "owner_startpos_id": "2120137707",
+        "primary_building": "3k_resource_fire_northern_horses_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_jingzhou_capital",
+      "commandery": "3k_main_jingzhou_capital",
+      "kind": "city",
+      "owner": "liu_biao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_city_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_jingzhou_resource_1",
+      "commandery": "3k_main_jingzhou_capital",
+      "kind": "livestock",
+      "owner": "liu_biao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_cai_mao",
+        "owner_startpos_id": "2120137630",
+        "primary_building": "3k_resource_wood_livestock_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_kuaiji_capital",
+      "commandery": "3k_main_kuaiji_capital",
+      "kind": "city",
+      "owner": "sun_clan",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_city_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_kuaiji_resource_1",
+      "commandery": "3k_main_kuaiji_capital",
+      "kind": "farms",
+      "owner": "sun_clan",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_resource_wood_farms_rice_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_kuaiji_resource_2",
+      "commandery": "3k_main_kuaiji_capital",
+      "kind": "livestock",
+      "owner": "sun_clan",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_resource_wood_livestock_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_langye_capital",
+      "commandery": "3k_main_langye_capital",
+      "kind": "city",
+      "owner": "liu_bei",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_city_4",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_langye_resource_1",
+      "commandery": "3k_main_langye_capital",
+      "kind": "lumber",
+      "owner": "liu_bei",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_wood_lumber_pine_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_langye_resource_2",
+      "commandery": "3k_main_langye_capital",
+      "kind": "fish",
+      "owner": "liu_bei",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_wood_fish_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_lingling_capital",
+      "commandery": "3k_main_lingling_capital",
+      "kind": "city",
+      "owner": "liu_biao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_city_3",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_lingling_resource_1",
+      "commandery": "3k_main_lingling_capital",
+      "kind": "tools",
+      "owner": "liu_biao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_wood_farms_rice_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_lingling_resource_2",
+      "commandery": "3k_main_lingling_capital",
+      "kind": "lumber",
+      "owner": "liu_biao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_wood_lumber_bamboo_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_lujiang_capital",
+      "commandery": "3k_main_lujiang_capital",
+      "kind": "city",
+      "owner": "sun_clan",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_city_4",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_lujiang_resource_1",
+      "commandery": "3k_main_lujiang_capital",
+      "kind": "fish",
+      "owner": "sun_clan",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_wood_fish_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_lujiang_resource_2",
+      "commandery": "3k_main_lujiang_capital",
+      "kind": "lumber",
+      "owner": "sun_clan",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_wood_lumber_pine_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_luling_capital",
+      "commandery": "3k_main_luling_capital",
+      "kind": "city",
+      "owner": "sun_clan",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_city_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_luling_resource_1",
+      "commandery": "3k_main_luling_capital",
+      "kind": "copper",
+      "owner": "sun_clan",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_resource_wood_lumber_bamboo_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_luoyang_capital",
+      "commandery": "3k_main_luoyang_capital",
+      "kind": "city",
+      "owner": "cao_cao",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_city_10",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_luoyang_resource_1",
+      "commandery": "3k_main_luoyang_capital",
+      "kind": "trade_port",
+      "owner": "cao_cao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_dong_zhuo",
+        "owner_startpos_id": "2120137582",
+        "primary_building": "3k_resource_water_trading_port_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_nanhai_capital",
+      "commandery": "3k_main_nanhai_capital",
+      "kind": "city",
+      "owner": "shi_xie",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_city_3",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_nanhai_resource_1",
+      "commandery": "3k_main_nanhai_capital",
+      "kind": "farms",
+      "owner": "shi_xie",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_wood_farms_rice_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_nanhai_resource_2",
+      "commandery": "3k_main_nanhai_capital",
+      "kind": "trade_port",
+      "owner": "shi_xie",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_resource_wood_livestock_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_nanyang_capital",
+      "commandery": "3k_main_nanyang_capital",
+      "kind": "city",
+      "owner": "cao_cao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_yuan_shu",
+        "owner_startpos_id": "2120137736",
+        "primary_building": "3k_city_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_nanyang_resource_1",
+      "commandery": "3k_main_nanyang_capital",
+      "kind": "jade",
+      "owner": "cao_cao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_metal_jade_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_penchang_capital",
+      "commandery": "3k_main_penchang_capital",
+      "kind": "city",
+      "owner": "liu_bei",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_wang_lang",
+        "owner_startpos_id": "2120137730",
+        "primary_building": "3k_city_3",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_penchang_resource_1",
+      "commandery": "3k_main_penchang_capital",
+      "kind": "temple",
+      "owner": "liu_bei",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_yellow_turban_generic",
+        "owner_startpos_id": "563926470",
+        "primary_building": "3k_ytr_resource_earth_temple_yellow_turban_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_pingyuan_capital",
+      "commandery": "3k_main_pingyuan_capital",
+      "kind": "city",
+      "owner": "yuan_shao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_city_3",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_pingyuan_resource_1",
+      "commandery": "3k_main_pingyuan_capital",
+      "kind": "salt",
+      "owner": "yuan_shao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_water_salt_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_poyang_capital",
+      "commandery": "3k_main_poyang_capital",
+      "kind": "city",
+      "owner": "sun_clan",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_city_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_poyang_resource_1",
+      "commandery": "3k_main_poyang_capital",
+      "kind": "iron",
+      "owner": "sun_clan",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_fire_iron_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_poyang_resource_2",
+      "commandery": "3k_main_poyang_capital",
+      "kind": "copper",
+      "owner": "sun_clan",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_metal_copper_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_poyang_resource_3",
+      "commandery": "3k_main_poyang_capital",
+      "kind": "craftsmen_weapon",
+      "owner": "sun_clan",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_resource_metal_craftsmen_weapon_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_runan_capital",
+      "commandery": "3k_main_runan_capital",
+      "kind": "city",
+      "owner": "cao_cao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_yellow_turban_rebels",
+        "owner_startpos_id": "2120137764",
+        "primary_building": "3k_city_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_runan_resource_1",
+      "commandery": "3k_main_runan_capital",
+      "kind": "iron",
+      "owner": "cao_cao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_yellow_turban_rebels",
+        "owner_startpos_id": "2120137764",
+        "primary_building": "3k_resource_fire_iron_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_shangdang_capital",
+      "commandery": "3k_main_shangdang_capital",
+      "kind": "city",
+      "owner": "cao_cao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_gao_gan",
+        "owner_startpos_id": "2120137634",
+        "primary_building": "3k_city_3",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_shangdang_resource_1",
+      "commandery": "3k_main_shangdang_capital",
+      "kind": "farms",
+      "owner": "cao_cao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_zhang_yang",
+        "owner_startpos_id": "2120137755",
+        "primary_building": "3k_resource_wood_farms_grain_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_shangyong_capital",
+      "commandery": "3k_main_shangyong_capital",
+      "kind": "city",
+      "owner": "liu_biao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_city_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_shangyong_resource_1",
+      "commandery": "3k_main_shangyong_capital",
+      "kind": "lumber",
+      "owner": "liu_biao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_wood_lumber_pine_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_shangyong_resource_2",
+      "commandery": "3k_main_shangyong_capital",
+      "kind": "craftsmen_weapon",
+      "owner": "liu_biao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_metal_craftsmen_weapon_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_shoufang_capital",
+      "commandery": "3k_main_shoufang_capital",
+      "kind": "city",
+      "owner": "ma_teng",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_city_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_shoufang_resource_1",
+      "commandery": "3k_main_shoufang_capital",
+      "kind": "horses",
+      "owner": "ma_teng",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_resource_fire_northern_horses_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_shoufang_resource_2",
+      "commandery": "3k_main_shoufang_capital",
+      "kind": "craftsmen_mounts",
+      "owner": "ma_teng",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_resource_metal_craftsmen_animal_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_shoufang_resource_3",
+      "commandery": "3k_main_shoufang_capital",
+      "kind": "salt",
+      "owner": "ma_teng",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_water_salt_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_taishan_capital",
+      "commandery": "3k_main_taishan_capital",
+      "kind": "city",
+      "owner": "liu_bei",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_yellow_turban_taishan",
+        "owner_startpos_id": "817420729",
+        "primary_building": "3k_city_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_taishan_resource_1",
+      "commandery": "3k_main_taishan_capital",
+      "kind": "trade_port",
+      "owner": "liu_bei",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_yellow_turban_generic",
+        "owner_startpos_id": "563926470",
+        "primary_building": "3k_resource_water_trading_port_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_taiyuan_capital",
+      "commandery": "3k_main_taiyuan_capital",
+      "kind": "city",
+      "owner": "yuan_shao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_city_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_taiyuan_resource_1",
+      "commandery": "3k_main_taiyuan_capital",
+      "kind": "iron",
+      "owner": "yuan_shao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_fire_iron_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_taiyuan_resource_2",
+      "commandery": "3k_main_taiyuan_capital",
+      "kind": "tools",
+      "owner": "yuan_shao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_metal_tools_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_tongan_capital",
+      "commandery": "3k_main_tongan_capital",
+      "kind": "city",
+      "owner": "sun_clan",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_city_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_tongan_resource_1",
+      "commandery": "3k_main_tongan_capital",
+      "kind": "livestock",
+      "owner": "sun_clan",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_resource_metal_tools_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_weijun_capital",
+      "commandery": "3k_main_weijun_capital",
+      "kind": "city",
+      "owner": "yuan_shao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_yuan_shao",
+        "owner_startpos_id": "2120137610",
+        "primary_building": "3k_city_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_weijun_resource_1",
+      "commandery": "3k_main_weijun_capital",
+      "kind": "farms",
+      "owner": "yuan_shao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_wood_farms_grain_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_wudu_capital",
+      "commandery": "3k_main_wudu_capital",
+      "kind": "city",
+      "owner": "ma_teng",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_yellow_turban_generic",
+        "owner_startpos_id": "563926470",
+        "primary_building": "3k_city_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_wudu_resource_1",
+      "commandery": "3k_main_wudu_capital",
+      "kind": "silk",
+      "owner": "ma_teng",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_ma_teng",
+        "owner_startpos_id": "2120137707",
+        "primary_building": "3k_resource_water_silk_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_wudu_resource_2",
+      "commandery": "3k_main_wudu_capital",
+      "kind": "copper",
+      "owner": "ma_teng",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_yellow_turban_anding",
+        "owner_startpos_id": "757417222",
+        "primary_building": "3k_resource_metal_copper_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_wuling_capital",
+      "commandery": "3k_main_wuling_capital",
+      "kind": "city",
+      "owner": "liu_biao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_city_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_wuling_resource_1",
+      "commandery": "3k_main_wuling_capital",
+      "kind": "farms",
+      "owner": "liu_biao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_wood_farms_rice_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_wuling_resource_2",
+      "commandery": "3k_main_wuling_capital",
+      "kind": "tools",
+      "owner": "liu_biao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_wood_livestock_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_wuwei_capital",
+      "commandery": "3k_main_wuwei_capital",
+      "kind": "city",
+      "owner": "ma_teng",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_city_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_wuwei_resource_1",
+      "commandery": "3k_main_wuwei_capital",
+      "kind": "horses",
+      "owner": "ma_teng",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_resource_fire_northern_horses_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_wuwei_resource_2",
+      "commandery": "3k_main_wuwei_capital",
+      "kind": "farms",
+      "owner": "ma_teng",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_resource_wood_farms_grain_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_xiangyang_capital",
+      "commandery": "3k_main_xiangyang_capital",
+      "kind": "city",
+      "owner": "liu_biao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_liu_biao",
+        "owner_startpos_id": "2120137693",
+        "primary_building": "3k_city_5",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_xiangyang_resource_1",
+      "commandery": "3k_main_xiangyang_capital",
+      "kind": "tools",
+      "owner": "liu_biao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_yellow_turban_generic",
+        "owner_startpos_id": "563926470",
+        "primary_building": "3k_resource_metal_tools_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_xihe_capital",
+      "commandery": "3k_main_xihe_capital",
+      "kind": "city",
+      "owner": "ma_teng",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_city_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_xihe_resource_1",
+      "commandery": "3k_main_xihe_capital",
+      "kind": "fish",
+      "owner": "ma_teng",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_wood_fish_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_xindu_capital",
+      "commandery": "3k_main_xindu_capital",
+      "kind": "city",
+      "owner": "sun_clan",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_city_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_xindu_resource_1",
+      "commandery": "3k_main_xindu_capital",
+      "kind": "lumber",
+      "owner": "sun_clan",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_resource_wood_lumber_bamboo_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_xindu_resource_2",
+      "commandery": "3k_main_xindu_capital",
+      "kind": "fish",
+      "owner": "sun_clan",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_wood_fish_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_yangzhou_capital",
+      "commandery": "3k_main_yangzhou_capital",
+      "kind": "city",
+      "owner": "cao_cao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_city_4",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_yangzhou_resource_1",
+      "commandery": "3k_main_yangzhou_capital",
+      "kind": "livestock",
+      "owner": "cao_cao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_wood_livestock_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_yangzhou_resource_2",
+      "commandery": "3k_main_yangzhou_capital",
+      "kind": "farms",
+      "owner": "cao_cao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_kong_zhou",
+        "owner_startpos_id": "2120137685",
+        "primary_building": "3k_resource_wood_farms_grain_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_yangzhou_resource_3",
+      "commandery": "3k_main_yangzhou_capital",
+      "kind": "tools",
+      "owner": "cao_cao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_metal_tools_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_yanmen_capital",
+      "commandery": "3k_main_yanmen_capital",
+      "kind": "city",
+      "owner": "yuan_shao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_zhang_yan",
+        "owner_startpos_id": "2120137746",
+        "primary_building": "3k_city_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_yanmen_resource_1",
+      "commandery": "3k_main_yanmen_capital",
+      "kind": "lumber",
+      "owner": "yuan_shao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_wood_lumber_pine_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_yingchuan_capital",
+      "commandery": "3k_main_yingchuan_capital",
+      "kind": "city",
+      "owner": "cao_cao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_city_4",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_yingchuan_resource_1",
+      "commandery": "3k_main_yingchuan_capital",
+      "kind": "farms",
+      "owner": "cao_cao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_liu_dai",
+        "owner_startpos_id": "2120137698",
+        "primary_building": "3k_resource_wood_farms_grain_3",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_yizhou_island_capital",
+      "commandery": "3k_main_yizhou_island_capital",
+      "kind": "city",
+      "owner": "sun_clan",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_city_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_yizhou_island_resource_1",
+      "commandery": "3k_main_yizhou_island_capital",
+      "kind": "fish",
+      "owner": "sun_clan",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_resource_wood_fish_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_youbeiping_capital",
+      "commandery": "3k_main_youbeiping_capital",
+      "kind": "city",
+      "owner": "yuan_shao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_gongsun_zan",
+        "owner_startpos_id": "2120137584",
+        "primary_building": "3k_city_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_youbeiping_resource_1",
+      "commandery": "3k_main_youbeiping_capital",
+      "kind": "trade_port",
+      "owner": "yuan_shao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_water_trading_port_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_youzhou_capital",
+      "commandery": "3k_main_youzhou_capital",
+      "kind": "city",
+      "owner": "yuan_shao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_liu_yu",
+        "owner_startpos_id": "2120137706",
+        "primary_building": "3k_city_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_youzhou_resource_1",
+      "commandery": "3k_main_youzhou_capital",
+      "kind": "iron",
+      "owner": "yuan_shao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_fire_iron_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_yu_capital",
+      "commandery": "3k_main_yu_capital",
+      "kind": "city",
+      "owner": "yuan_shao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_gongsun_du",
+        "owner_startpos_id": "2120137639",
+        "primary_building": "3k_city_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_yu_resource_1",
+      "commandery": "3k_main_yu_capital",
+      "kind": "tools",
+      "owner": "yuan_shao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_gongsun_du",
+        "owner_startpos_id": "2120137639",
+        "primary_building": "3k_resource_metal_tools_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_yulin_capital",
+      "commandery": "3k_main_yulin_capital",
+      "kind": "city",
+      "owner": "shi_xie",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_city_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_yulin_resource_1",
+      "commandery": "3k_main_yulin_capital",
+      "kind": "trade_port",
+      "owner": "shi_xie",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_water_trading_port_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_yulin_resource_2",
+      "commandery": "3k_main_yulin_capital",
+      "kind": "spice",
+      "owner": "shi_xie",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_resource_water_spice_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_yuzhang_capital",
+      "commandery": "3k_main_yuzhang_capital",
+      "kind": "city",
+      "owner": "sun_clan",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_city_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_yuzhang_resource_1",
+      "commandery": "3k_main_yuzhang_capital",
+      "kind": "farms",
+      "owner": "sun_clan",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_resource_wood_farms_rice_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_yuzhang_resource_2",
+      "commandery": "3k_main_yuzhang_capital",
+      "kind": "livestock",
+      "owner": "sun_clan",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_resource_wood_livestock_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_zangke_capital",
+      "commandery": "3k_main_zangke_capital",
+      "kind": "city",
+      "owner": "shi_xie",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_city_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_zangke_resource_1",
+      "commandery": "3k_main_zangke_capital",
+      "kind": "tea",
+      "owner": "shi_xie",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_resource_wood_tea_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_zangke_resource_2",
+      "commandery": "3k_main_zangke_capital",
+      "kind": "trade_port",
+      "owner": "shi_xie",
+      "source_2019": {
+        "owner_faction": null,
+        "owner_startpos_id": null,
+        "primary_building": "3k_resource_water_trading_port_0",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_zhongshan_capital",
+      "commandery": "3k_main_zhongshan_capital",
+      "kind": "city",
+      "owner": "yuan_shao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_han_empire",
+        "owner_startpos_id": "2120137657",
+        "primary_building": "3k_city_2",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "explicit_sandbox_commandery_owner"
+    },
+    {
+      "id": "3k_main_zhongshan_resource_1",
+      "commandery": "3k_main_zhongshan_capital",
+      "kind": "livestock",
+      "owner": "yuan_shao",
+      "source_2019": {
+        "owner_faction": "3k_main_faction_yellow_turban_generic",
+        "owner_startpos_id": "563926470",
+        "primary_building": "3k_resource_wood_livestock_1",
+        "population": 100000,
+        "development_points": 5
+      },
+      "assignment_basis": "inherit_sandbox_commandery_owner"
+    }
+  ]
+}

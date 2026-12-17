@@ -270,6 +270,41 @@ public final class SettlementNameplateProbe {
           Files.write(output.resolve("faction_identity_actual_"+variant+".tsv"),results.values());
         }
         System.out.println("FACTION_NATIVE_IDENTITY_PASS 8 distinct factions, 16 native spawns, two slot permutations");
+        // Full ownership candidate, real native TMX loader. No simulated turn claims.
+        var prior=java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<com.corrodinggames.rts.game.units.BaseUnit,Boolean>());
+        for(var u:com.corrodinggames.rts.game.units.BaseUnit.getGlobalUnitList())prior.add(u);
+        var se=new java.util.HashMap<String,String[]>();
+        for(String row:Files.readAllLines(output.resolve("sandbox8_expected.tsv"))){
+          String[] p=row.split("\t");check(p.length==5,"sandbox TSV");check(se.put(p[2]+","+p[3],p)==null,"sandbox expected duplicate");
+        }
+        check(se.size()==210,"sandbox expected count");
+        e.tileMap=new TileMap();
+        try(var in=Files.newInputStream(output.resolve("Three_Kingdoms_V65_Sandbox8_Candidate.tmx"))){e.tileMap.loadMapFromStream(in,false);}
+        int owned=0,neutral=0,controllers=0;int[] teamCities=new int[8],teamFactions=new int[8];
+        var actualScenario=new java.util.TreeMap<String,String>();
+        for(var u:com.corrodinggames.rts.game.units.BaseUnit.getGlobalUnitList()){
+          if(prior.contains(u))continue;
+          check(u instanceof CustomUnit,"sandbox unexpected unit type");
+          CustomUnit cu=(CustomUnit)u;
+          String key=(int)cu.posX+","+(int)cu.posY;String[] p=se.remove(key);
+          check(p!=null,"sandbox unexpected or duplicate coordinate "+key);
+          check(cu.posX==Integer.parseInt(p[2])&&cu.posY==Integer.parseInt(p[3]),"sandbox position "+key);
+          check(cu.unitConfig==CustomUnitConfig.findConfigByName(p[0]),"sandbox wrong config "+key);
+          int slot=Integer.parseInt(p[1]);check(cu.team==(slot<0?PlayerTeam.k(-1):slots[slot]),"sandbox wrong owner "+key);
+          switch(p[4]){
+            case "settlement" -> {owned++;teamCities[slot]++;check(cu.getTags().a(com.corrodinggames.rts.game.units.custom.AnimationTag.a("tw3k_city")),"sandbox city tag");}
+            case "gate" -> neutral++;
+            case "faction" -> {teamFactions[slot]++;check(cu.getTags().a(com.corrodinggames.rts.game.units.custom.AnimationTag.a("tw3k_faction")),"sandbox faction tag");}
+            case "controller" -> {controllers++;check(cu.getTags().a(com.corrodinggames.rts.game.units.custom.AnimationTag.a("tw3k_controller")),"sandbox controller tag");}
+            default -> throw new IllegalStateException("bad sandbox type");
+          }
+          actualScenario.put(key,String.join("\t",p));
+        }
+        check(se.isEmpty()&&actualScenario.size()==210&&owned==192&&neutral==9&&controllers==1,"sandbox counts");
+        for(int slot=0;slot<8;slot++)check(teamFactions[slot]==1&&teamCities[slot]>0,"sandbox slot topology "+slot);
+        Files.write(output.resolve("sandbox8_actual.tsv"),actualScenario.values());
+        System.out.println("SANDBOX8_NATIVE_OWNERSHIP_PASS 210 objects, 192 owned settlements, 9 neutral gates, 8 factions, 1 controller");
+
 
 
       }
