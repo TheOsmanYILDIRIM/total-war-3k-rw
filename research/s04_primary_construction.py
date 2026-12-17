@@ -55,6 +55,9 @@ def apply_s04(root,staging,starts,cat,out):
     for name in ('action_queueUpgrade','action_cancelUpgrade'):
         old=section(base,name)
         new=edit(edit(old,'isActive','false'),'requireConditional','false')
+        # Remove legacy fixed debit/refund from inherited actions, not just their guards.
+        new,n=re.subn(r'(?m)^addResources: .*\n','',new)
+        assert n==1,(name,n)
         base=replace_section(base,name,new)
     p.write_text(base)
     rows=[]
