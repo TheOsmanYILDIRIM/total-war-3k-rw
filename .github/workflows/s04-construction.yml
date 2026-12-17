@@ -67,7 +67,7 @@ jobs:
           CP=$(paste -sd: "$RUNNER_TEMP/jars.txt")
           ASSETS=$(find "$RUNNER_TEMP/rwx" -type d -name assets | head -n 1)
           export LIBGL_ALWAYS_SOFTWARE=1
-          for mode in normal reverse duplicate-income; do
+          for mode in normal reverse duplicate-income early-completion; do
             SESSION="$RUNNER_TEMP/session-$mode"
             cp -a "$RUNNER_TEMP/session" "$SESSION"
             OUT="$GITHUB_WORKSPACE/evidence/$mode"
@@ -84,6 +84,15 @@ jobs:
           p.write_text(s.replace(old,'tw3k_treasury=memory.netIncome*2,'))
           PY
             fi
+            if [ "$mode" = early-completion ]; then
+              python3 - "$SESSION/mods/units/Sandbox8/Campaign/capital.template" <<'PY'
+          from pathlib import Path
+          import sys
+          p=Path(sys.argv[1]);s=p.read_text();old="memory.buildRemaining == 1"
+          assert s.count(old)==1
+          p.write_text(s.replace(old,"memory.buildRemaining >= 1"))
+          PY
+            fi
             set +e
             (cd "$SESSION" && XDG_DATA_HOME="$SESSION/data" timeout 180 java -Xmx4g "-Dlaunch.dir=$SESSION" "-Drwx.assetsDir=$ASSETS" "-Dsandbox.reverse=$([ "$mode" = reverse ] && echo true || echo false)" -cp "$RUNNER_TEMP/classes:$CP" Sandbox8ConstructionProbe "$OUT") > "$OUT/runtime.log" 2>&1
             RC=$?
@@ -93,6 +102,10 @@ jobs:
             if [ "$mode" = duplicate-income ]; then
               test "$RC" = 1
               grep -q 'IllegalStateException: treasury reconciliation' "$OUT/runtime.log"
+              ! grep -q S04_NATIVE_CONSTRUCTION_PASS "$OUT/runtime.log"
+            elif [ "$mode" = early-completion ]; then
+              test "$RC" = 1
+              grep -Eq 'IllegalStateException: (ACK |construction duration |reserved cost |site state )' "$OUT/runtime.log"
               ! grep -q S04_NATIVE_CONSTRUCTION_PASS "$OUT/runtime.log"
             else
               test "$RC" = 0

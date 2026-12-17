@@ -117,11 +117,13 @@ public final class Sandbox8ConstructionProbe {
         check(build.size()==192,"construction catalog count");
         // Test a city and a county of different commanderies, with genuine source
         // prices/durations. Seed starting funds only in the disposable probe.
-        Site upgrade=sites.stream().filter(s->s.unit.team.teamId==0&&s.kind.equals("city")&&s.level<10).findFirst().orElseThrow();
+        Site upgrade=sites.stream().filter(s->s.unit.team.teamId==0&&s.kind.equals("city")&&s.level<10&&sites.stream().anyMatch(c->!c.kind.equals("city")&&build.get(c.id).parent.equals(s.id)&&c.level<build.get(c.id).max&&build.get(c.id).tech[c.level]==0)).findFirst().orElseThrow();
         Build ub=build.get(upgrade.id);
-        Site child=sites.stream().filter(s->!s.kind.equals("city")&&build.get(s.id).parent.equals(upgrade.id)&&s.level<build.get(s.id).max&&build.get(s.id).tech[s.level]==0).findFirst().orElse(null);
+        Site child=sites.stream().filter(s->!s.kind.equals("city")&&build.get(s.id).parent.equals(upgrade.id)&&s.level<build.get(s.id).max&&build.get(s.id).tech[s.level]==0).findFirst().orElseThrow();
         Site county=sites.stream().filter(s->!s.kind.equals("city")&&s.unit.team.teamId==1&&s.level<build.get(s.id).max&&build.get(s.id).tech[s.level]==0).findFirst().orElseThrow();
         Build cb=build.get(county.id);
+        Site expensive=sites.stream().filter(s->s.level<build.get(s.id).max&&build.get(s.id).tech[s.level]==0&&build.get(s.id).cost[s.level]>treasury[s.unit.team.teamId]).findFirst().orElseThrow();
+        action(expensive.unit,"queueUpgrade");check(value(expensive.unit,"pending")==0,"insufficient treasury");
         for(int t=0;t<8;t++){action(factions[t],"testSeedFunds");treasury[t]+=2000;}
         for(int i=0;i<4;i++)round(all);
         int price=ub.cost[upgrade.level],duration=ub.time[upgrade.level],cp=cb.cost[county.level],cd=cb.time[county.level];
@@ -130,7 +132,7 @@ public final class Sandbox8ConstructionProbe {
         action(upgrade.unit,"cancelUpgrade");action(upgrade.unit,"cancelUpgrade");for(int i=0;i<4;i++)round(all);
         check(value(factions[0],"auditTreasury")==treasury[0],"refund once");
         action(upgrade.unit,"queueUpgrade");action(upgrade.unit,"queueUpgrade");treasury[0]-=price;
-        if(child!=null){action(child.unit,"queueUpgrade");check(value(child.unit,"pending")==0,"commandery double reservation");}
+        action(child.unit,"queueUpgrade");check(value(child.unit,"pending")==0,"commandery double reservation");
         action(county.unit,"queueUpgrade");treasury[1]-=cp;
         Site locked=sites.stream().filter(s->s.level<build.get(s.id).max&&build.get(s.id).tech[s.level]==1).findFirst().orElseThrow();
         action(locked.unit,"queueUpgrade");check(value(locked.unit,"pending")==0,"reform gate");
@@ -143,6 +145,8 @@ public final class Sandbox8ConstructionProbe {
         int[] modifiers={15,25,40,50,65};
         for(int turn=1;turn<=20;turn++){
           long[] net=new long[8],balance=new long[8],silk=new long[8],spice=new long[8],sm=new long[8],pm=new long[8];
+          if(turn==2){action(child.unit,"queueUpgrade");check(value(child.unit,"pending")==0,"commandery reservation lost during construction");}
+          if(turn==duration+1){action(child.unit,"queueUpgrade");check(value(child.unit,"pending")==1,"commandery reservation not released");action(child.unit,"cancelUpgrade");check(value(child.unit,"pending")==0,"child cancellation");}
           if(turn==11)action(factions[0],"releaseSabre");
           for(int n=0;n<7;n++)action(factions[reverse?7-n:n],"endTurn");
           for(int i=0;i<5;i++)round(all);
