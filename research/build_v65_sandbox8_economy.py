@@ -207,6 +207,12 @@ for k,v in cat.items():
     level=min(limit,int(match[2])) if exact else 0
     reason='matched_2019_building_tier' if exact else 'missing_or_different_chain_fallback_zero'
     if exact and int(match[2])>limit:reason='matched_2019_tier_clamped_to_supported_chain'
+    # S04 aligns the resource profile index (0 = source tier 1) with the
+    # source suffix before costing upgrades. Preserve the legacy S03 package.
+    if a.construction and exact and kind!='city':
+        source_level=int(match[2])
+        level=max(0,min(limit,source_level-1))
+        reason='matched_2019_resource_tier_index' if source_level>0 and source_level<=limit+1 else 'source_resource_zero_or_out_of_range_fallback'
     init=sections(economy)['hiddenAction_init']
     init_value=re.search(r'(?m)^setUnitMemory: (.*)$',init).group(1)
     s+='\n[hiddenAction_init]\nsetUnitMemory: '+init_value+', development='+str(level)+'\n'

@@ -11,7 +11,7 @@
   "rules": {
     "money_divisor": 10,
     "rounding": "ceil",
-    "resource_level": "runtime 0 = source tier 1; legacy S03 starts retained; source level 0 represented by productive fallback",
+    "resource_level": "runtime 0 = source tier 1, positive source suffix maps to index suffix-1 in S04; source tier 0 or unmatched record uses existing S03 productive fallback. Grain/pine and other canonical branch profiles remain S03 approximations.",
     "secondary_slot_points_per_slot": 2,
     "simultaneous_projects_per_commandery": 1,
     "cancel": "full reserved-cost refund; sandbox policy",
