@@ -12,7 +12,9 @@ ap=argparse.ArgumentParser()
 ap.add_argument('--s03',required=True,type=Path)
 ap.add_argument('--output',required=True,type=Path)
 ap.add_argument('--construction',action='store_true')
+ap.add_argument('--secondary',action='store_true')
 a=ap.parse_args()
+if a.secondary:a.construction=True
 source=a.s03.resolve()
 assert subprocess.check_output(['git','-C',str(source),'rev-parse','HEAD'],text=True).strip()==PIN
 assert not subprocess.check_output(['git','-C',str(source),'status','--porcelain','--untracked-files=no'],text=True).strip()
@@ -239,8 +241,11 @@ assert len(starts)==192 and set(starts)=={k for k,v in cat.items() if v['kind']!
 if a.construction:
     from s04_primary_construction import apply_s04
     apply_s04(ROOT,s02,starts,cat,out)
+    if a.secondary:
+        from s04_secondary_construction import apply_secondary
+        apply_secondary(ROOT,s02,starts,cat,out)
 mapfile=out/'Three_Kingdoms_V65_Sandbox8_Candidate.tmx'
-mod=out/('Three_Kingdoms_V65_Sandbox8_Construction.rwmod' if a.construction else 'Three_Kingdoms_V65_Sandbox8_Economy.rwmod')
+mod=out/('Three_Kingdoms_V65_Sandbox8_Districts.rwmod' if a.secondary else 'Three_Kingdoms_V65_Sandbox8_Construction.rwmod' if a.construction else 'Three_Kingdoms_V65_Sandbox8_Economy.rwmod')
 with zipfile.ZipFile(mod,'w',compression=zipfile.ZIP_DEFLATED) as z:
     z.writestr('mod-info.txt','[mod]\ntitle: 3K V65 Sandbox8 Economy Candidate\nminVersion: 1.15\n')
     for p in sorted((s02/'Campaign').iterdir()):

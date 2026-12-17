@@ -1,0 +1,970 @@
+{
+  "schema": 1,
+  "source": {
+    "repo": "ZadesSC/tt3k_dw9_dave",
+    "commit": "ec51ef441d6645b0e3fff499dee4e0f19ebda477",
+    "building_levels": "226165c6ea5adbec51bc2cc3e59d2a59a988c1b6",
+    "building_effects": "c34231ca3a3932c0b0e513ea6636c9b7ac042c0b",
+    "technologies": "05f260702abf22c8ce627662c13788ebc557e0da",
+    "upgrades": "00d1185232c89c146edffaeb05084269df462058"
+  },
+  "rules": {
+    "initial": "empty secondary slots; source startpos secondary occupancy not established",
+    "completion": "active next turn after construction completes",
+    "supported_effects": "direct GDP and food, province-wide GDP and food percentages, upkeep; other effects retained but not active",
+    "slots": "one per chain; capacity and commandery queue from primary S04",
+    "cancel": "full reserved cost; sandbox",
+    "demolish": "not implemented"
+  },
+  "kinds": {
+    "inn": {
+      "label": "Inn",
+      "chain": [
+        {
+          "key": "3k_district_market_inn_1",
+          "tier": 1,
+          "raw_cost": 1550,
+          "turns": 2,
+          "city_tier": 1,
+          "upkeep": 0,
+          "resource_requirement": null,
+          "technologies": [],
+          "effects": [
+            {
+              "key": "3k_dummy_effect_building_markets_inn",
+              "scope": "province_to_province_own_unseen",
+              "value": 1,
+              "damaged": 1,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_construction_cost_market_to_residential",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": -10,
+              "damaged": -2,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_abs_commerce",
+              "scope": "building_to_building_own",
+              "value": 100,
+              "damaged": 33,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_mod_commerce",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": 10,
+              "damaged": 3,
+              "ruined": 0
+            }
+          ]
+        },
+        {
+          "key": "3k_district_market_inn_2",
+          "tier": 2,
+          "raw_cost": 1900,
+          "turns": 4,
+          "city_tier": 1,
+          "upkeep": 0,
+          "resource_requirement": null,
+          "technologies": [],
+          "effects": [
+            {
+              "key": "3k_main_effect_construction_cost_market_to_residential",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": -10,
+              "damaged": -2,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_abs_commerce",
+              "scope": "building_to_building_own",
+              "value": 120,
+              "damaged": 40,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_mod_commerce",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": 25,
+              "damaged": 8,
+              "ruined": 0
+            }
+          ]
+        },
+        {
+          "key": "3k_district_market_inn_3",
+          "tier": 3,
+          "raw_cost": 2350,
+          "turns": 4,
+          "city_tier": 4,
+          "upkeep": 0,
+          "resource_requirement": null,
+          "technologies": [],
+          "effects": [
+            {
+              "key": "3k_main_effect_construction_cost_market_to_residential",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": -10,
+              "damaged": -2,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_abs_commerce",
+              "scope": "building_to_building_own",
+              "value": 140,
+              "damaged": 45,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_mod_commerce",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": 50,
+              "damaged": 17,
+              "ruined": 0
+            }
+          ]
+        },
+        {
+          "key": "3k_district_market_inn_4",
+          "tier": 4,
+          "raw_cost": 2750,
+          "turns": 6,
+          "city_tier": 4,
+          "upkeep": 0,
+          "resource_requirement": null,
+          "technologies": [
+            "3k_main_tech_water_tier2_inns"
+          ],
+          "effects": [
+            {
+              "key": "3k_main_effect_construction_cost_market_to_residential",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": -10,
+              "damaged": -2,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_abs_commerce",
+              "scope": "building_to_building_own",
+              "value": 160,
+              "damaged": 50,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_mod_commerce",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": 75,
+              "damaged": 25,
+              "ruined": 0
+            }
+          ]
+        },
+        {
+          "key": "3k_district_market_inn_5",
+          "tier": 5,
+          "raw_cost": 3350,
+          "turns": 6,
+          "city_tier": 7,
+          "upkeep": 0,
+          "resource_requirement": null,
+          "technologies": [
+            "3k_main_tech_water_tier3_hostels"
+          ],
+          "effects": [
+            {
+              "key": "3k_main_effect_construction_cost_market_to_residential",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": -15,
+              "damaged": -2,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_abs_commerce",
+              "scope": "building_to_building_own",
+              "value": 200,
+              "damaged": 55,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_mod_commerce",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": 100,
+              "damaged": 35,
+              "ruined": 0
+            }
+          ]
+        }
+      ]
+    },
+    "farm": {
+      "label": "Landowner estates",
+      "chain": [
+        {
+          "key": "3k_district_residential_landlords_1",
+          "tier": 1,
+          "raw_cost": 1400,
+          "turns": 2,
+          "city_tier": 1,
+          "upkeep": 0,
+          "resource_requirement": null,
+          "technologies": [],
+          "effects": [
+            {
+              "key": "3k_dummy_effect_building_residential_landlord",
+              "scope": "province_to_province_own_unseen",
+              "value": 1,
+              "damaged": 1,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_construction_cost_residential_to_military",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": -10,
+              "damaged": -2,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_abs_peasantry",
+              "scope": "building_to_building_own",
+              "value": 70,
+              "damaged": 25,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_province_food_abs_farming",
+              "scope": "region_to_region_own_unseen_province_pool_view_hidden",
+              "value": 1,
+              "damaged": 1,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_province_population_attraction_buildings",
+              "scope": "region_to_region_own",
+              "value": 2,
+              "damaged": 1,
+              "ruined": 0
+            }
+          ]
+        },
+        {
+          "key": "3k_district_residential_landlords_2",
+          "tier": 2,
+          "raw_cost": 2000,
+          "turns": 4,
+          "city_tier": 1,
+          "upkeep": 0,
+          "resource_requirement": null,
+          "technologies": [],
+          "effects": [
+            {
+              "key": "3k_main_effect_construction_cost_residential_to_military",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": -10,
+              "damaged": -2,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_abs_peasantry",
+              "scope": "building_to_building_own",
+              "value": 90,
+              "damaged": 30,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_province_food_abs_farming",
+              "scope": "region_to_region_own_unseen_province_pool_view_hidden",
+              "value": 2,
+              "damaged": 1,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_province_population_attraction_buildings",
+              "scope": "region_to_region_own",
+              "value": 4,
+              "damaged": 1,
+              "ruined": 0
+            }
+          ]
+        },
+        {
+          "key": "3k_district_residential_landlords_3",
+          "tier": 3,
+          "raw_cost": 2650,
+          "turns": 4,
+          "city_tier": 1,
+          "upkeep": 0,
+          "resource_requirement": null,
+          "technologies": [],
+          "effects": [
+            {
+              "key": "3k_main_effect_construction_cost_residential_to_military",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": -10,
+              "damaged": -2,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_abs_peasantry",
+              "scope": "building_to_building_own",
+              "value": 110,
+              "damaged": 30,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_province_food_abs_farming",
+              "scope": "region_to_region_own_unseen_province_pool_view_hidden",
+              "value": 3,
+              "damaged": 1,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_province_population_attraction_buildings",
+              "scope": "region_to_region_own",
+              "value": 6,
+              "damaged": 2,
+              "ruined": 0
+            }
+          ]
+        },
+        {
+          "key": "3k_district_residential_landlords_4",
+          "tier": 4,
+          "raw_cost": 3400,
+          "turns": 6,
+          "city_tier": 4,
+          "upkeep": 0,
+          "resource_requirement": null,
+          "technologies": [
+            "3k_main_tech_wood_tier2_sharecropping"
+          ],
+          "effects": [
+            {
+              "key": "3k_main_effect_construction_cost_residential_to_military",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": -10,
+              "damaged": -2,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_abs_peasantry",
+              "scope": "building_to_building_own",
+              "value": 130,
+              "damaged": 30,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_province_food_abs_farming",
+              "scope": "region_to_region_own_unseen_province_pool_view_hidden",
+              "value": 4,
+              "damaged": 1,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_province_population_attraction_buildings",
+              "scope": "region_to_region_own",
+              "value": 12,
+              "damaged": 4,
+              "ruined": 0
+            }
+          ]
+        },
+        {
+          "key": "3k_district_residential_landlords_5",
+          "tier": 5,
+          "raw_cost": 4350,
+          "turns": 7,
+          "city_tier": 4,
+          "upkeep": 0,
+          "resource_requirement": null,
+          "technologies": [
+            "3k_main_tech_wood_tier3_facilitation_of_landlord_exploitation"
+          ],
+          "effects": [
+            {
+              "key": "3k_main_effect_construction_cost_residential_to_military",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": -15,
+              "damaged": -2,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_abs_peasantry",
+              "scope": "building_to_building_own",
+              "value": 150,
+              "damaged": 30,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_province_food_abs_farming",
+              "scope": "region_to_region_own_unseen_province_pool_view_hidden",
+              "value": 5,
+              "damaged": 2,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_province_population_attraction_buildings",
+              "scope": "region_to_region_own",
+              "value": 24,
+              "damaged": 8,
+              "ruined": 0
+            }
+          ]
+        }
+      ]
+    },
+    "workshop": {
+      "label": "Private workshops",
+      "chain": [
+        {
+          "key": "3k_district_artisan_workshop_private_1",
+          "tier": 1,
+          "raw_cost": 650,
+          "turns": 1,
+          "city_tier": 4,
+          "upkeep": 0,
+          "resource_requirement": null,
+          "technologies": [],
+          "effects": [
+            {
+              "key": "3k_dummy_effect_building_artisan_private",
+              "scope": "province_to_province_own_unseen",
+              "value": 1,
+              "damaged": 1,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_construction_cost_artisan_to_market",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": -10,
+              "damaged": -2,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_mod_commerce",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": 25,
+              "damaged": 8,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_mod_industry",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": 5,
+              "damaged": 2,
+              "ruined": 0
+            }
+          ]
+        },
+        {
+          "key": "3k_district_artisan_workshop_private_2",
+          "tier": 2,
+          "raw_cost": 900,
+          "turns": 2,
+          "city_tier": 4,
+          "upkeep": 10,
+          "resource_requirement": null,
+          "technologies": [],
+          "effects": [
+            {
+              "key": "3k_main_effect_construction_cost_artisan_to_market",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": -10,
+              "damaged": -2,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_mod_commerce",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": 50,
+              "damaged": 17,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_mod_industry",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": 10,
+              "damaged": 3,
+              "ruined": 0
+            }
+          ]
+        },
+        {
+          "key": "3k_district_artisan_workshop_private_3",
+          "tier": 3,
+          "raw_cost": 1100,
+          "turns": 2,
+          "city_tier": 4,
+          "upkeep": 10,
+          "resource_requirement": null,
+          "technologies": [
+            "3k_main_tech_metal_tier0_currency_based_economy"
+          ],
+          "effects": [
+            {
+              "key": "3k_main_effect_construction_cost_artisan_to_market",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": -10,
+              "damaged": -2,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_mod_commerce",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": 75,
+              "damaged": 25,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_mod_industry",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": 15,
+              "damaged": 5,
+              "ruined": 0
+            }
+          ]
+        },
+        {
+          "key": "3k_district_artisan_workshop_private_4",
+          "tier": 4,
+          "raw_cost": 1350,
+          "turns": 3,
+          "city_tier": 4,
+          "upkeep": 10,
+          "resource_requirement": null,
+          "technologies": [
+            "3k_main_tech_metal_tier2_mercantile_regulation"
+          ],
+          "effects": [
+            {
+              "key": "3k_main_effect_construction_cost_artisan_to_market",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": -10,
+              "damaged": -2,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_mod_commerce",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": 100,
+              "damaged": 33,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_mod_industry",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": 20,
+              "damaged": 7,
+              "ruined": 0
+            }
+          ]
+        },
+        {
+          "key": "3k_district_artisan_workshop_private_5",
+          "tier": 5,
+          "raw_cost": 1600,
+          "turns": 3,
+          "city_tier": 7,
+          "upkeep": 20,
+          "resource_requirement": null,
+          "technologies": [
+            "3k_main_tech_metal_tier2_trade_associations"
+          ],
+          "effects": [
+            {
+              "key": "3k_main_effect_construction_cost_artisan_to_market",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": -15,
+              "damaged": -2,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_mod_commerce",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": 125,
+              "damaged": 42,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_mod_industry",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": 25,
+              "damaged": 8,
+              "ruined": 0
+            }
+          ]
+        }
+      ]
+    },
+    "support": {
+      "label": "Government support",
+      "chain": [
+        {
+          "key": "3k_district_residential_government_support_1",
+          "tier": 1,
+          "raw_cost": 800,
+          "turns": 1,
+          "city_tier": 1,
+          "upkeep": 10,
+          "resource_requirement": null,
+          "technologies": [],
+          "effects": [
+            {
+              "key": "3k_dummy_effect_building_residential_government",
+              "scope": "province_to_province_own_unseen",
+              "value": 1,
+              "damaged": 1,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_construction_cost_residential_to_military",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": -10,
+              "damaged": -2,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_mod_peasantry",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": 10,
+              "damaged": 3,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_province_food_mod",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": 25,
+              "damaged": 8,
+              "ruined": 0
+            }
+          ]
+        },
+        {
+          "key": "3k_district_residential_government_support_2",
+          "tier": 2,
+          "raw_cost": 1200,
+          "turns": 2,
+          "city_tier": 1,
+          "upkeep": 10,
+          "resource_requirement": null,
+          "technologies": [],
+          "effects": [
+            {
+              "key": "3k_main_effect_construction_cost_residential_to_military",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": -10,
+              "damaged": -2,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_mod_peasantry",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": 25,
+              "damaged": 7,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_province_food_mod",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": 50,
+              "damaged": 15,
+              "ruined": 0
+            }
+          ]
+        },
+        {
+          "key": "3k_district_residential_government_support_3",
+          "tier": 3,
+          "raw_cost": 1600,
+          "turns": 2,
+          "city_tier": 4,
+          "upkeep": 10,
+          "resource_requirement": null,
+          "technologies": [],
+          "effects": [
+            {
+              "key": "3k_main_effect_construction_cost_residential_to_military",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": -10,
+              "damaged": -2,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_mod_peasantry",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": 50,
+              "damaged": 10,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_province_food_mod",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": 50,
+              "damaged": 15,
+              "ruined": 0
+            }
+          ]
+        },
+        {
+          "key": "3k_district_residential_government_support_4",
+          "tier": 4,
+          "raw_cost": 2000,
+          "turns": 3,
+          "city_tier": 4,
+          "upkeep": 20,
+          "resource_requirement": null,
+          "technologies": [
+            "3k_main_tech_wood_tier2_irrigation_systems"
+          ],
+          "effects": [
+            {
+              "key": "3k_main_effect_construction_cost_residential_to_military",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": -10,
+              "damaged": -2,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_mod_peasantry",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": 75,
+              "damaged": 15,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_province_food_mod",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": 75,
+              "damaged": 25,
+              "ruined": 0
+            }
+          ]
+        },
+        {
+          "key": "3k_district_residential_government_support_5",
+          "tier": 5,
+          "raw_cost": 2400,
+          "turns": 3,
+          "city_tier": 4,
+          "upkeep": 20,
+          "resource_requirement": null,
+          "technologies": [
+            "3k_main_tech_wood_tier3_intensive_cultivation_techniques"
+          ],
+          "effects": [
+            {
+              "key": "3k_main_effect_construction_cost_residential_to_military",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": -15,
+              "damaged": -2,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_mod_peasantry",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": 100,
+              "damaged": 15,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_province_food_mod",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": 100,
+              "damaged": 35,
+              "ruined": 0
+            }
+          ]
+        }
+      ]
+    },
+    "admin": {
+      "label": "Administration",
+      "chain": [
+        {
+          "key": "3k_district_government_administration_1",
+          "tier": 1,
+          "raw_cost": 1000,
+          "turns": 1,
+          "city_tier": 3,
+          "upkeep": 0,
+          "resource_requirement": null,
+          "technologies": [],
+          "effects": [
+            {
+              "key": "3k_dummy_effect_building_government_palace",
+              "scope": "province_to_province_own_unseen",
+              "value": 1,
+              "damaged": 1,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_campaign_progression_han_empire",
+              "scope": "building_to_faction_unseen",
+              "value": 5,
+              "damaged": 2,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_construction_cost_government_to_artisan",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": -10,
+              "damaged": -2,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_mod_all",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": 10,
+              "damaged": 3,
+              "ruined": 0
+            }
+          ]
+        },
+        {
+          "key": "3k_district_government_administration_2",
+          "tier": 2,
+          "raw_cost": 2000,
+          "turns": 3,
+          "city_tier": 4,
+          "upkeep": 10,
+          "resource_requirement": null,
+          "technologies": [],
+          "effects": [
+            {
+              "key": "3k_main_effect_campaign_progression_han_empire",
+              "scope": "building_to_faction_unseen",
+              "value": 10,
+              "damaged": 3,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_construction_cost_government_to_artisan",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": -10,
+              "damaged": -2,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_mod_all",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": 15,
+              "damaged": 5,
+              "ruined": 0
+            }
+          ]
+        },
+        {
+          "key": "3k_district_government_administration_3",
+          "tier": 3,
+          "raw_cost": 3000,
+          "turns": 3,
+          "city_tier": 7,
+          "upkeep": 10,
+          "resource_requirement": null,
+          "technologies": [],
+          "effects": [
+            {
+              "key": "3k_main_effect_campaign_progression_han_empire",
+              "scope": "building_to_faction_unseen",
+              "value": 15,
+              "damaged": 7,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_construction_cost_government_to_artisan",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": -10,
+              "damaged": -2,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_mod_all",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": 20,
+              "damaged": 7,
+              "ruined": 0
+            }
+          ]
+        },
+        {
+          "key": "3k_district_government_administration_4",
+          "tier": 4,
+          "raw_cost": 4000,
+          "turns": 4,
+          "city_tier": 7,
+          "upkeep": 10,
+          "resource_requirement": null,
+          "technologies": [
+            "3k_main_tech_earth_tier1_regular_palace_attendants"
+          ],
+          "effects": [
+            {
+              "key": "3k_main_effect_campaign_progression_han_empire",
+              "scope": "building_to_faction_unseen",
+              "value": 20,
+              "damaged": 10,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_construction_cost_government_to_artisan",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": -10,
+              "damaged": -2,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_mod_all",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": 25,
+              "damaged": 8,
+              "ruined": 0
+            }
+          ]
+        },
+        {
+          "key": "3k_district_government_administration_5",
+          "tier": 5,
+          "raw_cost": 5000,
+          "turns": 4,
+          "city_tier": 7,
+          "upkeep": 10,
+          "resource_requirement": null,
+          "technologies": [
+            "3k_main_tech_earth_tier3_mandate_of_heaven"
+          ],
+          "effects": [
+            {
+              "key": "3k_dummy_effect_building_palace_unique_construction",
+              "scope": "building_to_character_factionwide",
+              "value": 1,
+              "damaged": 1,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_campaign_progression_han_empire",
+              "scope": "building_to_faction_unseen",
+              "value": 30,
+              "damaged": 17,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_construction_cost_government_to_artisan",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": -15,
+              "damaged": -2,
+              "ruined": 0
+            },
+            {
+              "key": "3k_main_effect_economy_gdp_mod_all",
+              "scope": "region_to_region_own_provincewide_unseen",
+              "value": 30,
+              "damaged": 10,
+              "ruined": 0
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
