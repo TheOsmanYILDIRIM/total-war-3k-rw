@@ -1,0 +1,112 @@
+name: S04 secondary districts
+on:
+  push:
+    branches: [feature/settlement-nameplates]
+    paths: ['research/s04_secondary*', 'research/Sandbox8DistrictProbe.java', 'research/build_v65_sandbox8_economy.py', '.github/workflows/s04-districts.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-economy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 3343e6ec67d5f6e68f2b5f9c520b69a9f7ab8cc5
+          path: s03-source
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/skiko-native.jar
+          key: rwx-skiko-linux-x64-0.150.1-v1
+      - name: Fetch and verify upstream release
+        run: |
+          mkdir -p "$RUNNER_TEMP/rwx" evidence
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/rwx.deb" https://github.com/yomi2539/RWX/releases/download/v1.2.0/RWX-1.2.0-linux-x64.deb
+          echo "4f2ddf73e88cc7760404e7dca396c6327ae335b3679852445ed01a47fe052bb2  $RUNNER_TEMP/rwx.deb" | sha256sum -c
+          dpkg-deb -x "$RUNNER_TEMP/rwx.deb" "$RUNNER_TEMP/rwx"
+          find "$RUNNER_TEMP/rwx" -type f -name '*.jar' > "$RUNNER_TEMP/jars.txt"
+          test -s "$RUNNER_TEMP/jars.txt"
+          # The desktop package omits the Skiko classpath native JAR; restore its pinned upstream dependency.
+          part=org/jetbrains/skiko/skiko-awt-runtime-linux-x64/0.150.1/skiko-awt-runtime-linux-x64-0.150.1.jar
+          verified=0
+          for host in https://repo.maven.apache.org/maven2 https://repo1.maven.org/maven2 https://maven-central.storage-download.googleapis.com/maven2; do
+            if hash=$(curl -fsSL --connect-timeout 10 --max-time 20 "$host/$part.sha1" | tr -d '[:space:]') && [[ "$hash" =~ ^[a-fA-F0-9]{40}$ ]]; then
+              if [[ -f "$RUNNER_TEMP/skiko-native.jar" ]] && echo "$hash  $RUNNER_TEMP/skiko-native.jar" | sha1sum -c; then verified=1; break; fi
+              if curl -fsSL --connect-timeout 10 --max-time 60 "$host/$part" -o "$RUNNER_TEMP/skiko-native.jar" && echo "$hash  $RUNNER_TEMP/skiko-native.jar" | sha1sum -c; then verified=1; break; fi
+            fi
+          done
+          test "$verified" = 1
+          echo "$RUNNER_TEMP/skiko-native.jar" >> "$RUNNER_TEMP/jars.txt"
+      - name: Build economy candidate from pinned S03 and current V65
+        run: |
+          python3 -m pip install Pillow==12.3.0 numpy==2.3.5 scipy==1.17.0
+          python3 research/build_v65_sandbox8_economy.py --s03 s03-source --output evidence --secondary
+          mkdir -p "$RUNNER_TEMP/session/mods/units/Sandbox8" "$RUNNER_TEMP/classes"
+          python3 -m zipfile -e evidence/Three_Kingdoms_V65_Sandbox8_Districts.rwmod "$RUNNER_TEMP/session/mods/units/Sandbox8"
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          p=Path(os.environ['RUNNER_TEMP'])/'session/mods/units/Sandbox8/Campaign/faction.ini'
+          s=p.read_text().replace('@memory taxLevel: float','@memory taxLevel: float\n@memory auditTreasury: float\n@memory auditFood: float\n@memory auditPool: float')
+          s+="\n[hiddenAction_auditReadOnly]\nautoTrigger: if memory.initialized == 1\nsetUnitMemory: auditTreasury=self.resource(type='tw3k_treasury'), auditFood=self.resource(type='tw3k_food_balance'), auditPool=self.resource(type='tw3k_food_pool')\n"
+          s+="\n[action_testSeedFunds]\ntext: Test seed funds\nbuildSpeed: 0s\naddResources: tw3k_treasury=2000\n"
+          p.write_text(s)
+          PY
+          CP=$(paste -sd: "$RUNNER_TEMP/jars.txt")
+          javac -cp "$CP" -d "$RUNNER_TEMP/classes" research/SettlementNameplateProbe.java research/Sandbox8DistrictProbe.java
+      - name: Observe native economy and reject duplicate income mutation
+        run: |
+          set -o pipefail
+          CP=$(paste -sd: "$RUNNER_TEMP/jars.txt")
+          ASSETS=$(find "$RUNNER_TEMP/rwx" -type d -name assets | head -n 1)
+          export LIBGL_ALWAYS_SOFTWARE=1
+          for mode in normal reverse duplicate-income; do
+            SESSION="$RUNNER_TEMP/session-$mode"
+            cp -a "$RUNNER_TEMP/session" "$SESSION"
+            OUT="$GITHUB_WORKSPACE/evidence/$mode"
+            mkdir -p "$OUT"
+            for name in sandbox8_expected.tsv sandbox8_economy_inputs.tsv sandbox8_economy_factions.tsv sandbox8_construction.tsv sandbox8_district_inputs.tsv Three_Kingdoms_V65_Sandbox8_Candidate.tmx; do
+              ln -s "$GITHUB_WORKSPACE/evidence/$name" "$OUT/$name"
+            done
+            if [ "$mode" = duplicate-income ]; then
+              python3 - "$SESSION/mods/units/Sandbox8/Campaign/capital.template" <<'PY'
+          from pathlib import Path
+          import sys
+          p=Path(sys.argv[1]);s=p.read_text();old='tw3k_treasury=memory.netIncome,'
+          assert s.count(old)==1
+          p.write_text(s.replace(old,'tw3k_treasury=memory.netIncome*2,'))
+          PY
+            fi
+            set +e
+            (cd "$SESSION" && XDG_DATA_HOME="$SESSION/data" timeout 180 java -Xmx4g "-Dlaunch.dir=$SESSION" "-Drwx.assetsDir=$ASSETS" "-Dsandbox.reverse=$([ "$mode" = reverse ] && echo true || echo false)" -cp "$RUNNER_TEMP/classes:$CP" Sandbox8DistrictProbe "$OUT") > "$OUT/runtime.log" 2>&1
+            RC=$?
+            set -e
+            tail -n 15 "$OUT/runtime.log"
+            grep -q SANDBOX8_ECONOMY_SPAWN_PASS "$OUT/runtime.log"
+            if [ "$mode" = duplicate-income ]; then
+              test "$RC" = 1
+              grep -q 'IllegalStateException: treasury reconciliation' "$OUT/runtime.log"
+              ! grep -q S04_NATIVE_DISTRICT_PASS "$OUT/runtime.log"
+            else
+              test "$RC" = 0
+              grep -q S04_NATIVE_DISTRICT_PASS "$OUT/runtime.log"
+            fi
+            find "$OUT" -type l -delete
+            rm -rf "$SESSION"
+          done
+          cmp evidence/normal/sandbox8_economy_ledger.csv evidence/reverse/sandbox8_economy_ledger.csv
+          cmp evidence/normal/sandbox8_settlement_events.csv evidence/reverse/sandbox8_settlement_events.csv
+          echo S04_DISTRICT_REVERSE_AND_MUTATION_PASS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s04-district-evidence
+          path: evidence/
+          if-no-files-found: error
