@@ -1,0 +1,1026 @@
+{
+  "schema": 1,
+  "source": {
+    "repo": "ZadesSC/tt3k_dw9_dave",
+    "commit": "ec51ef441d6645b0e3fff499dee4e0f19ebda477",
+    "building_levels": "226165c6ea5adbec51bc2cc3e59d2a59a988c1b6",
+    "upgrades": "00d1185232c89c146edffaeb05084269df462058",
+    "technologies": "05f260702abf22c8ce627662c13788ebc557e0da",
+    "variables": "ec408f2bee60d74529f4984b020b9ded721cfa2b"
+  },
+  "rules": {
+    "money_divisor": 10,
+    "rounding": "ceil",
+    "resource_level": "runtime 0 = source tier 1; legacy S03 starts retained; source level 0 represented by productive fallback",
+    "secondary_slot_points_per_slot": 2,
+    "simultaneous_projects_per_commandery": 1,
+    "cancel": "full reserved-cost refund; sandbox policy",
+    "technology": "new reform-gated upgrades blocked until S10; existing levels retained"
+  },
+  "chains": {
+    "city": [
+      {
+        "key": "3k_city_0",
+        "source_level": 0,
+        "raw_cost": 0,
+        "turns": 1,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_city_1",
+        "source_level": 1,
+        "raw_cost": 1000,
+        "turns": 4,
+        "slot_points": 2,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_city_2",
+        "source_level": 2,
+        "raw_cost": 1500,
+        "turns": 4,
+        "slot_points": 4,
+        "city_requirement": 1,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_city_3",
+        "source_level": 3,
+        "raw_cost": 2000,
+        "turns": 4,
+        "slot_points": 4,
+        "city_requirement": 2,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_city_4",
+        "source_level": 4,
+        "raw_cost": 3000,
+        "turns": 6,
+        "slot_points": 6,
+        "city_requirement": 3,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_city_5",
+        "source_level": 5,
+        "raw_cost": 4000,
+        "turns": 6,
+        "slot_points": 8,
+        "city_requirement": 4,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_city_6",
+        "source_level": 6,
+        "raw_cost": 5000,
+        "turns": 6,
+        "slot_points": 8,
+        "city_requirement": 5,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_city_7",
+        "source_level": 7,
+        "raw_cost": 6500,
+        "turns": 8,
+        "slot_points": 10,
+        "city_requirement": 6,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_city_8",
+        "source_level": 8,
+        "raw_cost": 8000,
+        "turns": 8,
+        "slot_points": 12,
+        "city_requirement": 7,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_city_9",
+        "source_level": 9,
+        "raw_cost": 10000,
+        "turns": 8,
+        "slot_points": 12,
+        "city_requirement": 8,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_city_10",
+        "source_level": 10,
+        "raw_cost": 12000,
+        "turns": 10,
+        "slot_points": 12,
+        "city_requirement": 9,
+        "resource_requirement": null,
+        "technologies": []
+      }
+    ],
+    "farms": [
+      {
+        "key": "3k_resource_wood_farms_grain_1",
+        "source_level": 1,
+        "raw_cost": 1100,
+        "turns": 1,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_wood_farms_grain_2",
+        "source_level": 2,
+        "raw_cost": 1850,
+        "turns": 2,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_wood_farms_grain_3",
+        "source_level": 3,
+        "raw_cost": 2650,
+        "turns": 2,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_wood_farms_grain_4",
+        "source_level": 4,
+        "raw_cost": 3400,
+        "turns": 3,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": [
+          "3k_main_tech_wood_tier1_agricultural_tax_relief"
+        ]
+      },
+      {
+        "key": "3k_resource_wood_farms_grain_5",
+        "source_level": 5,
+        "raw_cost": 4250,
+        "turns": 3,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": [
+          "3k_main_tech_wood_tier3_facilitation_of_landlord_exploitation"
+        ]
+      }
+    ],
+    "livestock": [
+      {
+        "key": "3k_resource_wood_livestock_1",
+        "source_level": 1,
+        "raw_cost": 1250,
+        "turns": 2,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_wood_livestock_2",
+        "source_level": 2,
+        "raw_cost": 1800,
+        "turns": 4,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_wood_livestock_3",
+        "source_level": 3,
+        "raw_cost": 1450,
+        "turns": 3,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_wood_livestock_4",
+        "source_level": 4,
+        "raw_cost": 1700,
+        "turns": 5,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": [
+          "3k_main_tech_wood_tier0_resettlement_incentives"
+        ]
+      },
+      {
+        "key": "3k_resource_wood_livestock_5",
+        "source_level": 5,
+        "raw_cost": 1950,
+        "turns": 6,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": [
+          "3k_main_tech_wood_tier3_facilitation_of_landlord_exploitation"
+        ]
+      }
+    ],
+    "horses": [
+      {
+        "key": "3k_resource_fire_northern_horses_1",
+        "source_level": 1,
+        "raw_cost": 800,
+        "turns": 1,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_fire_northern_horses_2",
+        "source_level": 2,
+        "raw_cost": 1150,
+        "turns": 3,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_fire_northern_horses_3",
+        "source_level": 3,
+        "raw_cost": 1500,
+        "turns": 3,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_fire_northern_horses_4",
+        "source_level": 4,
+        "raw_cost": 1850,
+        "turns": 4,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": [
+          "3k_main_tech_fire_tier2_shock_warfare"
+        ]
+      },
+      {
+        "key": "3k_resource_fire_northern_horses_5",
+        "source_level": 5,
+        "raw_cost": 2050,
+        "turns": 4,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": [
+          "3k_main_tech_fire_tier3_barded_mounts"
+        ]
+      }
+    ],
+    "fish": [
+      {
+        "key": "3k_resource_wood_fish_1",
+        "source_level": 1,
+        "raw_cost": 1100,
+        "turns": 1,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_wood_fish_2",
+        "source_level": 2,
+        "raw_cost": 1800,
+        "turns": 2,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_wood_fish_3",
+        "source_level": 3,
+        "raw_cost": 2200,
+        "turns": 2,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_wood_fish_4",
+        "source_level": 4,
+        "raw_cost": 2600,
+        "turns": 3,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": [
+          "3k_main_tech_wood_tier1_transverse_bulkheads"
+        ]
+      },
+      {
+        "key": "3k_resource_wood_fish_5",
+        "source_level": 5,
+        "raw_cost": 3300,
+        "turns": 3,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": [
+          "3k_main_tech_wood_tier2_junks"
+        ]
+      }
+    ],
+    "trade_port": [
+      {
+        "key": "3k_resource_water_trading_port_1",
+        "source_level": 1,
+        "raw_cost": 1300,
+        "turns": 2,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_water_trading_port_2",
+        "source_level": 2,
+        "raw_cost": 1700,
+        "turns": 3,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_water_trading_port_3",
+        "source_level": 3,
+        "raw_cost": 2100,
+        "turns": 4,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_water_trading_port_4",
+        "source_level": 4,
+        "raw_cost": 2500,
+        "turns": 6,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": [
+          "3k_main_tech_water_tier0_foreign_envoys"
+        ]
+      },
+      {
+        "key": "3k_resource_water_trading_port_5",
+        "source_level": 5,
+        "raw_cost": 2900,
+        "turns": 6,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": [
+          "3k_main_tech_water_tier3_silk_road_expeditions"
+        ]
+      }
+    ],
+    "iron": [
+      {
+        "key": "3k_resource_fire_iron_1",
+        "source_level": 1,
+        "raw_cost": 1500,
+        "turns": 2,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_fire_iron_2",
+        "source_level": 2,
+        "raw_cost": 2600,
+        "turns": 4,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_fire_iron_3",
+        "source_level": 3,
+        "raw_cost": 3700,
+        "turns": 4,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_fire_iron_artisans_4",
+        "source_level": 4,
+        "raw_cost": 4800,
+        "turns": 7,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": [
+          "3k_main_tech_metal_tier2_shaft_mining"
+        ]
+      },
+      {
+        "key": "3k_resource_fire_iron_artisans_5",
+        "source_level": 5,
+        "raw_cost": 5900,
+        "turns": 7,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": [
+          "3k_main_tech_metal_tier3_carburettor_chambers"
+        ]
+      }
+    ],
+    "copper": [
+      {
+        "key": "3k_resource_metal_copper_1",
+        "source_level": 1,
+        "raw_cost": 1500,
+        "turns": 2,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_metal_copper_2",
+        "source_level": 2,
+        "raw_cost": 2600,
+        "turns": 4,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_metal_copper_3",
+        "source_level": 3,
+        "raw_cost": 3700,
+        "turns": 4,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_metal_copper_4",
+        "source_level": 4,
+        "raw_cost": 4800,
+        "turns": 7,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": [
+          "3k_main_tech_metal_tier2_shaft_mining"
+        ]
+      },
+      {
+        "key": "3k_resource_metal_copper_5",
+        "source_level": 5,
+        "raw_cost": 5900,
+        "turns": 7,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": [
+          "3k_main_tech_metal_tier3_carburettor_chambers"
+        ]
+      }
+    ],
+    "lumber": [
+      {
+        "key": "3k_resource_wood_lumber_pine_1",
+        "source_level": 1,
+        "raw_cost": 800,
+        "turns": 2,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_wood_lumber_pine_2",
+        "source_level": 2,
+        "raw_cost": 1150,
+        "turns": 3,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_wood_lumber_pine_3",
+        "source_level": 3,
+        "raw_cost": 1450,
+        "turns": 3,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_wood_lumber_pine_4",
+        "source_level": 4,
+        "raw_cost": 1800,
+        "turns": 6,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": [
+          "3k_main_tech_wood_tier1_government_tool_distribution"
+        ]
+      },
+      {
+        "key": "3k_resource_wood_lumber_pine_5",
+        "source_level": 5,
+        "raw_cost": 2450,
+        "turns": 6,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": [
+          "3k_main_tech_wood_tier2_sharecropping"
+        ]
+      }
+    ],
+    "spice": [
+      {
+        "key": "3k_resource_water_spice_1",
+        "source_level": 1,
+        "raw_cost": 1250,
+        "turns": 2,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_water_spice_2",
+        "source_level": 2,
+        "raw_cost": 1850,
+        "turns": 4,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_water_spice_3",
+        "source_level": 3,
+        "raw_cost": 2450,
+        "turns": 4,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_water_spice_4",
+        "source_level": 4,
+        "raw_cost": 3050,
+        "turns": 6,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": [
+          "3k_main_tech_water_tier1_diplomatic_missions"
+        ]
+      },
+      {
+        "key": "3k_resource_water_spice_5",
+        "source_level": 5,
+        "raw_cost": 3400,
+        "turns": 6,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": [
+          "3k_main_tech_water_tier3_silk_road_expeditions"
+        ]
+      }
+    ],
+    "tools": [
+      {
+        "key": "3k_resource_metal_tools_1",
+        "source_level": 1,
+        "raw_cost": 1500,
+        "turns": 2,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_metal_tools_2",
+        "source_level": 2,
+        "raw_cost": 2600,
+        "turns": 4,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_metal_tools_3",
+        "source_level": 3,
+        "raw_cost": 3700,
+        "turns": 4,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_metal_tools_industry_4",
+        "source_level": 4,
+        "raw_cost": 4800,
+        "turns": 7,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": [
+          "3k_main_tech_metal_tier1_government_enterprises"
+        ]
+      },
+      {
+        "key": "3k_resource_metal_tools_industry_5",
+        "source_level": 5,
+        "raw_cost": 5900,
+        "turns": 7,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": [
+          "3k_main_tech_metal_tier1_guide_to_estate_management"
+        ]
+      }
+    ],
+    "jade": [
+      {
+        "key": "3k_resource_metal_jade_1",
+        "source_level": 1,
+        "raw_cost": 1250,
+        "turns": 2,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_metal_jade_2",
+        "source_level": 2,
+        "raw_cost": 1950,
+        "turns": 5,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_metal_jade_3",
+        "source_level": 3,
+        "raw_cost": 2650,
+        "turns": 5,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_metal_jade_4",
+        "source_level": 4,
+        "raw_cost": 3350,
+        "turns": 7,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": [
+          "3k_main_tech_metal_tier2_shaft_mining"
+        ]
+      },
+      {
+        "key": "3k_resource_metal_jade_5",
+        "source_level": 5,
+        "raw_cost": 4050,
+        "turns": 8,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": [
+          "3k_main_tech_metal_tier3_carburettor_chambers"
+        ]
+      }
+    ],
+    "craftsmen_armour": [
+      {
+        "key": "3k_resource_metal_craftsmen_armour_1",
+        "source_level": 1,
+        "raw_cost": 600,
+        "turns": 1,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_metal_craftsmen_armour_2",
+        "source_level": 2,
+        "raw_cost": 1100,
+        "turns": 3,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_metal_craftsmen_armour_3",
+        "source_level": 3,
+        "raw_cost": 2700,
+        "turns": 3,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      }
+    ],
+    "tea": [
+      {
+        "key": "3k_resource_wood_tea_1",
+        "source_level": 1,
+        "raw_cost": 1050,
+        "turns": 2,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_wood_tea_2",
+        "source_level": 2,
+        "raw_cost": 1350,
+        "turns": 3,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_wood_tea_3",
+        "source_level": 3,
+        "raw_cost": 1700,
+        "turns": 4,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_wood_tea_4",
+        "source_level": 4,
+        "raw_cost": 2000,
+        "turns": 6,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": [
+          "3k_main_tech_wood_tier2_manual_of_farming_techniques"
+        ]
+      },
+      {
+        "key": "3k_resource_wood_tea_5",
+        "source_level": 5,
+        "raw_cost": 2400,
+        "turns": 6,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": [
+          "3k_main_tech_wood_tier3_intensive_cultivation_techniques"
+        ]
+      }
+    ],
+    "salt": [
+      {
+        "key": "3k_resource_water_salt_1",
+        "source_level": 1,
+        "raw_cost": 1500,
+        "turns": 2,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_water_salt_2",
+        "source_level": 2,
+        "raw_cost": 2600,
+        "turns": 4,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_water_salt_3",
+        "source_level": 3,
+        "raw_cost": 3700,
+        "turns": 4,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_water_salt_4",
+        "source_level": 4,
+        "raw_cost": 4800,
+        "turns": 7,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": [
+          "3k_main_tech_water_tier2_market_administration"
+        ]
+      },
+      {
+        "key": "3k_resource_water_salt_5",
+        "source_level": 5,
+        "raw_cost": 6400,
+        "turns": 7,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": [
+          "3k_main_tech_water_tier3_trading"
+        ]
+      }
+    ],
+    "silk": [
+      {
+        "key": "3k_resource_water_silk_1",
+        "source_level": 1,
+        "raw_cost": 1250,
+        "turns": 2,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_water_silk_2",
+        "source_level": 2,
+        "raw_cost": 1850,
+        "turns": 4,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_water_silk_3",
+        "source_level": 3,
+        "raw_cost": 2450,
+        "turns": 4,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_water_silk_4",
+        "source_level": 4,
+        "raw_cost": 3050,
+        "turns": 6,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": [
+          "3k_main_tech_water_tier1_diplomatic_missions"
+        ]
+      },
+      {
+        "key": "3k_resource_water_silk_5",
+        "source_level": 5,
+        "raw_cost": 3450,
+        "turns": 6,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": [
+          "3k_main_tech_water_tier3_silk_road_expeditions"
+        ]
+      }
+    ],
+    "temple": [
+      {
+        "key": "3k_ytr_resource_earth_temple_yellow_turban_1",
+        "source_level": 1,
+        "raw_cost": 3000,
+        "turns": 1,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      }
+    ],
+    "craftsmen_weapon": [
+      {
+        "key": "3k_resource_metal_craftsmen_weapon_1",
+        "source_level": 1,
+        "raw_cost": 600,
+        "turns": 1,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_metal_craftsmen_weapon_2",
+        "source_level": 2,
+        "raw_cost": 1100,
+        "turns": 3,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_metal_craftsmen_weapon_3",
+        "source_level": 3,
+        "raw_cost": 2700,
+        "turns": 3,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      }
+    ],
+    "craftsmen_mounts": [
+      {
+        "key": "3k_resource_metal_craftsmen_animal_1",
+        "source_level": 1,
+        "raw_cost": 600,
+        "turns": 1,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_metal_craftsmen_animal_2",
+        "source_level": 2,
+        "raw_cost": 1100,
+        "turns": 2,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      },
+      {
+        "key": "3k_resource_metal_craftsmen_animal_3",
+        "source_level": 3,
+        "raw_cost": 2700,
+        "turns": 2,
+        "slot_points": 0,
+        "city_requirement": 0,
+        "resource_requirement": null,
+        "technologies": []
+      }
+    ]
+  }
+}

@@ -11,6 +11,7 @@ PIN='3343e6ec67d5f6e68f2b5f9c520b69a9f7ab8cc5'
 ap=argparse.ArgumentParser()
 ap.add_argument('--s03',required=True,type=Path)
 ap.add_argument('--output',required=True,type=Path)
+ap.add_argument('--construction',action='store_true')
 a=ap.parse_args()
 source=a.s03.resolve()
 assert subprocess.check_output(['git','-C',str(source),'rev-parse','HEAD'],text=True).strip()==PIN
@@ -229,8 +230,11 @@ assert len(starts)==192 and set(starts)=={k for k,v in cat.items() if v['kind']!
 # Independent input rows for actual engine observations. Profile values are source inputs, not calculated outcomes.
 (out/'sandbox8_economy_inputs.tsv').write_text(''.join(k+'\t'+str(v['development'])+'\t'+v['kind']+'\t'+','.join(str(n) for row in SOURCE_PROFILES.get(v['kind'],[[0]*7]) for n in row)+'\n' for k,v in sorted(starts.items())))
 (out/'sandbox8_economy_factions.tsv').write_text(''.join(f"{f['unit']}\t{f['team']}\t{f['source_treasury']//10}\n" for f in sc['factions']))
+if a.construction:
+    from s04_primary_construction import apply_s04
+    apply_s04(ROOT,s02,starts,cat,out)
 mapfile=out/'Three_Kingdoms_V65_Sandbox8_Candidate.tmx'
-mod=out/'Three_Kingdoms_V65_Sandbox8_Economy.rwmod'
+mod=out/('Three_Kingdoms_V65_Sandbox8_Construction.rwmod' if a.construction else 'Three_Kingdoms_V65_Sandbox8_Economy.rwmod')
 with zipfile.ZipFile(mod,'w',compression=zipfile.ZIP_DEFLATED) as z:
     z.writestr('mod-info.txt','[mod]\ntitle: 3K V65 Sandbox8 Economy Candidate\nminVersion: 1.15\n')
     for p in sorted((s02/'Campaign').iterdir()):
