@@ -218,5 +218,17 @@
       "git_blob_sha": "1dc10f3ee034405fc6cccca0f302ec5daabadb6b"
     }
   ],
-  "ui_integration": "pending"
+  "ui_integration": "verified_rwx_native_actions",
+  "verification": {
+    "tested_commit": "f974a4c8b65b169bfbaca791d108d4d4c858e09c",
+    "run_id": 50163929860,
+    "artifact_id": 17167395705,
+    "artifact_sha256": "37e1ad78bfaf9e635cbfbe8d4d6e0ab14db7759bfa29c414f116508650d4b5a2",
+    "mod_sha256": "bd597458eda312e8c14aa493bac7e50fbfaee8164d510b0d60389d8e60ad9977",
+    "cities": 73,
+    "actions": 2190,
+    "distinct_icons": 25,
+    "native_level_states": 30,
+    "android_device_test": "pending"
+  }
 }
