@@ -186,6 +186,34 @@ public final class SettlementNameplateProbe {
           }
         }
         System.out.println("ATLAS08_SITE_RENDER_PASS");
+        // Load the FULL V65 native TMX, not a hand-instantiated proxy or cropped fixture.
+        var before=java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<com.corrodinggames.rts.game.units.BaseUnit,Boolean>());
+        for(var u:com.corrodinggames.rts.game.units.BaseUnit.getGlobalUnitList())before.add(u);
+        var expected=new java.util.HashMap<String,String[]>();
+        for(String row:Files.readAllLines(output.resolve("placement_expected.tsv"))){
+          String[] p=row.split("\t");check(p.length==3,"placement TSV");check(expected.put(p[1]+","+p[2],p)==null,"duplicate coordinate");
+        }
+        check(expected.size()==201,"expected placement count");
+        e.tileMap=new TileMap();
+        try(var in=Files.newInputStream(output.resolve("Three_Kingdoms_V65_Placement_Preview.tmx"))){e.tileMap.loadMapFromStream(in,false);}
+        e.tileMap.fogEnabled=false;
+        var actual=new java.util.TreeMap<String,String>(); int gates=0;
+        for(var u:com.corrodinggames.rts.game.units.BaseUnit.getGlobalUnitList()){
+          if(before.contains(u))continue;
+          check(u instanceof CustomUnit,"unexpected native spawn type "+u);
+          CustomUnit cu=(CustomUnit)u;
+          check(cu.posX==(int)cu.posX&&cu.posY==(int)cu.posY,"fractional spawn");
+          String key=(int)cu.posX+","+(int)cu.posY;String[] row=expected.remove(key);
+          check(row!=null,"unexpected/duplicate native spawn coordinate "+key);
+          check(cu.unitConfig==CustomUnitConfig.findConfigByName(row[0]),"wrong unit at "+key);
+          check(cu.team==PlayerTeam.k(-1),"nonneutral preview ownership at "+key);
+          if(row[0].endsWith("_pass"))gates++;
+          check(actual.put(row[0],row[0]+"\t"+key.replace(',','\t'))==null,"duplicate unit");
+        }
+        check(expected.isEmpty()&&actual.size()==201&&gates==9,"missing/extra native placements "+expected.keySet()+" count="+actual.size()+" gates="+gates);
+        Files.write(output.resolve("placement_actual.tsv"),actual.values());
+        System.out.println("V65_NATIVE_PLACEMENT_PASS "+actual.size()+" native units, "+gates+" gates, exact catalog position/config, neutral technical preview");
+
       }
       System.exit(0);
     }catch(Throwable t){t.printStackTrace();System.exit(1);}
