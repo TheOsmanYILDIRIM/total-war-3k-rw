@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "status": "candidate_identity_roster_not_approved_scenario",
+  "source": {
+    "commit": "e4a6fb7b0fcb923adfcaed0bd3fc700bd364d39d",
+    "blob": "774231b22e147a799e7289e5bd5216850a871529",
+    "path": "research/campaign-startpos-2019.json"
+  },
+  "rules": {
+    "faction_count": 8,
+    "team_binding": "scenario assigns native RW team; faction identity independent of team index and color",
+    "ownership": "not assigned",
+    "leader_and_capital": "proposed sandbox identities, not verified 200 startpos",
+    "bonuses": "none yet",
+    "art": "no custom artwork required to load"
+  },
+  "factions": [
+    {
+      "id": "cao_cao",
+      "display_name": "Cao Cao",
+      "proposed_leader": "Cao Cao",
+      "source_faction_key": "3k_main_faction_cao_cao",
+      "source_startpos_id": "2120137566",
+      "source_leader_template": "3k_main_template_historical_cao_cao_hero_earth",
+      "proposed_capital": "3k_main_yingchuan_capital",
+      "proposed_region": "Central Plains",
+      "default_test_slot": 0,
+      "unit": "tw3k_campaign_faction_cao_cao",
+      "identity_tag": "tw3k_faction_id_cao_cao",
+      "asset_keys": {
+        "emblem": "faction_cao_cao_emblem",
+        "banner": "faction_cao_cao_banner",
+        "portrait": "leader_cao_cao"
+      },
+      "notes": "2019 faction identity; capital is a sandbox proposal, not ownership claim"
+    },
+    {
+      "id": "yuan_shao",
+      "display_name": "Yuan Shao",
+      "proposed_leader": "Yuan Shao",
+      "source_faction_key": "3k_main_faction_yuan_shao",
+      "source_startpos_id": "2120137610",
+      "source_leader_template": "3k_main_template_historical_yuan_shao_hero_earth",
+      "proposed_capital": "3k_main_weijun_capital",
+      "proposed_region": "Northern Plains",
+      "default_test_slot": 1,
+      "unit": "tw3k_campaign_faction_yuan_shao",
+      "identity_tag": "tw3k_faction_id_yuan_shao",
+      "asset_keys": {
+        "emblem": "faction_yuan_shao_emblem",
+        "banner": "faction_yuan_shao_banner",
+        "portrait": "leader_yuan_shao"
+      },
+      "notes": "2019 faction identity; capital is a sandbox proposal, not ownership claim"
+    },
+    {
+      "id": "liu_bei",
+      "display_name": "Liu Bei",
+      "proposed_leader": "Liu Bei",
+      "source_faction_key": "3k_main_faction_liu_bei",
+      "source_startpos_id": "2120137576",
+      "source_leader_template": "3k_main_template_historical_liu_bei_hero_earth",
+      "proposed_capital": "3k_main_penchang_capital",
+      "proposed_region": "Eastern Plains",
+      "default_test_slot": 2,
+      "unit": "tw3k_campaign_faction_liu_bei",
+      "identity_tag": "tw3k_faction_id_liu_bei",
+      "asset_keys": {
+        "emblem": "faction_liu_bei_emblem",
+        "banner": "faction_liu_bei_banner",
+        "portrait": "leader_liu_bei"
+      },
+      "notes": "2019 faction identity; capital is a sandbox proposal, not ownership claim"
+    },
+    {
+      "id": "sun_clan",
+      "display_name": "Sun clan",
+      "proposed_leader": "Sun Ce",
+      "source_faction_key": "3k_main_faction_sun_jian",
+      "source_startpos_id": "2120137601",
+      "source_leader_template": "3k_main_template_historical_sun_jian_hero_metal",
+      "proposed_capital": "3k_main_jianye_capital",
+      "proposed_region": "Lower Yangtze",
+      "default_test_slot": 3,
+      "unit": "tw3k_campaign_faction_sun_clan",
+      "identity_tag": "tw3k_faction_id_sun_clan",
+      "asset_keys": {
+        "emblem": "faction_sun_clan_emblem",
+        "banner": "faction_sun_clan_banner",
+        "portrait": "leader_sun_ce"
+      },
+      "notes": "2019 predecessor faction lineage; proposed successor leader for sandbox, not extracted 200 data"
+    },
+    {
+      "id": "liu_biao",
+      "display_name": "Liu Biao",
+      "proposed_leader": "Liu Biao",
+      "source_faction_key": "3k_main_faction_liu_biao",
+      "source_startpos_id": "2120137693",
+      "source_leader_template": "3k_main_template_historical_liu_biao_hero_earth",
+      "proposed_capital": "3k_main_xiangyang_capital",
+      "proposed_region": "Middle Yangtze",
+      "default_test_slot": 4,
+      "unit": "tw3k_campaign_faction_liu_biao",
+      "identity_tag": "tw3k_faction_id_liu_biao",
+      "asset_keys": {
+        "emblem": "faction_liu_biao_emblem",
+        "banner": "faction_liu_biao_banner",
+        "portrait": "leader_liu_biao"
+      },
+      "notes": "2019 faction identity; capital is a sandbox proposal, not ownership claim"
+    },
+    {
+      "id": "ma_teng",
+      "display_name": "Ma Teng",
+      "proposed_leader": "Ma Teng",
+      "source_faction_key": "3k_main_faction_ma_teng",
+      "source_startpos_id": "2120137707",
+      "source_leader_template": "3k_main_template_historical_ma_teng_hero_fire",
+      "proposed_capital": "3k_main_jincheng_capital",
+      "proposed_region": "Northwest",
+      "default_test_slot": 5,
+      "unit": "tw3k_campaign_faction_ma_teng",
+      "identity_tag": "tw3k_faction_id_ma_teng",
+      "asset_keys": {
+        "emblem": "faction_ma_teng_emblem",
+        "banner": "faction_ma_teng_banner",
+        "portrait": "leader_ma_teng"
+      },
+      "notes": "2019 faction identity; capital is a sandbox proposal, not ownership claim"
+    },
+    {
+      "id": "yi_province",
+      "display_name": "Yi Province",
+      "proposed_leader": "Liu Zhang",
+      "source_faction_key": "3k_main_faction_liu_yan",
+      "source_startpos_id": "2120137699",
+      "source_leader_template": "3k_main_template_historical_liu_yan_hero_water",
+      "proposed_capital": "3k_main_chengdu_capital",
+      "proposed_region": "Southwest",
+      "default_test_slot": 6,
+      "unit": "tw3k_campaign_faction_yi_province",
+      "identity_tag": "tw3k_faction_id_yi_province",
+      "asset_keys": {
+        "emblem": "faction_yi_province_emblem",
+        "banner": "faction_yi_province_banner",
+        "portrait": "leader_liu_zhang"
+      },
+      "notes": "2019 predecessor faction lineage; proposed successor leader for sandbox, not extracted 200 data"
+    },
+    {
+      "id": "shi_xie",
+      "display_name": "Shi Xie",
+      "proposed_leader": "Shi Xie",
+      "source_faction_key": "3k_main_faction_shi_xie",
+      "source_startpos_id": "2120137592",
+      "source_leader_template": "3k_main_template_historical_shi_xie_hero_water",
+      "proposed_capital": "3k_main_jiaozhi_capital",
+      "proposed_region": "Far South",
+      "default_test_slot": 7,
+      "unit": "tw3k_campaign_faction_shi_xie",
+      "identity_tag": "tw3k_faction_id_shi_xie",
+      "asset_keys": {
+        "emblem": "faction_shi_xie_emblem",
+        "banner": "faction_shi_xie_banner",
+        "portrait": "leader_shi_xie"
+      },
+      "notes": "2019 faction identity; capital is a sandbox proposal, not ownership claim"
+    }
+  ]
+}

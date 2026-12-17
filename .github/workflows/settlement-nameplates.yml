@@ -2,7 +2,7 @@ name: Settlement nameplates — RWX render
 on:
   push:
     branches: [feature/settlement-nameplates]
-    paths: ['research/SettlementNameplateProbe.java', 'research/build_v65_placement_preview.py', 'research/settlements_v47.json', 'research/settlement_types_v47.json', 'maps/tilesets/**', 'research/han_sprite_fixture.py', 'research/test_atlas08.py', 'research/test_atlas08_gate_roads.py', 'research/atlas08_gate_roads.json', 'research/atlas08_gate_architecture.png', 'maps/tilesets/v65_gate_roads.png', 'research/atlas08_placement.json', 'research/atlas08_fixed_front.py', 'research/atlas08_port_base.png', 'research/atlas08_port_architecture.png', 'maps/Three_Kingdoms_V65_Full.tmx', 'Campaign/**', '.github/workflows/settlement-nameplates.yml']
+    paths: ['research/SettlementNameplateProbe.java', 'research/build_v65_placement_preview.py', 'research/faction_roster_v1.json', 'research/test_faction_roster.py', 'research/settlements_v47.json', 'research/settlement_types_v47.json', 'maps/tilesets/**', 'research/han_sprite_fixture.py', 'research/test_atlas08.py', 'research/test_atlas08_gate_roads.py', 'research/atlas08_gate_roads.json', 'research/atlas08_gate_architecture.png', 'maps/tilesets/v65_gate_roads.png', 'research/atlas08_placement.json', 'research/atlas08_fixed_front.py', 'research/atlas08_port_base.png', 'research/atlas08_port_architecture.png', 'maps/Three_Kingdoms_V65_Full.tmx', 'Campaign/**', '.github/workflows/settlement-nameplates.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -91,6 +91,7 @@ jobs:
           (cd "$RUNNER_TEMP/session/mods/units/NameplateCandidate" && zip -q "$GITHUB_WORKSPACE/evidence/3K_Nameplate_Candidate.rwmod" *)
           python3 research/han_sprite_fixture.py evidence
           python3 research/build_v65_placement_preview.py evidence
+          python3 research/test_faction_roster.py evidence
           CP=$(paste -sd: "$RUNNER_TEMP/jars.txt")
           javac -cp "$CP" -d "$RUNNER_TEMP/classes" research/SettlementNameplateProbe.java
       - name: Render and verify actual decal pixels
@@ -105,6 +106,7 @@ jobs:
           if [[ -n "$ASSETS" ]]; then ASSET_ARG+=("-Drwx.assetsDir=$ASSETS"); fi
           cd "$RUNNER_TEMP/session"
           timeout 240 java "-Dlaunch.dir=$RUNNER_TEMP/session" "${ASSET_ARG[@]}" -cp "$RUNNER_TEMP/classes:$CP" SettlementNameplateProbe "$GITHUB_WORKSPACE/evidence" 2>&1 | tee "$GITHUB_WORKSPACE/evidence/nameplates.log"
+          grep -q FACTION_NATIVE_IDENTITY_PASS "$GITHUB_WORKSPACE/evidence/nameplates.log"
           grep -q V65_NATIVE_PLACEMENT_PASS "$GITHUB_WORKSPACE/evidence/nameplates.log"
           grep -q NAMEPLATE_PROBE_PASS "$GITHUB_WORKSPACE/evidence/nameplates.log"
           cd "$GITHUB_WORKSPACE"

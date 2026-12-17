@@ -213,6 +213,38 @@ public final class SettlementNameplateProbe {
         check(expected.isEmpty()&&actual.size()==201&&gates==9,"missing/extra native placements "+expected.keySet()+" count="+actual.size()+" gates="+gates);
         Files.write(output.resolve("placement_actual.tsv"),actual.values());
         System.out.println("V65_NATIVE_PLACEMENT_PASS "+actual.size()+" native units, "+gates+" gates, exact catalog position/config, neutral technical preview");
+        // Test native faction identity in two different RW slot mappings, without territory/economy assumptions.
+        PlayerTeam[] slots=new PlayerTeam[8];
+        for(int i=0;i<8;i++){slots[i]=new GameTeam(i,true);slots[i].assignedTeamColorIndex=i;check(PlayerTeam.k(i)==slots[i],"team registration "+i);}
+        e.playerTeam=slots[0];
+        for(int variant=0;variant<2;variant++){
+          var prev=java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<com.corrodinggames.rts.game.units.BaseUnit,Boolean>());
+          for(var u:com.corrodinggames.rts.game.units.BaseUnit.getGlobalUnitList())prev.add(u);
+          var exp=new java.util.HashMap<String,String[]>();
+          for(String row:Files.readAllLines(output.resolve("faction_identity_"+variant+".tsv"))){
+            String[] p=row.split("\t");check(p.length==5,"faction TSV");check(exp.put(p[3]+","+p[4],p)==null,"duplicate faction coordinate");
+          }
+          e.tileMap=new TileMap();
+          try(var in=Files.newInputStream(output.resolve("faction_identity_"+variant+".tmx"))){e.tileMap.loadMapFromStream(in,false);}
+          var results=new java.util.TreeMap<String,String>();var foundSlots=new java.util.HashSet<Integer>();
+          for(var u:com.corrodinggames.rts.game.units.BaseUnit.getGlobalUnitList()){
+            if(prev.contains(u))continue;
+            check(u instanceof CustomUnit,"unexpected faction spawn");
+            CustomUnit cu=(CustomUnit)u;
+            String key=(int)cu.posX+","+(int)cu.posY;String[] row=exp.remove(key);check(row!=null,"unexpected faction position "+key);
+            check(cu.posX==Integer.parseInt(row[3])&&cu.posY==Integer.parseInt(row[4]),"faction coordinates");
+            int slot=Integer.parseInt(row[2]);check(cu.team==slots[slot]&&foundSlots.add(slot),"incorrect/duplicate faction team");
+            check(cu.unitConfig==CustomUnitConfig.findConfigByName(row[0]),"wrong faction unit");
+            var tags=cu.getTags();
+            var Tag=com.corrodinggames.rts.game.units.custom.AnimationTag.a("tw3k_faction,"+row[1]);
+            check(tags.a(Tag),"wrong native faction tags "+tags);
+            check(results.put(row[0],String.join("\t",row))==null,"duplicate faction identity");
+          }
+          check(exp.isEmpty()&&results.size()==8&&foundSlots.size()==8,"faction map count");
+          Files.write(output.resolve("faction_identity_actual_"+variant+".tsv"),results.values());
+        }
+        System.out.println("FACTION_NATIVE_IDENTITY_PASS 8 distinct factions, 16 native spawns, two slot permutations");
+
 
       }
       System.exit(0);
