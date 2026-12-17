@@ -142,13 +142,13 @@ public final class Sandbox8DistrictProbe {
         Map<String,int[]> district=new HashMap<>();
         for(String l:Files.readAllLines(out.resolve("sandbox8_district_inputs.tsv"))){String[] a=l.split("\t");district.put(a[0]+a[1],ints(a[2]));}
         check(district.size()==25,"district catalog");
-        Site inn=sites.stream().filter(s->s.kind.equals("city")&&s.unit.team.teamId==2&&s.level>=1&&build.get(s.id).slots[s.level]==1).findFirst().orElseThrow();
+        Site inn=sites.stream().filter(s->s.kind.equals("city")&&s.unit.team.teamId==4&&s.level>=1&&build.get(s.id).slots[s.level]==1).findFirst().orElseThrow();
         Site farm=sites.stream().filter(s->s.kind.equals("city")&&s.unit.team.teamId==3&&s.level>=1&&s.level<4).findFirst().orElseThrow();
         int[] ip=district.get("inn1"),fp=district.get("farm1");
         action(inn.unit,"district_inn");check(value(inn.unit,"pending")==1&&value(inn.unit,"buildRemaining")==ip[1],"district queue");
         action(inn.unit,"cancelDistrict");action(inn.unit,"cancelDistrict");for(int i=0;i<4;i++)round(all);
-        check(value(factions[2],"auditTreasury")==treasury[2],"district refund once");
-        action(inn.unit,"district_inn");action(inn.unit,"district_inn");treasury[2]-=ip[0];
+        check(value(factions[4],"auditTreasury")==treasury[4],"district refund once");
+        action(inn.unit,"district_inn");action(inn.unit,"district_inn");treasury[4]-=ip[0];
         action(farm.unit,"district_farm");treasury[3]-=fp[0];
         action(inn.unit,"district_farm");check(value(inn.unit,"districtProject")==1,"district contention");
         boolean reverse=Boolean.getBoolean("sandbox.reverse");
