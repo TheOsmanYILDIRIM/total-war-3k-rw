@@ -207,7 +207,7 @@ for k,v in cat.items():
     reason='matched_2019_building_tier' if exact else 'missing_or_different_chain_fallback_zero'
     if exact and int(match[2])>limit:reason='matched_2019_tier_clamped_to_supported_chain'
     init=sections(economy)['hiddenAction_init']
-    init_value=re.search(r'(?m)^setUnitMemory: (.*),init).group(1)
+    init_value=re.search(r'(?m)^setUnitMemory: (.*)$',init).group(1)
     s+='\n[hiddenAction_init]\nsetUnitMemory: '+init_value+', development='+str(level)+'\n'
     p.write_text(s)
     starts[k]={'kind':kind,'owner':rec['owner'],'development':level,'reason':reason,'source_building':raw,'population':1000,'food':20}
