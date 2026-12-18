@@ -1,0 +1,37 @@
+# Shared campaign template
+[core]
+class: CustomUnitMetadata
+price: 0
+maxHp: 1000
+mass: 100000
+radius: 16
+disableAllUnitCollisions: true
+canNotBeDirectlyAttacked: true
+isUnselectable: false
+canNotBeDamaged: true
+explodeOnDeath: false
+
+[graphics]
+image: SHARED:blank.png
+total_frames: 1
+showHealthBar: false
+showEnergyBar: false
+showQueueBar: false
+showSelectionIndicator: false
+
+[decal_gatePhysical]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/gates/settlement_gate_pass_fixed.png
+imageScale: 1
+
+[attack]
+canAttack: false
+
+[movement]
+movementType: LAND
+moveSpeed: 0

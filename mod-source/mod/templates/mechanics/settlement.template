@@ -1,0 +1,277 @@
+# Shared campaign template
+[attack]
+canAttack: false
+
+[movement]
+movementType: LAND
+moveSpeed: 0
+
+[hiddenAction_bind]
+autoTrigger: if memory.initialized == 0 and numberOfUnitsInAllTeams(withTag='tw3k_controller') == 1 and numberOfUnitsInTeam(withTag='tw3k_faction') == 1
+setCustomTarget1: globalSearchForFirstUnit(withTag='tw3k_controller',relation='any')
+setCustomTarget2: globalSearchForFirstUnit(withTag='tw3k_faction',relation='own')
+
+[hiddenAction_init]
+autoTrigger: if memory.initialized == 0 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 0 and self.customTarget1.readUnitMemory('turn',type='float') == 0
+setUnitMemory: initialized=1, population=1000, food=20, populationCapacity=1200, foodCapacity=100, foodProductionBase=12, publicOrder=60, support=60
+temporarilyAddTags: tw3k_city_initialized
+
+[action_queueUpgrade]
+pos: 4
+text: Reserve development (10)
+isActive: false
+requireConditional: false
+buildSpeed: 0s
+allowMultipleInQueue: false
+ai_isDisabled: true
+setUnitMemory: pending=1, pendingRevision=memory.applied+1
+temporarilyAddTags: tw3k_order_reserved
+
+[action_cancelUpgrade]
+pos: 5
+text: Cancel development
+isActive: false
+requireConditional: false
+buildSpeed: 0s
+allowMultipleInQueue: false
+ai_isDisabled: true
+setUnitMemory: pending=0, pendingRevision=0
+temporarilyRemoveTags: tw3k_order_reserved
+
+[action_status]
+pos: 0
+text: Turn %{memory.applied} | Faction treasury %{self.resource(type='tw3k_treasury')}
+description: Completed campaign turns and available faction treasury.
+displayType: infoOnly
+
+[action_statusPopulation]
+pos: 1
+text: Population %{memory.population} | Food %{memory.food}
+description: Current settlement population and local food stock; updated by campaign turns.
+displayType: infoOnly
+
+[action_statusDevelopment]
+pos: 2
+text: Development %{memory.development}/10
+description: Pilot development tier; capped at the available settlement chain.
+displayType: infoOnly
+
+[action_statusPending]
+pos: 3
+text: Reserved orders %{memory.pending}
+description: 0 means no reservation; 1 means development is reserved for the next campaign turn.
+displayType: infoOnly
+
+[hiddenAction_applyUpgrade]
+autoTrigger: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 1 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 1 and self.customTarget2.readUnitMemory('readyRevision',type='float') == memory.applied+1 and memory.pending == 1 and memory.pendingRevision == memory.applied+1 and memory.econStage == 0 and memory.buildRemaining == 1 and memory.districtProject == 0
+setUnitMemory: econStage=1, pending=0, pendingRevision=0, development=memory.development+1, buildRemaining=0, buildCost=0
+temporarilyRemoveTags: tw3k_order_reserved
+
+[hiddenAction_progressConstruction]
+autoTrigger: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 1 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 1 and self.customTarget2.readUnitMemory('readyRevision',type='float') == memory.applied+1 and memory.pending == 1 and memory.pendingRevision == memory.applied+1 and memory.econStage == 0 and memory.buildRemaining > 1
+setUnitMemory: econStage=1, pendingRevision=memory.applied+2, buildRemaining=memory.buildRemaining-1
+
+[hiddenAction_applyIdle]
+autoTrigger: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 1 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 1 and self.customTarget2.readUnitMemory('readyRevision',type='float') == memory.applied+1 and memory.pending == 0 and memory.pendingRevision == 0 and memory.econStage == 0
+setUnitMemory: econStage=1
+
+[hiddenAction_clearAck]
+autoTrigger: if self.customTarget1 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 0 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.tags(includes='tw3k_city_ack')
+temporarilyRemoveTags: tw3k_city_ack
+
+[hiddenAction_economySnapshot]
+autoTrigger: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 1 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 1 and self.customTarget2.readUnitMemory('readyRevision',type='float') == memory.applied+1 and memory.econStage == 1
+setUnitMemory: appliedTaxLevel=self.customTarget2.readUnitMemory('taxLevel',type='float'), workforce=select(memory.population>1000,1000,memory.population), taxPercent=select(memory.taxExempt==1,0,select(memory.appliedTaxLevel==1,80,select(memory.appliedTaxLevel==2,90,select(memory.appliedTaxLevel==4,110,select(memory.appliedTaxLevel==5,120,100))))), farmPercent=select(memory.taxExempt==1,0,select(memory.appliedTaxLevel==1,50,select(memory.appliedTaxLevel==2,75,select(memory.appliedTaxLevel==4,125,select(memory.appliedTaxLevel==5,150,100))))), taxOrderEffect=select(memory.taxExempt==1,25,select(memory.appliedTaxLevel==1,15,select(memory.appliedTaxLevel==2,6,select(memory.appliedTaxLevel==4,-6,select(memory.appliedTaxLevel==5,-15,0))))), econStage=2
+
+[hiddenAction_economyCalculate]
+autoTrigger: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 1 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 1 and self.customTarget2.readUnitMemory('readyRevision',type='float') == memory.applied+1 and memory.econStage == 2
+setUnitMemory: agriculture=int(5*memory.workforce*memory.taxPercent/100000), industry=int(3*memory.workforce*memory.taxPercent/100000), commerce=int((4+2*memory.development)*memory.workforce*memory.taxPercent/100000), corruption=int((memory.agriculture+memory.industry+memory.commerce)/10), upkeep=4, foodProduced=int(memory.foodProductionBase*memory.workforce*memory.farmPercent/100000), foodConsumed=int((memory.population+99)/100), foodShortfall=select((memory.food+memory.foodProduced-memory.foodConsumed)<0,-(memory.food+memory.foodProduced-memory.foodConsumed),0), netIncome=memory.agriculture+memory.industry+memory.commerce-memory.corruption-memory.upkeep, totalRevenue=memory.totalRevenue+memory.agriculture+memory.industry+memory.commerce, totalExpense=memory.totalExpense+memory.corruption+memory.upkeep, foodDelta=memory.foodProduced-memory.foodConsumed-memory.foodBalance, tradeGDP=memory.agriculture+memory.industry+memory.commerce, foodNeed=memory.foodShortfall, foodExport=max(0,(memory.food+memory.foodProduced)-memory.foodConsumed), foodImport=0, econStage=3, tradeSilk=int(0*memory.workforce*memory.taxPercent/100000), tradeSpice=int(0*memory.workforce*memory.taxPercent/100000), tradeSilkMod=0, tradeSpiceMod=0
+
+[hiddenAction_economyPost]
+autoTrigger: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 1 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 1 and self.customTarget2.readUnitMemory('readyRevision',type='float') == memory.applied+1 and memory.econStage == 5 and not (memory.pending == 1 and memory.districtProject > 0 and memory.buildRemaining == 1 and memory.pendingRevision == memory.applied+1)
+addResourcesWithLogic: tw3k_treasury=memory.netIncome, tw3k_food_balance=memory.foodDelta, tw3k_food_pool=-memory.foodImport
+setUnitMemory: econStage=0, applied=memory.applied+1, foodBalance=memory.foodProduced-memory.foodConsumed
+temporarilyAddTags: tw3k_city_ack
+temporarilyRemoveTags: tw3k_food_prepared
+
+[action_toggleTaxExempt]
+pos: 6
+text: Local tax exemption %{memory.taxExempt}
+description: Exemption removes tax income and farm production; increases order by 25 before local penalties. Applies to this commandery and all its resource settlements.
+isActive: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 0 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 0
+requireConditional: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 0 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 0
+buildSpeed: 0s
+allowMultipleInQueue: false
+ai_isDisabled: true
+setUnitMemory: taxExempt=1-memory.taxExempt
+
+[action_economyIncome]
+pos: 7
+text: Net income %{memory.netIncome} | Upkeep %{memory.upkeep}
+description: Last completed turn, tax %{memory.taxPercent}%. Agriculture %{memory.agriculture}, industry %{memory.industry}, commerce %{memory.commerce}, corruption %{memory.corruption}.
+displayType: infoOnly
+
+[action_economyFood]
+pos: 8
+text: Food balance %{memory.foodBalance} | Shortfall %{memory.foodShortfall}
+displayType: infoOnly
+
+[action_economyOrder]
+pos: 9
+text: Public order %{memory.publicOrder} | Support %{memory.support}
+displayType: infoOnly
+
+[global_resource_tw3k_treasury]
+displayName: Campaign treasury
+displayNameShort: Treasury
+displayWhenZero: true
+
+[global_resource_tw3k_food_balance]
+displayName: Campaign food balance
+displayNameShort: Food balance
+displayWhenZero: true
+
+[hiddenAction_foodCollect]
+autoTrigger: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 1 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 1 and self.customTarget2.readUnitMemory('readyRevision',type='float') == memory.applied+1 and memory.econStage == 3
+addResourcesWithLogic: tw3k_food_pool=memory.foodExport, tw3k_food_need=memory.foodNeed, tw3k_food_need_0=memory.foodNeed, tw3k_trade_silk=memory.tradeSilk, tw3k_trade_spice=memory.tradeSpice, tw3k_trade_silkmod=memory.tradeSilkMod, tw3k_trade_spicemod=memory.tradeSpiceMod, tw3k_trade_gdp=memory.tradeGDP
+setUnitMemory: econStage=4
+temporarilyAddTags: tw3k_food_prepared
+
+[hiddenAction_foodAllocate]
+autoTrigger: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 1 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 1 and self.customTarget2.readUnitMemory('readyRevision',type='float') == memory.applied+1 and memory.econStage == 4 and self.customTarget2.readUnitMemory('foodRevision',type='float') == memory.applied+1
+setUnitMemory: foodPrefix=0, foodImport=int((memory.foodPrefix+memory.foodNeed)*self.customTarget2.readUnitMemory('foodRation',type='float')/max(1,self.customTarget2.readUnitMemory('foodNeedSnapshot',type='float')))-int(memory.foodPrefix*self.customTarget2.readUnitMemory('foodRation',type='float')/max(1,self.customTarget2.readUnitMemory('foodNeedSnapshot',type='float'))), foodShortfall=memory.foodNeed-memory.foodImport, population=max(0,min(memory.populationCapacity,memory.population+select(memory.foodShortfall>0,-min(20,max(0,memory.population-100)),select(memory.publicOrder>=25,10,0)))), support=select((memory.support+select(memory.foodShortfall>0,-5,select(memory.publicOrder>=50,1,-1)))<0,0,select((memory.support+select(memory.foodShortfall>0,-5,select(memory.publicOrder>=50,1,-1)))>100,100,(memory.support+select(memory.foodShortfall>0,-5,select(memory.publicOrder>=50,1,-1))))), publicOrder=max(-100,min(100,(memory.publicOrder+memory.taxOrderEffect)+select(memory.foodShortfall>0,-10,max(-2,min(2,60-memory.publicOrder))))), food=0, econStage=5
+
+[action_foodTransfer]
+pos: 10
+text: Food imported %{memory.foodImport} | Exported %{memory.foodExport}
+description: Last completed turn; all unused food enters the faction reserve before allocation.
+displayType: infoOnly
+
+[global_resource_tw3k_food_pool]
+displayName: Faction food reserve
+displayNameShort: Food reserve
+displayWhenZero: true
+
+[global_resource_tw3k_food_need]
+displayName: Internal food demand
+hidden: true
+
+[global_resource_tw3k_food_need_0]
+displayName: Internal food demand
+hidden: true
+
+[global_resource_tw3k_food_need_1]
+displayName: Internal food demand
+hidden: true
+
+[global_resource_tw3k_food_need_2]
+displayName: Internal food demand
+hidden: true
+
+[global_resource_tw3k_food_need_3]
+displayName: Internal food demand
+hidden: true
+
+[global_resource_tw3k_food_need_4]
+displayName: Internal food demand
+hidden: true
+
+[global_resource_tw3k_food_need_5]
+displayName: Internal food demand
+hidden: true
+
+[global_resource_tw3k_food_need_6]
+displayName: Internal food demand
+hidden: true
+
+[global_resource_tw3k_food_need_7]
+displayName: Internal food demand
+hidden: true
+
+[global_resource_tw3k_food_need_8]
+displayName: Internal food demand
+hidden: true
+
+[global_resource_tw3k_food_need_9]
+displayName: Internal food demand
+hidden: true
+
+[global_resource_tw3k_food_need_10]
+displayName: Internal food demand
+hidden: true
+
+[global_resource_tw3k_food_need_11]
+displayName: Internal food demand
+hidden: true
+
+[global_resource_tw3k_food_need_12]
+displayName: Internal food demand
+hidden: true
+
+[global_resource_tw3k_food_need_13]
+displayName: Internal food demand
+hidden: true
+
+[global_resource_tw3k_food_need_14]
+displayName: Internal food demand
+hidden: true
+
+[global_resource_tw3k_food_need_15]
+displayName: Internal food demand
+hidden: true
+
+[global_resource_tw3k_food_need_16]
+displayName: Internal food demand
+hidden: true
+
+[global_resource_tw3k_food_need_17]
+displayName: Internal food demand
+hidden: true
+
+[global_resource_tw3k_food_need_18]
+displayName: Internal food demand
+hidden: true
+
+[global_resource_tw3k_food_need_19]
+displayName: Internal food demand
+hidden: true
+
+[global_resource_tw3k_food_need_20]
+displayName: Internal food demand
+hidden: true
+
+[global_resource_tw3k_food_need_21]
+displayName: Internal food demand
+hidden: true
+
+[global_resource_tw3k_food_need_22]
+displayName: Internal food demand
+hidden: true
+
+[global_resource_tw3k_food_need_23]
+displayName: Internal food demand
+hidden: true
+
+[global_resource_tw3k_trade_silk]
+displayName: Internal food demand
+hidden: true
+
+[global_resource_tw3k_trade_spice]
+displayName: Internal food demand
+hidden: true
+
+[global_resource_tw3k_trade_silkmod]
+displayName: Internal food demand
+hidden: true
+
+[global_resource_tw3k_trade_spicemod]
+displayName: Internal food demand
+hidden: true
+
+[global_resource_tw3k_trade_gdp]
+displayName: Internal food demand
+hidden: true
+
+[hiddenAction_startDistrictCompletion]
+autoTrigger: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 1 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 1 and self.customTarget2.readUnitMemory('readyRevision',type='float') == memory.applied+1 and memory.pending == 1 and memory.pendingRevision == memory.applied+1 and memory.econStage == 0 and memory.buildRemaining == 1 and memory.districtProject > 0
+setUnitMemory: econStage=1

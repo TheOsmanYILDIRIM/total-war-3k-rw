@@ -1,0 +1,15 @@
+# Shared campaign template
+[core]
+copyFrom: ROOT:templates/base/faction_presentation.template
+
+[decal_factionBanner]
+frame: ${siteDecalFactionbannerFrame}
+
+[decal_factionEmblem]
+frame: ${siteDecalFactionbannerFrame}
+
+[decal_factionPortrait]
+frame: ${siteDecalFactionbannerFrame}
+
+[hiddenAction_init]
+addResources: ${siteHiddenactionInitAddresources}

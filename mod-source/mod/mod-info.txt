@@ -1,0 +1,3 @@
+[mod]
+title: 3K V65 Sandbox8 Campaign
+minVersion: 1.15

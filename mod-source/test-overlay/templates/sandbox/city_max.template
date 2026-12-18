@@ -1,0 +1,5 @@
+# Shared campaign template
+[hiddenAction_sandboxMax]
+autoTrigger: if memory.initialized == 1 and memory.pending == 0 and not self.tags(includes='tw3k_sandbox_max_applied') and numberOfUnitsInAllTeams(withTag='tw3k_sandbox_max_requested') > 0
+setUnitMemory: development=10, population=1200, food=100, district_inn=5, district_farm=5, district_workshop=5, district_support=5, district_admin=5
+temporarilyAddTags: tw3k_sandbox_max_applied

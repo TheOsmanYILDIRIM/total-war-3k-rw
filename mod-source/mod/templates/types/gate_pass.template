@@ -1,0 +1,18 @@
+# Shared campaign template
+[core]
+copyFrom: ROOT:templates/base/gate_pass.template
+
+[decal_gatePhysical]
+image: ${siteDecalGatephysicalImage}
+xOffsetAbsolute: ${siteDecalGatephysicalXoffsetabsolute}
+yOffsetAbsolute: ${siteDecalGatephysicalYoffsetabsolute}
+
+[decal_playtestSelection]
+layer: onTop
+order: 90
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWhenSelectedByAnyPlayer: true
+image: ROOT:assets/ui/campaign_selection_ring.png
+imageScale: ${siteSelectionscale}

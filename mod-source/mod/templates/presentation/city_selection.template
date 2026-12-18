@@ -1,0 +1,10 @@
+# Shared campaign template
+[decal_playtestSelection]
+layer: onTop
+order: 90
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWhenSelectedByAnyPlayer: true
+image: ROOT:assets/ui/campaign_selection_ring.png
+imageScale: (select(memory.development<1,59,select(memory.development<2,78,select(memory.development<3,93,select(memory.development<4,103,select(memory.development<5,124,select(memory.development<6,155,select(memory.development<7,174,select(memory.development<8,193,select(memory.development<9,211,select(memory.development<10,242,286)))))))))))/126

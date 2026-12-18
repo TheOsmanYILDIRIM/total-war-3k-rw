@@ -1,0 +1,81 @@
+# Shared campaign template
+[core]
+@memory initialized: float
+@memory pendingRevision: float
+@memory pending: float
+@memory buildRemaining: float
+@memory buildCost: float
+@memory applied: float
+@memory econStage: float
+@memory populationCapacity: float
+@memory foodCapacity: float
+@memory foodProductionBase: float
+@memory foodProduced: float
+@memory foodConsumed: float
+@memory foodBalance: float
+@memory foodDelta: float
+@memory foodShortfall: float
+@memory publicOrder: float
+@memory support: float
+@memory taxExempt: float
+@memory appliedTaxLevel: float
+@memory taxPercent: float
+@memory farmPercent: float
+@memory taxOrderEffect: float
+@memory workforce: float
+@memory agriculture: float
+@memory industry: float
+@memory commerce: float
+@memory corruption: float
+@memory upkeep: float
+@memory netIncome: float
+@memory totalRevenue: float
+@memory totalExpense: float
+@memory population: float
+@memory food: float
+@memory development: float
+@memory settlementwei: float
+@memory foodNeed: float
+@memory foodExport: float
+@memory foodImport: float
+@memory foodPrefix: float
+@memory tradeGDP: float
+@memory tradeSilk: float
+@memory tradeSpice: float
+@memory tradeSilkMod: float
+@memory tradeSpiceMod: float
+@global atlas8LabelX: 0
+@global atlas8LabelOffset: 85
+@global atlas8DetailOffset: 78
+canNotBeDirectlyAttacked: false
+class: CustomUnitMetadata
+price: 0
+maxHp: 1000
+mass: 100000
+radius: 16
+disableAllUnitCollisions: true
+autoTriggerCooldownTime: 0.2s
+autoTriggerCheckRate: every4Frames
+@memory districtProject: float
+@memory district_inn: float
+@memory snap_inn: float
+@memory district_farm: float
+@memory snap_farm: float
+@memory district_workshop: float
+@memory snap_workshop: float
+@memory district_support: float
+@memory snap_support: float
+@memory district_admin: float
+@memory snap_admin: float
+canNotBeDamaged: true
+explodeOnDeath: false
+hideScorchMark: true
+copyFrom: ROOT:templates/mechanics/settlement.template,ROOT:templates/presentation/settlement.template
+
+[graphics]
+image: SHARED:blank.png
+total_frames: 1
+showHealthBar: false
+showEnergyBar: false
+showQueueBar: false
+showSelectionIndicator: false

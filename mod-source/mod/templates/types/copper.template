@@ -1,0 +1,86 @@
+# Shared campaign template
+[core]
+copyFrom: ROOT:templates/base/capital.template
+radius: 75
+displayRadius: 75
+uiTargetRadius: 75
+
+[decal_settlementTier0]
+isVisible: false
+
+[decal_settlementTier1]
+isVisible: false
+
+[decal_settlementTier2]
+isVisible: false
+
+[decal_settlementTier3]
+isVisible: false
+
+[decal_settlementTierNumber]
+isVisible: false
+
+[action_queueUpgrade]
+pos: 4
+text: Upgrade %{memory.development+1} | %{select(memory.development<1,260,select(memory.development<2,370,select(memory.development<3,480,select(memory.development<4,590,590))))} gold | %{select(memory.development<1,4,select(memory.development<2,4,select(memory.development<3,7,select(memory.development<4,7,7))))} turns
+isActive: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 0 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 0 and memory.pending == 0 and memory.pendingRevision == 0 and memory.development < 4 and select(memory.development<1,0,select(memory.development<2,0,select(memory.development<3,1,select(memory.development<4,1,1)))) == 0 and self.resource(type='tw3k_treasury') >= select(memory.development<1,260,select(memory.development<2,370,select(memory.development<3,480,select(memory.development<4,590,590)))) and numberOfUnitsInTeam(withTag='tw3k_build_${siteCommandery}') == 0
+requireConditional: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 0 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 0 and memory.pending == 0 and memory.pendingRevision == 0 and memory.development < 4 and select(memory.development<1,0,select(memory.development<2,0,select(memory.development<3,1,select(memory.development<4,1,1)))) == 0 and self.resource(type='tw3k_treasury') >= select(memory.development<1,260,select(memory.development<2,370,select(memory.development<3,480,select(memory.development<4,590,590)))) and numberOfUnitsInTeam(withTag='tw3k_build_${siteCommandery}') == 0
+buildSpeed: 0s
+allowMultipleInQueue: false
+ai_isDisabled: true
+setUnitMemory: pending=1, pendingRevision=memory.applied+1, buildRemaining=select(memory.development<1,4,select(memory.development<2,4,select(memory.development<3,7,select(memory.development<4,7,7)))), buildCost=select(memory.development<1,260,select(memory.development<2,370,select(memory.development<3,480,select(memory.development<4,590,590)))), districtProject=0
+addResourcesWithLogic: tw3k_treasury=-(select(memory.development<1,260,select(memory.development<2,370,select(memory.development<3,480,select(memory.development<4,590,590)))))
+temporarilyAddTags: tw3k_order_reserved,tw3k_build_${siteCommandery}
+
+[action_statusDevelopment]
+text: Development %{memory.development}/4
+
+[hiddenAction_economySnapshot]
+setUnitMemory: snap_inn=select(globalSearchForFirstUnit(withTag='tw3k_region_${siteCommandery}',relation='own')==nullUnit,0,globalSearchForFirstUnit(withTag='tw3k_region_${siteCommandery}',relation='own').readUnitMemory('district_inn',type='float')), snap_farm=select(globalSearchForFirstUnit(withTag='tw3k_region_${siteCommandery}',relation='own')==nullUnit,0,globalSearchForFirstUnit(withTag='tw3k_region_${siteCommandery}',relation='own').readUnitMemory('district_farm',type='float')), snap_workshop=select(globalSearchForFirstUnit(withTag='tw3k_region_${siteCommandery}',relation='own')==nullUnit,0,globalSearchForFirstUnit(withTag='tw3k_region_${siteCommandery}',relation='own').readUnitMemory('district_workshop',type='float')), snap_support=select(globalSearchForFirstUnit(withTag='tw3k_region_${siteCommandery}',relation='own')==nullUnit,0,globalSearchForFirstUnit(withTag='tw3k_region_${siteCommandery}',relation='own').readUnitMemory('district_support',type='float')), snap_admin=select(globalSearchForFirstUnit(withTag='tw3k_region_${siteCommandery}',relation='own')==nullUnit,0,globalSearchForFirstUnit(withTag='tw3k_region_${siteCommandery}',relation='own').readUnitMemory('district_admin',type='float')), taxExempt=globalSearchForFirstUnit(withTag='tw3k_region_${siteCommandery}',relation='own').readUnitMemory('taxExempt',type='float'), appliedTaxLevel=self.customTarget2.readUnitMemory('taxLevel',type='float'), workforce=select(memory.population>1000,1000,memory.population), taxPercent=select(memory.taxExempt==1,0,select(memory.appliedTaxLevel==1,80,select(memory.appliedTaxLevel==2,90,select(memory.appliedTaxLevel==4,110,select(memory.appliedTaxLevel==5,120,100))))), farmPercent=select(memory.taxExempt==1,0,select(memory.appliedTaxLevel==1,50,select(memory.appliedTaxLevel==2,75,select(memory.appliedTaxLevel==4,125,select(memory.appliedTaxLevel==5,150,100))))), taxOrderEffect=select(memory.taxExempt==1,25,select(memory.appliedTaxLevel==1,15,select(memory.appliedTaxLevel==2,6,select(memory.appliedTaxLevel==4,-6,select(memory.appliedTaxLevel==5,-15,0))))), econStage=2
+
+[hiddenAction_economyCalculate]
+setUnitMemory: agriculture=int(((50+select(memory.development<1,0,select(memory.development<2,0,select(memory.development<3,0,select(memory.development<4,0,0)))))*memory.workforce*memory.taxPercent/1000000+(0)*memory.workforce*memory.taxPercent/1000000)*(100+select(memory.snap_support<1,0,select(memory.snap_support<2,10,select(memory.snap_support<3,25,select(memory.snap_support<4,50,select(memory.snap_support<5,75,100)))))+select(memory.snap_admin<1,0,select(memory.snap_admin<2,10,select(memory.snap_admin<3,15,select(memory.snap_admin<4,20,select(memory.snap_admin<5,25,30))))))/100), industry=int(((30+select(memory.development<1,100,select(memory.development<2,200,select(memory.development<3,300,select(memory.development<4,400,500)))))*memory.workforce*memory.taxPercent/1000000+(0)*memory.workforce*memory.taxPercent/1000000)*(100+select(memory.snap_workshop<1,0,select(memory.snap_workshop<2,5,select(memory.snap_workshop<3,10,select(memory.snap_workshop<4,15,select(memory.snap_workshop<5,20,25)))))+select(memory.snap_admin<1,0,select(memory.snap_admin<2,10,select(memory.snap_admin<3,15,select(memory.snap_admin<4,20,select(memory.snap_admin<5,25,30))))))/100), commerce=int(((40+20*memory.development+select(memory.development<1,0,select(memory.development<2,0,select(memory.development<3,0,select(memory.development<4,0,0)))))*memory.workforce*memory.taxPercent/1000000+(0)*memory.workforce*memory.taxPercent/1000000)*(100+select(memory.snap_inn<1,0,select(memory.snap_inn<2,10,select(memory.snap_inn<3,25,select(memory.snap_inn<4,50,select(memory.snap_inn<5,75,100)))))+select(memory.snap_workshop<1,0,select(memory.snap_workshop<2,25,select(memory.snap_workshop<3,50,select(memory.snap_workshop<4,75,select(memory.snap_workshop<5,100,125)))))+select(memory.snap_admin<1,0,select(memory.snap_admin<2,10,select(memory.snap_admin<3,15,select(memory.snap_admin<4,20,select(memory.snap_admin<5,25,30))))))/100), corruption=int((memory.agriculture+memory.industry+memory.commerce)/10), upkeep=4+int(select(memory.development<1,0,select(memory.development<2,0,select(memory.development<3,0,select(memory.development<4,0,0))))/10), foodProduced=int(((memory.foodProductionBase+select(memory.development<1,0,select(memory.development<2,0,select(memory.development<3,0,select(memory.development<4,0,0)))))*memory.workforce*memory.farmPercent/100000+(0)*memory.workforce*memory.farmPercent/100000)*(100+select(memory.snap_support<1,0,select(memory.snap_support<2,25,select(memory.snap_support<3,50,select(memory.snap_support<4,50,select(memory.snap_support<5,75,100))))))/100), foodConsumed=int((memory.population+99)/100), foodShortfall=select((memory.food+memory.foodProduced-memory.foodConsumed)<0,-(memory.food+memory.foodProduced-memory.foodConsumed),0), netIncome=memory.agriculture+memory.industry+memory.commerce-memory.corruption-memory.upkeep, totalRevenue=memory.totalRevenue+memory.agriculture+memory.industry+memory.commerce, totalExpense=memory.totalExpense+memory.corruption+memory.upkeep, foodDelta=memory.foodProduced-memory.foodConsumed-memory.foodBalance, tradeGDP=memory.agriculture+memory.industry+memory.commerce, foodNeed=memory.foodShortfall, foodExport=max(0,(memory.food+memory.foodProduced)-memory.foodConsumed), foodImport=0, econStage=3, tradeSilk=int(select(memory.development<1,0,select(memory.development<2,0,select(memory.development<3,0,select(memory.development<4,0,0))))*memory.workforce*memory.taxPercent/100000), tradeSpice=int(select(memory.development<1,0,select(memory.development<2,0,select(memory.development<3,0,select(memory.development<4,0,0))))*memory.workforce*memory.taxPercent/100000), tradeSilkMod=0, tradeSpiceMod=0
+
+[action_toggleTaxExempt]
+isVisible: false
+isActive: false
+requireConditional: false
+
+[hiddenAction_foodCollect]
+addResourcesWithLogic: tw3k_food_pool=memory.foodExport, tw3k_food_need=memory.foodNeed, tw3k_food_need_${siteFoodbucket}=memory.foodNeed, tw3k_trade_silk=memory.tradeSilk, tw3k_trade_spice=memory.tradeSpice, tw3k_trade_silkmod=memory.tradeSilkMod, tw3k_trade_spicemod=memory.tradeSpiceMod, tw3k_trade_gdp=memory.tradeGDP
+
+[hiddenAction_foodAllocate]
+setUnitMemory: foodPrefix=${siteFoodprefix}, foodImport=int((memory.foodPrefix+memory.foodNeed)*self.customTarget2.readUnitMemory('foodRation',type='float')/max(1,self.customTarget2.readUnitMemory('foodNeedSnapshot',type='float')))-int(memory.foodPrefix*self.customTarget2.readUnitMemory('foodRation',type='float')/max(1,self.customTarget2.readUnitMemory('foodNeedSnapshot',type='float'))), foodShortfall=memory.foodNeed-memory.foodImport, population=max(0,min(memory.populationCapacity,memory.population+select(memory.foodShortfall>0,-min(20,max(0,memory.population-100)),select(memory.publicOrder>=25,10,0)))), support=select((memory.support+select(memory.foodShortfall>0,-5,select(memory.publicOrder>=50,1,-1)))<0,0,select((memory.support+select(memory.foodShortfall>0,-5,select(memory.publicOrder>=50,1,-1)))>100,100,(memory.support+select(memory.foodShortfall>0,-5,select(memory.publicOrder>=50,1,-1))))), publicOrder=max(-100,min(100,(memory.publicOrder+memory.taxOrderEffect)+select(memory.foodShortfall>0,-10,max(-2,min(2,60-memory.publicOrder))))), food=0, econStage=5
+
+[hiddenAction_init]
+setUnitMemory: initialized=1, population=1000, food=20, populationCapacity=1200, foodCapacity=100, foodProductionBase=12, publicOrder=60, support=60, development=${siteInitiallevel}
+
+[action_cancelUpgrade]
+pos: 5
+text: Cancel development
+isActive: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 0 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 0 and memory.pending == 1 and memory.pendingRevision == memory.applied+1 and memory.districtProject == 0
+requireConditional: if memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 0 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 0 and memory.pending == 1 and memory.pendingRevision == memory.applied+1 and memory.districtProject == 0
+buildSpeed: 0s
+allowMultipleInQueue: false
+ai_isDisabled: true
+setUnitMemory: pending=0, pendingRevision=0, buildRemaining=0, buildCost=0
+addResourcesWithLogic: tw3k_treasury=select(memory.development<1,260,select(memory.development<2,370,select(memory.development<3,480,select(memory.development<4,590,590))))
+temporarilyRemoveTags: tw3k_order_reserved,tw3k_build_${siteCommandery}
+
+[hiddenAction_applyUpgrade]
+temporarilyRemoveTags: tw3k_order_reserved,tw3k_build_${siteCommandery}
+
+[action_constructionStatus]
+pos: 11
+text: Construction %{memory.buildRemaining} turns | Reserved %{memory.buildCost}
+displayType: infoOnly
+
+[decal_playtestSelection]
+layer: onTop
+order: 90
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWhenSelectedByAnyPlayer: true
+image: ROOT:assets/ui/campaign_selection_ring.png
+imageScale: (select(memory.development<1,75,select(memory.development<2,75,select(memory.development<3,75,select(memory.development<4,75,75)))))/126

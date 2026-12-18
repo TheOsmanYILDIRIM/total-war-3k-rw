@@ -1,0 +1,110 @@
+# Shared campaign template
+[core]
+copyFrom: ROOT:units/factions/faction.ini
+radius: 60
+displayRadius: 60
+uiTargetRadius: 60
+
+[decal_factionBanner]
+layer: onTop
+order: 10
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/factions/faction_banners_atlas09.png
+frame_width: 56
+frame_height: 96
+frame: 0
+xOffsetAbsolute: -18
+yOffsetAbsolute: 0
+imageScale: 1
+
+[decal_factionEmblem]
+layer: onTop
+order: 10
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/factions/faction_emblems_atlas09.png
+frame_width: 32
+frame_height: 32
+frame: 0
+xOffsetAbsolute: 27
+yOffsetAbsolute: 0
+imageScale: 1
+
+[decal_factionTeamBadge]
+layer: onTop
+order: 11
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+image: ROOT:assets/ui/settlement_team_badge.png
+teamColors: true
+xOffsetAbsolute: 27
+yOffsetAbsolute: 28
+imageScale: 0.5
+
+[decal_factionPortrait]
+layer: onTop
+order: 12
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+onlyWithZoomLevelOrMore: 0.4
+teamColors: false
+image: ROOT:assets/factions/faction_portraits_atlas10_48.png
+frame_width: 48
+frame_height: 48
+frame: 0
+xOffsetAbsolute: 80
+yOffsetAbsolute: 0
+imageScale: 1
+
+[decal_factionReady]
+layer: onTop
+order: 13
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+onlyWithZoomLevelOrMore: 0.4
+teamColors: false
+isVisible: if memory.initialized == 1 and memory.ready == 1
+image: ROOT:assets/ui/settlement_icons.png
+frame_width: 24
+frame_height: 24
+frame: 12
+xOffsetAbsolute: 80
+yOffsetAbsolute: 36
+imageScale: 0.5
+
+[action_status]
+text: Turn %{memory.applied} | Ready %{memory.ready}
+description: Ready 0: planning or waiting for setup. Ready 1: orders submitted; wait for turn resolution.
+pos: 1
+
+[action_endTurn]
+text: End turn
+description: Submit this faction's orders. The campaign advances after all participating factions are ready.
+pos: 2
+
+[action_toggleTrade]
+isVisible: false
+isActive: false
+requireConditional: false
+
+[decal_playtestSelection]
+layer: onTop
+order: 90
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWhenSelectedByAnyPlayer: true
+image: ROOT:assets/ui/campaign_selection_ring.png
+imageScale: (60)/126

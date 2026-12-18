@@ -1,0 +1,1719 @@
+# Shared campaign template
+[decal_settlementPhysical0]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/han/settlement_han_00.png
+imageScale: 1
+isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development < 1
+
+[decal_settlementPhysical1]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/han/settlement_han_01.png
+imageScale: 1
+isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 1 and memory.development < 2
+
+[decal_settlementPhysical2]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/han/settlement_han_02.png
+imageScale: 1
+isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 2 and memory.development < 3
+
+[decal_settlementPhysical3]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/han/settlement_han_03.png
+imageScale: 1
+isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 3 and memory.development < 4
+
+[decal_settlementPhysical4]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/han/settlement_han_04.png
+imageScale: 1
+isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 4 and memory.development < 5
+
+[decal_settlementPhysical5]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/han/settlement_han_05.png
+imageScale: 1
+isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 5 and memory.development < 6
+
+[decal_settlementPhysical6]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/han/settlement_han_06.png
+imageScale: 1
+isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 6 and memory.development < 7
+
+[decal_settlementPhysical7]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/han/settlement_han_07.png
+imageScale: 1
+isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 7 and memory.development < 8
+
+[decal_settlementPhysical8]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/han/settlement_han_08.png
+imageScale: 1
+isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 8 and memory.development < 9
+
+[decal_settlementPhysical9]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/han/settlement_han_09.png
+imageScale: 1
+isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 9 and memory.development < 10
+
+[decal_settlementPhysical10]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/han/settlement_han_10.png
+imageScale: 1
+isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 10 and memory.settlementwei != 1
+
+[decal_settlementPhysical10_wei]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/han/settlement_han_10_wei.png
+imageScale: 1
+isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 10 and memory.settlementwei == 1
+
+[decal_resource_farms_00]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/farms/settlement_farms_00.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_farms') and memory.development < 1
+
+[decal_resource_livestock_00]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/livestock/settlement_livestock_00.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_livestock') and memory.development < 1
+
+[decal_resource_horses_00]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/horses/settlement_horses_00.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_horses') and memory.development < 1
+
+[decal_resource_fish_00]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/fish/settlement_fish_00.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_fish') and memory.development < 1
+
+[decal_resource_farms_01]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/farms/settlement_farms_01.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_farms') and memory.development >= 1 and memory.development < 2
+
+[decal_resource_livestock_01]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/livestock/settlement_livestock_01.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_livestock') and memory.development >= 1 and memory.development < 2
+
+[decal_resource_horses_01]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/horses/settlement_horses_01.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_horses') and memory.development >= 1 and memory.development < 2
+
+[decal_resource_fish_01]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/fish/settlement_fish_01.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_fish') and memory.development >= 1 and memory.development < 2
+
+[decal_resource_farms_02]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/farms/settlement_farms_02.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_farms') and memory.development >= 2 and memory.development < 3
+
+[decal_resource_farms_03]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/farms/settlement_farms_03.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_farms') and memory.development >= 3 and memory.development < 4
+
+[decal_resource_livestock_02]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/livestock/settlement_livestock_02.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_livestock') and memory.development >= 2 and memory.development < 3
+
+[decal_resource_livestock_03]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/livestock/settlement_livestock_03.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_livestock') and memory.development >= 3 and memory.development < 4
+
+[decal_resource_horses_02]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/horses/settlement_horses_02.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_horses') and memory.development >= 2 and memory.development < 3
+
+[decal_resource_horses_03]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/horses/settlement_horses_03.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_horses') and memory.development >= 3 and memory.development < 4
+
+[decal_resource_fish_02]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/fish/settlement_fish_02.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_fish') and memory.development >= 2 and memory.development < 3
+
+[decal_resource_fish_03]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/fish/settlement_fish_03.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_fish') and memory.development >= 3 and memory.development < 4
+
+[decal_resource_farms_04]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/farms/settlement_farms_04.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_farms') and memory.development >= 4 and memory.development < 5
+
+[decal_resource_farms_05]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/farms/settlement_farms_05.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_farms') and memory.development >= 5
+
+[decal_resource_livestock_04]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/livestock/settlement_livestock_04.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_livestock') and memory.development >= 4 and memory.development < 5
+
+[decal_resource_livestock_05]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/livestock/settlement_livestock_05.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_livestock') and memory.development >= 5
+
+[decal_resource_horses_04]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/horses/settlement_horses_04.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_horses') and memory.development >= 4 and memory.development < 5
+
+[decal_resource_horses_05]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/horses/settlement_horses_05.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_horses') and memory.development >= 5
+
+[decal_resource_fish_04]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/fish/settlement_fish_04.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_fish') and memory.development >= 4 and memory.development < 5
+
+[decal_resource_fish_05]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/fish/settlement_fish_05.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_fish') and memory.development >= 5
+
+[decal_resource_lumber_fixed]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/resources/settlement_lumber_fixed.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_lumber')
+
+[decal_resource_tea_fixed]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/resources/settlement_tea_fixed.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_tea')
+
+[decal_resource_spice_fixed]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/resources/settlement_spice_fixed.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_spice')
+
+[decal_resource_silk_fixed]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/resources/settlement_silk_fixed.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_silk')
+
+[decal_resource_iron_fixed]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/resources/settlement_iron_fixed.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_iron')
+
+[decal_resource_copper_fixed]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/resources/settlement_copper_fixed.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_copper')
+
+[decal_resource_jade_fixed]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/resources/settlement_jade_fixed.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_jade')
+
+[decal_resource_salt_fixed]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/resources/settlement_salt_fixed.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_salt')
+
+[decal_resource_tools_fixed]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/resources/settlement_tools_fixed.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_tools')
+
+[decal_resource_craftsmen_armour_fixed]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/resources/settlement_craftsmen_armour_fixed.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_craftsmen_armour')
+
+[decal_resource_craftsmen_weapon_fixed]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/resources/settlement_craftsmen_weapon_fixed.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_craftsmen_weapon')
+
+[decal_resource_craftsmen_mounts_fixed]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/resources/settlement_craftsmen_mounts_fixed.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_craftsmen_mounts')
+
+[decal_resource_temple_fixed]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/resources/settlement_temple_fixed.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_temple')
+
+[decal_resource_trade_port_fixed]
+layer: onTop
+order: 0
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+teamColors: false
+image: ROOT:assets/settlements/resources/settlement_trade_port_fixed.png
+imageScale: 1
+isVisible: if self.tags(includes='tw3k_kind_trade_port')
+
+[decal_settlementPlate]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_plate_compact.png
+xOffsetAbsolute: 0 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 10
+imageScale: 0.5
+
+[decal_settlementBadge]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/capital_badge.png
+xOffsetAbsolute: 58 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 11
+isVisible: false
+
+[decal_settlementOwnerBadge]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_team_badge.png
+xOffsetAbsolute: 58 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 12
+teamColors: true
+imageScale: 0.92
+
+[decal_settlementName]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_names.png
+xOffsetAbsolute: 3 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 13
+frame_width: 94
+frame_height: 22
+frame: 192
+imageScale: 1
+
+[decal_settlementTier0]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_icons.png
+xOffsetAbsolute: 58 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 14
+isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development < 1
+frame_width: 24
+frame_height: 24
+frame: 0
+imageScale: 0.75
+
+[decal_settlementTier1]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_icons.png
+xOffsetAbsolute: 58 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 14
+isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 1 and memory.development < 4
+frame_width: 24
+frame_height: 24
+frame: 1
+imageScale: 0.75
+
+[decal_settlementTier2]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_icons.png
+xOffsetAbsolute: 58 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 14
+isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 4 and memory.development < 7
+frame_width: 24
+frame_height: 24
+frame: 2
+imageScale: 0.75
+
+[decal_settlementTier3]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_icons.png
+xOffsetAbsolute: 58 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 14
+isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 7
+frame_width: 24
+frame_height: 24
+frame: 3
+imageScale: 0.75
+
+[decal_settlementCounty]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_icons.png
+xOffsetAbsolute: 58 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 14
+isVisible: if not (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b'))
+frame_width: 24
+frame_height: 24
+frame: 0
+imageScale: 0.75
+
+[decal_settlementTierNumber]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_tier_numbers.png
+xOffsetAbsolute: 51 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 55 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 81, 85)), select(memory.development < 5, 109, select(memory.development < 6, 116, select(memory.development < 7, 126, select(memory.development < 8, 143, select(memory.development < 9, 163, select(memory.development < 10, 183, 209))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 65, select(memory.development < 3, 81, select(memory.development < 4, 105, select(memory.development < 5, 129, 147)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 78, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8DetailOffset}, 35))))
+order: 15
+isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b'))
+frame_width: 16
+frame_height: 12
+frame: min(10, memory.development)
+imageScale: 1
+
+[decal_settlementExpandedPlate]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_plate_expanded.png
+xOffsetAbsolute: 0 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 20
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1
+imageScale: 0.5
+
+[decal_settlementExpandedBadge]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_team_badge.png
+xOffsetAbsolute: 126 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 21
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1
+teamColors: true
+imageScale: 0.92
+
+[decal_settlementExpandedName]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_names.png
+xOffsetAbsolute: -65 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 22
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1
+frame_width: 94
+frame_height: 22
+frame: ${decal_settlementName.frame}
+imageScale: 1
+
+[decal_settlementExpandedTier0]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_icons.png
+xOffsetAbsolute: 126 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 23
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development < 1
+frame_width: 24
+frame_height: 24
+frame: 0
+imageScale: 0.75
+
+[decal_settlementExpandedTier1]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_icons.png
+xOffsetAbsolute: 126 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 23
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 1 and memory.development < 4
+frame_width: 24
+frame_height: 24
+frame: 1
+imageScale: 0.75
+
+[decal_settlementExpandedTier2]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_icons.png
+xOffsetAbsolute: 126 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 23
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 4 and memory.development < 7
+frame_width: 24
+frame_height: 24
+frame: 2
+imageScale: 0.75
+
+[decal_settlementExpandedTier3]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_icons.png
+xOffsetAbsolute: 126 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 23
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 7
+frame_width: 24
+frame_height: 24
+frame: 3
+imageScale: 0.75
+
+[decal_settlementExpandedCounty]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_icons.png
+xOffsetAbsolute: 126 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 23
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and not (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b'))
+frame_width: 24
+frame_height: 24
+frame: 0
+imageScale: 0.75
+
+[decal_settlementExpandedTierNumber]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_tier_numbers.png
+xOffsetAbsolute: 119 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 55 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 81, 85)), select(memory.development < 5, 109, select(memory.development < 6, 116, select(memory.development < 7, 126, select(memory.development < 8, 143, select(memory.development < 9, 163, select(memory.development < 10, 183, 209))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 65, select(memory.development < 3, 81, select(memory.development < 4, 105, select(memory.development < 5, 129, 147)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 78, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8DetailOffset}, 35))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b'))
+frame_width: 16
+frame_height: 12
+frame: min(10, memory.development)
+imageScale: 1
+
+[decal_settlementStatpopulation]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_icons.png
+xOffsetAbsolute: -12 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 23
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1
+frame_width: 24
+frame_height: 24
+frame: 5
+imageScale: 0.48
+
+[decal_settlementDigitpopulation_1_0]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: -3 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.population >= 0 and memory.population < 10
+frame_width: 6
+frame_height: 10
+frame: int(memory.population / 1) % 10
+imageScale: 1
+
+[decal_settlementDigitpopulation_2_0]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: -3 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.population >= 10 and memory.population < 100
+frame_width: 6
+frame_height: 10
+frame: int(memory.population / 10) % 10
+imageScale: 1
+
+[decal_settlementDigitpopulation_2_1]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 3 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.population >= 10 and memory.population < 100
+frame_width: 6
+frame_height: 10
+frame: int(memory.population / 1) % 10
+imageScale: 1
+
+[decal_settlementDigitpopulation_3_0]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: -3 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.population >= 100 and memory.population < 1000
+frame_width: 6
+frame_height: 10
+frame: int(memory.population / 100) % 10
+imageScale: 1
+
+[decal_settlementDigitpopulation_3_1]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 3 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.population >= 100 and memory.population < 1000
+frame_width: 6
+frame_height: 10
+frame: int(memory.population / 10) % 10
+imageScale: 1
+
+[decal_settlementDigitpopulation_3_2]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 9 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.population >= 100 and memory.population < 1000
+frame_width: 6
+frame_height: 10
+frame: int(memory.population / 1) % 10
+imageScale: 1
+
+[decal_settlementDigitpopulation_4_0]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: -3 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.population >= 1000 and memory.population < 10000
+frame_width: 6
+frame_height: 10
+frame: int(memory.population / 1000) % 10
+imageScale: 1
+
+[decal_settlementDigitpopulation_4_1]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 3 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.population >= 1000 and memory.population < 10000
+frame_width: 6
+frame_height: 10
+frame: int(memory.population / 100) % 10
+imageScale: 1
+
+[decal_settlementDigitpopulation_4_2]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 9 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.population >= 1000 and memory.population < 10000
+frame_width: 6
+frame_height: 10
+frame: int(memory.population / 10) % 10
+imageScale: 1
+
+[decal_settlementDigitpopulation_4_3]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 15 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.population >= 1000 and memory.population < 10000
+frame_width: 6
+frame_height: 10
+frame: int(memory.population / 1) % 10
+imageScale: 1
+
+[decal_settlementDigitpopulation_5_0]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: -3 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.population >= 10000 and memory.population < 100000
+frame_width: 6
+frame_height: 10
+frame: int(memory.population / 10000) % 10
+imageScale: 1
+
+[decal_settlementDigitpopulation_5_1]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 3 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.population >= 10000 and memory.population < 100000
+frame_width: 6
+frame_height: 10
+frame: int(memory.population / 1000) % 10
+imageScale: 1
+
+[decal_settlementDigitpopulation_5_2]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 9 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.population >= 10000 and memory.population < 100000
+frame_width: 6
+frame_height: 10
+frame: int(memory.population / 100) % 10
+imageScale: 1
+
+[decal_settlementDigitpopulation_5_3]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 15 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.population >= 10000 and memory.population < 100000
+frame_width: 6
+frame_height: 10
+frame: int(memory.population / 10) % 10
+imageScale: 1
+
+[decal_settlementDigitpopulation_5_4]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 21 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.population >= 10000 and memory.population < 100000
+frame_width: 6
+frame_height: 10
+frame: int(memory.population / 1) % 10
+imageScale: 1
+
+[decal_settlementStatfood]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_icons.png
+xOffsetAbsolute: 31 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 23
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1
+frame_width: 24
+frame_height: 24
+frame: 11
+imageScale: 0.48
+
+[decal_settlementDigitfood_1_0]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 40 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.food >= 0 and memory.food < 10
+frame_width: 6
+frame_height: 10
+frame: int(memory.food / 1) % 10
+imageScale: 1
+
+[decal_settlementDigitfood_2_0]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 40 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.food >= 10 and memory.food < 100
+frame_width: 6
+frame_height: 10
+frame: int(memory.food / 10) % 10
+imageScale: 1
+
+[decal_settlementDigitfood_2_1]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 46 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.food >= 10 and memory.food < 100
+frame_width: 6
+frame_height: 10
+frame: int(memory.food / 1) % 10
+imageScale: 1
+
+[decal_settlementDigitfood_3_0]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 40 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.food >= 100 and memory.food < 1000
+frame_width: 6
+frame_height: 10
+frame: int(memory.food / 100) % 10
+imageScale: 1
+
+[decal_settlementDigitfood_3_1]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 46 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.food >= 100 and memory.food < 1000
+frame_width: 6
+frame_height: 10
+frame: int(memory.food / 10) % 10
+imageScale: 1
+
+[decal_settlementDigitfood_3_2]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 52 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.food >= 100 and memory.food < 1000
+frame_width: 6
+frame_height: 10
+frame: int(memory.food / 1) % 10
+imageScale: 1
+
+[decal_settlementDigitfood_4_0]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 40 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.food >= 1000 and memory.food < 10000
+frame_width: 6
+frame_height: 10
+frame: int(memory.food / 1000) % 10
+imageScale: 1
+
+[decal_settlementDigitfood_4_1]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 46 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.food >= 1000 and memory.food < 10000
+frame_width: 6
+frame_height: 10
+frame: int(memory.food / 100) % 10
+imageScale: 1
+
+[decal_settlementDigitfood_4_2]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 52 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.food >= 1000 and memory.food < 10000
+frame_width: 6
+frame_height: 10
+frame: int(memory.food / 10) % 10
+imageScale: 1
+
+[decal_settlementDigitfood_4_3]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 58 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.food >= 1000 and memory.food < 10000
+frame_width: 6
+frame_height: 10
+frame: int(memory.food / 1) % 10
+imageScale: 1
+
+[decal_settlementDigitfood_5_0]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 40 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.food >= 10000 and memory.food < 100000
+frame_width: 6
+frame_height: 10
+frame: int(memory.food / 10000) % 10
+imageScale: 1
+
+[decal_settlementDigitfood_5_1]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 46 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.food >= 10000 and memory.food < 100000
+frame_width: 6
+frame_height: 10
+frame: int(memory.food / 1000) % 10
+imageScale: 1
+
+[decal_settlementDigitfood_5_2]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 52 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.food >= 10000 and memory.food < 100000
+frame_width: 6
+frame_height: 10
+frame: int(memory.food / 100) % 10
+imageScale: 1
+
+[decal_settlementDigitfood_5_3]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 58 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.food >= 10000 and memory.food < 100000
+frame_width: 6
+frame_height: 10
+frame: int(memory.food / 10) % 10
+imageScale: 1
+
+[decal_settlementDigitfood_5_4]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 64 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and memory.food >= 10000 and memory.food < 100000
+frame_width: 6
+frame_height: 10
+frame: int(memory.food / 1) % 10
+imageScale: 1
+
+[decal_settlementStattreasury]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_icons.png
+xOffsetAbsolute: 74 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 23
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1
+frame_width: 24
+frame_height: 24
+frame: 10
+imageScale: 0.48
+
+[decal_settlementDigittreasury_1_0]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 83 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and self.resource(type='tw3k_treasury') >= 0 and self.resource(type='tw3k_treasury') < 10
+frame_width: 6
+frame_height: 10
+frame: int(self.resource(type='tw3k_treasury') / 1) % 10
+imageScale: 1
+
+[decal_settlementDigittreasury_2_0]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 83 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and self.resource(type='tw3k_treasury') >= 10 and self.resource(type='tw3k_treasury') < 100
+frame_width: 6
+frame_height: 10
+frame: int(self.resource(type='tw3k_treasury') / 10) % 10
+imageScale: 1
+
+[decal_settlementDigittreasury_2_1]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 89 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and self.resource(type='tw3k_treasury') >= 10 and self.resource(type='tw3k_treasury') < 100
+frame_width: 6
+frame_height: 10
+frame: int(self.resource(type='tw3k_treasury') / 1) % 10
+imageScale: 1
+
+[decal_settlementDigittreasury_3_0]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 83 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and self.resource(type='tw3k_treasury') >= 100 and self.resource(type='tw3k_treasury') < 1000
+frame_width: 6
+frame_height: 10
+frame: int(self.resource(type='tw3k_treasury') / 100) % 10
+imageScale: 1
+
+[decal_settlementDigittreasury_3_1]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 89 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and self.resource(type='tw3k_treasury') >= 100 and self.resource(type='tw3k_treasury') < 1000
+frame_width: 6
+frame_height: 10
+frame: int(self.resource(type='tw3k_treasury') / 10) % 10
+imageScale: 1
+
+[decal_settlementDigittreasury_3_2]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 95 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and self.resource(type='tw3k_treasury') >= 100 and self.resource(type='tw3k_treasury') < 1000
+frame_width: 6
+frame_height: 10
+frame: int(self.resource(type='tw3k_treasury') / 1) % 10
+imageScale: 1
+
+[decal_settlementDigittreasury_4_0]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 83 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and self.resource(type='tw3k_treasury') >= 1000 and self.resource(type='tw3k_treasury') < 10000
+frame_width: 6
+frame_height: 10
+frame: int(self.resource(type='tw3k_treasury') / 1000) % 10
+imageScale: 1
+
+[decal_settlementDigittreasury_4_1]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 89 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and self.resource(type='tw3k_treasury') >= 1000 and self.resource(type='tw3k_treasury') < 10000
+frame_width: 6
+frame_height: 10
+frame: int(self.resource(type='tw3k_treasury') / 100) % 10
+imageScale: 1
+
+[decal_settlementDigittreasury_4_2]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 95 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and self.resource(type='tw3k_treasury') >= 1000 and self.resource(type='tw3k_treasury') < 10000
+frame_width: 6
+frame_height: 10
+frame: int(self.resource(type='tw3k_treasury') / 10) % 10
+imageScale: 1
+
+[decal_settlementDigittreasury_4_3]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 101 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and self.resource(type='tw3k_treasury') >= 1000 and self.resource(type='tw3k_treasury') < 10000
+frame_width: 6
+frame_height: 10
+frame: int(self.resource(type='tw3k_treasury') / 1) % 10
+imageScale: 1
+
+[decal_settlementDigittreasury_5_0]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 83 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and self.resource(type='tw3k_treasury') >= 10000 and self.resource(type='tw3k_treasury') < 100000
+frame_width: 6
+frame_height: 10
+frame: int(self.resource(type='tw3k_treasury') / 10000) % 10
+imageScale: 1
+
+[decal_settlementDigittreasury_5_1]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 89 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and self.resource(type='tw3k_treasury') >= 10000 and self.resource(type='tw3k_treasury') < 100000
+frame_width: 6
+frame_height: 10
+frame: int(self.resource(type='tw3k_treasury') / 1000) % 10
+imageScale: 1
+
+[decal_settlementDigittreasury_5_2]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 95 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and self.resource(type='tw3k_treasury') >= 10000 and self.resource(type='tw3k_treasury') < 100000
+frame_width: 6
+frame_height: 10
+frame: int(self.resource(type='tw3k_treasury') / 100) % 10
+imageScale: 1
+
+[decal_settlementDigittreasury_5_3]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 101 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and self.resource(type='tw3k_treasury') >= 10000 and self.resource(type='tw3k_treasury') < 100000
+frame_width: 6
+frame_height: 10
+frame: int(self.resource(type='tw3k_treasury') / 10) % 10
+imageScale: 1
+
+[decal_settlementDigittreasury_5_4]
+layer: onTop
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyWithZoomLevelOrMore: 0.4
+image: ROOT:assets/ui/settlement_digits.png
+xOffsetAbsolute: 107 + ${atlas8LabelX}
+yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
+order: 24
+onlyTeam: own
+onlyWhenSelectedByOwnPlayer: true
+isVisible: if memory.initialized == 1 and self.resource(type='tw3k_treasury') >= 10000 and self.resource(type='tw3k_treasury') < 100000
+frame_width: 6
+frame_height: 10
+frame: int(self.resource(type='tw3k_treasury') / 1) % 10
+imageScale: 1
