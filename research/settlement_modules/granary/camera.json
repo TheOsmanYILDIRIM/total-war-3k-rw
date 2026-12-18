@@ -1,0 +1,69 @@
+{
+  "camera_elevation_deg": 60,
+  "camera_azimuth_east_of_south_deg": 10,
+  "roll_deg": 0,
+  "projection": "orthographic",
+  "world_camera_direction": [
+    0.08682408883346518,
+    -0.4924038765061041,
+    0.8660254037844386
+  ],
+  "model_clockwise_angles_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "cell_order": [
+    "front",
+    "right",
+    "back",
+    "left"
+  ],
+  "pixels_per_model_unit": 97.5609756097561,
+  "cell_size": [
+    1328,
+    1336
+  ],
+  "crop": [
+    366,
+    397,
+    1694,
+    1733
+  ],
+  "ground_anchor_px": [
+    634.0,
+    749.3414634146343
+  ],
+  "bounds_before_crop": [
+    [
+      421,
+      563,
+      1670,
+      1677
+    ],
+    [
+      390,
+      421,
+      1507,
+      1709
+    ],
+    [
+      421,
+      563,
+      1670,
+      1568
+    ],
+    [
+      585,
+      421,
+      1612,
+      1709
+    ]
+  ],
+  "atlas_size": [
+    2656,
+    2672
+  ],
+  "reference_only": true
+}

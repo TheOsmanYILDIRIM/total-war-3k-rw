@@ -1,0 +1,96 @@
+{
+  "source": "Dört Açıdan Geleneksel Çin Atölyesi.webp",
+  "source_size": [
+    1254,
+    1254
+  ],
+  "camera": "target 60/10, actual AI projection not verified",
+  "color": "shared saturation .94, contrast 1.025 around 115, brightness -3 RGB",
+  "views": [
+    {
+      "direction": "front",
+      "source_cell_xyxy": [
+        0,
+        0,
+        653,
+        628
+      ],
+      "crop_bbox_cell_xyxy": [
+        0,
+        72,
+        624,
+        543
+      ],
+      "size": [
+        624,
+        471
+      ],
+      "alpha_nonzero": 225822,
+      "alpha_partial": 5341
+    },
+    {
+      "direction": "right",
+      "source_cell_xyxy": [
+        653,
+        0,
+        1254,
+        602
+      ],
+      "crop_bbox_cell_xyxy": [
+        55,
+        2,
+        506,
+        594
+      ],
+      "size": [
+        451,
+        592
+      ],
+      "alpha_nonzero": 191635,
+      "alpha_partial": 4897
+    },
+    {
+      "direction": "rear",
+      "source_cell_xyxy": [
+        0,
+        628,
+        653,
+        1254
+      ],
+      "crop_bbox_cell_xyxy": [
+        0,
+        102,
+        614,
+        524
+      ],
+      "size": [
+        614,
+        422
+      ],
+      "alpha_nonzero": 204863,
+      "alpha_partial": 5213
+    },
+    {
+      "direction": "left",
+      "source_cell_xyxy": [
+        653,
+        602,
+        1254,
+        1254
+      ],
+      "crop_bbox_cell_xyxy": [
+        45,
+        9,
+        509,
+        634
+      ],
+      "size": [
+        464,
+        625
+      ],
+      "alpha_nonzero": 209003,
+      "alpha_partial": 5185
+    }
+  ],
+  "anchor": "preview only; separate ground shadows"
+}

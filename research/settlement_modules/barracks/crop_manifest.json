@@ -1,0 +1,31 @@
+{
+  "source": "İzometrik Antik Çin Yapıları Seti.webp",
+  "source_size": [
+    1473,
+    1068
+  ],
+  "camera": "target 60/10; AI projection approximate",
+  "color": "shared saturation .94, contrast 1.025 around 115, brightness -3 RGB",
+  "models": [
+    {
+      "model": "barracks",
+      "source_cell_xyxy": [
+        708,
+        0,
+        1473,
+        496
+      ],
+      "crop_bbox_cell_xyxy": [
+        78,
+        73,
+        698,
+        444
+      ],
+      "size": [
+        620,
+        371
+      ],
+      "alpha_nonzero": 168560
+    }
+  ]
+}

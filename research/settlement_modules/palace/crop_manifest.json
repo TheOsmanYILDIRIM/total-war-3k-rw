@@ -1,0 +1,31 @@
+{
+  "source": "İzometrik Antik Çin Yapıları Seti.webp",
+  "source_size": [
+    1473,
+    1068
+  ],
+  "camera": "target 60/10; AI projection approximate",
+  "color": "shared saturation .94, contrast 1.025 around 115, brightness -3 RGB",
+  "models": [
+    {
+      "model": "palace",
+      "source_cell_xyxy": [
+        708,
+        496,
+        1473,
+        1068
+      ],
+      "crop_bbox_cell_xyxy": [
+        18,
+        11,
+        736,
+        537
+      ],
+      "size": [
+        718,
+        526
+      ],
+      "alpha_nonzero": 282119
+    }
+  ]
+}

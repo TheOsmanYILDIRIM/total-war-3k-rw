@@ -1,0 +1,66 @@
+[
+  {
+    "direction": "front",
+    "preview_size": [
+      33,
+      33
+    ],
+    "anchor": [
+      30.51911313206039,
+      30.212087135702326
+    ],
+    "screen_anchor": [
+      110,
+      654
+    ],
+    "ppu": 2.8
+  },
+  {
+    "direction": "right",
+    "preview_size": [
+      29,
+      36
+    ],
+    "anchor": [
+      31.253945840551,
+      36.05373600692923
+    ],
+    "screen_anchor": [
+      180,
+      654
+    ],
+    "ppu": 2.8
+  },
+  {
+    "direction": "rear",
+    "preview_size": [
+      33,
+      26
+    ],
+    "anchor": [
+      30.51911313206039,
+      29.692607264568224
+    ],
+    "screen_anchor": [
+      250,
+      654
+    ],
+    "ppu": 2.8
+  },
+  {
+    "direction": "left",
+    "preview_size": [
+      29,
+      34
+    ],
+    "anchor": [
+      25.863057169578497,
+      34.05373600692923
+    ],
+    "screen_anchor": [
+      320,
+      654
+    ],
+    "ppu": 2.8
+  }
+]

@@ -1,0 +1,96 @@
+{
+  "source": "Dört Açılı Geleneksel Çin Pazarı.webp",
+  "source_size": [
+    1254,
+    1254
+  ],
+  "camera": "target 60/10, actual AI projection not verified",
+  "color": "shared saturation .94, contrast 1.025 around 115, brightness -3 RGB",
+  "views": [
+    {
+      "direction": "front",
+      "source_cell_xyxy": [
+        0,
+        0,
+        643,
+        628
+      ],
+      "crop_bbox_cell_xyxy": [
+        20,
+        67,
+        636,
+        560
+      ],
+      "size": [
+        616,
+        493
+      ],
+      "alpha_nonzero": 208106,
+      "alpha_partial": 5748
+    },
+    {
+      "direction": "right",
+      "source_cell_xyxy": [
+        643,
+        0,
+        1254,
+        603
+      ],
+      "crop_bbox_cell_xyxy": [
+        52,
+        8,
+        529,
+        598
+      ],
+      "size": [
+        477,
+        590
+      ],
+      "alpha_nonzero": 190108,
+      "alpha_partial": 5846
+    },
+    {
+      "direction": "rear",
+      "source_cell_xyxy": [
+        0,
+        628,
+        643,
+        1254
+      ],
+      "crop_bbox_cell_xyxy": [
+        12,
+        84,
+        635,
+        510
+      ],
+      "size": [
+        623,
+        426
+      ],
+      "alpha_nonzero": 194408,
+      "alpha_partial": 5335
+    },
+    {
+      "direction": "left",
+      "source_cell_xyxy": [
+        643,
+        603,
+        1254,
+        1254
+      ],
+      "crop_bbox_cell_xyxy": [
+        62,
+        5,
+        530,
+        604
+      ],
+      "size": [
+        468,
+        599
+      ],
+      "alpha_nonzero": 196989,
+      "alpha_partial": 6124
+    }
+  ],
+  "anchor": "preview only; separate ground shadows"
+}

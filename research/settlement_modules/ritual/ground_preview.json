@@ -1,0 +1,22 @@
+[
+  {
+    "model": "ritual",
+    "preview_size": [
+      44,
+      49
+    ],
+    "anchor": [
+      36.0,
+      44.019039609896076
+    ],
+    "screen_anchor": [
+      380,
+      1410
+    ],
+    "ppu": 2.8,
+    "footprint": [
+      12.6,
+      12
+    ]
+  }
+]

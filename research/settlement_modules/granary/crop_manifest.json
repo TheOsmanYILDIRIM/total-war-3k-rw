@@ -1,0 +1,96 @@
+{
+  "source": "İzometrik Dört Açılı Geleneksel Ahşap Ambar.webp",
+  "source_size": [
+    1254,
+    1254
+  ],
+  "camera": "target 60 elevation / 10 azimuth, AI match not numerically verified",
+  "color": "shared saturation 0.94, contrast 1.025 around 115, brightness -3 RGB; visual reference only",
+  "anchor": "not calibrated, crop offsets preserved; ground cast shadows removed, no shadow layer generated",
+  "views": [
+    {
+      "direction": "front",
+      "source_cell_xywh": [
+        0,
+        0,
+        627,
+        680
+      ],
+      "crop_bbox_cell_xyxy": [
+        24,
+        75,
+        599,
+        650
+      ],
+      "size": [
+        575,
+        575
+      ],
+      "alpha_nonzero": 212848,
+      "alpha_partial": 6855
+    },
+    {
+      "direction": "right",
+      "source_cell_xywh": [
+        627,
+        0,
+        627,
+        638
+      ],
+      "crop_bbox_cell_xyxy": [
+        20,
+        7,
+        521,
+        637
+      ],
+      "size": [
+        501,
+        630
+      ],
+      "alpha_nonzero": 194775,
+      "alpha_partial": 6458
+    },
+    {
+      "direction": "rear",
+      "source_cell_xywh": [
+        0,
+        680,
+        627,
+        574
+      ],
+      "crop_bbox_cell_xyxy": [
+        24,
+        54,
+        601,
+        510
+      ],
+      "size": [
+        577,
+        456
+      ],
+      "alpha_nonzero": 188260,
+      "alpha_partial": 6184
+    },
+    {
+      "direction": "left",
+      "source_cell_xywh": [
+        627,
+        638,
+        627,
+        616
+      ],
+      "crop_bbox_cell_xyxy": [
+        93,
+        0,
+        606,
+        608
+      ],
+      "size": [
+        513,
+        608
+      ],
+      "alpha_nonzero": 191454,
+      "alpha_partial": 6491
+    }
+  ]
+}

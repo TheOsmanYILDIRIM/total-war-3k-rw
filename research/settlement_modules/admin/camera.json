@@ -1,0 +1,46 @@
+{
+  "camera_elevation_deg": 60,
+  "camera_azimuth_east_of_south_deg": 10,
+  "roll_deg": 0,
+  "projection": "orthographic",
+  "pixels_per_model_unit": 97.5609756097561,
+  "cell_size": [
+    2359,
+    1711
+  ],
+  "atlas_size": [
+    4718,
+    3422
+  ],
+  "models": [
+    {
+      "name": "admin",
+      "footprint_model_units": [
+        16,
+        10
+      ],
+      "crop": [
+        362,
+        677,
+        2213,
+        2064
+      ],
+      "ground_anchor": [
+        888.0,
+        777.8780487804879
+      ],
+      "size": [
+        1851,
+        1387
+      ],
+      "cell_offset": [
+        254,
+        162
+      ],
+      "cell_ground_anchor": [
+        1142.0,
+        939.8780487804879
+      ]
+    }
+  ]
+}

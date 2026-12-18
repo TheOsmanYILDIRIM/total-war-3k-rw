@@ -1,0 +1,46 @@
+{
+  "camera_elevation_deg": 60,
+  "camera_azimuth_east_of_south_deg": 10,
+  "roll_deg": 0,
+  "projection": "orthographic",
+  "pixels_per_model_unit": 97.5609756097561,
+  "cell_size": [
+    2359,
+    1711
+  ],
+  "atlas_size": [
+    4718,
+    3422
+  ],
+  "models": [
+    {
+      "name": "ritual",
+      "footprint_model_units": [
+        12.6,
+        12
+      ],
+      "crop": [
+        508,
+        604,
+        2038,
+        2110
+      ],
+      "ground_anchor": [
+        742.0,
+        850.8780487804879
+      ],
+      "size": [
+        1530,
+        1506
+      ],
+      "cell_offset": [
+        414,
+        102
+      ],
+      "cell_ground_anchor": [
+        1156.0,
+        952.8780487804879
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "camera_elevation_deg": 60,
+  "camera_azimuth_east_of_south_deg": 10,
+  "roll_deg": 0,
+  "projection": "orthographic",
+  "pixels_per_model_unit": 97.5609756097561,
+  "cell_size": [
+    2359,
+    1711
+  ],
+  "atlas_size": [
+    4718,
+    3422
+  ],
+  "models": [
+    {
+      "name": "palace",
+      "footprint_model_units": [
+        21,
+        13.4
+      ],
+      "crop": [
+        92,
+        493,
+        2451,
+        2204
+      ],
+      "ground_anchor": [
+        1158.0,
+        961.8780487804879
+      ],
+      "size": [
+        2359,
+        1711
+      ],
+      "cell_offset": [
+        0,
+        0
+      ],
+      "cell_ground_anchor": [
+        1158.0,
+        961.8780487804879
+      ]
+    }
+  ]
+}

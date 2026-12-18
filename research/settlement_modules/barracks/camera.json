@@ -1,0 +1,46 @@
+{
+  "camera_elevation_deg": 60,
+  "camera_azimuth_east_of_south_deg": 10,
+  "roll_deg": 0,
+  "projection": "orthographic",
+  "pixels_per_model_unit": 97.5609756097561,
+  "cell_size": [
+    2359,
+    1711
+  ],
+  "atlas_size": [
+    4718,
+    3422
+  ],
+  "models": [
+    {
+      "name": "barracks",
+      "footprint_model_units": [
+        17.6,
+        9
+      ],
+      "crop": [
+        284,
+        746,
+        2291,
+        2012
+      ],
+      "ground_anchor": [
+        966.0,
+        708.8780487804879
+      ],
+      "size": [
+        2007,
+        1266
+      ],
+      "cell_offset": [
+        176,
+        222
+      ],
+      "cell_ground_anchor": [
+        1142.0,
+        930.8780487804879
+      ]
+    }
+  ]
+}

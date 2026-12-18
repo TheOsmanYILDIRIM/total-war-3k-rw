@@ -1,0 +1,22 @@
+[
+  {
+    "model": "palace",
+    "preview_size": [
+      68,
+      50
+    ],
+    "anchor": [
+      48.0,
+      41.57890458506737
+    ],
+    "screen_anchor": [
+      499,
+      1410
+    ],
+    "ppu": 2.8,
+    "footprint": [
+      21,
+      13.4
+    ]
+  }
+]
