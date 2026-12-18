@@ -1,6 +1,10 @@
 # Shared campaign template
 [core]
-copyFrom: ROOT:templates/base/capital.template,ROOT:templates/presentation/city_selection.template,ROOT:templates/districts/common.template,ROOT:templates/districts/admin.template,ROOT:templates/districts/support.template,ROOT:templates/districts/workshop.template,ROOT:templates/districts/farm.template,ROOT:templates/districts/inn.template,ROOT:templates/mechanics/city.template
-radius: 286
-displayRadius: 286
-uiTargetRadius: 286
+copyFrom: ROOT:templates/base/capital.template,ROOT:templates/presentation/city_selection.template,ROOT:templates/districts/common.template,ROOT:templates/districts/admin.template,ROOT:templates/districts/support.template,ROOT:templates/districts/workshop.template,ROOT:templates/districts/farm.template,ROOT:templates/districts/inn.template,ROOT:templates/mechanics/city.template,ROOT:templates/ui/city_panel.template
+radius: ${siteHitRadius}
+displayRadius: ${siteHitRadius}
+uiTargetRadius: ${siteHitRadius}
+@global siteHitRadius: 43
+
+[decal_playtestSelection]
+imageScale: (select(memory.development<1,43,select(memory.development<2,53,select(memory.development<3,69,select(memory.development<4,72,select(memory.development<5,91,select(memory.development<6,111,select(memory.development<7,130,select(memory.development<8,144,select(memory.development<9,161,select(memory.development<10,181,199)))))))))))/126

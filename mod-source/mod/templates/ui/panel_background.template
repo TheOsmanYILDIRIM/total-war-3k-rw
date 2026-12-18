@@ -1,0 +1,18 @@
+# Shared campaign template
+[core]
+copyFrom: ROOT:templates/ui/attachment.template
+isUnselectable: true
+radius: 1
+displayRadius: 1
+tags: tw3k_ui_background
+
+[decal_board]
+layer: beforeUI
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyTeam: own
+image: ${panelAtlas}
+imageScale: 0.5
+order: 0
+isVisible: if parent != nullUnit

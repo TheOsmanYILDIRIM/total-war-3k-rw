@@ -2,6 +2,10 @@
 [core]
 @global atlas8LabelX: 0
 copyFrom: ROOT:templates/base/capital.template
+@global siteHitRadius: 60
+radius: ${siteHitRadius}
+displayRadius: ${siteHitRadius}
+uiTargetRadius: ${siteHitRadius}
 
 [decal_settlementTier0]
 isVisible: false

@@ -1,0 +1,63 @@
+# Shared campaign template
+[core]
+copyFrom: ROOT:templates/ui/attachment.template
+
+[decal_card]
+layer: beforeUI
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyTeam: own
+image: ${cardAtlas}
+frame_width: 160
+frame_height: 188
+frame: parent.readUnitMemory('${cardMemory}',type='float')
+imageScale: 0.5
+order: 10
+isVisible: if parent != nullUnit
+
+[decal_selected]
+layer: beforeUI
+alwaysStartDirAtZero: true
+onlyOnNonPreview: true
+onlyWhileAlive: true
+onlyTeam: own
+image: ROOT:assets/ui/panels/selected.png
+imageScale: 0.5
+order: 11
+onlyWhenSelectedByOwnPlayer: true
+
+[action_status]
+text: ${cardTitle} | Level %{parent.readUnitMemory('${cardMemory}',type='float')} / ${cardMax}
+displayType: infoOnly
+
+[action_upgrade]
+text: Request construction
+buildSpeed: 0s
+allowMultipleInQueue: false
+ai_isDisabled: true
+isActive: if parent != nullUnit and parent.readUnitMemory('uiPanel',type='float') > 0 and parent.readUnitMemory('pending',type='float') == 0 and parent.readUnitMemory('${cardMemory}',type='float') < ${cardMax}
+requireConditional: if parent != nullUnit and parent.readUnitMemory('uiPanel',type='float') > 0 and parent.readUnitMemory('pending',type='float') == 0 and parent.readUnitMemory('${cardMemory}',type='float') < ${cardMax}
+sendMessageTo: parent
+sendMessageWithTags: tw3k_ui_upgrade_${cardKind}
+description: The city checks the actual cost, reforms, available slots and turn before accepting.
+
+[action_cancel]
+text: Cancel construction
+buildSpeed: 0s
+allowMultipleInQueue: false
+ai_isDisabled: true
+isActive: if parent != nullUnit and parent.readUnitMemory('uiPanel',type='float') > 0 and parent.readUnitMemory('pending',type='float') == 1
+requireConditional: if parent != nullUnit and parent.readUnitMemory('uiPanel',type='float') > 0 and parent.readUnitMemory('pending',type='float') == 1
+sendMessageTo: parent
+sendMessageWithTags: tw3k_ui_cancel
+
+[action_close]
+text: Close buildings
+buildSpeed: 0s
+allowMultipleInQueue: false
+ai_isDisabled: true
+isActive: if parent != nullUnit and parent.readUnitMemory('uiPanel',type='float') > 0
+requireConditional: if parent != nullUnit and parent.readUnitMemory('uiPanel',type='float') > 0
+sendMessageTo: parent
+sendMessageWithTags: tw3k_ui_close

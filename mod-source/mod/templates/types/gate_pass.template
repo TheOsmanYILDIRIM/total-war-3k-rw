@@ -1,6 +1,10 @@
 # Shared campaign template
 [core]
 copyFrom: ROOT:templates/base/gate_pass.template
+@global siteHitRadius: 54
+radius: ${siteHitRadius}
+displayRadius: ${siteHitRadius}
+uiTargetRadius: ${siteHitRadius}
 
 [decal_gatePhysical]
 image: ${siteDecalGatephysicalImage}

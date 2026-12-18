@@ -1,6 +1,10 @@
 # Shared campaign template
 [core]
 copyFrom: ROOT:templates/base/faction_presentation.template
+@global siteHitRadius: 43
+radius: ${siteHitRadius}
+displayRadius: ${siteHitRadius}
+uiTargetRadius: ${siteHitRadius}
 
 [decal_factionBanner]
 frame: ${siteDecalFactionbannerFrame}
@@ -13,3 +17,6 @@ frame: ${siteDecalFactionbannerFrame}
 
 [hiddenAction_init]
 addResources: ${siteHiddenactionInitAddresources}
+
+[decal_playtestSelection]
+imageScale: (43)/126

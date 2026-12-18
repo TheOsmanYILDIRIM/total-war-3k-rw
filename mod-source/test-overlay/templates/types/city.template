@@ -1,6 +1,3 @@
-# Shared campaign template
+# TEST-only additions; merged at packaging time
 [core]
-copyFrom: ROOT:templates/base/capital.template,ROOT:templates/sandbox/city_max.template,ROOT:templates/presentation/city_selection.template,ROOT:templates/districts/common.template,ROOT:templates/districts/admin.template,ROOT:templates/districts/support.template,ROOT:templates/districts/workshop.template,ROOT:templates/districts/farm.template,ROOT:templates/districts/inn.template,ROOT:templates/mechanics/city.template
-radius: 286
-displayRadius: 286
-uiTargetRadius: 286
+@insertCopyFromBefore: ROOT:templates/sandbox/city_max.template|ROOT:templates/presentation/city_selection.template

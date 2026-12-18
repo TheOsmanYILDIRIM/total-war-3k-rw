@@ -1,0 +1,3300 @@
+{
+  "selection": [
+    {
+      "unit": "tw3k_campaign_3k_dlc06_jiameng_pass",
+      "kind": "gate_pass",
+      "initial": 0,
+      "old_radius": 97,
+      "radius": 75,
+      "visual_radii": [
+        75
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_dlc06_qi_pass",
+      "kind": "gate_pass",
+      "initial": 0,
+      "old_radius": 90,
+      "radius": 63,
+      "visual_radii": [
+        63
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_dlc06_kui_pass",
+      "kind": "gate_pass",
+      "initial": 0,
+      "old_radius": 96,
+      "radius": 74,
+      "visual_radii": [
+        74
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_dlc06_hangu_pass",
+      "kind": "gate_pass",
+      "initial": 0,
+      "old_radius": 85,
+      "radius": 57,
+      "visual_radii": [
+        57
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_dlc06_hulao_pass",
+      "kind": "gate_pass",
+      "initial": 0,
+      "old_radius": 102,
+      "radius": 79,
+      "visual_radii": [
+        79
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_dlc06_san_pass",
+      "kind": "gate_pass",
+      "initial": 0,
+      "old_radius": 75,
+      "radius": 54,
+      "visual_radii": [
+        54
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_dlc06_gu_pass",
+      "kind": "gate_pass",
+      "initial": 0,
+      "old_radius": 93,
+      "radius": 68,
+      "visual_radii": [
+        68
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_dlc06_wu_pass",
+      "kind": "gate_pass",
+      "initial": 0,
+      "old_radius": 92,
+      "radius": 66,
+      "visual_radii": [
+        66
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_dlc06_tong_pass",
+      "kind": "gate_pass",
+      "initial": 0,
+      "old_radius": 81,
+      "radius": 56,
+      "visual_radii": [
+        56
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_faction_sun_clan",
+      "kind": "faction",
+      "initial": 0,
+      "old_radius": 60,
+      "radius": 43,
+      "visual_radii": [
+        43
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_faction_yuan_shao",
+      "kind": "faction",
+      "initial": 0,
+      "old_radius": 60,
+      "radius": 43,
+      "visual_radii": [
+        43
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_faction_liu_bei",
+      "kind": "faction",
+      "initial": 0,
+      "old_radius": 60,
+      "radius": 43,
+      "visual_radii": [
+        43
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_faction_cao_cao",
+      "kind": "faction",
+      "initial": 0,
+      "old_radius": 60,
+      "radius": 43,
+      "visual_radii": [
+        43
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_faction_liu_biao",
+      "kind": "faction",
+      "initial": 0,
+      "old_radius": 60,
+      "radius": 43,
+      "visual_radii": [
+        43
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_faction_yi_province",
+      "kind": "faction",
+      "initial": 0,
+      "old_radius": 60,
+      "radius": 43,
+      "visual_radii": [
+        43
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_faction_ma_teng",
+      "kind": "faction",
+      "initial": 0,
+      "old_radius": 60,
+      "radius": 43,
+      "visual_radii": [
+        43
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_faction_shi_xie",
+      "kind": "faction",
+      "initial": 0,
+      "old_radius": 60,
+      "radius": 43,
+      "visual_radii": [
+        43
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_hedong_capital",
+      "kind": "city",
+      "initial": 5,
+      "old_radius": 286,
+      "radius": 111,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_penchang_capital",
+      "kind": "city",
+      "initial": 3,
+      "old_radius": 286,
+      "radius": 72,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_jianan_capital",
+      "kind": "city",
+      "initial": 0,
+      "old_radius": 286,
+      "radius": 43,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_jiangxia_capital",
+      "kind": "city",
+      "initial": 5,
+      "old_radius": 286,
+      "radius": 111,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_shangyong_capital",
+      "kind": "city",
+      "initial": 2,
+      "old_radius": 286,
+      "radius": 69,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_hepu_capital",
+      "kind": "city",
+      "initial": 4,
+      "old_radius": 286,
+      "radius": 91,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_donglai_capital",
+      "kind": "city",
+      "initial": 5,
+      "old_radius": 286,
+      "radius": 111,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_chengdu_capital",
+      "kind": "city",
+      "initial": 2,
+      "old_radius": 286,
+      "radius": 69,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_anping_capital",
+      "kind": "city",
+      "initial": 4,
+      "old_radius": 286,
+      "radius": 91,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_zhongshan_capital",
+      "kind": "city",
+      "initial": 2,
+      "old_radius": 286,
+      "radius": 69,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_wuwei_capital",
+      "kind": "city",
+      "initial": 1,
+      "old_radius": 286,
+      "radius": 53,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_yulin_capital",
+      "kind": "city",
+      "initial": 2,
+      "old_radius": 286,
+      "radius": 69,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_badong_capital",
+      "kind": "city",
+      "initial": 4,
+      "old_radius": 286,
+      "radius": 91,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_bohai_capital",
+      "kind": "city",
+      "initial": 5,
+      "old_radius": 286,
+      "radius": 111,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_yangzhou_capital",
+      "kind": "city",
+      "initial": 4,
+      "old_radius": 286,
+      "radius": 91,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_luling_capital",
+      "kind": "city",
+      "initial": 0,
+      "old_radius": 286,
+      "radius": 43,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_dlc06_yunnan_capital",
+      "kind": "city",
+      "initial": 0,
+      "old_radius": 286,
+      "radius": 43,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_henei_capital",
+      "kind": "city",
+      "initial": 5,
+      "old_radius": 286,
+      "radius": 111,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_lujiang_capital",
+      "kind": "city",
+      "initial": 4,
+      "old_radius": 286,
+      "radius": 91,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_dlc06_xiapi_capital",
+      "kind": "city",
+      "initial": 0,
+      "old_radius": 286,
+      "radius": 43,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_changan_capital",
+      "kind": "city",
+      "initial": 5,
+      "old_radius": 286,
+      "radius": 111,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_cangwu_capital",
+      "kind": "city",
+      "initial": 3,
+      "old_radius": 286,
+      "radius": 72,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_jianye_capital",
+      "kind": "city",
+      "initial": 4,
+      "old_radius": 286,
+      "radius": 91,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_guangling_capital",
+      "kind": "city",
+      "initial": 3,
+      "old_radius": 286,
+      "radius": 72,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_yuzhang_capital",
+      "kind": "city",
+      "initial": 0,
+      "old_radius": 286,
+      "radius": 43,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_nanyang_capital",
+      "kind": "city",
+      "initial": 2,
+      "old_radius": 286,
+      "radius": 69,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_taishan_capital",
+      "kind": "city",
+      "initial": 2,
+      "old_radius": 286,
+      "radius": 69,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_taiyuan_capital",
+      "kind": "city",
+      "initial": 2,
+      "old_radius": 286,
+      "radius": 69,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_youbeiping_capital",
+      "kind": "city",
+      "initial": 2,
+      "old_radius": 286,
+      "radius": 69,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_poyang_capital",
+      "kind": "city",
+      "initial": 2,
+      "old_radius": 286,
+      "radius": 69,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_dlc06_liaodong_capital",
+      "kind": "city",
+      "initial": 0,
+      "old_radius": 286,
+      "radius": 43,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_dlc06_yongchang_capital",
+      "kind": "city",
+      "initial": 0,
+      "old_radius": 286,
+      "radius": 43,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_changsha_capital",
+      "kind": "city",
+      "initial": 2,
+      "old_radius": 286,
+      "radius": 69,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_weijun_capital",
+      "kind": "city",
+      "initial": 2,
+      "old_radius": 286,
+      "radius": 69,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_xihe_capital",
+      "kind": "city",
+      "initial": 0,
+      "old_radius": 286,
+      "radius": 43,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_langye_capital",
+      "kind": "city",
+      "initial": 4,
+      "old_radius": 286,
+      "radius": 91,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_wuling_capital",
+      "kind": "city",
+      "initial": 1,
+      "old_radius": 286,
+      "radius": 53,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_dlc06_jiuzhen_capital",
+      "kind": "city",
+      "initial": 0,
+      "old_radius": 286,
+      "radius": 43,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_nanhai_capital",
+      "kind": "city",
+      "initial": 3,
+      "old_radius": 286,
+      "radius": 72,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_gaoliang_capital",
+      "kind": "city",
+      "initial": 1,
+      "old_radius": 286,
+      "radius": 53,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_dongjun_capital",
+      "kind": "city",
+      "initial": 4,
+      "old_radius": 286,
+      "radius": 91,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_xindu_capital",
+      "kind": "city",
+      "initial": 1,
+      "old_radius": 286,
+      "radius": 53,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_jingzhou_capital",
+      "kind": "city",
+      "initial": 2,
+      "old_radius": 286,
+      "radius": 69,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_kuaiji_capital",
+      "kind": "city",
+      "initial": 1,
+      "old_radius": 286,
+      "radius": 53,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_donghai_capital",
+      "kind": "city",
+      "initial": 4,
+      "old_radius": 286,
+      "radius": 91,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_jincheng_capital",
+      "kind": "city",
+      "initial": 4,
+      "old_radius": 286,
+      "radius": 91,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_daijun_capital",
+      "kind": "city",
+      "initial": 3,
+      "old_radius": 286,
+      "radius": 72,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_anding_capital",
+      "kind": "city",
+      "initial": 3,
+      "old_radius": 286,
+      "radius": 72,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_luoyang_capital",
+      "kind": "city",
+      "initial": 10,
+      "old_radius": 286,
+      "radius": 199,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_wudu_capital",
+      "kind": "city",
+      "initial": 2,
+      "old_radius": 286,
+      "radius": 69,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_beihai_capital",
+      "kind": "city",
+      "initial": 2,
+      "old_radius": 286,
+      "radius": 69,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_youzhou_capital",
+      "kind": "city",
+      "initial": 2,
+      "old_radius": 286,
+      "radius": 69,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_jiangyang_capital",
+      "kind": "city",
+      "initial": 3,
+      "old_radius": 286,
+      "radius": 72,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_bajun_capital",
+      "kind": "city",
+      "initial": 3,
+      "old_radius": 286,
+      "radius": 72,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_hanzhong_capital",
+      "kind": "city",
+      "initial": 3,
+      "old_radius": 286,
+      "radius": 72,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_dongou_capital",
+      "kind": "city",
+      "initial": 0,
+      "old_radius": 286,
+      "radius": 43,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_yizhou_island_capital",
+      "kind": "city",
+      "initial": 0,
+      "old_radius": 286,
+      "radius": 43,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_pingyuan_capital",
+      "kind": "city",
+      "initial": 3,
+      "old_radius": 286,
+      "radius": 72,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_fuling_capital",
+      "kind": "city",
+      "initial": 1,
+      "old_radius": 286,
+      "radius": 53,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_shoufang_capital",
+      "kind": "city",
+      "initial": 0,
+      "old_radius": 286,
+      "radius": 43,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_lingling_capital",
+      "kind": "city",
+      "initial": 3,
+      "old_radius": 286,
+      "radius": 72,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_xiangyang_capital",
+      "kind": "city",
+      "initial": 5,
+      "old_radius": 286,
+      "radius": 111,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_jiaozhi_capital",
+      "kind": "city",
+      "initial": 3,
+      "old_radius": 286,
+      "radius": 72,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_baxi_capital",
+      "kind": "city",
+      "initial": 3,
+      "old_radius": 286,
+      "radius": 72,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_shangdang_capital",
+      "kind": "city",
+      "initial": 3,
+      "old_radius": 286,
+      "radius": 72,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_tongan_capital",
+      "kind": "city",
+      "initial": 0,
+      "old_radius": 286,
+      "radius": 43,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_chenjun_capital",
+      "kind": "city",
+      "initial": 2,
+      "old_radius": 286,
+      "radius": 69,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_yanmen_capital",
+      "kind": "city",
+      "initial": 2,
+      "old_radius": 286,
+      "radius": 69,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_jianning_capital",
+      "kind": "city",
+      "initial": 0,
+      "old_radius": 286,
+      "radius": 43,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_yu_capital",
+      "kind": "city",
+      "initial": 2,
+      "old_radius": 286,
+      "radius": 69,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_runan_capital",
+      "kind": "city",
+      "initial": 2,
+      "old_radius": 286,
+      "radius": 69,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_yingchuan_capital",
+      "kind": "city",
+      "initial": 4,
+      "old_radius": 286,
+      "radius": 91,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_zangke_capital",
+      "kind": "city",
+      "initial": 0,
+      "old_radius": 286,
+      "radius": 43,
+      "visual_radii": [
+        43,
+        53,
+        69,
+        72,
+        91,
+        111,
+        130,
+        144,
+        161,
+        181,
+        199
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_penchang_resource_1",
+      "kind": "temple",
+      "initial": 0,
+      "old_radius": 64,
+      "radius": 47,
+      "visual_radii": [
+        47
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_anding_resource_2",
+      "kind": "tools",
+      "initial": 1,
+      "old_radius": 77,
+      "radius": 54,
+      "visual_radii": [
+        54,
+        54,
+        54,
+        54,
+        54
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_wuling_resource_2",
+      "kind": "tools",
+      "initial": 0,
+      "old_radius": 77,
+      "radius": 54,
+      "visual_radii": [
+        54,
+        54,
+        54,
+        54,
+        54
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_xiangyang_resource_1",
+      "kind": "tools",
+      "initial": 0,
+      "old_radius": 77,
+      "radius": 54,
+      "visual_radii": [
+        54,
+        54,
+        54,
+        54,
+        54
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_taiyuan_resource_2",
+      "kind": "tools",
+      "initial": 0,
+      "old_radius": 77,
+      "radius": 54,
+      "visual_radii": [
+        54,
+        54,
+        54,
+        54,
+        54
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_lingling_resource_1",
+      "kind": "tools",
+      "initial": 0,
+      "old_radius": 77,
+      "radius": 54,
+      "visual_radii": [
+        54,
+        54,
+        54,
+        54,
+        54
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_yu_resource_1",
+      "kind": "tools",
+      "initial": 0,
+      "old_radius": 77,
+      "radius": 54,
+      "visual_radii": [
+        54,
+        54,
+        54,
+        54,
+        54
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_yangzhou_resource_3",
+      "kind": "tools",
+      "initial": 0,
+      "old_radius": 77,
+      "radius": 54,
+      "visual_radii": [
+        54,
+        54,
+        54,
+        54,
+        54
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_baxi_resource_1",
+      "kind": "tools",
+      "initial": 0,
+      "old_radius": 77,
+      "radius": 54,
+      "visual_radii": [
+        54,
+        54,
+        54,
+        54,
+        54
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_dlc06_xiapi_resource_1",
+      "kind": "farms",
+      "initial": 0,
+      "old_radius": 188,
+      "radius": 39,
+      "visual_radii": [
+        39,
+        39,
+        64,
+        78,
+        139
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_donglai_resource_1",
+      "kind": "farms",
+      "initial": 0,
+      "old_radius": 188,
+      "radius": 39,
+      "visual_radii": [
+        39,
+        39,
+        64,
+        78,
+        139
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_wuling_resource_1",
+      "kind": "farms",
+      "initial": 0,
+      "old_radius": 188,
+      "radius": 39,
+      "visual_radii": [
+        39,
+        39,
+        64,
+        78,
+        139
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_chengdu_resource_2",
+      "kind": "farms",
+      "initial": 1,
+      "old_radius": 188,
+      "radius": 39,
+      "visual_radii": [
+        39,
+        39,
+        64,
+        78,
+        139
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_henei_resource_1",
+      "kind": "farms",
+      "initial": 1,
+      "old_radius": 188,
+      "radius": 39,
+      "visual_radii": [
+        39,
+        39,
+        64,
+        78,
+        139
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_yingchuan_resource_1",
+      "kind": "farms",
+      "initial": 2,
+      "old_radius": 188,
+      "radius": 64,
+      "visual_radii": [
+        39,
+        39,
+        64,
+        78,
+        139
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_kuaiji_resource_1",
+      "kind": "farms",
+      "initial": 0,
+      "old_radius": 188,
+      "radius": 39,
+      "visual_radii": [
+        39,
+        39,
+        64,
+        78,
+        139
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_anding_resource_1",
+      "kind": "farms",
+      "initial": 0,
+      "old_radius": 188,
+      "radius": 39,
+      "visual_radii": [
+        39,
+        39,
+        64,
+        78,
+        139
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_cangwu_resource_1",
+      "kind": "farms",
+      "initial": 0,
+      "old_radius": 188,
+      "radius": 39,
+      "visual_radii": [
+        39,
+        39,
+        64,
+        78,
+        139
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_wuwei_resource_2",
+      "kind": "farms",
+      "initial": 0,
+      "old_radius": 188,
+      "radius": 39,
+      "visual_radii": [
+        39,
+        39,
+        64,
+        78,
+        139
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_jiangyang_resource_1",
+      "kind": "farms",
+      "initial": 0,
+      "old_radius": 188,
+      "radius": 39,
+      "visual_radii": [
+        39,
+        39,
+        64,
+        78,
+        139
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_anping_resource_1",
+      "kind": "farms",
+      "initial": 1,
+      "old_radius": 188,
+      "radius": 39,
+      "visual_radii": [
+        39,
+        39,
+        64,
+        78,
+        139
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_jianan_resource_1",
+      "kind": "farms",
+      "initial": 0,
+      "old_radius": 188,
+      "radius": 39,
+      "visual_radii": [
+        39,
+        39,
+        64,
+        78,
+        139
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_jiaozhi_resource_1",
+      "kind": "farms",
+      "initial": 1,
+      "old_radius": 188,
+      "radius": 39,
+      "visual_radii": [
+        39,
+        39,
+        64,
+        78,
+        139
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_jiangxia_resource_1",
+      "kind": "farms",
+      "initial": 1,
+      "old_radius": 188,
+      "radius": 39,
+      "visual_radii": [
+        39,
+        39,
+        64,
+        78,
+        139
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_yangzhou_resource_2",
+      "kind": "farms",
+      "initial": 1,
+      "old_radius": 188,
+      "radius": 39,
+      "visual_radii": [
+        39,
+        39,
+        64,
+        78,
+        139
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_shangdang_resource_1",
+      "kind": "farms",
+      "initial": 1,
+      "old_radius": 188,
+      "radius": 39,
+      "visual_radii": [
+        39,
+        39,
+        64,
+        78,
+        139
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_dlc06_shangdang_resource_2",
+      "kind": "farms",
+      "initial": 0,
+      "old_radius": 188,
+      "radius": 39,
+      "visual_radii": [
+        39,
+        39,
+        64,
+        78,
+        139
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_weijun_resource_1",
+      "kind": "farms",
+      "initial": 1,
+      "old_radius": 188,
+      "radius": 39,
+      "visual_radii": [
+        39,
+        39,
+        64,
+        78,
+        139
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_nanhai_resource_1",
+      "kind": "farms",
+      "initial": 0,
+      "old_radius": 188,
+      "radius": 39,
+      "visual_radii": [
+        39,
+        39,
+        64,
+        78,
+        139
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_bajun_resource_1",
+      "kind": "farms",
+      "initial": 0,
+      "old_radius": 188,
+      "radius": 39,
+      "visual_radii": [
+        39,
+        39,
+        64,
+        78,
+        139
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_chenjun_resource_2",
+      "kind": "farms",
+      "initial": 1,
+      "old_radius": 188,
+      "radius": 39,
+      "visual_radii": [
+        39,
+        39,
+        64,
+        78,
+        139
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_baxi_resource_2",
+      "kind": "farms",
+      "initial": 0,
+      "old_radius": 188,
+      "radius": 39,
+      "visual_radii": [
+        39,
+        39,
+        64,
+        78,
+        139
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_yuzhang_resource_1",
+      "kind": "farms",
+      "initial": 0,
+      "old_radius": 188,
+      "radius": 39,
+      "visual_radii": [
+        39,
+        39,
+        64,
+        78,
+        139
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_guangling_resource_1",
+      "kind": "farms",
+      "initial": 0,
+      "old_radius": 188,
+      "radius": 39,
+      "visual_radii": [
+        39,
+        39,
+        64,
+        78,
+        139
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_yulin_resource_1",
+      "kind": "trade_port",
+      "initial": 1,
+      "old_radius": 118,
+      "radius": 85,
+      "visual_radii": [
+        85,
+        85,
+        85,
+        85,
+        85
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_youbeiping_resource_1",
+      "kind": "trade_port",
+      "initial": 0,
+      "old_radius": 92,
+      "radius": 64,
+      "visual_radii": [
+        64,
+        64,
+        64,
+        64,
+        64
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_luoyang_resource_1",
+      "kind": "trade_port",
+      "initial": 1,
+      "old_radius": 101,
+      "radius": 75,
+      "visual_radii": [
+        75,
+        75,
+        75,
+        75,
+        75
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_hedong_resource_1",
+      "kind": "trade_port",
+      "initial": 0,
+      "old_radius": 114,
+      "radius": 83,
+      "visual_radii": [
+        83,
+        83,
+        83,
+        83,
+        83
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_taishan_resource_1",
+      "kind": "trade_port",
+      "initial": 1,
+      "old_radius": 107,
+      "radius": 84,
+      "visual_radii": [
+        84,
+        84,
+        84,
+        84,
+        84
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_changsha_resource_1",
+      "kind": "trade_port",
+      "initial": 0,
+      "old_radius": 106,
+      "radius": 73,
+      "visual_radii": [
+        73,
+        73,
+        73,
+        73,
+        73
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_zangke_resource_2",
+      "kind": "trade_port",
+      "initial": 0,
+      "old_radius": 124,
+      "radius": 92,
+      "visual_radii": [
+        92,
+        92,
+        92,
+        92,
+        92
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_nanhai_resource_2",
+      "kind": "trade_port",
+      "initial": 0,
+      "old_radius": 124,
+      "radius": 93,
+      "visual_radii": [
+        93,
+        93,
+        93,
+        93,
+        93
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_guangling_resource_2",
+      "kind": "trade_port",
+      "initial": 0,
+      "old_radius": 86,
+      "radius": 60,
+      "visual_radii": [
+        60,
+        60,
+        60,
+        60,
+        60
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_lujiang_resource_2",
+      "kind": "lumber",
+      "initial": 0,
+      "old_radius": 81,
+      "radius": 56,
+      "visual_radii": [
+        56,
+        56,
+        56,
+        56,
+        56
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_dlc06_jiaozhi_resource_3",
+      "kind": "lumber",
+      "initial": 0,
+      "old_radius": 81,
+      "radius": 56,
+      "visual_radii": [
+        56,
+        56,
+        56,
+        56,
+        56
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_jiangyang_resource_2",
+      "kind": "lumber",
+      "initial": 0,
+      "old_radius": 81,
+      "radius": 56,
+      "visual_radii": [
+        56,
+        56,
+        56,
+        56,
+        56
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_dlc06_liaodong_resource_1",
+      "kind": "lumber",
+      "initial": 0,
+      "old_radius": 81,
+      "radius": 56,
+      "visual_radii": [
+        56,
+        56,
+        56,
+        56,
+        56
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_lingling_resource_2",
+      "kind": "lumber",
+      "initial": 0,
+      "old_radius": 81,
+      "radius": 56,
+      "visual_radii": [
+        56,
+        56,
+        56,
+        56,
+        56
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_chenjun_resource_3",
+      "kind": "lumber",
+      "initial": 0,
+      "old_radius": 81,
+      "radius": 56,
+      "visual_radii": [
+        56,
+        56,
+        56,
+        56,
+        56
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_cangwu_resource_2",
+      "kind": "lumber",
+      "initial": 1,
+      "old_radius": 81,
+      "radius": 56,
+      "visual_radii": [
+        56,
+        56,
+        56,
+        56,
+        56
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_shangyong_resource_1",
+      "kind": "lumber",
+      "initial": 0,
+      "old_radius": 81,
+      "radius": 56,
+      "visual_radii": [
+        56,
+        56,
+        56,
+        56,
+        56
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_badong_resource_2",
+      "kind": "lumber",
+      "initial": 0,
+      "old_radius": 81,
+      "radius": 56,
+      "visual_radii": [
+        56,
+        56,
+        56,
+        56,
+        56
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_jianan_resource_2",
+      "kind": "lumber",
+      "initial": 0,
+      "old_radius": 81,
+      "radius": 56,
+      "visual_radii": [
+        56,
+        56,
+        56,
+        56,
+        56
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_hepu_resource_2",
+      "kind": "lumber",
+      "initial": 0,
+      "old_radius": 81,
+      "radius": 56,
+      "visual_radii": [
+        56,
+        56,
+        56,
+        56,
+        56
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_dlc06_yunnan_resource_2",
+      "kind": "lumber",
+      "initial": 0,
+      "old_radius": 81,
+      "radius": 56,
+      "visual_radii": [
+        56,
+        56,
+        56,
+        56,
+        56
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_xindu_resource_1",
+      "kind": "lumber",
+      "initial": 0,
+      "old_radius": 81,
+      "radius": 56,
+      "visual_radii": [
+        56,
+        56,
+        56,
+        56,
+        56
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_dlc06_jiuzhen_resource_1",
+      "kind": "lumber",
+      "initial": 0,
+      "old_radius": 81,
+      "radius": 56,
+      "visual_radii": [
+        56,
+        56,
+        56,
+        56,
+        56
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_yanmen_resource_1",
+      "kind": "lumber",
+      "initial": 0,
+      "old_radius": 81,
+      "radius": 56,
+      "visual_radii": [
+        56,
+        56,
+        56,
+        56,
+        56
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_langye_resource_1",
+      "kind": "lumber",
+      "initial": 1,
+      "old_radius": 81,
+      "radius": 56,
+      "visual_radii": [
+        56,
+        56,
+        56,
+        56,
+        56
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_taiyuan_resource_1",
+      "kind": "iron",
+      "initial": 0,
+      "old_radius": 76,
+      "radius": 54,
+      "visual_radii": [
+        54,
+        54,
+        54,
+        54,
+        54
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_jianning_resource_1",
+      "kind": "iron",
+      "initial": 0,
+      "old_radius": 76,
+      "radius": 54,
+      "visual_radii": [
+        54,
+        54,
+        54,
+        54,
+        54
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_dongjun_resource_1",
+      "kind": "iron",
+      "initial": 1,
+      "old_radius": 76,
+      "radius": 54,
+      "visual_radii": [
+        54,
+        54,
+        54,
+        54,
+        54
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_dlc06_yunnan_resource_1",
+      "kind": "iron",
+      "initial": 0,
+      "old_radius": 76,
+      "radius": 54,
+      "visual_radii": [
+        54,
+        54,
+        54,
+        54,
+        54
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_badong_resource_1",
+      "kind": "iron",
+      "initial": 1,
+      "old_radius": 76,
+      "radius": 54,
+      "visual_radii": [
+        54,
+        54,
+        54,
+        54,
+        54
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_poyang_resource_1",
+      "kind": "iron",
+      "initial": 1,
+      "old_radius": 76,
+      "radius": 54,
+      "visual_radii": [
+        54,
+        54,
+        54,
+        54,
+        54
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_runan_resource_1",
+      "kind": "iron",
+      "initial": 0,
+      "old_radius": 76,
+      "radius": 54,
+      "visual_radii": [
+        54,
+        54,
+        54,
+        54,
+        54
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_dlc06_hedong_resource_2",
+      "kind": "iron",
+      "initial": 0,
+      "old_radius": 76,
+      "radius": 54,
+      "visual_radii": [
+        54,
+        54,
+        54,
+        54,
+        54
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_youzhou_resource_1",
+      "kind": "iron",
+      "initial": 0,
+      "old_radius": 76,
+      "radius": 54,
+      "visual_radii": [
+        54,
+        54,
+        54,
+        54,
+        54
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_jianning_resource_2",
+      "kind": "spice",
+      "initial": 0,
+      "old_radius": 72,
+      "radius": 55,
+      "visual_radii": [
+        55,
+        55,
+        55,
+        55,
+        55
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_yulin_resource_2",
+      "kind": "spice",
+      "initial": 0,
+      "old_radius": 72,
+      "radius": 55,
+      "visual_radii": [
+        55,
+        55,
+        55,
+        55,
+        55
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_dlc06_yongchang_resource_1",
+      "kind": "spice",
+      "initial": 0,
+      "old_radius": 72,
+      "radius": 55,
+      "visual_radii": [
+        55,
+        55,
+        55,
+        55,
+        55
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_yizhou_island_resource_1",
+      "kind": "fish",
+      "initial": 0,
+      "old_radius": 122,
+      "radius": 38,
+      "visual_radii": [
+        38,
+        45,
+        50,
+        73,
+        88
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_donghai_resource_1",
+      "kind": "fish",
+      "initial": 0,
+      "old_radius": 122,
+      "radius": 38,
+      "visual_radii": [
+        38,
+        45,
+        50,
+        73,
+        88
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_hepu_resource_1",
+      "kind": "fish",
+      "initial": 0,
+      "old_radius": 122,
+      "radius": 38,
+      "visual_radii": [
+        38,
+        45,
+        50,
+        73,
+        88
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_bohai_resource_1",
+      "kind": "fish",
+      "initial": 1,
+      "old_radius": 122,
+      "radius": 45,
+      "visual_radii": [
+        38,
+        45,
+        50,
+        73,
+        88
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_lujiang_resource_1",
+      "kind": "fish",
+      "initial": 1,
+      "old_radius": 122,
+      "radius": 45,
+      "visual_radii": [
+        38,
+        45,
+        50,
+        73,
+        88
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_langye_resource_2",
+      "kind": "fish",
+      "initial": 0,
+      "old_radius": 122,
+      "radius": 38,
+      "visual_radii": [
+        38,
+        45,
+        50,
+        73,
+        88
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_xindu_resource_2",
+      "kind": "fish",
+      "initial": 0,
+      "old_radius": 122,
+      "radius": 38,
+      "visual_radii": [
+        38,
+        45,
+        50,
+        73,
+        88
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_xihe_resource_1",
+      "kind": "fish",
+      "initial": 0,
+      "old_radius": 122,
+      "radius": 38,
+      "visual_radii": [
+        38,
+        45,
+        50,
+        73,
+        88
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_poyang_resource_3",
+      "kind": "craftsmen_weapon",
+      "initial": 0,
+      "old_radius": 76,
+      "radius": 53,
+      "visual_radii": [
+        53,
+        53,
+        53
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_shangyong_resource_2",
+      "kind": "craftsmen_weapon",
+      "initial": 0,
+      "old_radius": 76,
+      "radius": 53,
+      "visual_radii": [
+        53,
+        53,
+        53
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_cangwu_resource_3",
+      "kind": "livestock",
+      "initial": 0,
+      "old_radius": 158,
+      "radius": 35,
+      "visual_radii": [
+        35,
+        32,
+        57,
+        81,
+        116
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_tongan_resource_1",
+      "kind": "livestock",
+      "initial": 0,
+      "old_radius": 158,
+      "radius": 35,
+      "visual_radii": [
+        35,
+        32,
+        57,
+        81,
+        116
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_yangzhou_resource_1",
+      "kind": "livestock",
+      "initial": 1,
+      "old_radius": 158,
+      "radius": 32,
+      "visual_radii": [
+        35,
+        32,
+        57,
+        81,
+        116
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_chenjun_resource_1",
+      "kind": "livestock",
+      "initial": 1,
+      "old_radius": 158,
+      "radius": 32,
+      "visual_radii": [
+        35,
+        32,
+        57,
+        81,
+        116
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_fuling_resource_1",
+      "kind": "livestock",
+      "initial": 0,
+      "old_radius": 158,
+      "radius": 35,
+      "visual_radii": [
+        35,
+        32,
+        57,
+        81,
+        116
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_anding_resource_3",
+      "kind": "livestock",
+      "initial": 1,
+      "old_radius": 158,
+      "radius": 32,
+      "visual_radii": [
+        35,
+        32,
+        57,
+        81,
+        116
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_yuzhang_resource_2",
+      "kind": "livestock",
+      "initial": 0,
+      "old_radius": 158,
+      "radius": 35,
+      "visual_radii": [
+        35,
+        32,
+        57,
+        81,
+        116
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_jingzhou_resource_1",
+      "kind": "livestock",
+      "initial": 1,
+      "old_radius": 158,
+      "radius": 32,
+      "visual_radii": [
+        35,
+        32,
+        57,
+        81,
+        116
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_kuaiji_resource_2",
+      "kind": "livestock",
+      "initial": 0,
+      "old_radius": 158,
+      "radius": 35,
+      "visual_radii": [
+        35,
+        32,
+        57,
+        81,
+        116
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_beihai_resource_1",
+      "kind": "livestock",
+      "initial": 0,
+      "old_radius": 158,
+      "radius": 35,
+      "visual_radii": [
+        35,
+        32,
+        57,
+        81,
+        116
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_zhongshan_resource_1",
+      "kind": "livestock",
+      "initial": 0,
+      "old_radius": 158,
+      "radius": 35,
+      "visual_radii": [
+        35,
+        32,
+        57,
+        81,
+        116
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_jiangyang_resource_3",
+      "kind": "copper",
+      "initial": 0,
+      "old_radius": 75,
+      "radius": 54,
+      "visual_radii": [
+        54,
+        54,
+        54,
+        54,
+        54
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_jianye_resource_2",
+      "kind": "copper",
+      "initial": 0,
+      "old_radius": 75,
+      "radius": 54,
+      "visual_radii": [
+        54,
+        54,
+        54,
+        54,
+        54
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_wudu_resource_2",
+      "kind": "copper",
+      "initial": 0,
+      "old_radius": 75,
+      "radius": 54,
+      "visual_radii": [
+        54,
+        54,
+        54,
+        54,
+        54
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_dlc06_jianning_resource_3",
+      "kind": "copper",
+      "initial": 0,
+      "old_radius": 75,
+      "radius": 54,
+      "visual_radii": [
+        54,
+        54,
+        54,
+        54,
+        54
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_luling_resource_1",
+      "kind": "copper",
+      "initial": 0,
+      "old_radius": 75,
+      "radius": 54,
+      "visual_radii": [
+        54,
+        54,
+        54,
+        54,
+        54
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_poyang_resource_2",
+      "kind": "copper",
+      "initial": 1,
+      "old_radius": 75,
+      "radius": 54,
+      "visual_radii": [
+        54,
+        54,
+        54,
+        54,
+        54
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_changsha_resource_3",
+      "kind": "tea",
+      "initial": 0,
+      "old_radius": 76,
+      "radius": 54,
+      "visual_radii": [
+        54,
+        54,
+        54,
+        54,
+        54
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_zangke_resource_1",
+      "kind": "tea",
+      "initial": 0,
+      "old_radius": 76,
+      "radius": 54,
+      "visual_radii": [
+        54,
+        54,
+        54,
+        54,
+        54
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_jiaozhi_resource_2",
+      "kind": "tea",
+      "initial": 0,
+      "old_radius": 76,
+      "radius": 54,
+      "visual_radii": [
+        54,
+        54,
+        54,
+        54,
+        54
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_shoufang_resource_2",
+      "kind": "craftsmen_mounts",
+      "initial": 0,
+      "old_radius": 78,
+      "radius": 56,
+      "visual_radii": [
+        56,
+        56,
+        56
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_daijun_resource_1",
+      "kind": "horses",
+      "initial": 0,
+      "old_radius": 172,
+      "radius": 36,
+      "visual_radii": [
+        36,
+        42,
+        63,
+        82,
+        118
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_jincheng_resource_2",
+      "kind": "horses",
+      "initial": 0,
+      "old_radius": 172,
+      "radius": 36,
+      "visual_radii": [
+        36,
+        42,
+        63,
+        82,
+        118
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_wuwei_resource_1",
+      "kind": "horses",
+      "initial": 0,
+      "old_radius": 172,
+      "radius": 36,
+      "visual_radii": [
+        36,
+        42,
+        63,
+        82,
+        118
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_shoufang_resource_1",
+      "kind": "horses",
+      "initial": 0,
+      "old_radius": 172,
+      "radius": 36,
+      "visual_radii": [
+        36,
+        42,
+        63,
+        82,
+        118
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_chengdu_resource_1",
+      "kind": "craftsmen_armour",
+      "initial": 0,
+      "old_radius": 69,
+      "radius": 49,
+      "visual_radii": [
+        49,
+        49,
+        49
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_changsha_resource_2",
+      "kind": "craftsmen_armour",
+      "initial": 0,
+      "old_radius": 69,
+      "radius": 49,
+      "visual_radii": [
+        49,
+        49,
+        49
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_changan_resource_1",
+      "kind": "jade",
+      "initial": 1,
+      "old_radius": 73,
+      "radius": 54,
+      "visual_radii": [
+        54,
+        54,
+        54,
+        54,
+        54
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_nanyang_resource_1",
+      "kind": "jade",
+      "initial": 1,
+      "old_radius": 73,
+      "radius": 54,
+      "visual_radii": [
+        54,
+        54,
+        54,
+        54,
+        54
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_chengdu_resource_3",
+      "kind": "salt",
+      "initial": 0,
+      "old_radius": 81,
+      "radius": 56,
+      "visual_radii": [
+        56,
+        56,
+        56,
+        56,
+        56
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_jianye_resource_1",
+      "kind": "salt",
+      "initial": 1,
+      "old_radius": 81,
+      "radius": 56,
+      "visual_radii": [
+        56,
+        56,
+        56,
+        56,
+        56
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_dongou_resource_1",
+      "kind": "salt",
+      "initial": 0,
+      "old_radius": 81,
+      "radius": 56,
+      "visual_radii": [
+        56,
+        56,
+        56,
+        56,
+        56
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_shoufang_resource_3",
+      "kind": "salt",
+      "initial": 0,
+      "old_radius": 81,
+      "radius": 56,
+      "visual_radii": [
+        56,
+        56,
+        56,
+        56,
+        56
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_gaoliang_resource_1",
+      "kind": "salt",
+      "initial": 0,
+      "old_radius": 81,
+      "radius": 56,
+      "visual_radii": [
+        56,
+        56,
+        56,
+        56,
+        56
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_pingyuan_resource_1",
+      "kind": "salt",
+      "initial": 0,
+      "old_radius": 81,
+      "radius": 56,
+      "visual_radii": [
+        56,
+        56,
+        56,
+        56,
+        56
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_jincheng_resource_1",
+      "kind": "silk",
+      "initial": 1,
+      "old_radius": 71,
+      "radius": 53,
+      "visual_radii": [
+        53,
+        53,
+        53,
+        53,
+        53
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_hanzhong_resource_1",
+      "kind": "silk",
+      "initial": 0,
+      "old_radius": 71,
+      "radius": 53,
+      "visual_radii": [
+        53,
+        53,
+        53,
+        53,
+        53
+      ]
+    },
+    {
+      "unit": "tw3k_campaign_3k_main_wudu_resource_1",
+      "kind": "silk",
+      "initial": 0,
+      "old_radius": 71,
+      "radius": 53,
+      "visual_radii": [
+        53,
+        53,
+        53,
+        53,
+        53
+      ]
+    }
+  ],
+  "hd_assets": [
+    "capital_badge.png",
+    "resource_badge.png",
+    "settlement_digits.png",
+    "settlement_icons.png",
+    "settlement_names.png",
+    "settlement_plate.png",
+    "settlement_plate_compact.png",
+    "settlement_plate_expanded.png",
+    "settlement_team_badge.png",
+    "settlement_tier_numbers.png"
+  ],
+  "normal_units": 226,
+  "test_patch_bytes": 12729
+}

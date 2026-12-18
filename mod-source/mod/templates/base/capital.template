@@ -52,7 +52,7 @@ class: CustomUnitMetadata
 price: 0
 maxHp: 1000
 mass: 100000
-radius: 16
+radius: ${siteHitRadius}
 disableAllUnitCollisions: true
 autoTriggerCooldownTime: 0.2s
 autoTriggerCheckRate: every4Frames
@@ -71,6 +71,9 @@ canNotBeDamaged: true
 explodeOnDeath: false
 hideScorchMark: true
 copyFrom: ROOT:templates/mechanics/settlement.template,ROOT:templates/presentation/settlement.template
+@global siteHitRadius: 47
+displayRadius: ${siteHitRadius}
+uiTargetRadius: ${siteHitRadius}
 
 [graphics]
 image: SHARED:blank.png

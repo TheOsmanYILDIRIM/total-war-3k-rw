@@ -559,7 +559,7 @@ image: ROOT:assets/ui/settlement_plate_compact.png
 xOffsetAbsolute: 0 + ${atlas8LabelX}
 yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
 order: 10
-imageScale: 0.5
+imageScale: 0.25
 
 [decal_settlementBadge]
 layer: onTop
@@ -572,6 +572,7 @@ xOffsetAbsolute: 58 + ${atlas8LabelX}
 yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
 order: 11
 isVisible: false
+imageScale: 0.5
 
 [decal_settlementOwnerBadge]
 layer: onTop
@@ -584,7 +585,7 @@ xOffsetAbsolute: 58 + ${atlas8LabelX}
 yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
 order: 12
 teamColors: true
-imageScale: 0.92
+imageScale: 0.46
 
 [decal_settlementName]
 layer: onTop
@@ -596,10 +597,10 @@ image: ROOT:assets/ui/settlement_names.png
 xOffsetAbsolute: 3 + ${atlas8LabelX}
 yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
 order: 13
-frame_width: 94
-frame_height: 22
+frame_width: 188
+frame_height: 44
 frame: 192
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementTier0]
 layer: onTop
@@ -612,10 +613,10 @@ xOffsetAbsolute: 58 + ${atlas8LabelX}
 yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
 order: 14
 isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development < 1
-frame_width: 24
-frame_height: 24
+frame_width: 48
+frame_height: 48
 frame: 0
-imageScale: 0.75
+imageScale: 0.375
 
 [decal_settlementTier1]
 layer: onTop
@@ -628,10 +629,10 @@ xOffsetAbsolute: 58 + ${atlas8LabelX}
 yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
 order: 14
 isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 1 and memory.development < 4
-frame_width: 24
-frame_height: 24
+frame_width: 48
+frame_height: 48
 frame: 1
-imageScale: 0.75
+imageScale: 0.375
 
 [decal_settlementTier2]
 layer: onTop
@@ -644,10 +645,10 @@ xOffsetAbsolute: 58 + ${atlas8LabelX}
 yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
 order: 14
 isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 4 and memory.development < 7
-frame_width: 24
-frame_height: 24
+frame_width: 48
+frame_height: 48
 frame: 2
-imageScale: 0.75
+imageScale: 0.375
 
 [decal_settlementTier3]
 layer: onTop
@@ -660,10 +661,10 @@ xOffsetAbsolute: 58 + ${atlas8LabelX}
 yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
 order: 14
 isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 7
-frame_width: 24
-frame_height: 24
+frame_width: 48
+frame_height: 48
 frame: 3
-imageScale: 0.75
+imageScale: 0.375
 
 [decal_settlementCounty]
 layer: onTop
@@ -676,10 +677,10 @@ xOffsetAbsolute: 58 + ${atlas8LabelX}
 yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 62 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 88, 92)), select(memory.development < 5, 116, select(memory.development < 6, 123, select(memory.development < 7, 133, select(memory.development < 8, 150, select(memory.development < 9, 170, select(memory.development < 10, 190, 216))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 72, select(memory.development < 3, 88, select(memory.development < 4, 112, select(memory.development < 5, 136, 154)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 85, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8LabelOffset}, 42))))
 order: 14
 isVisible: if not (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b'))
-frame_width: 24
-frame_height: 24
+frame_width: 48
+frame_height: 48
 frame: 0
-imageScale: 0.75
+imageScale: 0.375
 
 [decal_settlementTierNumber]
 layer: onTop
@@ -692,10 +693,10 @@ xOffsetAbsolute: 51 + ${atlas8LabelX}
 yOffsetAbsolute: select((self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')), select(memory.development < 4, select(memory.development < 2, 55 + 10 * min(3, max(0, memory.development)), select(memory.development < 3, 81, 85)), select(memory.development < 5, 109, select(memory.development < 6, 116, select(memory.development < 7, 126, select(memory.development < 8, 143, select(memory.development < 9, 163, select(memory.development < 10, 183, 209))))))), select((self.tags(includes='tw3k_kind_farms') or self.tags(includes='tw3k_kind_livestock') or self.tags(includes='tw3k_kind_horses') or self.tags(includes='tw3k_kind_fish')), select(memory.development < 2, 65, select(memory.development < 3, 81, select(memory.development < 4, 105, select(memory.development < 5, 129, 147)))), select((self.tags(includes='tw3k_kind_lumber') or self.tags(includes='tw3k_kind_tea') or self.tags(includes='tw3k_kind_spice') or self.tags(includes='tw3k_kind_silk') or self.tags(includes='tw3k_kind_iron') or self.tags(includes='tw3k_kind_copper') or self.tags(includes='tw3k_kind_jade') or self.tags(includes='tw3k_kind_salt') or self.tags(includes='tw3k_kind_tools') or self.tags(includes='tw3k_kind_craftsmen_armour') or self.tags(includes='tw3k_kind_craftsmen_weapon') or self.tags(includes='tw3k_kind_craftsmen_mounts') or self.tags(includes='tw3k_kind_temple')), 78, select(self.tags(includes='tw3k_kind_trade_port'), ${atlas8DetailOffset}, 35))))
 order: 15
 isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b'))
-frame_width: 16
-frame_height: 12
+frame_width: 32
+frame_height: 24
 frame: min(10, memory.development)
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementExpandedPlate]
 layer: onTop
@@ -710,7 +711,7 @@ order: 20
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1
-imageScale: 0.5
+imageScale: 0.25
 
 [decal_settlementExpandedBadge]
 layer: onTop
@@ -726,7 +727,7 @@ onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1
 teamColors: true
-imageScale: 0.92
+imageScale: 0.46
 
 [decal_settlementExpandedName]
 layer: onTop
@@ -741,10 +742,10 @@ order: 22
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1
-frame_width: 94
-frame_height: 22
+frame_width: 188
+frame_height: 44
 frame: ${decal_settlementName.frame}
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementExpandedTier0]
 layer: onTop
@@ -759,10 +760,10 @@ order: 23
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development < 1
-frame_width: 24
-frame_height: 24
+frame_width: 48
+frame_height: 48
 frame: 0
-imageScale: 0.75
+imageScale: 0.375
 
 [decal_settlementExpandedTier1]
 layer: onTop
@@ -777,10 +778,10 @@ order: 23
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 1 and memory.development < 4
-frame_width: 24
-frame_height: 24
+frame_width: 48
+frame_height: 48
 frame: 1
-imageScale: 0.75
+imageScale: 0.375
 
 [decal_settlementExpandedTier2]
 layer: onTop
@@ -795,10 +796,10 @@ order: 23
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 4 and memory.development < 7
-frame_width: 24
-frame_height: 24
+frame_width: 48
+frame_height: 48
 frame: 2
-imageScale: 0.75
+imageScale: 0.375
 
 [decal_settlementExpandedTier3]
 layer: onTop
@@ -813,10 +814,10 @@ order: 23
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 7
-frame_width: 24
-frame_height: 24
+frame_width: 48
+frame_height: 48
 frame: 3
-imageScale: 0.75
+imageScale: 0.375
 
 [decal_settlementExpandedCounty]
 layer: onTop
@@ -831,10 +832,10 @@ order: 23
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and not (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b'))
-frame_width: 24
-frame_height: 24
+frame_width: 48
+frame_height: 48
 frame: 0
-imageScale: 0.75
+imageScale: 0.375
 
 [decal_settlementExpandedTierNumber]
 layer: onTop
@@ -849,10 +850,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b'))
-frame_width: 16
-frame_height: 12
+frame_width: 32
+frame_height: 24
 frame: min(10, memory.development)
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementStatpopulation]
 layer: onTop
@@ -867,10 +868,10 @@ order: 23
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1
-frame_width: 24
-frame_height: 24
+frame_width: 48
+frame_height: 48
 frame: 5
-imageScale: 0.48
+imageScale: 0.24
 
 [decal_settlementDigitpopulation_1_0]
 layer: onTop
@@ -885,10 +886,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.population >= 0 and memory.population < 10
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(memory.population / 1) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigitpopulation_2_0]
 layer: onTop
@@ -903,10 +904,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.population >= 10 and memory.population < 100
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(memory.population / 10) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigitpopulation_2_1]
 layer: onTop
@@ -921,10 +922,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.population >= 10 and memory.population < 100
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(memory.population / 1) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigitpopulation_3_0]
 layer: onTop
@@ -939,10 +940,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.population >= 100 and memory.population < 1000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(memory.population / 100) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigitpopulation_3_1]
 layer: onTop
@@ -957,10 +958,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.population >= 100 and memory.population < 1000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(memory.population / 10) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigitpopulation_3_2]
 layer: onTop
@@ -975,10 +976,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.population >= 100 and memory.population < 1000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(memory.population / 1) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigitpopulation_4_0]
 layer: onTop
@@ -993,10 +994,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.population >= 1000 and memory.population < 10000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(memory.population / 1000) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigitpopulation_4_1]
 layer: onTop
@@ -1011,10 +1012,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.population >= 1000 and memory.population < 10000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(memory.population / 100) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigitpopulation_4_2]
 layer: onTop
@@ -1029,10 +1030,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.population >= 1000 and memory.population < 10000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(memory.population / 10) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigitpopulation_4_3]
 layer: onTop
@@ -1047,10 +1048,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.population >= 1000 and memory.population < 10000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(memory.population / 1) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigitpopulation_5_0]
 layer: onTop
@@ -1065,10 +1066,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.population >= 10000 and memory.population < 100000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(memory.population / 10000) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigitpopulation_5_1]
 layer: onTop
@@ -1083,10 +1084,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.population >= 10000 and memory.population < 100000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(memory.population / 1000) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigitpopulation_5_2]
 layer: onTop
@@ -1101,10 +1102,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.population >= 10000 and memory.population < 100000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(memory.population / 100) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigitpopulation_5_3]
 layer: onTop
@@ -1119,10 +1120,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.population >= 10000 and memory.population < 100000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(memory.population / 10) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigitpopulation_5_4]
 layer: onTop
@@ -1137,10 +1138,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.population >= 10000 and memory.population < 100000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(memory.population / 1) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementStatfood]
 layer: onTop
@@ -1155,10 +1156,10 @@ order: 23
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1
-frame_width: 24
-frame_height: 24
+frame_width: 48
+frame_height: 48
 frame: 11
-imageScale: 0.48
+imageScale: 0.24
 
 [decal_settlementDigitfood_1_0]
 layer: onTop
@@ -1173,10 +1174,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.food >= 0 and memory.food < 10
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(memory.food / 1) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigitfood_2_0]
 layer: onTop
@@ -1191,10 +1192,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.food >= 10 and memory.food < 100
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(memory.food / 10) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigitfood_2_1]
 layer: onTop
@@ -1209,10 +1210,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.food >= 10 and memory.food < 100
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(memory.food / 1) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigitfood_3_0]
 layer: onTop
@@ -1227,10 +1228,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.food >= 100 and memory.food < 1000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(memory.food / 100) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigitfood_3_1]
 layer: onTop
@@ -1245,10 +1246,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.food >= 100 and memory.food < 1000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(memory.food / 10) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigitfood_3_2]
 layer: onTop
@@ -1263,10 +1264,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.food >= 100 and memory.food < 1000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(memory.food / 1) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigitfood_4_0]
 layer: onTop
@@ -1281,10 +1282,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.food >= 1000 and memory.food < 10000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(memory.food / 1000) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigitfood_4_1]
 layer: onTop
@@ -1299,10 +1300,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.food >= 1000 and memory.food < 10000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(memory.food / 100) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigitfood_4_2]
 layer: onTop
@@ -1317,10 +1318,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.food >= 1000 and memory.food < 10000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(memory.food / 10) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigitfood_4_3]
 layer: onTop
@@ -1335,10 +1336,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.food >= 1000 and memory.food < 10000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(memory.food / 1) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigitfood_5_0]
 layer: onTop
@@ -1353,10 +1354,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.food >= 10000 and memory.food < 100000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(memory.food / 10000) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigitfood_5_1]
 layer: onTop
@@ -1371,10 +1372,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.food >= 10000 and memory.food < 100000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(memory.food / 1000) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigitfood_5_2]
 layer: onTop
@@ -1389,10 +1390,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.food >= 10000 and memory.food < 100000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(memory.food / 100) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigitfood_5_3]
 layer: onTop
@@ -1407,10 +1408,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.food >= 10000 and memory.food < 100000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(memory.food / 10) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigitfood_5_4]
 layer: onTop
@@ -1425,10 +1426,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and memory.food >= 10000 and memory.food < 100000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(memory.food / 1) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementStattreasury]
 layer: onTop
@@ -1443,10 +1444,10 @@ order: 23
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1
-frame_width: 24
-frame_height: 24
+frame_width: 48
+frame_height: 48
 frame: 10
-imageScale: 0.48
+imageScale: 0.24
 
 [decal_settlementDigittreasury_1_0]
 layer: onTop
@@ -1461,10 +1462,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and self.resource(type='tw3k_treasury') >= 0 and self.resource(type='tw3k_treasury') < 10
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(self.resource(type='tw3k_treasury') / 1) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigittreasury_2_0]
 layer: onTop
@@ -1479,10 +1480,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and self.resource(type='tw3k_treasury') >= 10 and self.resource(type='tw3k_treasury') < 100
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(self.resource(type='tw3k_treasury') / 10) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigittreasury_2_1]
 layer: onTop
@@ -1497,10 +1498,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and self.resource(type='tw3k_treasury') >= 10 and self.resource(type='tw3k_treasury') < 100
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(self.resource(type='tw3k_treasury') / 1) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigittreasury_3_0]
 layer: onTop
@@ -1515,10 +1516,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and self.resource(type='tw3k_treasury') >= 100 and self.resource(type='tw3k_treasury') < 1000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(self.resource(type='tw3k_treasury') / 100) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigittreasury_3_1]
 layer: onTop
@@ -1533,10 +1534,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and self.resource(type='tw3k_treasury') >= 100 and self.resource(type='tw3k_treasury') < 1000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(self.resource(type='tw3k_treasury') / 10) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigittreasury_3_2]
 layer: onTop
@@ -1551,10 +1552,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and self.resource(type='tw3k_treasury') >= 100 and self.resource(type='tw3k_treasury') < 1000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(self.resource(type='tw3k_treasury') / 1) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigittreasury_4_0]
 layer: onTop
@@ -1569,10 +1570,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and self.resource(type='tw3k_treasury') >= 1000 and self.resource(type='tw3k_treasury') < 10000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(self.resource(type='tw3k_treasury') / 1000) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigittreasury_4_1]
 layer: onTop
@@ -1587,10 +1588,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and self.resource(type='tw3k_treasury') >= 1000 and self.resource(type='tw3k_treasury') < 10000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(self.resource(type='tw3k_treasury') / 100) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigittreasury_4_2]
 layer: onTop
@@ -1605,10 +1606,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and self.resource(type='tw3k_treasury') >= 1000 and self.resource(type='tw3k_treasury') < 10000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(self.resource(type='tw3k_treasury') / 10) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigittreasury_4_3]
 layer: onTop
@@ -1623,10 +1624,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and self.resource(type='tw3k_treasury') >= 1000 and self.resource(type='tw3k_treasury') < 10000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(self.resource(type='tw3k_treasury') / 1) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigittreasury_5_0]
 layer: onTop
@@ -1641,10 +1642,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and self.resource(type='tw3k_treasury') >= 10000 and self.resource(type='tw3k_treasury') < 100000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(self.resource(type='tw3k_treasury') / 10000) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigittreasury_5_1]
 layer: onTop
@@ -1659,10 +1660,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and self.resource(type='tw3k_treasury') >= 10000 and self.resource(type='tw3k_treasury') < 100000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(self.resource(type='tw3k_treasury') / 1000) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigittreasury_5_2]
 layer: onTop
@@ -1677,10 +1678,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and self.resource(type='tw3k_treasury') >= 10000 and self.resource(type='tw3k_treasury') < 100000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(self.resource(type='tw3k_treasury') / 100) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigittreasury_5_3]
 layer: onTop
@@ -1695,10 +1696,10 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and self.resource(type='tw3k_treasury') >= 10000 and self.resource(type='tw3k_treasury') < 100000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(self.resource(type='tw3k_treasury') / 10) % 10
-imageScale: 1
+imageScale: 0.5
 
 [decal_settlementDigittreasury_5_4]
 layer: onTop
@@ -1713,7 +1714,7 @@ order: 24
 onlyTeam: own
 onlyWhenSelectedByOwnPlayer: true
 isVisible: if memory.initialized == 1 and self.resource(type='tw3k_treasury') >= 10000 and self.resource(type='tw3k_treasury') < 100000
-frame_width: 6
-frame_height: 10
+frame_width: 12
+frame_height: 20
 frame: int(self.resource(type='tw3k_treasury') / 1) % 10
-imageScale: 1
+imageScale: 0.5

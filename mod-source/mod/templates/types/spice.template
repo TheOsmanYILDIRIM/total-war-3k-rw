@@ -1,9 +1,10 @@
 # Shared campaign template
 [core]
 copyFrom: ROOT:templates/base/capital.template
-radius: 72
-displayRadius: 72
-uiTargetRadius: 72
+radius: ${siteHitRadius}
+displayRadius: ${siteHitRadius}
+uiTargetRadius: ${siteHitRadius}
+@global siteHitRadius: 55
 
 [decal_settlementTier0]
 isVisible: false
@@ -83,4 +84,4 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 onlyWhenSelectedByAnyPlayer: true
 image: ROOT:assets/ui/campaign_selection_ring.png
-imageScale: (select(memory.development<1,72,select(memory.development<2,72,select(memory.development<3,72,select(memory.development<4,72,72)))))/126
+imageScale: (select(memory.development<1,55,select(memory.development<2,55,select(memory.development<3,55,select(memory.development<4,55,55)))))/126

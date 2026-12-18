@@ -1,0 +1,296 @@
+# Shared campaign template
+[core]
+@memory uiPanel: float
+
+[action_openCityCompact]
+buildSpeed: 0s
+allowMultipleInQueue: false
+ai_isDisabled: true
+pos: 41
+text: Buildings (compact)
+isVisible: if memory.uiPanel == 0
+isActive: if memory.initialized == 1 and memory.uiPanel == 0 and numberOfUnitsInTeam(withTag='tw3k_ui_card') == 0
+requireConditional: if memory.initialized == 1 and memory.uiPanel == 0 and numberOfUnitsInTeam(withTag='tw3k_ui_card') == 0
+setBodyRotation: -90
+setUnitMemory: uiPanel=1
+alsoTriggerAction: spawn_compact_background,spawn_compact_center,spawn_compact_inn,spawn_compact_farm,spawn_compact_workshop,spawn_compact_support,spawn_compact_admin
+
+[attachment_compact_background]
+x: 0
+y: -431.0
+isUnselectable: true
+isVisible: true
+canAttack: false
+canBeAttackedAndDamaged: false
+deattachIfWantingToMove: false
+keepAliveWhenParentDies: false
+rotateWithParent: false
+
+[hiddenAction_spawn_compact_background]
+attachments_addNewUnits: tw3k_ui_background_compact
+attachments_onlyOnSlots: compact_background
+
+[attachment_compact_center]
+x: -44.0
+y: -339
+isUnselectable: false
+isVisible: true
+canAttack: false
+canBeAttackedAndDamaged: false
+deattachIfWantingToMove: false
+keepAliveWhenParentDies: false
+rotateWithParent: false
+
+[hiddenAction_spawn_compact_center]
+attachments_addNewUnits: tw3k_ui_card_center
+attachments_onlyOnSlots: compact_center
+
+[attachment_compact_inn]
+x: 44.0
+y: -339
+isUnselectable: false
+isVisible: true
+canAttack: false
+canBeAttackedAndDamaged: false
+deattachIfWantingToMove: false
+keepAliveWhenParentDies: false
+rotateWithParent: false
+
+[hiddenAction_spawn_compact_inn]
+attachments_addNewUnits: tw3k_ui_card_inn
+attachments_onlyOnSlots: compact_inn
+
+[attachment_compact_farm]
+x: -44.0
+y: -443
+isUnselectable: false
+isVisible: true
+canAttack: false
+canBeAttackedAndDamaged: false
+deattachIfWantingToMove: false
+keepAliveWhenParentDies: false
+rotateWithParent: false
+
+[hiddenAction_spawn_compact_farm]
+attachments_addNewUnits: tw3k_ui_card_farm
+attachments_onlyOnSlots: compact_farm
+
+[attachment_compact_workshop]
+x: 44.0
+y: -443
+isUnselectable: false
+isVisible: true
+canAttack: false
+canBeAttackedAndDamaged: false
+deattachIfWantingToMove: false
+keepAliveWhenParentDies: false
+rotateWithParent: false
+
+[hiddenAction_spawn_compact_workshop]
+attachments_addNewUnits: tw3k_ui_card_workshop
+attachments_onlyOnSlots: compact_workshop
+
+[attachment_compact_support]
+x: -44.0
+y: -547
+isUnselectable: false
+isVisible: true
+canAttack: false
+canBeAttackedAndDamaged: false
+deattachIfWantingToMove: false
+keepAliveWhenParentDies: false
+rotateWithParent: false
+
+[hiddenAction_spawn_compact_support]
+attachments_addNewUnits: tw3k_ui_card_support
+attachments_onlyOnSlots: compact_support
+
+[attachment_compact_admin]
+x: 44.0
+y: -547
+isUnselectable: false
+isVisible: true
+canAttack: false
+canBeAttackedAndDamaged: false
+deattachIfWantingToMove: false
+keepAliveWhenParentDies: false
+rotateWithParent: false
+
+[hiddenAction_spawn_compact_admin]
+attachments_addNewUnits: tw3k_ui_card_admin
+attachments_onlyOnSlots: compact_admin
+
+[action_openCityWide]
+buildSpeed: 0s
+allowMultipleInQueue: false
+ai_isDisabled: true
+pos: 42
+text: Buildings (wide)
+isVisible: if memory.uiPanel == 0
+isActive: if memory.initialized == 1 and memory.uiPanel == 0 and numberOfUnitsInTeam(withTag='tw3k_ui_card') == 0
+requireConditional: if memory.initialized == 1 and memory.uiPanel == 0 and numberOfUnitsInTeam(withTag='tw3k_ui_card') == 0
+setBodyRotation: -90
+setUnitMemory: uiPanel=2
+alsoTriggerAction: spawn_wide_background,spawn_wide_center,spawn_wide_inn,spawn_wide_farm,spawn_wide_workshop,spawn_wide_support,spawn_wide_admin
+
+[attachment_wide_background]
+x: 0
+y: -379.0
+isUnselectable: true
+isVisible: true
+canAttack: false
+canBeAttackedAndDamaged: false
+deattachIfWantingToMove: false
+keepAliveWhenParentDies: false
+rotateWithParent: false
+
+[hiddenAction_spawn_wide_background]
+attachments_addNewUnits: tw3k_ui_background_wide
+attachments_onlyOnSlots: wide_background
+
+[attachment_wide_center]
+x: -88.0
+y: -339
+isUnselectable: false
+isVisible: true
+canAttack: false
+canBeAttackedAndDamaged: false
+deattachIfWantingToMove: false
+keepAliveWhenParentDies: false
+rotateWithParent: false
+
+[hiddenAction_spawn_wide_center]
+attachments_addNewUnits: tw3k_ui_card_center
+attachments_onlyOnSlots: wide_center
+
+[attachment_wide_inn]
+x: 0.0
+y: -339
+isUnselectable: false
+isVisible: true
+canAttack: false
+canBeAttackedAndDamaged: false
+deattachIfWantingToMove: false
+keepAliveWhenParentDies: false
+rotateWithParent: false
+
+[hiddenAction_spawn_wide_inn]
+attachments_addNewUnits: tw3k_ui_card_inn
+attachments_onlyOnSlots: wide_inn
+
+[attachment_wide_farm]
+x: 88.0
+y: -339
+isUnselectable: false
+isVisible: true
+canAttack: false
+canBeAttackedAndDamaged: false
+deattachIfWantingToMove: false
+keepAliveWhenParentDies: false
+rotateWithParent: false
+
+[hiddenAction_spawn_wide_farm]
+attachments_addNewUnits: tw3k_ui_card_farm
+attachments_onlyOnSlots: wide_farm
+
+[attachment_wide_workshop]
+x: -88.0
+y: -443
+isUnselectable: false
+isVisible: true
+canAttack: false
+canBeAttackedAndDamaged: false
+deattachIfWantingToMove: false
+keepAliveWhenParentDies: false
+rotateWithParent: false
+
+[hiddenAction_spawn_wide_workshop]
+attachments_addNewUnits: tw3k_ui_card_workshop
+attachments_onlyOnSlots: wide_workshop
+
+[attachment_wide_support]
+x: 0.0
+y: -443
+isUnselectable: false
+isVisible: true
+canAttack: false
+canBeAttackedAndDamaged: false
+deattachIfWantingToMove: false
+keepAliveWhenParentDies: false
+rotateWithParent: false
+
+[hiddenAction_spawn_wide_support]
+attachments_addNewUnits: tw3k_ui_card_support
+attachments_onlyOnSlots: wide_support
+
+[attachment_wide_admin]
+x: 88.0
+y: -443
+isUnselectable: false
+isVisible: true
+canAttack: false
+canBeAttackedAndDamaged: false
+deattachIfWantingToMove: false
+keepAliveWhenParentDies: false
+rotateWithParent: false
+
+[hiddenAction_spawn_wide_admin]
+attachments_addNewUnits: tw3k_ui_card_admin
+attachments_onlyOnSlots: wide_admin
+
+[action_closeCityPanel]
+buildSpeed: 0s
+allowMultipleInQueue: false
+ai_isDisabled: true
+pos: 43
+text: Close buildings
+isVisible: if memory.uiPanel > 0
+requireConditional: if memory.uiPanel > 0
+setUnitMemory: uiPanel=0
+attachments_deleteNumUnits: 7
+
+[hiddenAction_closeCityFromCard]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_close')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card')
+setUnitMemory: uiPanel=0
+attachments_deleteNumUnits: 7
+
+[hiddenAction_closeCityOnCapture]
+autoTriggerOnEvent: teamChanged
+setUnitMemory: uiPanel=0
+attachments_deleteNumUnits: 7
+
+[hiddenAction_cancelCityFromCard]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_cancel')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card')
+alsoTriggerAction: cancelUpgrade,cancelDistrict
+
+[hiddenAction_uiUpgrade_center]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_center')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card')
+alsoTriggerAction: queueUpgrade
+
+[hiddenAction_uiUpgrade_inn]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_inn')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card')
+alsoTriggerAction: district_inn,district_inn_2,district_inn_3,district_inn_4,district_inn_5
+
+[hiddenAction_uiUpgrade_farm]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_farm')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card')
+alsoTriggerAction: district_farm,district_farm_2,district_farm_3,district_farm_4,district_farm_5
+
+[hiddenAction_uiUpgrade_workshop]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_workshop')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card')
+alsoTriggerAction: district_workshop,district_workshop_2,district_workshop_3,district_workshop_4,district_workshop_5
+
+[hiddenAction_uiUpgrade_support]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_support')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card')
+alsoTriggerAction: district_support,district_support_2,district_support_3,district_support_4,district_support_5
+
+[hiddenAction_uiUpgrade_admin]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_admin')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card')
+alsoTriggerAction: district_admin,district_admin_2,district_admin_3,district_admin_4,district_admin_5

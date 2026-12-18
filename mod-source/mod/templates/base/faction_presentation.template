@@ -45,7 +45,7 @@ image: ROOT:assets/ui/settlement_team_badge.png
 teamColors: true
 xOffsetAbsolute: 27
 yOffsetAbsolute: 28
-imageScale: 0.5
+imageScale: 0.25
 
 [decal_factionPortrait]
 layer: onTop
@@ -77,12 +77,12 @@ onlyWithZoomLevelOrMore: 0.4
 teamColors: false
 isVisible: if memory.initialized == 1 and memory.ready == 1
 image: ROOT:assets/ui/settlement_icons.png
-frame_width: 24
-frame_height: 24
+frame_width: 48
+frame_height: 48
 frame: 12
 xOffsetAbsolute: 80
 yOffsetAbsolute: 36
-imageScale: 0.5
+imageScale: 0.25
 
 [action_status]
 text: Turn %{memory.applied} | Ready %{memory.ready}

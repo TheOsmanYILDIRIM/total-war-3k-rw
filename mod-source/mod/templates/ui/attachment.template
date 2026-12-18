@@ -1,0 +1,33 @@
+# Shared campaign template
+[core]
+class: CustomUnitMetadata
+price: 0
+maxHp: 100
+mass: 1
+radius: 36
+displayRadius: 36
+showInEditor: false
+showOnMinimap: false
+showOnMinimapToEnemies: false
+disableAllUnitCollisions: true
+canNotBeDirectlyAttacked: true
+canNotBeDamaged: true
+isUnselectable: false
+isUnselectableAsTarget: true
+explodeOnDeath: false
+tags: tw3k_ui_card
+
+[graphics]
+image: SHARED:blank.png
+showHealthBar: false
+showEnergyBar: false
+showQueueBar: false
+showSelectionIndicator: false
+isVisibleToEnemies: false
+
+[attack]
+canAttack: false
+
+[movement]
+movementType: NONE
+moveSpeed: 0
