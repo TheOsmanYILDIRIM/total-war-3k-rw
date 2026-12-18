@@ -92,6 +92,7 @@ def migrate(normal,overlay):
     city['copyFrom']+=',ROOT:templates/districts/slots.template'
     # Reuse existing art and shared attachment contract. The center stays a fixed card.
     oldcard=cfg['templates/ui/building_card.template'];card={'core':{'copyFrom':'ROOT:templates/ui/attachment.template'}}
+    card['global_resource_tw3k_treasury']={'displayName':'Campaign treasury','displayNameShort':'Treasury','displayWhenZero':'true'}
     own={k:v for k,v in oldcard['decal_card'].items() if k in ('layer','alwaysStartDirAtZero','onlyOnNonPreview','onlyWhileAlive','onlyTeam','imageScale','order')}
     def pm(n):return f"parent.readUnitMemory('{n}',type='float')"
     exists='parent != nullUnit';opened=exists+f' and {pm("uiPanel")} > 0'

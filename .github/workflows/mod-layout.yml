@@ -127,4 +127,4 @@ jobs:
           git add -A -- mod-source/
           git diff --cached --stat
           git commit -m 'Store verified shared city slot source and test overlay'
-          git push origin HEAD:refs/heads/feature/mod-layout
+          git push origin HEAD:refs/heads/feature/shared-city-slots
