@@ -1,0 +1,96 @@
+name: Han city Cycles render
+on:
+  push:
+    branches: [research/han-lv4-review]
+    paths:
+      - '.github/workflows/han-cycles-render.yml'
+      - 'research/settlement_modules/han_cycles_render.py'
+      - 'research/settlement_modules/prepare_scene.py'
+      - 'research/settlement_modules/compose_cycles.py'
+      - 'research/settlement_modules/verify_cycles.py'
+      - 'research/settlement_modules/requirements-cycles.txt'
+      - 'research/settlement_modules/han_inputs/**'
+      - 'research/settlement_modules/build_models_v3.py'
+      - 'research/settlement_modules/upgrade.py'
+      - 'research/settlement_modules/han_prepare_*.py'
+      - 'research/settlement_modules/han_material_calibrate.py'
+  workflow_dispatch:
+    inputs:
+      samples:
+        description: Cycles samples (8 to 512)
+        type: number
+        default: 64
+      resolution:
+        description: Render percent (25 to 200; fixed export canvas)
+        type: number
+        default: 100
+permissions:
+  contents: read
+concurrency:
+  group: han-cycles-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        phase: [morning, noon, evening, night]
+    env:
+      SAMPLES: ${{ inputs.samples || 64 }}
+      RESOLUTION: ${{ inputs.resolution || 100 }}
+      PHASE: ${{ matrix.phase }}
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: research/settlement_modules/requirements-cycles.txt
+      - name: Install pinned offline renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libgl1 libegl1 libxi6 libxrender1 libxkbcommon0 libsm6
+          python -m pip install -r research/settlement_modules/requirements-cycles.txt
+          python -c 'import bpy; assert bpy.app.version[:2] == (4,5); print(bpy.app.version_string)'
+      - name: Rebuild and validate procedural scene
+        run: python research/settlement_modules/prepare_scene.py --out "$RUNNER_TEMP/han-inputs"
+      - name: Render phase with Cycles
+        run: |
+          python research/settlement_modules/han_cycles_render.py --inputs "$RUNNER_TEMP/han-inputs" --out "$RUNNER_TEMP/han-render/$PHASE" --phase "$PHASE" --samples "$SAMPLES" --resolution "$RESOLUTION"
+          python research/settlement_modules/compose_cycles.py --inputs "$RUNNER_TEMP/han-inputs" --render "$RUNNER_TEMP/han-render/$PHASE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: han-cycles-${{ matrix.phase }}-${{ github.sha }}
+          path: ${{ runner.temp }}/han-render/${{ matrix.phase }}/
+          if-no-files-found: error
+          retention-days: 14
+  verify:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==1.26.4 Pillow==11.3.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: han-cycles-*-${{ github.sha }}
+          path: ${{ runner.temp }}/phases
+      - name: Validate output provenance and compose review
+        run: |
+          mkdir -p "$RUNNER_TEMP/han-final"
+          for phase in morning noon evening night; do
+            mv "$RUNNER_TEMP/phases/han-cycles-$phase-$GITHUB_SHA" "$RUNNER_TEMP/han-final/$phase"
+          done
+          python research/settlement_modules/verify_cycles.py "$RUNNER_TEMP/han-final"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: han-daynight-render-${{ github.sha }}
+          path: ${{ runner.temp }}/han-final/
+          if-no-files-found: error
+          retention-days: 14

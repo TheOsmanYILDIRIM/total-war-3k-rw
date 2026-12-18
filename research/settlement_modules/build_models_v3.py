@@ -10,7 +10,7 @@ import cv2
 from numba import njit
 from scipy.ndimage import distance_transform_edt
 from upgrade import enhance, beam
-p=argparse.ArgumentParser();p.add_argument('--compact',type=Path,required=True);p.add_argument('--work',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--textures',type=Path);a=p.parse_args();out=a.out;out.mkdir(exist_ok=True,parents=True)
+p=argparse.ArgumentParser();p.add_argument('--compact',type=Path,required=True);p.add_argument('--work',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--textures',type=Path);p.add_argument('--mesh-only',action='store_true');a=p.parse_args();out=a.out;out.mkdir(exist_ok=True,parents=True)
 MAT=['plaster','timber','roof_tile','thatch','rammed_earth','stone','cloth','dark_wood','wood_plank','roof_ridge','red_timber','furnace_clay']
 PAL=np.array([(177,158,122),(111,80,57),(100,108,103),(168,139,83),(148,119,83),(144,139,123),(87,115,129),(61,49,40),(153,113,77),(83,91,86),(143,82,61),(167,109,78)],float)
 REPEAT=np.array([3,2,2,2,4,3,2,2,2,1,2,2],float)
@@ -238,6 +238,8 @@ for b in manifest['placements']:
  scene.append(q,(*b['center'],0),b['angle'],scale);r=scene.tri[-len(q.tri):];hull=MultiPoint(np.array(r).reshape(-1,3)[:,:2]).convex_hull;fit.append(hull)
  assert all(hull.distance(other)>0 for other in fit[:-1]),b['id']
 defenses=walls(manifest,library);scene.append(defenses)
+if a.mesh_only:
+ V,UV,N,M=scene.arrays();np.savez_compressed(out/'scene_mesh.npz',triangles=V,uv=UV,normals=N,material=M,albedo=PAL[M]);print('scene',len(V),flush=True);raise SystemExit(0)
 models=out/'models';models.mkdir(exist_ok=True);mtl=''
 for i,k in enumerate(MAT):
  c=PAL[i]/255;mtl+=f'newmtl {k}\nKa 0.2 0.2 0.2\nKd {c[0]:.4f} {c[1]:.4f} {c[2]:.4f}\nKs 0.02 0.02 0.02\nNs 10\nillum 2\n\n'

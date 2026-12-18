@@ -1,0 +1,20 @@
+# Han city render pipeline — Blender Cycles 4.5 LTS
+
+Source branch `research/han-lv4-review`. Generates offline transparent Rusted Warfare decal candidates, not live mod updates. No fire/smoke assets or rendered output images committed. Input pack contains the two user atlases, six procedural geometry excerpts, compact layout, ground/grass source textures and previously approved lamp locations; seven binary parts are joined and SHA256-checked before extraction. The source-only archive is also preserved on [Drive](https://drive.google.com/file/d/1TF5Ad1Tm1Lq1LehYGOaXAr4dBKs8y0LY/view). V3 mesh-only build produces the same 394866 triangles; camera, 12 material profiles, UVs and 37-building layout retained.
+
+## Render
+The Actions workflow runs four independent phases on CPU workers using Blender Cycles 4.5.3, 64 adaptive samples, denoising, up to eight light bounces, actual tangent normals and roughness materials. Night lights cast physically occluded illumination; locations are inherited estimates, not semantic window placements. Ground is the original projected texture; the renderer outputs transparent architecture, an independent shadow catcher, baseline and lit ground, composited decal and (night only) unlit architecture/emission difference. All four share the same 2240x1840 export canvas and pivot (1120,950). The final artifact includes SHA256 provenance and comparison sheet. Artist-selected sun/sky powers are a new lighting candidate, not a pixel-identical reproduction of the prior software renderer. The original C direction and phase directions are retained. No changes to active RW assets. Game device performance and crossfade still need testing.
+
+Run in Python 3.11 from this directory:
+
+```sh
+python -m pip install -r requirements-cycles.txt
+python prepare_scene.py --out /tmp/han-inputs
+for phase in morning noon evening night; do
+  python han_cycles_render.py --inputs /tmp/han-inputs --out /tmp/han-render/$phase --phase "$phase" --samples 64 --resolution 100
+  python compose_cycles.py --inputs /tmp/han-inputs --render /tmp/han-render/$phase
+done
+python verify_cycles.py /tmp/han-render
+```
+
+The workflow automatically runs on relevant source changes to the research branch. Default render is full-size; manual workflow dispatch (when available on default branch) permits 8–512 samples and 25–200% render resolution with fixed output canvas. Download `han-daynight-render-<commit>` from the successful workflow run. Individual phase artifacts remain separately available. Avoid committing generated images, mesh, cache or Blender project files. `preview_effects.py` is historical only and is not used by this pipeline.
