@@ -193,6 +193,33 @@ public final class Sandbox8PlaytestProbe {
     Files.writeString(out.resolve("vanilla_economy_turn_"+(int)value(ctrl,"turn")+".csv"),csv.toString());
     System.out.println("VANILLA_SOURCE_FOOD_PASS "+n+" sites at turn "+value(ctrl,"turn")+" taxes="+taxesSeen+" exempt="+exemptCount);
   }
+  static int normalCorruption(int n){return Math.min(80,Math.max(0,n<=15?n-5:n<=45?2*n-20:n<=50?n+25:n/2+50));}
+  static void verifyVanillaGDP(List<CustomUnit> units,Path out,CustomUnit ctrl)throws Exception{
+    Map<String,int[]> rules=new HashMap<>();Map<String,CustomUnit> found=new HashMap<>();
+    for(String line:Files.readAllLines(out.resolve("vanilla_gdp_reference.tsv"))){
+      String[] x=line.split("\\t");int[] r=new int[5];for(int i=0;i<5;i++)r[i]=Integer.parseInt(x[i+2]);rules.put(x[0]+":"+x[1],r);
+    }
+    for(CustomUnit u:units)found.put(u.r().getUnitTypeDescriptionShort(),u);
+    int[] count=new int[8];List<String> sites=Files.readAllLines(out.resolve("sandbox8_construction.tsv"));
+    for(String line:sites){String[] x=line.split("\\t");count[found.get("tw3k_campaign_"+x[0]).team.teamId]++;}
+    int[] farm={0,70,90,110,130,150},inn={0,100,120,140,160,200},support={0,10,25,50,75,100},admin={0,10,15,20,25,30},wi={0,5,10,15,20,25},wc={0,25,50,75,100,125},ic={0,10,25,50,75,100},wu={0,0,10,10,10,20},su={0,10,10,10,20,20},au={0,0,10,10,10,10};
+    StringBuilder csv=new StringBuilder("site,team,development,cityLevel,tax,agriculture,industry,commerce,corruption,upkeep,netIncome\n");
+    int n=0;
+    for(String line:sites){String[] x=line.split("\\t");CustomUnit u=found.get("tw3k_campaign_"+x[0]);boolean city=x[1].equals("city");
+      int lev=(int)value(u,"development"),cl=(int)value(u,"snap_cityLevel"),f=(int)value(u,"snap_farm"),i=(int)value(u,"snap_inn"),s=(int)value(u,"snap_support"),w=(int)value(u,"snap_workshop"),a=(int)value(u,"snap_admin"),tax=(int)value(u,"taxPercent"),work=(int)value(u,"workforce");
+      int[] r=rules.get(x[1]+":"+lev);int cmod=rules.get("city:"+cl)[3];
+      int ag=(int)((long)(r[0]+(city?farm[f]:0))*work*tax*(100+support[s]+admin[a])/100000000L);
+      int ind=r[1]*tax*(100+wi[w]+admin[a])/100000, com=(r[2]+(city?inn[i]:0))*tax*(100+ic[i]+wc[w]+admin[a]+cmod)/100000;
+      int upkeep=(r[4]+(city?wu[w]+su[s]+au[a]:0))/10,cor=(ag+ind+com)*normalCorruption(count[u.team.teamId])/100;
+      check(value(u,"agriculture")==ag&&value(u,"industry")==ind&&value(u,"commerce")==com,"source GDP "+x[0]+" expected "+ag+"/"+ind+"/"+com+" got "+value(u,"agriculture")+"/"+value(u,"industry")+"/"+value(u,"commerce"));
+      check(value(u,"upkeep")==upkeep&&value(u,"corruption")==cor&&value(u,"netIncome")==ag+ind+com-cor-upkeep,"GDP net "+x[0]+" expected "+cor+"/"+upkeep+" actual "+value(u,"corruption")+"/"+value(u,"upkeep"));
+      csv.append(x[0]+","+u.team.teamId+","+lev+","+cl+","+tax+","+ag+","+ind+","+com+","+cor+","+upkeep+","+(ag+ind+com-cor-upkeep)+"\n");n++;
+    }
+    check(n==192,"GDP sites");
+    for(CustomUnit u:units)if(u.r().getUnitTypeDescriptionShort().startsWith("tw3k_campaign_faction_"))check(value(u,"tradeCorruption")==((int)value(u,"tradeBonus"))*normalCorruption(count[u.team.teamId])/100,"luxury corruption");
+    Files.writeString(out.resolve("vanilla_gdp_turn_"+(int)value(ctrl,"turn")+".csv"),csv.toString());
+    System.out.println("VANILLA_SOURCE_GDP_PASS "+n+" sites at turn "+value(ctrl,"turn"));
+  }
   public static void main(String[] args)throws Exception{
     Path out=Path.of(args[0]);boolean test=Boolean.getBoolean("sandbox.test");
     Thread boot=new Thread(()->DesktopMain.main(new String[]{"--headless","--ticks=18000","--no-steam"}));boot.setDaemon(true);boot.start();
@@ -253,6 +280,7 @@ public final class Sandbox8PlaytestProbe {
         menuRegression(e,units,out,test,faction,ctrl);
         if(test){
           verifyVanillaFood(units,out,ctrl,false);
+          verifyVanillaGDP(units,out,ctrl);
           clickAction(e,faction,"sandboxMax");ticks(e,180);
           int maxed=0;for(String l:Files.readAllLines(out.resolve("sandbox8_construction.tsv"))){
             String[] x=l.split("\t");CustomUnit u=found.get("tw3k_campaign_"+x[0]);check(u!=null,"missing "+x[0]);
@@ -275,6 +303,7 @@ public final class Sandbox8PlaytestProbe {
             clickAction(e,faction,"sandboxNextTurn");ticks(e,480);
             check(value(ctrl,"turn")==turn&&value(ctrl,"phase")==0,"UI advance turn "+turn+" actual "+value(ctrl,"turn")+"/"+value(ctrl,"phase"));
             verifyVanillaFood(units,out,ctrl,true);
+            verifyVanillaGDP(units,out,ctrl);
           }
           System.out.println("SANDBOX_TEST_UI_PASS max all 192; two real queued UI end-turn commands");
         }else{

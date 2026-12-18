@@ -58,6 +58,7 @@ autoTriggerCooldownTime: 0.2s
 autoTriggerCheckRate: every4Frames
 @memory districtProject: float
 @memory district_inn: float
+@memory snap_cityLevel: float
 @memory snap_inn: float
 @memory district_farm: float
 @memory snap_farm: float
