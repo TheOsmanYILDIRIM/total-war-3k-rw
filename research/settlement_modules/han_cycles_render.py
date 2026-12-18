@@ -29,7 +29,7 @@ def main(a):
     sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGBA';sc.render.image_settings.color_depth='8'
     sc.view_settings.view_transform='Standard';sc.view_settings.look='None';sc.view_settings.exposure=0;sc.view_settings.gamma=1
     source=a.inputs/'inputs/compact/ground.png';ground=Image.open(source).convert('RGBA');W,H=ground.size
-    layout=json.loads((source.parent/'render_manifest.json').read_text());tier=layout.get('id') if layout.get('layout_version')=='tier-v1' else None
+    layout=json.loads((source.parent/'render_manifest.json').read_text());tier=layout.get('id') if layout.get('layout_version') in ('tier-v1','tier-v2-civic') else None
     if tier is None:
         P=np.array([W/2,H/2+30]);assert (W,H)==(2240,1840);expected=394866
     else:

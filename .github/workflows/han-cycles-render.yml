@@ -8,6 +8,7 @@ on:
       - 'research/settlement_modules/prepare_scene.py'
       - 'research/settlement_modules/compose_cycles.py'
       - 'research/settlement_modules/verify_cycles.py'
+      - 'research/settlement_modules/pack_game.py'
       - 'research/settlement_modules/requirements-cycles.txt'
       - 'research/settlement_modules/han_inputs/**'
       - 'research/settlement_modules/build_models_v3.py'
@@ -22,15 +23,23 @@ on:
       tier:
         description: 'legacy or tier index 0-11 (10 Han, 11 Wei)'
         type: string
-        default: 'legacy'
+        default: '4'
       samples:
         description: Cycles samples (8 to 512)
         type: number
         default: 64
       resolution:
-        description: Render percent (25 to 200; fixed export canvas)
+        description: Internal render percent (25 to 200; 50 is 2x export supersampling)
         type: number
-        default: 100
+        default: 50
+      export_percent:
+        description: Export resolution (25 = 2 pixels/world unit, 50 = 4)
+        type: number
+        default: 25
+      separate_shadows:
+        description: Export shadow separately (8 PNG instead of 4)
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -41,7 +50,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
-      TIER: ${{ inputs.tier || 'legacy' }}
+      TIER: ${{ inputs.tier || '4' }}
       OPENBLAS_NUM_THREADS: '2'
     steps:
       - uses: actions/checkout@v4
@@ -79,9 +88,11 @@ jobs:
         phase: [morning, noon, evening, night]
     env:
       SAMPLES: ${{ inputs.samples || 64 }}
-      RESOLUTION: ${{ inputs.resolution || 100 }}
+      RESOLUTION: ${{ inputs.resolution || 50 }}
+      EXPORT_PERCENT: ${{ inputs.export_percent || 25 }}
+      SEPARATE_SHADOWS: ${{ inputs.separate_shadows || false }}
       PHASE: ${{ matrix.phase }}
-      TIER: ${{ inputs.tier || 'legacy' }}
+      TIER: ${{ inputs.tier || '4' }}
       OPENBLAS_NUM_THREADS: '2'
     steps:
       - uses: actions/checkout@v4
@@ -111,12 +122,17 @@ jobs:
           scene="$RUNNER_TEMP/han-inputs"
           python research/settlement_modules/han_cycles_render.py --inputs "$scene" --out "$RUNNER_TEMP/han-render/$PHASE" --phase "$PHASE" --samples "$SAMPLES" --resolution "$RESOLUTION"
           python research/settlement_modules/compose_cycles.py --inputs "$scene" --render "$RUNNER_TEMP/han-render/$PHASE"
+      - name: Validate and reduce phase to game sprites
+        run: |
+          flags=()
+          if [ "$SEPARATE_SHADOWS" = true ]; then flags+=(--separate-shadows); fi
+          python research/settlement_modules/pack_game.py phase "$RUNNER_TEMP/han-render/$PHASE" "$RUNNER_TEMP/han-game/$PHASE" --percent "$EXPORT_PERCENT" "${flags[@]}"
       - uses: actions/upload-artifact@v4
         with:
           name: han-cycles-${{ matrix.phase }}-${{ github.sha }}
-          path: ${{ runner.temp }}/han-render/${{ matrix.phase }}/
+          path: ${{ runner.temp }}/han-game/${{ matrix.phase }}/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 1
   verify:
     needs: render
     runs-on: ubuntu-24.04
@@ -133,14 +149,14 @@ jobs:
           path: ${{ runner.temp }}/phases
       - name: Validate output provenance and compose review
         run: |
-          mkdir -p "$RUNNER_TEMP/han-final"
+          mkdir -p "$RUNNER_TEMP/han-phases"
           for phase in morning noon evening night; do
-            mv "$RUNNER_TEMP/phases/han-cycles-$phase-$GITHUB_SHA" "$RUNNER_TEMP/han-final/$phase"
+            mv "$RUNNER_TEMP/phases/han-cycles-$phase-$GITHUB_SHA" "$RUNNER_TEMP/han-phases/$phase"
           done
-          python research/settlement_modules/verify_cycles.py "$RUNNER_TEMP/han-final"
+          python research/settlement_modules/pack_game.py assemble "$RUNNER_TEMP/han-phases" "$RUNNER_TEMP/han-final"
       - uses: actions/upload-artifact@v4
         with:
-          name: han-daynight-render-${{ github.sha }}
+          name: han-game-sprites-${{ github.sha }}
           path: ${{ runner.temp }}/han-final/
           if-no-files-found: error
           retention-days: 14
