@@ -1,0 +1,45 @@
+name: Han all-tier city review
+on:
+  push:
+    branches: [research/han-lv4-review]
+    paths:
+      - '.github/workflows/han-tier-previews.yml'
+      - 'research/settlement_modules/han_city_tiers.py'
+      - 'research/settlement_modules/preview_tiers.py'
+      - 'research/settlement_modules/warm_terrain.webp'
+      - 'research/settlement_modules/build_models_v3.py'
+      - 'research/settlement_modules/upgrade.py'
+      - 'research/settlement_modules/han_inputs/**'
+      - 'research/settlement_modules/han_prepare_*.py'
+      - 'research/settlement_modules/han_material_calibrate.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned preview dependencies
+        run: |
+          grep -v '^bpy==' research/settlement_modules/requirements-cycles.txt > "$RUNNER_TEMP/preview-requirements.txt"
+          python -m pip install -r "$RUNNER_TEMP/preview-requirements.txt"
+      - name: Verify shared input bundle
+        run: python research/settlement_modules/prepare_scene.py --out "$RUNNER_TEMP/han-inputs"
+      - name: Build and render all 12 tiers
+        run: |
+          dir=research/settlement_modules
+          python "$dir/preview_tiers.py" --inputs "$RUNNER_TEMP/han-inputs" --source "$dir/build_models_v3.py" --warm "$dir/warm_terrain.webp" --out "$RUNNER_TEMP/han-review"
+          python -c 'import json,sys; from pathlib import Path; p=Path(sys.argv[1]); a=json.loads((p/"mesh_audit.json").read_text()); assert [x["buildings"] for x in a]==[5,10,18,26,37,53,75,98,128,166,218,218]; assert len(list(p.glob("tier_*.jpg")))==12 and (p/"all_tiers.jpg").is_file()' "$RUNNER_TEMP/han-review"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: han-all-tier-review-${{ github.sha }}
+          path: ${{ runner.temp }}/han-review/
+          if-no-files-found: error
+          retention-days: 14

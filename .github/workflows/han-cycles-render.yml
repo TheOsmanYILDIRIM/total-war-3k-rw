@@ -14,8 +14,15 @@ on:
       - 'research/settlement_modules/upgrade.py'
       - 'research/settlement_modules/han_prepare_*.py'
       - 'research/settlement_modules/han_material_calibrate.py'
+      - 'research/settlement_modules/prepare_city_tier.py'
+      - 'research/settlement_modules/han_city_tiers.py'
+      - 'research/settlement_modules/warm_terrain.webp'
   workflow_dispatch:
     inputs:
+      tier:
+        description: 'legacy or tier index 0-11 (10 Han, 11 Wei)'
+        type: string
+        default: 'legacy'
       samples:
         description: Cycles samples (8 to 512)
         type: number
@@ -30,7 +37,40 @@ concurrency:
   group: han-cycles-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      TIER: ${{ inputs.tier || 'legacy' }}
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Rebuild one shared immutable scene
+        run: |
+          grep -v '^bpy==' research/settlement_modules/requirements-cycles.txt > "$RUNNER_TEMP/prepare-requirements.txt"
+          python -m pip install -r "$RUNNER_TEMP/prepare-requirements.txt"
+          scene="$RUNNER_TEMP/han-inputs"
+          python research/settlement_modules/prepare_scene.py --out "$scene"
+          if [ "$TIER" != legacy ]; then
+            python research/settlement_modules/prepare_city_tier.py --inputs "$scene" --out "$RUNNER_TEMP/han-tier" --tier "$TIER"
+            scene="$RUNNER_TEMP/han-tier"
+          fi
+          tar -chf "$RUNNER_TEMP/han-scene.tar" -C "$scene" .
+          cd "$RUNNER_TEMP"
+          sha256sum han-scene.tar > han-scene.tar.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: han-shared-scene-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/han-scene.tar
+            ${{ runner.temp }}/han-scene.tar.sha256
+          if-no-files-found: error
+          retention-days: 1
   render:
+    needs: prepare
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -41,6 +81,7 @@ jobs:
       SAMPLES: ${{ inputs.samples || 64 }}
       RESOLUTION: ${{ inputs.resolution || 100 }}
       PHASE: ${{ matrix.phase }}
+      TIER: ${{ inputs.tier || 'legacy' }}
       OPENBLAS_NUM_THREADS: '2'
     steps:
       - uses: actions/checkout@v4
@@ -55,12 +96,21 @@ jobs:
           sudo apt-get install -y --no-install-recommends libgl1 libegl1 libxi6 libxrender1 libxkbcommon0 libsm6
           python -m pip install -r research/settlement_modules/requirements-cycles.txt
           python -c 'import bpy; assert bpy.app.version[:2] == (4,5); print(bpy.app.version_string)'
-      - name: Rebuild and validate procedural scene
-        run: python research/settlement_modules/prepare_scene.py --out "$RUNNER_TEMP/han-inputs"
+      - uses: actions/download-artifact@v4
+        with:
+          name: han-shared-scene-${{ github.sha }}
+          path: ${{ runner.temp }}/scene-package
+      - name: Verify and unpack shared scene
+        run: |
+          cd "$RUNNER_TEMP/scene-package"
+          sha256sum -c han-scene.tar.sha256
+          mkdir "$RUNNER_TEMP/han-inputs"
+          tar -xf han-scene.tar -C "$RUNNER_TEMP/han-inputs"
       - name: Render phase with Cycles
         run: |
-          python research/settlement_modules/han_cycles_render.py --inputs "$RUNNER_TEMP/han-inputs" --out "$RUNNER_TEMP/han-render/$PHASE" --phase "$PHASE" --samples "$SAMPLES" --resolution "$RESOLUTION"
-          python research/settlement_modules/compose_cycles.py --inputs "$RUNNER_TEMP/han-inputs" --render "$RUNNER_TEMP/han-render/$PHASE"
+          scene="$RUNNER_TEMP/han-inputs"
+          python research/settlement_modules/han_cycles_render.py --inputs "$scene" --out "$RUNNER_TEMP/han-render/$PHASE" --phase "$PHASE" --samples "$SAMPLES" --resolution "$RESOLUTION"
+          python research/settlement_modules/compose_cycles.py --inputs "$scene" --render "$RUNNER_TEMP/han-render/$PHASE"
       - uses: actions/upload-artifact@v4
         with:
           name: han-cycles-${{ matrix.phase }}-${{ github.sha }}

@@ -9,6 +9,7 @@ def main(root):
     assert [m['phase'] for m in rows]==PHASES and all(m['engine']=='CYCLES' for m in rows)
     for k in ('mesh_sha256','camera','canvas','pivot','samples','resolution_percent','source_commit','triangles','materials'):
         assert all(m[k]==rows[0][k] for m in rows),k
+    assert all(m.get('tier_id')==rows[0].get('tier_id') for m in rows)
     assert len({tuple(m['plan_light']) for m in rows})==4
     assert len({m['outputs']['shadow.png'] for m in rows})==4
     assert rows[-1]['lantern_count']>0 and all(m['lantern_count']==0 for m in rows[:-1])

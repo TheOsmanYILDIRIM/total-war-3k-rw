@@ -28,9 +28,14 @@ def main(a):
     sc.cycles.seed=421;sc.render.threads_mode='AUTO';sc.render.film_transparent=True
     sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGBA';sc.render.image_settings.color_depth='8'
     sc.view_settings.view_transform='Standard';sc.view_settings.look='None';sc.view_settings.exposure=0;sc.view_settings.gamma=1
-    source=a.inputs/'inputs/compact/ground.png';ground=Image.open(source).convert('RGBA');W,H=ground.size;P=np.array([W/2,H/2+30]);assert (W,H)==(2240,1840)
+    source=a.inputs/'inputs/compact/ground.png';ground=Image.open(source).convert('RGBA');W,H=ground.size
+    layout=json.loads((source.parent/'render_manifest.json').read_text());tier=layout.get('id') if layout.get('layout_version')=='tier-v1' else None
+    if tier is None:
+        P=np.array([W/2,H/2+30]);assert (W,H)==(2240,1840);expected=394866
+    else:
+        assert 0<=tier<=11 and layout['canvas']==[W,H];P=np.array(layout['pivot']);expected=layout['triangles']
     sc.render.resolution_x=W;sc.render.resolution_y=H;sc.render.resolution_percentage=a.resolution
-    z=np.load(a.inputs/'mesh/scene_mesh.npz');V=z['triangles'];N=z['normals'];M=z['material'];UV=calibrate(z['uv'],M,MAT);assert len(V)==394866
+    z=np.load(a.inputs/'mesh/scene_mesh.npz');V=z['triangles'];N=z['normals'];M=z['material'];UV=calibrate(z['uv'],M,MAT);assert len(V)==expected and len(M)==expected and V.shape==(expected,3,3)
     # Weld identical position vertices but keep UVs on face corners; flat normals preserve V3 geometry.
     verts,inv=np.unique(V.reshape(-1,3),axis=0,return_inverse=True);faces=inv.reshape(-1,3).astype(np.int32)
     # Plan Y south -> Blender Y north, reverse winding to preserve outward normals.
@@ -96,7 +101,7 @@ def main(a):
     # Separate transparent shadow-catcher pass for external map terrain (black/color alpha).
     city.hide_render=False;plane.is_shadow_catcher=True;toggle_lights(True);render('shadow_catcher')
     # Retain provenance of actual settings and input.
-    (a.out/'manifest.json').write_text(json.dumps({'phase':a.phase,'engine':'CYCLES','blender':bpy.app.version_string,'samples':a.samples,'resolution_percent':a.resolution,'canvas':[W,H],'pivot':P.tolist(),'camera':[60,10,0],'plan_light':direction,'mesh_sha256':hashlib.sha256((a.inputs/'mesh/scene_mesh.npz').read_bytes()).hexdigest(),'triangles':len(M),'materials':MAT,'lantern_count':sum(o.type=='LIGHT' for o in lights),'terrain_gain':gain,'source_commit':os.environ.get('GITHUB_SHA','local')},indent=2))
+    (a.out/'manifest.json').write_text(json.dumps({'phase':a.phase,'tier_id':tier,'engine':'CYCLES','blender':bpy.app.version_string,'samples':a.samples,'resolution_percent':a.resolution,'canvas':[W,H],'pivot':P.tolist(),'camera':[60,10,0],'plan_light':direction,'mesh_sha256':hashlib.sha256((a.inputs/'mesh/scene_mesh.npz').read_bytes()).hexdigest(),'triangles':len(M),'materials':MAT,'lantern_count':sum(o.type=='LIGHT' for o in lights),'terrain_gain':gain,'source_commit':os.environ.get('GITHUB_SHA','local')},indent=2))
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--inputs',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--phase',choices=PHASES,required=True);p.add_argument('--samples',type=int,default=64);p.add_argument('--resolution',type=int,default=100);a=p.parse_args();assert 8<=a.samples<=512 and 25<=a.resolution<=200;main(a)
