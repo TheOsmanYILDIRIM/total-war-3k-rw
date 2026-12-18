@@ -84,8 +84,10 @@ def migrate(normal,overlay):
         d['action_demolish_'+k]={**COMMON,'text':'Demolish '+TITLES[idx-1]+' (1 turn)','isVisible':f'if {mem} > 0','isActive':dem_guard,'requireConditional':dem_guard,'setUnitMemory':f'pending=1, pendingRevision=memory.applied+1, buildRemaining=1, buildCost=0, districtProject={idx+5}, districtPendingSlot={slot}','temporarilyAddTags':'tw3k_order_reserved,tw3k_build_${siteCommandery}'}
         d['hiddenAction_finishDemolition_'+k]={'autoTrigger':finish['autoTrigger'].replace(f'memory.districtProject == {idx}',f'memory.districtProject == {idx+5}'),'setUnitMemory':f'district_{k}=0, districtSlot_{k}=0, pending=0, pendingRevision=0, buildRemaining=0, buildCost=0, districtProject=0, districtPendingSlot=0','temporarilyRemoveTags':finish['temporarilyRemoveTags']}
     cancel=cfg['templates/districts/common.template']['action_cancelDistrict']
-    cancel['addResourcesWithLogic']='tw3k_treasury=memory.buildCost'
-    cancel['setUnitMemory']+=', districtProject=0, districtPendingSlot=0'
+    cancel['alsoTriggerAction']='refundDistrictReservation,clearDistrictReservation'
+    mechanics['hiddenAction_refundDistrictReservation']={'addResourcesWithLogic':'tw3k_treasury=memory.buildCost'}
+    mechanics['hiddenAction_clearDistrictReservation']={'setUnitMemory':cancel.pop('setUnitMemory')+', districtProject=0, districtPendingSlot=0','temporarilyRemoveTags':cancel.pop('temporarilyRemoveTags')}
+    cancel.pop('addResourcesWithLogic')
     # Request memory never persists after an attempted action, including rejection.
     mechanics['hiddenAction_clearSlotRequest']={'setUnitMemory':'uiRequestedSlot=0'}
     cfg['templates/districts/slots.template']=mechanics
