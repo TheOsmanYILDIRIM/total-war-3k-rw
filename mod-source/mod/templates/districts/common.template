@@ -6,6 +6,4 @@ requireConditional: if memory.initialized == 1 and self.customTarget1 != nullUni
 buildSpeed: 0s
 allowMultipleInQueue: false
 ai_isDisabled: true
-addResourcesWithLogic: tw3k_treasury=select(memory.districtProject==1,select(memory.district_inn<1,155,select(memory.district_inn<2,190,select(memory.district_inn<3,235,select(memory.district_inn<4,275,select(memory.district_inn<5,335,0))))),select(memory.districtProject==2,select(memory.district_farm<1,140,select(memory.district_farm<2,200,select(memory.district_farm<3,265,select(memory.district_farm<4,340,select(memory.district_farm<5,435,0))))),select(memory.districtProject==3,select(memory.district_workshop<1,65,select(memory.district_workshop<2,90,select(memory.district_workshop<3,110,select(memory.district_workshop<4,135,select(memory.district_workshop<5,160,0))))),select(memory.districtProject==4,select(memory.district_support<1,80,select(memory.district_support<2,120,select(memory.district_support<3,160,select(memory.district_support<4,200,select(memory.district_support<5,240,0))))),select(memory.districtProject==5,select(memory.district_admin<1,100,select(memory.district_admin<2,200,select(memory.district_admin<3,300,select(memory.district_admin<4,400,select(memory.district_admin<5,500,0))))),0)))))
-setUnitMemory: pending=0, pendingRevision=0, buildRemaining=0, buildCost=0
-temporarilyRemoveTags: tw3k_order_reserved,tw3k_build_${siteCommandery}
+alsoTriggerAction: refundDistrictReservation,clearDistrictReservation

@@ -13,11 +13,11 @@ isActive: if memory.initialized == 1 and memory.uiPanel == 0 and numberOfUnitsIn
 requireConditional: if memory.initialized == 1 and memory.uiPanel == 0 and numberOfUnitsInTeam(withTag='tw3k_ui_card') == 0
 setBodyRotation: -90
 setUnitMemory: uiPanel=1
-alsoTriggerAction: spawn_compact_background,spawn_compact_center,spawn_compact_inn,spawn_compact_farm,spawn_compact_workshop,spawn_compact_support,spawn_compact_admin
+alsoTriggerAction: spawn_compact_background,spawn_compact_center,spawn_compact_slot1,spawn_compact_slot2,spawn_compact_slot3,spawn_compact_slot4,spawn_compact_slot5,spawn_compact_slot6
 
 [attachment_compact_background]
 x: 0
-y: -431.0
+y: -483.0
 isUnselectable: true
 isVisible: true
 canAttack: false
@@ -45,7 +45,7 @@ rotateWithParent: false
 attachments_addNewUnits: tw3k_ui_card_center
 attachments_onlyOnSlots: compact_center
 
-[attachment_compact_inn]
+[attachment_compact_slot1]
 x: 44.0
 y: -339
 isUnselectable: false
@@ -56,11 +56,11 @@ deattachIfWantingToMove: false
 keepAliveWhenParentDies: false
 rotateWithParent: false
 
-[hiddenAction_spawn_compact_inn]
-attachments_addNewUnits: tw3k_ui_card_inn
-attachments_onlyOnSlots: compact_inn
+[hiddenAction_spawn_compact_slot1]
+attachments_addNewUnits: tw3k_ui_slot_1
+attachments_onlyOnSlots: compact_slot1
 
-[attachment_compact_farm]
+[attachment_compact_slot2]
 x: -44.0
 y: -443
 isUnselectable: false
@@ -71,11 +71,11 @@ deattachIfWantingToMove: false
 keepAliveWhenParentDies: false
 rotateWithParent: false
 
-[hiddenAction_spawn_compact_farm]
-attachments_addNewUnits: tw3k_ui_card_farm
-attachments_onlyOnSlots: compact_farm
+[hiddenAction_spawn_compact_slot2]
+attachments_addNewUnits: tw3k_ui_slot_2
+attachments_onlyOnSlots: compact_slot2
 
-[attachment_compact_workshop]
+[attachment_compact_slot3]
 x: 44.0
 y: -443
 isUnselectable: false
@@ -86,11 +86,11 @@ deattachIfWantingToMove: false
 keepAliveWhenParentDies: false
 rotateWithParent: false
 
-[hiddenAction_spawn_compact_workshop]
-attachments_addNewUnits: tw3k_ui_card_workshop
-attachments_onlyOnSlots: compact_workshop
+[hiddenAction_spawn_compact_slot3]
+attachments_addNewUnits: tw3k_ui_slot_3
+attachments_onlyOnSlots: compact_slot3
 
-[attachment_compact_support]
+[attachment_compact_slot4]
 x: -44.0
 y: -547
 isUnselectable: false
@@ -101,11 +101,11 @@ deattachIfWantingToMove: false
 keepAliveWhenParentDies: false
 rotateWithParent: false
 
-[hiddenAction_spawn_compact_support]
-attachments_addNewUnits: tw3k_ui_card_support
-attachments_onlyOnSlots: compact_support
+[hiddenAction_spawn_compact_slot4]
+attachments_addNewUnits: tw3k_ui_slot_4
+attachments_onlyOnSlots: compact_slot4
 
-[attachment_compact_admin]
+[attachment_compact_slot5]
 x: 44.0
 y: -547
 isUnselectable: false
@@ -116,9 +116,24 @@ deattachIfWantingToMove: false
 keepAliveWhenParentDies: false
 rotateWithParent: false
 
-[hiddenAction_spawn_compact_admin]
-attachments_addNewUnits: tw3k_ui_card_admin
-attachments_onlyOnSlots: compact_admin
+[hiddenAction_spawn_compact_slot5]
+attachments_addNewUnits: tw3k_ui_slot_5
+attachments_onlyOnSlots: compact_slot5
+
+[attachment_compact_slot6]
+x: -44.0
+y: -651
+isUnselectable: false
+isVisible: true
+canAttack: false
+canBeAttackedAndDamaged: false
+deattachIfWantingToMove: false
+keepAliveWhenParentDies: false
+rotateWithParent: false
+
+[hiddenAction_spawn_compact_slot6]
+attachments_addNewUnits: tw3k_ui_slot_6
+attachments_onlyOnSlots: compact_slot6
 
 [action_openCityWide]
 buildSpeed: 0s
@@ -131,7 +146,7 @@ isActive: if memory.initialized == 1 and memory.uiPanel == 0 and numberOfUnitsIn
 requireConditional: if memory.initialized == 1 and memory.uiPanel == 0 and numberOfUnitsInTeam(withTag='tw3k_ui_card') == 0
 setBodyRotation: -90
 setUnitMemory: uiPanel=2
-alsoTriggerAction: spawn_wide_background,spawn_wide_center,spawn_wide_inn,spawn_wide_farm,spawn_wide_workshop,spawn_wide_support,spawn_wide_admin
+alsoTriggerAction: spawn_wide_background,spawn_wide_center,spawn_wide_slot1,spawn_wide_slot2,spawn_wide_slot3,spawn_wide_slot4,spawn_wide_slot5,spawn_wide_slot6
 
 [attachment_wide_background]
 x: 0
@@ -149,7 +164,7 @@ attachments_addNewUnits: tw3k_ui_background_wide
 attachments_onlyOnSlots: wide_background
 
 [attachment_wide_center]
-x: -88.0
+x: -132.0
 y: -339
 isUnselectable: false
 isVisible: true
@@ -163,8 +178,8 @@ rotateWithParent: false
 attachments_addNewUnits: tw3k_ui_card_center
 attachments_onlyOnSlots: wide_center
 
-[attachment_wide_inn]
-x: 0.0
+[attachment_wide_slot1]
+x: -44.0
 y: -339
 isUnselectable: false
 isVisible: true
@@ -174,12 +189,12 @@ deattachIfWantingToMove: false
 keepAliveWhenParentDies: false
 rotateWithParent: false
 
-[hiddenAction_spawn_wide_inn]
-attachments_addNewUnits: tw3k_ui_card_inn
-attachments_onlyOnSlots: wide_inn
+[hiddenAction_spawn_wide_slot1]
+attachments_addNewUnits: tw3k_ui_slot_1
+attachments_onlyOnSlots: wide_slot1
 
-[attachment_wide_farm]
-x: 88.0
+[attachment_wide_slot2]
+x: 44.0
 y: -339
 isUnselectable: false
 isVisible: true
@@ -189,12 +204,27 @@ deattachIfWantingToMove: false
 keepAliveWhenParentDies: false
 rotateWithParent: false
 
-[hiddenAction_spawn_wide_farm]
-attachments_addNewUnits: tw3k_ui_card_farm
-attachments_onlyOnSlots: wide_farm
+[hiddenAction_spawn_wide_slot2]
+attachments_addNewUnits: tw3k_ui_slot_2
+attachments_onlyOnSlots: wide_slot2
 
-[attachment_wide_workshop]
-x: -88.0
+[attachment_wide_slot3]
+x: 132.0
+y: -339
+isUnselectable: false
+isVisible: true
+canAttack: false
+canBeAttackedAndDamaged: false
+deattachIfWantingToMove: false
+keepAliveWhenParentDies: false
+rotateWithParent: false
+
+[hiddenAction_spawn_wide_slot3]
+attachments_addNewUnits: tw3k_ui_slot_3
+attachments_onlyOnSlots: wide_slot3
+
+[attachment_wide_slot4]
+x: -132.0
 y: -443
 isUnselectable: false
 isVisible: true
@@ -204,12 +234,12 @@ deattachIfWantingToMove: false
 keepAliveWhenParentDies: false
 rotateWithParent: false
 
-[hiddenAction_spawn_wide_workshop]
-attachments_addNewUnits: tw3k_ui_card_workshop
-attachments_onlyOnSlots: wide_workshop
+[hiddenAction_spawn_wide_slot4]
+attachments_addNewUnits: tw3k_ui_slot_4
+attachments_onlyOnSlots: wide_slot4
 
-[attachment_wide_support]
-x: 0.0
+[attachment_wide_slot5]
+x: -44.0
 y: -443
 isUnselectable: false
 isVisible: true
@@ -219,12 +249,12 @@ deattachIfWantingToMove: false
 keepAliveWhenParentDies: false
 rotateWithParent: false
 
-[hiddenAction_spawn_wide_support]
-attachments_addNewUnits: tw3k_ui_card_support
-attachments_onlyOnSlots: wide_support
+[hiddenAction_spawn_wide_slot5]
+attachments_addNewUnits: tw3k_ui_slot_5
+attachments_onlyOnSlots: wide_slot5
 
-[attachment_wide_admin]
-x: 88.0
+[attachment_wide_slot6]
+x: 44.0
 y: -443
 isUnselectable: false
 isVisible: true
@@ -234,9 +264,9 @@ deattachIfWantingToMove: false
 keepAliveWhenParentDies: false
 rotateWithParent: false
 
-[hiddenAction_spawn_wide_admin]
-attachments_addNewUnits: tw3k_ui_card_admin
-attachments_onlyOnSlots: wide_admin
+[hiddenAction_spawn_wide_slot6]
+attachments_addNewUnits: tw3k_ui_slot_6
+attachments_onlyOnSlots: wide_slot6
 
 [action_closeCityPanel]
 buildSpeed: 0s
@@ -247,18 +277,18 @@ text: Close buildings
 isVisible: if memory.uiPanel > 0
 requireConditional: if memory.uiPanel > 0
 setUnitMemory: uiPanel=0
-attachments_deleteNumUnits: 7
+attachments_deleteNumUnits: 8
 
 [hiddenAction_closeCityFromCard]
 autoTriggerOnEvent: newMessage(withTag='tw3k_ui_close')
 requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card')
 setUnitMemory: uiPanel=0
-attachments_deleteNumUnits: 7
+attachments_deleteNumUnits: 8
 
 [hiddenAction_closeCityOnCapture]
 autoTriggerOnEvent: teamChanged
 setUnitMemory: uiPanel=0
-attachments_deleteNumUnits: 7
+attachments_deleteNumUnits: 8
 
 [hiddenAction_cancelCityFromCard]
 autoTriggerOnEvent: newMessage(withTag='tw3k_ui_cancel')
@@ -270,27 +300,482 @@ autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_center')
 requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card')
 alsoTriggerAction: queueUpgrade
 
-[hiddenAction_uiUpgrade_inn]
-autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_inn')
-requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card')
-alsoTriggerAction: district_inn,district_inn_2,district_inn_3,district_inn_4,district_inn_5
+[hiddenAction_slot1_build_inn]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_build_inn_1')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_1') and memory.district_inn == 0 and select(memory.development<1,0,select(memory.development<2,1,select(memory.development<4,2,select(memory.development<5,3,select(memory.development<7,4,select(memory.development<8,5,6)))))) >= 1 and (memory.districtSlot_inn != 1 and memory.districtSlot_farm != 1 and memory.districtSlot_workshop != 1 and memory.districtSlot_support != 1 and memory.districtSlot_admin != 1)
+setUnitMemory: uiRequestedSlot=1
+alsoTriggerAction: district_inn,clearSlotRequest
 
-[hiddenAction_uiUpgrade_farm]
-autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_farm')
-requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card')
-alsoTriggerAction: district_farm,district_farm_2,district_farm_3,district_farm_4,district_farm_5
+[hiddenAction_slot1_upgrade_inn]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_inn_1')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_1') and memory.districtSlot_inn == 1 and memory.district_inn > 0
+alsoTriggerAction: district_inn_2,district_inn_3,district_inn_4,district_inn_5
 
-[hiddenAction_uiUpgrade_workshop]
-autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_workshop')
-requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card')
-alsoTriggerAction: district_workshop,district_workshop_2,district_workshop_3,district_workshop_4,district_workshop_5
+[hiddenAction_slot1_demolish_inn]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_demolish_inn_1')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_1') and memory.districtSlot_inn == 1 and memory.district_inn > 0
+alsoTriggerAction: demolish_inn
 
-[hiddenAction_uiUpgrade_support]
-autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_support')
-requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card')
-alsoTriggerAction: district_support,district_support_2,district_support_3,district_support_4,district_support_5
+[hiddenAction_slot1_build_farm]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_build_farm_1')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_1') and memory.district_farm == 0 and select(memory.development<1,0,select(memory.development<2,1,select(memory.development<4,2,select(memory.development<5,3,select(memory.development<7,4,select(memory.development<8,5,6)))))) >= 1 and (memory.districtSlot_inn != 1 and memory.districtSlot_farm != 1 and memory.districtSlot_workshop != 1 and memory.districtSlot_support != 1 and memory.districtSlot_admin != 1)
+setUnitMemory: uiRequestedSlot=1
+alsoTriggerAction: district_farm,clearSlotRequest
 
-[hiddenAction_uiUpgrade_admin]
-autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_admin')
-requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card')
-alsoTriggerAction: district_admin,district_admin_2,district_admin_3,district_admin_4,district_admin_5
+[hiddenAction_slot1_upgrade_farm]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_farm_1')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_1') and memory.districtSlot_farm == 1 and memory.district_farm > 0
+alsoTriggerAction: district_farm_2,district_farm_3,district_farm_4,district_farm_5
+
+[hiddenAction_slot1_demolish_farm]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_demolish_farm_1')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_1') and memory.districtSlot_farm == 1 and memory.district_farm > 0
+alsoTriggerAction: demolish_farm
+
+[hiddenAction_slot1_build_workshop]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_build_workshop_1')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_1') and memory.district_workshop == 0 and select(memory.development<1,0,select(memory.development<2,1,select(memory.development<4,2,select(memory.development<5,3,select(memory.development<7,4,select(memory.development<8,5,6)))))) >= 1 and (memory.districtSlot_inn != 1 and memory.districtSlot_farm != 1 and memory.districtSlot_workshop != 1 and memory.districtSlot_support != 1 and memory.districtSlot_admin != 1)
+setUnitMemory: uiRequestedSlot=1
+alsoTriggerAction: district_workshop,clearSlotRequest
+
+[hiddenAction_slot1_upgrade_workshop]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_workshop_1')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_1') and memory.districtSlot_workshop == 1 and memory.district_workshop > 0
+alsoTriggerAction: district_workshop_2,district_workshop_3,district_workshop_4,district_workshop_5
+
+[hiddenAction_slot1_demolish_workshop]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_demolish_workshop_1')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_1') and memory.districtSlot_workshop == 1 and memory.district_workshop > 0
+alsoTriggerAction: demolish_workshop
+
+[hiddenAction_slot1_build_support]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_build_support_1')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_1') and memory.district_support == 0 and select(memory.development<1,0,select(memory.development<2,1,select(memory.development<4,2,select(memory.development<5,3,select(memory.development<7,4,select(memory.development<8,5,6)))))) >= 1 and (memory.districtSlot_inn != 1 and memory.districtSlot_farm != 1 and memory.districtSlot_workshop != 1 and memory.districtSlot_support != 1 and memory.districtSlot_admin != 1)
+setUnitMemory: uiRequestedSlot=1
+alsoTriggerAction: district_support,clearSlotRequest
+
+[hiddenAction_slot1_upgrade_support]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_support_1')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_1') and memory.districtSlot_support == 1 and memory.district_support > 0
+alsoTriggerAction: district_support_2,district_support_3,district_support_4,district_support_5
+
+[hiddenAction_slot1_demolish_support]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_demolish_support_1')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_1') and memory.districtSlot_support == 1 and memory.district_support > 0
+alsoTriggerAction: demolish_support
+
+[hiddenAction_slot1_build_admin]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_build_admin_1')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_1') and memory.district_admin == 0 and select(memory.development<1,0,select(memory.development<2,1,select(memory.development<4,2,select(memory.development<5,3,select(memory.development<7,4,select(memory.development<8,5,6)))))) >= 1 and (memory.districtSlot_inn != 1 and memory.districtSlot_farm != 1 and memory.districtSlot_workshop != 1 and memory.districtSlot_support != 1 and memory.districtSlot_admin != 1)
+setUnitMemory: uiRequestedSlot=1
+alsoTriggerAction: district_admin,clearSlotRequest
+
+[hiddenAction_slot1_upgrade_admin]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_admin_1')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_1') and memory.districtSlot_admin == 1 and memory.district_admin > 0
+alsoTriggerAction: district_admin_2,district_admin_3,district_admin_4,district_admin_5
+
+[hiddenAction_slot1_demolish_admin]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_demolish_admin_1')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_1') and memory.districtSlot_admin == 1 and memory.district_admin > 0
+alsoTriggerAction: demolish_admin
+
+[hiddenAction_slot2_build_inn]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_build_inn_2')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_2') and memory.district_inn == 0 and select(memory.development<1,0,select(memory.development<2,1,select(memory.development<4,2,select(memory.development<5,3,select(memory.development<7,4,select(memory.development<8,5,6)))))) >= 2 and (memory.districtSlot_inn != 2 and memory.districtSlot_farm != 2 and memory.districtSlot_workshop != 2 and memory.districtSlot_support != 2 and memory.districtSlot_admin != 2)
+setUnitMemory: uiRequestedSlot=2
+alsoTriggerAction: district_inn,clearSlotRequest
+
+[hiddenAction_slot2_upgrade_inn]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_inn_2')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_2') and memory.districtSlot_inn == 2 and memory.district_inn > 0
+alsoTriggerAction: district_inn_2,district_inn_3,district_inn_4,district_inn_5
+
+[hiddenAction_slot2_demolish_inn]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_demolish_inn_2')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_2') and memory.districtSlot_inn == 2 and memory.district_inn > 0
+alsoTriggerAction: demolish_inn
+
+[hiddenAction_slot2_build_farm]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_build_farm_2')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_2') and memory.district_farm == 0 and select(memory.development<1,0,select(memory.development<2,1,select(memory.development<4,2,select(memory.development<5,3,select(memory.development<7,4,select(memory.development<8,5,6)))))) >= 2 and (memory.districtSlot_inn != 2 and memory.districtSlot_farm != 2 and memory.districtSlot_workshop != 2 and memory.districtSlot_support != 2 and memory.districtSlot_admin != 2)
+setUnitMemory: uiRequestedSlot=2
+alsoTriggerAction: district_farm,clearSlotRequest
+
+[hiddenAction_slot2_upgrade_farm]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_farm_2')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_2') and memory.districtSlot_farm == 2 and memory.district_farm > 0
+alsoTriggerAction: district_farm_2,district_farm_3,district_farm_4,district_farm_5
+
+[hiddenAction_slot2_demolish_farm]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_demolish_farm_2')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_2') and memory.districtSlot_farm == 2 and memory.district_farm > 0
+alsoTriggerAction: demolish_farm
+
+[hiddenAction_slot2_build_workshop]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_build_workshop_2')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_2') and memory.district_workshop == 0 and select(memory.development<1,0,select(memory.development<2,1,select(memory.development<4,2,select(memory.development<5,3,select(memory.development<7,4,select(memory.development<8,5,6)))))) >= 2 and (memory.districtSlot_inn != 2 and memory.districtSlot_farm != 2 and memory.districtSlot_workshop != 2 and memory.districtSlot_support != 2 and memory.districtSlot_admin != 2)
+setUnitMemory: uiRequestedSlot=2
+alsoTriggerAction: district_workshop,clearSlotRequest
+
+[hiddenAction_slot2_upgrade_workshop]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_workshop_2')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_2') and memory.districtSlot_workshop == 2 and memory.district_workshop > 0
+alsoTriggerAction: district_workshop_2,district_workshop_3,district_workshop_4,district_workshop_5
+
+[hiddenAction_slot2_demolish_workshop]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_demolish_workshop_2')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_2') and memory.districtSlot_workshop == 2 and memory.district_workshop > 0
+alsoTriggerAction: demolish_workshop
+
+[hiddenAction_slot2_build_support]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_build_support_2')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_2') and memory.district_support == 0 and select(memory.development<1,0,select(memory.development<2,1,select(memory.development<4,2,select(memory.development<5,3,select(memory.development<7,4,select(memory.development<8,5,6)))))) >= 2 and (memory.districtSlot_inn != 2 and memory.districtSlot_farm != 2 and memory.districtSlot_workshop != 2 and memory.districtSlot_support != 2 and memory.districtSlot_admin != 2)
+setUnitMemory: uiRequestedSlot=2
+alsoTriggerAction: district_support,clearSlotRequest
+
+[hiddenAction_slot2_upgrade_support]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_support_2')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_2') and memory.districtSlot_support == 2 and memory.district_support > 0
+alsoTriggerAction: district_support_2,district_support_3,district_support_4,district_support_5
+
+[hiddenAction_slot2_demolish_support]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_demolish_support_2')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_2') and memory.districtSlot_support == 2 and memory.district_support > 0
+alsoTriggerAction: demolish_support
+
+[hiddenAction_slot2_build_admin]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_build_admin_2')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_2') and memory.district_admin == 0 and select(memory.development<1,0,select(memory.development<2,1,select(memory.development<4,2,select(memory.development<5,3,select(memory.development<7,4,select(memory.development<8,5,6)))))) >= 2 and (memory.districtSlot_inn != 2 and memory.districtSlot_farm != 2 and memory.districtSlot_workshop != 2 and memory.districtSlot_support != 2 and memory.districtSlot_admin != 2)
+setUnitMemory: uiRequestedSlot=2
+alsoTriggerAction: district_admin,clearSlotRequest
+
+[hiddenAction_slot2_upgrade_admin]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_admin_2')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_2') and memory.districtSlot_admin == 2 and memory.district_admin > 0
+alsoTriggerAction: district_admin_2,district_admin_3,district_admin_4,district_admin_5
+
+[hiddenAction_slot2_demolish_admin]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_demolish_admin_2')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_2') and memory.districtSlot_admin == 2 and memory.district_admin > 0
+alsoTriggerAction: demolish_admin
+
+[hiddenAction_slot3_build_inn]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_build_inn_3')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_3') and memory.district_inn == 0 and select(memory.development<1,0,select(memory.development<2,1,select(memory.development<4,2,select(memory.development<5,3,select(memory.development<7,4,select(memory.development<8,5,6)))))) >= 3 and (memory.districtSlot_inn != 3 and memory.districtSlot_farm != 3 and memory.districtSlot_workshop != 3 and memory.districtSlot_support != 3 and memory.districtSlot_admin != 3)
+setUnitMemory: uiRequestedSlot=3
+alsoTriggerAction: district_inn,clearSlotRequest
+
+[hiddenAction_slot3_upgrade_inn]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_inn_3')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_3') and memory.districtSlot_inn == 3 and memory.district_inn > 0
+alsoTriggerAction: district_inn_2,district_inn_3,district_inn_4,district_inn_5
+
+[hiddenAction_slot3_demolish_inn]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_demolish_inn_3')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_3') and memory.districtSlot_inn == 3 and memory.district_inn > 0
+alsoTriggerAction: demolish_inn
+
+[hiddenAction_slot3_build_farm]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_build_farm_3')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_3') and memory.district_farm == 0 and select(memory.development<1,0,select(memory.development<2,1,select(memory.development<4,2,select(memory.development<5,3,select(memory.development<7,4,select(memory.development<8,5,6)))))) >= 3 and (memory.districtSlot_inn != 3 and memory.districtSlot_farm != 3 and memory.districtSlot_workshop != 3 and memory.districtSlot_support != 3 and memory.districtSlot_admin != 3)
+setUnitMemory: uiRequestedSlot=3
+alsoTriggerAction: district_farm,clearSlotRequest
+
+[hiddenAction_slot3_upgrade_farm]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_farm_3')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_3') and memory.districtSlot_farm == 3 and memory.district_farm > 0
+alsoTriggerAction: district_farm_2,district_farm_3,district_farm_4,district_farm_5
+
+[hiddenAction_slot3_demolish_farm]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_demolish_farm_3')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_3') and memory.districtSlot_farm == 3 and memory.district_farm > 0
+alsoTriggerAction: demolish_farm
+
+[hiddenAction_slot3_build_workshop]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_build_workshop_3')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_3') and memory.district_workshop == 0 and select(memory.development<1,0,select(memory.development<2,1,select(memory.development<4,2,select(memory.development<5,3,select(memory.development<7,4,select(memory.development<8,5,6)))))) >= 3 and (memory.districtSlot_inn != 3 and memory.districtSlot_farm != 3 and memory.districtSlot_workshop != 3 and memory.districtSlot_support != 3 and memory.districtSlot_admin != 3)
+setUnitMemory: uiRequestedSlot=3
+alsoTriggerAction: district_workshop,clearSlotRequest
+
+[hiddenAction_slot3_upgrade_workshop]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_workshop_3')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_3') and memory.districtSlot_workshop == 3 and memory.district_workshop > 0
+alsoTriggerAction: district_workshop_2,district_workshop_3,district_workshop_4,district_workshop_5
+
+[hiddenAction_slot3_demolish_workshop]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_demolish_workshop_3')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_3') and memory.districtSlot_workshop == 3 and memory.district_workshop > 0
+alsoTriggerAction: demolish_workshop
+
+[hiddenAction_slot3_build_support]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_build_support_3')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_3') and memory.district_support == 0 and select(memory.development<1,0,select(memory.development<2,1,select(memory.development<4,2,select(memory.development<5,3,select(memory.development<7,4,select(memory.development<8,5,6)))))) >= 3 and (memory.districtSlot_inn != 3 and memory.districtSlot_farm != 3 and memory.districtSlot_workshop != 3 and memory.districtSlot_support != 3 and memory.districtSlot_admin != 3)
+setUnitMemory: uiRequestedSlot=3
+alsoTriggerAction: district_support,clearSlotRequest
+
+[hiddenAction_slot3_upgrade_support]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_support_3')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_3') and memory.districtSlot_support == 3 and memory.district_support > 0
+alsoTriggerAction: district_support_2,district_support_3,district_support_4,district_support_5
+
+[hiddenAction_slot3_demolish_support]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_demolish_support_3')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_3') and memory.districtSlot_support == 3 and memory.district_support > 0
+alsoTriggerAction: demolish_support
+
+[hiddenAction_slot3_build_admin]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_build_admin_3')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_3') and memory.district_admin == 0 and select(memory.development<1,0,select(memory.development<2,1,select(memory.development<4,2,select(memory.development<5,3,select(memory.development<7,4,select(memory.development<8,5,6)))))) >= 3 and (memory.districtSlot_inn != 3 and memory.districtSlot_farm != 3 and memory.districtSlot_workshop != 3 and memory.districtSlot_support != 3 and memory.districtSlot_admin != 3)
+setUnitMemory: uiRequestedSlot=3
+alsoTriggerAction: district_admin,clearSlotRequest
+
+[hiddenAction_slot3_upgrade_admin]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_admin_3')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_3') and memory.districtSlot_admin == 3 and memory.district_admin > 0
+alsoTriggerAction: district_admin_2,district_admin_3,district_admin_4,district_admin_5
+
+[hiddenAction_slot3_demolish_admin]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_demolish_admin_3')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_3') and memory.districtSlot_admin == 3 and memory.district_admin > 0
+alsoTriggerAction: demolish_admin
+
+[hiddenAction_slot4_build_inn]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_build_inn_4')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_4') and memory.district_inn == 0 and select(memory.development<1,0,select(memory.development<2,1,select(memory.development<4,2,select(memory.development<5,3,select(memory.development<7,4,select(memory.development<8,5,6)))))) >= 4 and (memory.districtSlot_inn != 4 and memory.districtSlot_farm != 4 and memory.districtSlot_workshop != 4 and memory.districtSlot_support != 4 and memory.districtSlot_admin != 4)
+setUnitMemory: uiRequestedSlot=4
+alsoTriggerAction: district_inn,clearSlotRequest
+
+[hiddenAction_slot4_upgrade_inn]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_inn_4')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_4') and memory.districtSlot_inn == 4 and memory.district_inn > 0
+alsoTriggerAction: district_inn_2,district_inn_3,district_inn_4,district_inn_5
+
+[hiddenAction_slot4_demolish_inn]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_demolish_inn_4')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_4') and memory.districtSlot_inn == 4 and memory.district_inn > 0
+alsoTriggerAction: demolish_inn
+
+[hiddenAction_slot4_build_farm]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_build_farm_4')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_4') and memory.district_farm == 0 and select(memory.development<1,0,select(memory.development<2,1,select(memory.development<4,2,select(memory.development<5,3,select(memory.development<7,4,select(memory.development<8,5,6)))))) >= 4 and (memory.districtSlot_inn != 4 and memory.districtSlot_farm != 4 and memory.districtSlot_workshop != 4 and memory.districtSlot_support != 4 and memory.districtSlot_admin != 4)
+setUnitMemory: uiRequestedSlot=4
+alsoTriggerAction: district_farm,clearSlotRequest
+
+[hiddenAction_slot4_upgrade_farm]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_farm_4')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_4') and memory.districtSlot_farm == 4 and memory.district_farm > 0
+alsoTriggerAction: district_farm_2,district_farm_3,district_farm_4,district_farm_5
+
+[hiddenAction_slot4_demolish_farm]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_demolish_farm_4')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_4') and memory.districtSlot_farm == 4 and memory.district_farm > 0
+alsoTriggerAction: demolish_farm
+
+[hiddenAction_slot4_build_workshop]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_build_workshop_4')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_4') and memory.district_workshop == 0 and select(memory.development<1,0,select(memory.development<2,1,select(memory.development<4,2,select(memory.development<5,3,select(memory.development<7,4,select(memory.development<8,5,6)))))) >= 4 and (memory.districtSlot_inn != 4 and memory.districtSlot_farm != 4 and memory.districtSlot_workshop != 4 and memory.districtSlot_support != 4 and memory.districtSlot_admin != 4)
+setUnitMemory: uiRequestedSlot=4
+alsoTriggerAction: district_workshop,clearSlotRequest
+
+[hiddenAction_slot4_upgrade_workshop]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_workshop_4')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_4') and memory.districtSlot_workshop == 4 and memory.district_workshop > 0
+alsoTriggerAction: district_workshop_2,district_workshop_3,district_workshop_4,district_workshop_5
+
+[hiddenAction_slot4_demolish_workshop]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_demolish_workshop_4')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_4') and memory.districtSlot_workshop == 4 and memory.district_workshop > 0
+alsoTriggerAction: demolish_workshop
+
+[hiddenAction_slot4_build_support]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_build_support_4')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_4') and memory.district_support == 0 and select(memory.development<1,0,select(memory.development<2,1,select(memory.development<4,2,select(memory.development<5,3,select(memory.development<7,4,select(memory.development<8,5,6)))))) >= 4 and (memory.districtSlot_inn != 4 and memory.districtSlot_farm != 4 and memory.districtSlot_workshop != 4 and memory.districtSlot_support != 4 and memory.districtSlot_admin != 4)
+setUnitMemory: uiRequestedSlot=4
+alsoTriggerAction: district_support,clearSlotRequest
+
+[hiddenAction_slot4_upgrade_support]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_support_4')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_4') and memory.districtSlot_support == 4 and memory.district_support > 0
+alsoTriggerAction: district_support_2,district_support_3,district_support_4,district_support_5
+
+[hiddenAction_slot4_demolish_support]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_demolish_support_4')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_4') and memory.districtSlot_support == 4 and memory.district_support > 0
+alsoTriggerAction: demolish_support
+
+[hiddenAction_slot4_build_admin]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_build_admin_4')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_4') and memory.district_admin == 0 and select(memory.development<1,0,select(memory.development<2,1,select(memory.development<4,2,select(memory.development<5,3,select(memory.development<7,4,select(memory.development<8,5,6)))))) >= 4 and (memory.districtSlot_inn != 4 and memory.districtSlot_farm != 4 and memory.districtSlot_workshop != 4 and memory.districtSlot_support != 4 and memory.districtSlot_admin != 4)
+setUnitMemory: uiRequestedSlot=4
+alsoTriggerAction: district_admin,clearSlotRequest
+
+[hiddenAction_slot4_upgrade_admin]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_admin_4')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_4') and memory.districtSlot_admin == 4 and memory.district_admin > 0
+alsoTriggerAction: district_admin_2,district_admin_3,district_admin_4,district_admin_5
+
+[hiddenAction_slot4_demolish_admin]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_demolish_admin_4')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_4') and memory.districtSlot_admin == 4 and memory.district_admin > 0
+alsoTriggerAction: demolish_admin
+
+[hiddenAction_slot5_build_inn]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_build_inn_5')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_5') and memory.district_inn == 0 and select(memory.development<1,0,select(memory.development<2,1,select(memory.development<4,2,select(memory.development<5,3,select(memory.development<7,4,select(memory.development<8,5,6)))))) >= 5 and (memory.districtSlot_inn != 5 and memory.districtSlot_farm != 5 and memory.districtSlot_workshop != 5 and memory.districtSlot_support != 5 and memory.districtSlot_admin != 5)
+setUnitMemory: uiRequestedSlot=5
+alsoTriggerAction: district_inn,clearSlotRequest
+
+[hiddenAction_slot5_upgrade_inn]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_inn_5')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_5') and memory.districtSlot_inn == 5 and memory.district_inn > 0
+alsoTriggerAction: district_inn_2,district_inn_3,district_inn_4,district_inn_5
+
+[hiddenAction_slot5_demolish_inn]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_demolish_inn_5')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_5') and memory.districtSlot_inn == 5 and memory.district_inn > 0
+alsoTriggerAction: demolish_inn
+
+[hiddenAction_slot5_build_farm]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_build_farm_5')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_5') and memory.district_farm == 0 and select(memory.development<1,0,select(memory.development<2,1,select(memory.development<4,2,select(memory.development<5,3,select(memory.development<7,4,select(memory.development<8,5,6)))))) >= 5 and (memory.districtSlot_inn != 5 and memory.districtSlot_farm != 5 and memory.districtSlot_workshop != 5 and memory.districtSlot_support != 5 and memory.districtSlot_admin != 5)
+setUnitMemory: uiRequestedSlot=5
+alsoTriggerAction: district_farm,clearSlotRequest
+
+[hiddenAction_slot5_upgrade_farm]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_farm_5')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_5') and memory.districtSlot_farm == 5 and memory.district_farm > 0
+alsoTriggerAction: district_farm_2,district_farm_3,district_farm_4,district_farm_5
+
+[hiddenAction_slot5_demolish_farm]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_demolish_farm_5')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_5') and memory.districtSlot_farm == 5 and memory.district_farm > 0
+alsoTriggerAction: demolish_farm
+
+[hiddenAction_slot5_build_workshop]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_build_workshop_5')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_5') and memory.district_workshop == 0 and select(memory.development<1,0,select(memory.development<2,1,select(memory.development<4,2,select(memory.development<5,3,select(memory.development<7,4,select(memory.development<8,5,6)))))) >= 5 and (memory.districtSlot_inn != 5 and memory.districtSlot_farm != 5 and memory.districtSlot_workshop != 5 and memory.districtSlot_support != 5 and memory.districtSlot_admin != 5)
+setUnitMemory: uiRequestedSlot=5
+alsoTriggerAction: district_workshop,clearSlotRequest
+
+[hiddenAction_slot5_upgrade_workshop]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_workshop_5')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_5') and memory.districtSlot_workshop == 5 and memory.district_workshop > 0
+alsoTriggerAction: district_workshop_2,district_workshop_3,district_workshop_4,district_workshop_5
+
+[hiddenAction_slot5_demolish_workshop]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_demolish_workshop_5')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_5') and memory.districtSlot_workshop == 5 and memory.district_workshop > 0
+alsoTriggerAction: demolish_workshop
+
+[hiddenAction_slot5_build_support]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_build_support_5')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_5') and memory.district_support == 0 and select(memory.development<1,0,select(memory.development<2,1,select(memory.development<4,2,select(memory.development<5,3,select(memory.development<7,4,select(memory.development<8,5,6)))))) >= 5 and (memory.districtSlot_inn != 5 and memory.districtSlot_farm != 5 and memory.districtSlot_workshop != 5 and memory.districtSlot_support != 5 and memory.districtSlot_admin != 5)
+setUnitMemory: uiRequestedSlot=5
+alsoTriggerAction: district_support,clearSlotRequest
+
+[hiddenAction_slot5_upgrade_support]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_support_5')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_5') and memory.districtSlot_support == 5 and memory.district_support > 0
+alsoTriggerAction: district_support_2,district_support_3,district_support_4,district_support_5
+
+[hiddenAction_slot5_demolish_support]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_demolish_support_5')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_5') and memory.districtSlot_support == 5 and memory.district_support > 0
+alsoTriggerAction: demolish_support
+
+[hiddenAction_slot5_build_admin]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_build_admin_5')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_5') and memory.district_admin == 0 and select(memory.development<1,0,select(memory.development<2,1,select(memory.development<4,2,select(memory.development<5,3,select(memory.development<7,4,select(memory.development<8,5,6)))))) >= 5 and (memory.districtSlot_inn != 5 and memory.districtSlot_farm != 5 and memory.districtSlot_workshop != 5 and memory.districtSlot_support != 5 and memory.districtSlot_admin != 5)
+setUnitMemory: uiRequestedSlot=5
+alsoTriggerAction: district_admin,clearSlotRequest
+
+[hiddenAction_slot5_upgrade_admin]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_admin_5')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_5') and memory.districtSlot_admin == 5 and memory.district_admin > 0
+alsoTriggerAction: district_admin_2,district_admin_3,district_admin_4,district_admin_5
+
+[hiddenAction_slot5_demolish_admin]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_demolish_admin_5')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_5') and memory.districtSlot_admin == 5 and memory.district_admin > 0
+alsoTriggerAction: demolish_admin
+
+[hiddenAction_slot6_build_inn]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_build_inn_6')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_6') and memory.district_inn == 0 and select(memory.development<1,0,select(memory.development<2,1,select(memory.development<4,2,select(memory.development<5,3,select(memory.development<7,4,select(memory.development<8,5,6)))))) >= 6 and (memory.districtSlot_inn != 6 and memory.districtSlot_farm != 6 and memory.districtSlot_workshop != 6 and memory.districtSlot_support != 6 and memory.districtSlot_admin != 6)
+setUnitMemory: uiRequestedSlot=6
+alsoTriggerAction: district_inn,clearSlotRequest
+
+[hiddenAction_slot6_upgrade_inn]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_inn_6')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_6') and memory.districtSlot_inn == 6 and memory.district_inn > 0
+alsoTriggerAction: district_inn_2,district_inn_3,district_inn_4,district_inn_5
+
+[hiddenAction_slot6_demolish_inn]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_demolish_inn_6')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_6') and memory.districtSlot_inn == 6 and memory.district_inn > 0
+alsoTriggerAction: demolish_inn
+
+[hiddenAction_slot6_build_farm]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_build_farm_6')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_6') and memory.district_farm == 0 and select(memory.development<1,0,select(memory.development<2,1,select(memory.development<4,2,select(memory.development<5,3,select(memory.development<7,4,select(memory.development<8,5,6)))))) >= 6 and (memory.districtSlot_inn != 6 and memory.districtSlot_farm != 6 and memory.districtSlot_workshop != 6 and memory.districtSlot_support != 6 and memory.districtSlot_admin != 6)
+setUnitMemory: uiRequestedSlot=6
+alsoTriggerAction: district_farm,clearSlotRequest
+
+[hiddenAction_slot6_upgrade_farm]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_farm_6')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_6') and memory.districtSlot_farm == 6 and memory.district_farm > 0
+alsoTriggerAction: district_farm_2,district_farm_3,district_farm_4,district_farm_5
+
+[hiddenAction_slot6_demolish_farm]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_demolish_farm_6')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_6') and memory.districtSlot_farm == 6 and memory.district_farm > 0
+alsoTriggerAction: demolish_farm
+
+[hiddenAction_slot6_build_workshop]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_build_workshop_6')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_6') and memory.district_workshop == 0 and select(memory.development<1,0,select(memory.development<2,1,select(memory.development<4,2,select(memory.development<5,3,select(memory.development<7,4,select(memory.development<8,5,6)))))) >= 6 and (memory.districtSlot_inn != 6 and memory.districtSlot_farm != 6 and memory.districtSlot_workshop != 6 and memory.districtSlot_support != 6 and memory.districtSlot_admin != 6)
+setUnitMemory: uiRequestedSlot=6
+alsoTriggerAction: district_workshop,clearSlotRequest
+
+[hiddenAction_slot6_upgrade_workshop]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_workshop_6')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_6') and memory.districtSlot_workshop == 6 and memory.district_workshop > 0
+alsoTriggerAction: district_workshop_2,district_workshop_3,district_workshop_4,district_workshop_5
+
+[hiddenAction_slot6_demolish_workshop]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_demolish_workshop_6')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_6') and memory.districtSlot_workshop == 6 and memory.district_workshop > 0
+alsoTriggerAction: demolish_workshop
+
+[hiddenAction_slot6_build_support]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_build_support_6')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_6') and memory.district_support == 0 and select(memory.development<1,0,select(memory.development<2,1,select(memory.development<4,2,select(memory.development<5,3,select(memory.development<7,4,select(memory.development<8,5,6)))))) >= 6 and (memory.districtSlot_inn != 6 and memory.districtSlot_farm != 6 and memory.districtSlot_workshop != 6 and memory.districtSlot_support != 6 and memory.districtSlot_admin != 6)
+setUnitMemory: uiRequestedSlot=6
+alsoTriggerAction: district_support,clearSlotRequest
+
+[hiddenAction_slot6_upgrade_support]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_support_6')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_6') and memory.districtSlot_support == 6 and memory.district_support > 0
+alsoTriggerAction: district_support_2,district_support_3,district_support_4,district_support_5
+
+[hiddenAction_slot6_demolish_support]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_demolish_support_6')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_6') and memory.districtSlot_support == 6 and memory.district_support > 0
+alsoTriggerAction: demolish_support
+
+[hiddenAction_slot6_build_admin]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_build_admin_6')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_6') and memory.district_admin == 0 and select(memory.development<1,0,select(memory.development<2,1,select(memory.development<4,2,select(memory.development<5,3,select(memory.development<7,4,select(memory.development<8,5,6)))))) >= 6 and (memory.districtSlot_inn != 6 and memory.districtSlot_farm != 6 and memory.districtSlot_workshop != 6 and memory.districtSlot_support != 6 and memory.districtSlot_admin != 6)
+setUnitMemory: uiRequestedSlot=6
+alsoTriggerAction: district_admin,clearSlotRequest
+
+[hiddenAction_slot6_upgrade_admin]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_upgrade_admin_6')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_6') and memory.districtSlot_admin == 6 and memory.district_admin > 0
+alsoTriggerAction: district_admin_2,district_admin_3,district_admin_4,district_admin_5
+
+[hiddenAction_slot6_demolish_admin]
+autoTriggerOnEvent: newMessage(withTag='tw3k_ui_demolish_admin_6')
+requireConditional: if memory.uiPanel > 0 and eventSource != nullUnit and eventSource.parent == self and eventSource.tags(includes='tw3k_ui_card') and eventSource.tags(includes='tw3k_ui_slot_6') and memory.districtSlot_admin == 6 and memory.district_admin > 0
+alsoTriggerAction: demolish_admin
