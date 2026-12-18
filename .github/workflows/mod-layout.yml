@@ -1,0 +1,124 @@
+name: Modular campaign source and native regression
+on:
+  push:
+    branches: [feature/mod-layout, main]
+    paths: ['mod-source/**', 'research/organize_campaign.py', 'research/Sandbox8PlaytestProbe.java', '.github/workflows/mod-layout.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-economy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 3343e6ec67d5f6e68f2b5f9c520b69a9f7ab8cc5
+          path: s03-source
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/skiko-native.jar
+          key: rwx-skiko-linux-x64-0.150.1-v1
+      - name: Fetch and verify upstream release
+        run: |
+          mkdir -p "$RUNNER_TEMP/rwx" evidence
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/rwx.deb" https://github.com/yomi2539/RWX/releases/download/v1.2.0/RWX-1.2.0-linux-x64.deb
+          echo "4f2ddf73e88cc7760404e7dca396c6327ae335b3679852445ed01a47fe052bb2  $RUNNER_TEMP/rwx.deb" | sha256sum -c
+          dpkg-deb -x "$RUNNER_TEMP/rwx.deb" "$RUNNER_TEMP/rwx"
+          find "$RUNNER_TEMP/rwx" -type f -name '*.jar' > "$RUNNER_TEMP/jars.txt"
+          test -s "$RUNNER_TEMP/jars.txt"
+          # The desktop package omits the Skiko classpath native JAR; restore its pinned upstream dependency.
+          part=org/jetbrains/skiko/skiko-awt-runtime-linux-x64/0.150.1/skiko-awt-runtime-linux-x64-0.150.1.jar
+          verified=0
+          for host in https://repo.maven.apache.org/maven2 https://repo1.maven.org/maven2 https://maven-central.storage-download.googleapis.com/maven2; do
+            if hash=$(curl -fsSL --connect-timeout 10 --max-time 20 "$host/$part.sha1" | tr -d '[:space:]') && [[ "$hash" =~ ^[a-fA-F0-9]{40}$ ]]; then
+              if [[ -f "$RUNNER_TEMP/skiko-native.jar" ]] && echo "$hash  $RUNNER_TEMP/skiko-native.jar" | sha1sum -c; then verified=1; break; fi
+              if curl -fsSL --connect-timeout 10 --max-time 60 "$host/$part" -o "$RUNNER_TEMP/skiko-native.jar" && echo "$hash  $RUNNER_TEMP/skiko-native.jar" | sha1sum -c; then verified=1; break; fi
+            fi
+          done
+          test "$verified" = 1
+          echo "$RUNNER_TEMP/skiko-native.jar" >> "$RUNNER_TEMP/jars.txt"
+      - name: Build separate campaign and TEST packages
+        run: |
+          python3 -m pip install Pillow==12.3.0 numpy==2.3.5 scipy==1.17.0
+          python3 research/build_v65_sandbox8_economy.py --s03 s03-source --output evidence --secondary
+          python3 research/patch_sandbox_playtest.py evidence/Three_Kingdoms_V65_Sandbox8_Districts.rwmod evidence/playtest
+          if [ -d mod-source/mod ]; then
+            python3 research/organize_campaign.py evidence/playtest --pack-source mod-source
+          else
+            python3 research/organize_campaign.py evidence/playtest
+          fi
+          mkdir -p "$RUNNER_TEMP/classes"
+          CP=$(paste -sd: "$RUNNER_TEMP/jars.txt")
+          javac -cp "$CP" -d "$RUNNER_TEMP/classes" research/SettlementNameplateProbe.java research/Sandbox8DistrictProbe.java research/Sandbox8PlaytestProbe.java
+      - name: Native player-input regression
+        run: |
+          set -o pipefail
+          CP=$(paste -sd: "$RUNNER_TEMP/jars.txt")
+          ASSETS=$(find "$RUNNER_TEMP/rwx" -type d -name assets | head -n 1)
+          export LIBGL_ALWAYS_SOFTWARE=1
+          for mode in normal test; do
+            SESSION="$RUNNER_TEMP/playtest-$mode"
+            mkdir -p "$SESSION/mods/units/Sandbox8"
+            FILE=TW3K_V65_Mapless.rwmod
+            if [ "$mode" = test ]; then FILE=TW3K_V65_TEST_Mapless.rwmod; fi
+            python3 -m zipfile -e "evidence/playtest/$FILE" "$SESSION/mods/units/Sandbox8"
+            OUT="$GITHUB_WORKSPACE/evidence"
+            (cd "$SESSION" && XDG_DATA_HOME="$SESSION/data" timeout 210 java -Xmx4g "-Dlaunch.dir=$SESSION" "-Drwx.assetsDir=$ASSETS" "-Dsandbox.test=$([ "$mode" = test ] && echo true || echo false)" -cp "$RUNNER_TEMP/classes:$CP" Sandbox8PlaytestProbe "$OUT") > "$OUT/$mode-player.log" 2>&1 || { tail -n 80 "$OUT/$mode-player.log"; exit 1; }
+            grep SANDBOX_PLAYER_PASS "$OUT/$mode-player.log"
+            if [ "$mode" = test ]; then grep SANDBOX_TEST_UI_PASS "$OUT/$mode-player.log"; fi
+          done
+          sha256sum evidence/playtest/*.rwmod
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: modular-campaign-mapless
+          path: |
+            evidence/playtest/*.rwmod
+            evidence/playtest/playtest_selection.json
+            evidence/playtest/layout_report.json
+            evidence/*-player.log
+            evidence/*_player_hits.csv
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: success() && hashFiles('evidence/playtest/source/mod/mod-info.txt') != ''
+        with:
+          name: modular-source
+          path: evidence/playtest/source/
+          if-no-files-found: error
+  publish-initial-source:
+    needs: native-economy
+    if: github.ref == 'refs/heads/feature/mod-layout' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Check whether initial migration is needed
+        id: migration
+        run: |
+          if [ -d mod-source/mod ]; then echo 'needed=false' >> "$GITHUB_OUTPUT"; else echo 'needed=true' >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/download-artifact@v4
+        if: steps.migration.outputs.needed == 'true'
+        with:
+          name: modular-source
+          path: mod-source
+      - name: Commit only the tested modular source snapshot
+        if: steps.migration.outputs.needed == 'true'
+        run: |
+          test -f mod-source/mod/mod-info.txt
+          test -f mod-source/test-overlay/mod-info.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- mod-source/
+          git diff --cached --stat
+          git commit -m 'Store verified modular RW runtime source and sandbox overlay'
+          git push origin HEAD:refs/heads/feature/mod-layout
