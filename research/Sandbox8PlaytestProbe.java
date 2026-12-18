@@ -143,10 +143,11 @@ public final class Sandbox8PlaytestProbe {
       check(value(city,"districtProject")==6&&value(city,"districtPendingSlot")==2,"demolition reserve");
       finishProject(e,city,faction,ctrl);
       check(value(city,"district_inn")==0&&value(city,"districtSlot_inn")==0&&value(city,"districtSlot_farm")==1,"demolition released wrong slot");
-      clickAction(e,s2,"build_workshop");ticks(e,40);finishProject(e,city,faction,ctrl);
-      check(value(city,"district_workshop")==1&&value(city,"districtSlot_workshop")==2&&value(city,"district_farm")==1,"demolished slot not reusable");
+      if(initial<4)check(!available(s2,"build_workshop"),"workshop city-tier gate bypassed");
+      clickAction(e,s2,"build_support");ticks(e,40);finishProject(e,city,faction,ctrl);
+      check(value(city,"district_support")==1&&value(city,"districtSlot_support")==2&&value(city,"district_farm")==1,"demolished slot not reusable");
       check(renderMenu(e,list,out.resolve(mode+"_menu_reuse.png"))>10000,"reused slot render");
-      System.out.println("SHARED_SLOT_TURN_PASS inn at 2, farm at 1, duplicate rejected, upgrade kept slot, demolition and workshop reuse through real turns");
+      System.out.println("SHARED_SLOT_TURN_PASS inn at 2, farm at 1, duplicate rejected, upgrade kept slot, demolition and agricultural support reuse through real turns");
     }
     clickAction(e,city,"closeCityPanel");ticks(e,40);check(menuUnits().isEmpty()&&value(city,"uiPanel")==0,"wide close leaked attachments");
     e.gameUI.clearSelection();e.playerTeam=PlayerTeam.k(0);
