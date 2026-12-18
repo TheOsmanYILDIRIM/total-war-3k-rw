@@ -1,0 +1,96 @@
+{
+  "source": "D\u00f6rt A\u00e7\u0131l\u0131 Rustik Saz Ev Modeli.png",
+  "source_size": [
+    1254,
+    1254
+  ],
+  "camera": "target 60 elevation / 10 azimuth, AI match not numerically verified",
+  "color": "shared saturation 0.94, contrast 1.025 around 115, brightness -3 RGB; visual reference only",
+  "anchor": "not calibrated, crop offsets preserved; ground cast shadows removed, no shadow layer generated",
+  "views": [
+    {
+      "direction": "front",
+      "source_cell_xywh": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "crop_bbox_cell_xyxy": [
+        10,
+        103,
+        618,
+        532
+      ],
+      "size": [
+        608,
+        429
+      ],
+      "alpha_nonzero": 196033,
+      "alpha_partial": 2940
+    },
+    {
+      "direction": "right",
+      "source_cell_xywh": [
+        627,
+        0,
+        627,
+        627
+      ],
+      "crop_bbox_cell_xyxy": [
+        116,
+        7,
+        538,
+        594
+      ],
+      "size": [
+        422,
+        587
+      ],
+      "alpha_nonzero": 166365,
+      "alpha_partial": 2939
+    },
+    {
+      "direction": "rear",
+      "source_cell_xywh": [
+        0,
+        627,
+        627,
+        627
+      ],
+      "crop_bbox_cell_xyxy": [
+        14,
+        82,
+        605,
+        524
+      ],
+      "size": [
+        591,
+        442
+      ],
+      "alpha_nonzero": 195188,
+      "alpha_partial": 2774
+    },
+    {
+      "direction": "left",
+      "source_cell_xywh": [
+        627,
+        627,
+        627,
+        627
+      ],
+      "crop_bbox_cell_xyxy": [
+        65,
+        33,
+        526,
+        598
+      ],
+      "size": [
+        461,
+        565
+      ],
+      "alpha_nonzero": 184195,
+      "alpha_partial": 2870
+    }
+  ]
+}

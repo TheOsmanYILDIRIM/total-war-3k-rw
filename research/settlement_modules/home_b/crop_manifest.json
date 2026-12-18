@@ -1,0 +1,96 @@
+{
+  "source": "\u56db\u89c6\u89d2\u4e2d\u5f0f\u5ead\u9662\u5efa\u7b51\u6a21\u578b.webp",
+  "source_size": [
+    1254,
+    1254
+  ],
+  "camera": "target 60 elevation / 10 azimuth, AI match not numerically verified",
+  "color": "shared saturation 0.94, contrast 1.025 around 115, brightness -3 RGB; visual reference only",
+  "anchor": "not calibrated, crop offsets preserved; ground cast shadows removed, no shadow layer generated",
+  "views": [
+    {
+      "direction": "front",
+      "source_cell_xywh": [
+        0,
+        0,
+        627,
+        620
+      ],
+      "crop_bbox_cell_xyxy": [
+        17,
+        31,
+        593,
+        608
+      ],
+      "size": [
+        576,
+        577
+      ],
+      "alpha_nonzero": 216234,
+      "alpha_partial": 5563
+    },
+    {
+      "direction": "right",
+      "source_cell_xywh": [
+        627,
+        0,
+        627,
+        580
+      ],
+      "crop_bbox_cell_xyxy": [
+        2,
+        0,
+        550,
+        556
+      ],
+      "size": [
+        548,
+        556
+      ],
+      "alpha_nonzero": 191284,
+      "alpha_partial": 5299
+    },
+    {
+      "direction": "rear",
+      "source_cell_xywh": [
+        0,
+        620,
+        627,
+        634
+      ],
+      "crop_bbox_cell_xyxy": [
+        23,
+        10,
+        583,
+        568
+      ],
+      "size": [
+        560,
+        558
+      ],
+      "alpha_nonzero": 201226,
+      "alpha_partial": 5211
+    },
+    {
+      "direction": "left",
+      "source_cell_xywh": [
+        627,
+        580,
+        627,
+        674
+      ],
+      "crop_bbox_cell_xyxy": [
+        20,
+        22,
+        591,
+        636
+      ],
+      "size": [
+        571,
+        614
+      ],
+      "alpha_nonzero": 213600,
+      "alpha_partial": 5464
+    }
+  ]
+}
