@@ -1,8 +1,8 @@
-name: Modular campaign HD UI and native regression
+name: Modular campaign shared city slots regression
 on:
   push:
-    branches: [feature/mod-layout, main]
-    paths: ['mod-source/**', 'research/organize_campaign.py', 'research/upgrade_campaign_ui.py', 'research/Sandbox8PlaytestProbe.java', '.github/workflows/mod-layout.yml']
+    branches: [feature/shared-city-slots, main]
+    paths: ['mod-source/**', 'research/organize_campaign.py', 'research/upgrade_campaign_ui.py', 'research/shared_slots.py', 'research/Sandbox8PlaytestProbe.java', '.github/workflows/mod-layout.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -49,10 +49,9 @@ jobs:
           python3 -m pip install Pillow==12.3.0 numpy==2.3.5 scipy==1.17.0
           python3 research/build_v65_sandbox8_economy.py --s03 s03-source --output evidence --secondary
           python3 research/patch_sandbox_playtest.py evidence/Three_Kingdoms_V65_Sandbox8_Districts.rwmod evidence/playtest
-          if [ ! -f mod-source/mod/templates/ui/city_panel.template ]; then
-            test -d mod-source/mod
+          if [ ! -f mod-source/mod/templates/districts/slots.template ]; then
             if [ ! -f /usr/share/fonts/truetype/lato/Lato-Bold.ttf ]; then sudo apt-get update && sudo apt-get install -y fonts-lato; fi
-            python3 research/upgrade_campaign_ui.py mod-source evidence/playtest/source
+            python3 research/shared_slots.py mod-source evidence/playtest/source
             python3 research/organize_campaign.py evidence/playtest --pack-source evidence/playtest/source
           else
             python3 research/organize_campaign.py evidence/playtest --pack-source mod-source
@@ -73,16 +72,16 @@ jobs:
             if [ "$mode" = test ]; then FILE=TW3K_V65_TEST_Mapless.rwmod; fi
             python3 -m zipfile -e "evidence/playtest/$FILE" "$SESSION/mods/units/Sandbox8"
             OUT="$GITHUB_WORKSPACE/evidence"
-            (cd "$SESSION" && XDG_DATA_HOME="$SESSION/data" timeout 210 java -Xmx4g "-Dlaunch.dir=$SESSION" "-Drwx.assetsDir=$ASSETS" "-Dsandbox.test=$([ "$mode" = test ] && echo true || echo false)" -cp "$RUNNER_TEMP/classes:$CP" Sandbox8PlaytestProbe "$OUT") > "$OUT/$mode-player.log" 2>&1 || { tail -n 80 "$OUT/$mode-player.log"; exit 1; }
+            (cd "$SESSION" && XDG_DATA_HOME="$SESSION/data" timeout 300 java -Xmx4g "-Dlaunch.dir=$SESSION" "-Drwx.assetsDir=$ASSETS" "-Dsandbox.test=$([ "$mode" = test ] && echo true || echo false)" -cp "$RUNNER_TEMP/classes:$CP" Sandbox8PlaytestProbe "$OUT") > "$OUT/$mode-player.log" 2>&1 || { tail -n 80 "$OUT/$mode-player.log"; exit 1; }
             grep SANDBOX_PLAYER_PASS "$OUT/$mode-player.log"
             grep DECAL_MENU_PLAYER_PASS "$OUT/$mode-player.log"
-            if [ "$mode" = test ]; then grep SANDBOX_TEST_UI_PASS "$OUT/$mode-player.log"; fi
+            if [ "$mode" = test ]; then grep SHARED_SLOT_TURN_PASS "$OUT/$mode-player.log"; grep SANDBOX_TEST_UI_PASS "$OUT/$mode-player.log"; fi
           done
           sha256sum evidence/playtest/*.rwmod
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: modular-campaign-mapless
+          name: shared-city-slots-mapless
           path: |
             evidence/playtest/*.rwmod
             evidence/playtest/playtest_selection.json
@@ -97,9 +96,9 @@ jobs:
           name: modular-source
           path: evidence/playtest/source/
           if-no-files-found: error
-  publish-ui-source:
+  publish-slots-source:
     needs: native-economy
-    if: github.ref == 'refs/heads/feature/mod-layout' && github.event_name == 'push'
+    if: github.ref == 'refs/heads/feature/shared-city-slots' && github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -110,7 +109,7 @@ jobs:
       - name: Check if the one-time UI migration was used
         id: migration
         run: |
-          if [ -f mod-source/mod/templates/ui/city_panel.template ]; then echo 'needed=false' >> "$GITHUB_OUTPUT"; else echo 'needed=true' >> "$GITHUB_OUTPUT"; fi
+          if [ -f mod-source/mod/templates/districts/slots.template ]; then echo 'needed=false' >> "$GITHUB_OUTPUT"; else echo 'needed=true' >> "$GITHUB_OUTPUT"; fi
       - uses: actions/download-artifact@v4
         if: steps.migration.outputs.needed == 'true'
         with:
@@ -119,7 +118,7 @@ jobs:
       - name: Commit the tested editable runtime and minimal TEST patches
         if: steps.migration.outputs.needed == 'true'
         run: |
-          test -f tested-source/mod/templates/ui/city_panel.template
+          test -f tested-source/mod/templates/districts/slots.template
           test -f tested-source/test-overlay/mod-info.txt
           rm -rf mod-source/mod mod-source/test-overlay
           cp -a tested-source/. mod-source/
@@ -127,5 +126,5 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A -- mod-source/
           git diff --cached --stat
-          git commit -m 'Store verified HD nameplates, tight selection and decal building panel source'
+          git commit -m 'Store verified shared city slot source and test overlay'
           git push origin HEAD:refs/heads/feature/mod-layout

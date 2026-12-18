@@ -57,9 +57,9 @@ public final class Sandbox8PlaytestProbe {
     float y=list.stream().map(u->u.posY).min(Float::compare).orElseThrow();
     e.zoom=1;e.setViewpoint(x-110,y-105);
     SkiaGraphicsEngine g=(SkiaGraphicsEngine)e.renderGraphicsEngine;
-    try(Surface s=(Surface)SettlementNameplateProbe.call(Surface.class,"makeRasterN32Premul",new Class<?>[]{int.class,int.class},480,460)){
+    try(Surface s=(Surface)SettlementNameplateProbe.call(Surface.class,"makeRasterN32Premul",new Class<?>[]{int.class,int.class},560,600)){
       s.getCanvas().clear(0xff202020);
-      g.render(s.getCanvas(),480,460,graphics->{
+      g.render(s.getCanvas(),560,600,graphics->{
         e.applyZoomTransform();
         for(CustomUnit u:list)for(Object hook:u.unitConfig.onDestroyListeners.a())
           if(hook instanceof CustomUnitDecalRenderer r)r.f(u,0f);
@@ -73,23 +73,37 @@ public final class Sandbox8PlaytestProbe {
     for(int y0=0;y0<im.getHeight();y0++)for(int x0=0;x0<im.getWidth();x0++)if((im.getRGB(x0,y0)&0xffffff)!=0x202020)pixels++;
     return pixels;
   }
-  static void menuRegression(GameEngine e,List<CustomUnit> units,Path out,String mode)throws Exception{
+  static CustomUnit slot(List<CustomUnit> list,int n){
+    return list.stream().filter(u->u.r().getUnitTypeDescriptionShort().equals("tw3k_ui_slot_"+n)).findFirst().orElseThrow();
+  }
+  static boolean available(CustomUnit u,String key){CustomAction a=action(u,key);return a.isAvailable(u)&&a.canAfford(u,false);}
+  static void finishProject(GameEngine e,CustomUnit city,CustomUnit faction,CustomUnit ctrl)throws Exception{
+    int turns=(int)value(city,"buildRemaining");check(turns>0&&turns<=10,"project duration");
+    for(int i=0;i<turns;i++){
+      int before=(int)value(ctrl,"turn");e.playerTeam=faction.team;
+      clickAction(e,faction,"sandboxNextTurn");ticks(e,480);
+      check(value(ctrl,"turn")==before+1&&value(ctrl,"phase")==0,"project turn failed "+before);
+    }
+    check(value(city,"pending")==0&&value(city,"districtPendingSlot")==0,"project completion");
+    e.playerTeam=city.team;
+  }
+  static void menuRegression(GameEngine e,List<CustomUnit> units,Path out,boolean test,CustomUnit faction,CustomUnit ctrl)throws Exception{
     CustomUnit city=null;
     for(CustomUnit u:units){
       if(!u.r().getUnitTypeDescriptionShort().endsWith("_capital"))continue;
-      if(action(u,"queueUpgrade").canAfford(u,false)&&action(u,"district_inn").canAfford(u,false)){city=u;break;}
+      if(value(u,"development")>=2&&value(u,"development")<8&&action(u,"queueUpgrade").canAfford(u,false)&&action(u,"district_inn").canAfford(u,false)&&action(u,"district_farm").canAfford(u,false)){city=u;break;}
     }
-    check(city!=null,"no naturally affordable city and inn for real UI fixture");
+    check(city!=null,"no naturally affordable two-slot city");
+    String mode=test?"test":"normal";
     e.playerTeam=city.team;PlayerTeam owner=city.team;
-    int initial=(int)value(city,"development");float before=value(city,"pending");check(before==0,"initial pending");
+    int initial=(int)value(city,"development");check(value(city,"pending")==0,"initial pending");
     clickAction(e,city,"openCityCompact");ticks(e,40);
-    List<CustomUnit> list=menuUnits();check(list.size()==7&&value(city,"uiPanel")==1,"compact attachment count/state "+list.size());
+    List<CustomUnit> list=menuUnits();check(list.size()==8&&value(city,"uiPanel")==1,"compact attachment count/state "+list.size());
     check(!action(city,"openCityCompact").canAfford(city,false),"duplicate compact open allowed");
-    CustomUnit center=card(list,"center"),inn=card(list,"inn");
-    for(String kind:List.of("center","inn","farm","workshop","support","admin")){
-      CustomUnit child=card(list,kind);select(e,child,child.posX,child.posY);
-      check(child.team==owner,"attachment owner");
-    }
+    CustomUnit center=card(list,"center"),s1=slot(list,1),s2=slot(list,2),locked=slot(list,6);
+    for(int i=1;i<=6;i++){CustomUnit child=slot(list,i);select(e,child,child.posX,child.posY);check(child.team==owner,"attachment owner");}
+    check(!action(locked,"build_inn").isAvailable(locked)&&!available(locked,"build_farm"),"locked slot offers construction");
+    check(available(s1,"build_inn")&&available(s2,"build_inn")&&available(s2,"build_farm"),"free choice unavailable");
     e.gameUI.clearSelection();
     check(renderMenu(e,list,out.resolve(mode+"_menu_compact.png"))>10000,"owner decal render blank");
     e.playerTeam=PlayerTeam.k((owner.teamId+1)%8);e.gameUI.clearSelection();
@@ -97,19 +111,46 @@ public final class Sandbox8PlaytestProbe {
     check(renderMenu(e,list,out.resolve(mode+"_menu_enemy.png"))==0,"enemy UI decal leak");
     e.playerTeam=owner;
     clickAction(e,center,"upgrade");ticks(e,40);
-    check(value(city,"pending")==1&&value(city,"districtProject")==0&&value(city,"buildCost")>0,"center request did not use native reservation");
-    check(!action(center,"upgrade").canAfford(center,false),"duplicate card reserve");
+    check(value(city,"pending")==1&&value(city,"districtProject")==0&&value(city,"buildCost")>0,"center reservation");
+    check(!action(center,"upgrade").canAfford(center,false),"duplicate center reserve");
     clickAction(e,center,"cancel");ticks(e,40);
     check(value(city,"pending")==0&&value(city,"buildCost")==0&&value(city,"development")==initial,"center cancel");
-    clickAction(e,inn,"upgrade");ticks(e,40);
-    check(value(city,"pending")==1&&value(city,"districtProject")==1&&value(city,"buildCost")>0,"inn request did not use native reservation");
-    clickAction(e,inn,"cancel");ticks(e,40);check(value(city,"pending")==0&&value(city,"buildCost")==0,"district cancel");
-    clickAction(e,inn,"close");ticks(e,40);check(menuUnits().isEmpty()&&value(city,"uiPanel")==0,"close leaked attachments");
-    clickAction(e,city,"openCityWide");ticks(e,40);list=menuUnits();check(list.size()==7&&value(city,"uiPanel")==2,"wide attach count");
+    clickAction(e,s2,"build_inn");ticks(e,40);
+    check(value(city,"pending")==1&&value(city,"districtProject")==1&&value(city,"districtPendingSlot")==2&&value(city,"districtSlot_inn")==0&&value(city,"uiRequestedSlot")==0,"inn request not assigned to chosen slot");
+    check(!available(s1,"build_farm"),"simultaneous construction accepted");
+    check(renderMenu(e,list,out.resolve(mode+"_menu_pending.png"))>10000,"pending render blank");
+    clickAction(e,s2,"cancel");ticks(e,40);
+    check(value(city,"pending")==0&&value(city,"buildCost")==0&&value(city,"districtPendingSlot")==0&&value(city,"districtProject")==0,"district cancel");
+    clickAction(e,s2,"build_farm");ticks(e,40);
+    check(value(city,"pending")==1&&value(city,"districtProject")==2&&value(city,"districtPendingSlot")==2,"same free slot cannot choose alternate family");
+    clickAction(e,s2,"cancel");ticks(e,40);
+    check(value(city,"pending")==0&&value(city,"districtPendingSlot")==0,"alternate family cancel");
+    clickAction(e,s2,"close");ticks(e,40);check(menuUnits().isEmpty()&&value(city,"uiPanel")==0,"close leaked attachments");
+    clickAction(e,city,"openCityWide");ticks(e,40);list=menuUnits();check(list.size()==8&&value(city,"uiPanel")==2,"wide attach count");
     check(renderMenu(e,list,out.resolve(mode+"_menu_wide.png"))>10000,"wide decal render blank");
+    if(test){
+      s1=slot(list,1);s2=slot(list,2);
+      clickAction(e,s2,"build_inn");ticks(e,40);finishProject(e,city,faction,ctrl);
+      check(value(city,"district_inn")==1&&value(city,"districtSlot_inn")==2,"inn did not complete in chosen slot");
+      check(!action(s1,"build_inn").isAvailable(s1)&&!action(s2,"build_farm").isAvailable(s2),"duplicate chain or occupied slot offered");
+      clickAction(e,s1,"build_farm");ticks(e,40);finishProject(e,city,faction,ctrl);
+      check(value(city,"district_farm")==1&&value(city,"districtSlot_farm")==1&&value(city,"districtSlot_inn")==2,"mixed combination");
+      check(renderMenu(e,list,out.resolve(mode+"_menu_combination.png"))>10000,"combination render");
+      clickAction(e,s2,"upgrade_inn");ticks(e,40);
+      check(value(city,"districtPendingSlot")==2&&value(city,"districtProject")==1,"upgrade moved slot");
+      clickAction(e,s2,"cancel");ticks(e,40);
+      clickAction(e,s2,"demolish_inn");ticks(e,40);
+      check(value(city,"districtProject")==6&&value(city,"districtPendingSlot")==2,"demolition reserve");
+      finishProject(e,city,faction,ctrl);
+      check(value(city,"district_inn")==0&&value(city,"districtSlot_inn")==0&&value(city,"districtSlot_farm")==1,"demolition released wrong slot");
+      clickAction(e,s2,"build_workshop");ticks(e,40);finishProject(e,city,faction,ctrl);
+      check(value(city,"district_workshop")==1&&value(city,"districtSlot_workshop")==2&&value(city,"district_farm")==1,"demolished slot not reusable");
+      check(renderMenu(e,list,out.resolve(mode+"_menu_reuse.png"))>10000,"reused slot render");
+      System.out.println("SHARED_SLOT_TURN_PASS inn at 2, farm at 1, duplicate rejected, upgrade kept slot, demolition and workshop reuse through real turns");
+    }
     clickAction(e,city,"closeCityPanel");ticks(e,40);check(menuUnits().isEmpty()&&value(city,"uiPanel")==0,"wide close leaked attachments");
     e.gameUI.clearSelection();e.playerTeam=PlayerTeam.k(0);
-    System.out.println("DECAL_MENU_PLAYER_PASS six real cards, compact/wide, owner render, enemy privacy, primary/inn reserve/cancel, close cleanup");
+    System.out.println("DECAL_MENU_PLAYER_PASS six generic slots, locked/empty choice, exact selected reservation, cancel, owner-only render and cleanup");
   }
   public static void main(String[] args)throws Exception{
     Path out=Path.of(args[0]);boolean test=Boolean.getBoolean("sandbox.test");
@@ -168,7 +209,7 @@ public final class Sandbox8PlaytestProbe {
         check(value(faction,"initialized")==1,"faction not initialized through tick loop");
         for(int i=0;i<8;i++)check(!PlayerTeam.k(i).isTeamWipedOut&&!PlayerTeam.k(i).isTeamDefeatedTech,"live defeat "+i);
         for(CustomUnit u:units)check(!u.isDead,"live death "+u.r().getUnitTypeDescriptionShort());
-        menuRegression(e,units,out,test?"test":"normal");
+        menuRegression(e,units,out,test,faction,ctrl);
         if(test){
           clickAction(e,faction,"sandboxMax");ticks(e,180);
           int maxed=0;for(String l:Files.readAllLines(out.resolve("sandbox8_construction.tsv"))){
@@ -178,7 +219,8 @@ public final class Sandbox8PlaytestProbe {
             maxed++;
           }
           check(maxed==192,"max count");check(!action(faction,"sandboxMax").canAfford(faction,false),"max request repeatable");
-          for(int turn=1;turn<=2;turn++){
+          int startTurn=(int)value(ctrl,"turn");
+          for(int turn=startTurn+1;turn<=startTurn+2;turn++){
             clickAction(e,faction,"sandboxNextTurn");ticks(e,480);
             check(value(ctrl,"turn")==turn&&value(ctrl,"phase")==0,"UI advance turn "+turn+" actual "+value(ctrl,"turn")+"/"+value(ctrl,"phase"));
           }

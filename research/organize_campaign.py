@@ -275,7 +275,7 @@ def validate_source(files):
         for f in effective.values():
             for k,v in f.items():
                 if v.startswith('ROOT:') and v.endswith('.png'):assert v[5:] in files,(path,v)
-    assert len(names) in (218,226),len(names)
+    assert len(names) in (218,226,227),len(names)
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('directory',type=Path);ap.add_argument('--pack-source',type=Path);a=ap.parse_args()
