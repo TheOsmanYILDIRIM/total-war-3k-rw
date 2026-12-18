@@ -1,0 +1,920 @@
+{
+  "source": {
+    "repo": "ZadesSC/tt3k_dw9_dave",
+    "commit": "ec51ef441d6645b0e3fff499dee4e0f19ebda477",
+    "building_effects_blob": "c34231ca3a3932c0b0e513ea6636c9b7ac042c0b",
+    "export": "2019-07-23",
+    "taxes_levels_blob": "2d61d41e9c942ce2ca25191545196a2bcca79258",
+    "taxes_effects_blob": "4b7071d589ebd511384b7797c0c20e530bceaf0d"
+  },
+  "tax": {
+    "income": [
+      80,
+      90,
+      100,
+      110,
+      120
+    ],
+    "farming": [
+      50,
+      75,
+      100,
+      125,
+      150
+    ],
+    "order": [
+      15,
+      6,
+      0,
+      -6,
+      -15
+    ],
+    "exempt": [
+      0,
+      0,
+      25
+    ]
+  },
+  "primary": {
+    "city": [
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 2,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 6,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 10,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 16,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 24,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 34,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 46,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      }
+    ],
+    "farms": [
+      {
+        "farm": 2,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 4,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 6,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 8,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 10,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      }
+    ],
+    "livestock": [
+      {
+        "farm": 1,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 2,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 3,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 4,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 5,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      }
+    ],
+    "horses": [
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      }
+    ],
+    "fish": [
+      {
+        "farm": 0,
+        "fish": 2,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 4,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 5,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 6,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 8,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      }
+    ],
+    "trade_port": [
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      }
+    ],
+    "iron": [
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      }
+    ],
+    "copper": [
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      }
+    ],
+    "lumber": [
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      }
+    ],
+    "spice": [
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 75,
+        "silkMod": 0,
+        "spiceMod": 15
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 125,
+        "silkMod": 0,
+        "spiceMod": 25
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 175,
+        "silkMod": 0,
+        "spiceMod": 40
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 225,
+        "silkMod": 0,
+        "spiceMod": 50
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 250,
+        "silkMod": 0,
+        "spiceMod": 65
+      }
+    ],
+    "tools": [
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      }
+    ],
+    "jade": [
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      }
+    ],
+    "craftsmen_armour": [
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      }
+    ],
+    "tea": [
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      }
+    ],
+    "salt": [
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      }
+    ],
+    "silk": [
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 75,
+        "spice": 0,
+        "silkMod": 15,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 125,
+        "spice": 0,
+        "silkMod": 25,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 175,
+        "spice": 0,
+        "silkMod": 40,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 225,
+        "spice": 0,
+        "silkMod": 50,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 250,
+        "spice": 0,
+        "silkMod": 65,
+        "spiceMod": 0
+      }
+    ],
+    "temple": [
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      }
+    ],
+    "craftsmen_weapon": [
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      }
+    ],
+    "craftsmen_mounts": [
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      },
+      {
+        "farm": 0,
+        "fish": 0,
+        "consumption": 0,
+        "silk": 0,
+        "spice": 0,
+        "silkMod": 0,
+        "spiceMod": 0
+      }
+    ]
+  },
+  "secondary": {
+    "farm": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "support": [
+      0,
+      25,
+      50,
+      50,
+      75,
+      100
+    ]
+  },
+  "limitations": [
+    "Canonical source chains only; other branches/faction-specific effects not covered.",
+    "Food modifier stacking is additive interpretation, per-site integer truncation remains.",
+    "Reserve allocation, population and GDP baselines remain sandbox approximations."
+  ]
+}

@@ -153,6 +153,46 @@ public final class Sandbox8PlaytestProbe {
     e.gameUI.clearSelection();e.playerTeam=PlayerTeam.k(0);
     System.out.println("DECAL_MENU_PLAYER_PASS six generic slots, locked/empty choice, exact selected reservation, cancel, owner-only render and cleanup");
   }
+  static void verifyVanillaFood(List<CustomUnit> units,Path out,CustomUnit ctrl,boolean allTaxes)throws Exception{
+    Map<String,int[]> rules=new HashMap<>();
+    for(String line:Files.readAllLines(out.resolve("vanilla_economy_reference.tsv"))){
+      String[] x=line.split("\t");int[] r=new int[7];for(int i=0;i<7;i++)r[i]=Integer.parseInt(x[i+2]);rules.put(x[0]+":"+x[1],r);
+    }
+    Map<String,CustomUnit> found=new HashMap<>();
+    for(CustomUnit u:units)found.put(u.r().getUnitTypeDescriptionShort(),u);
+    int[] farm={0,1,2,3,4,5},support={0,25,50,50,75,100};
+    int[] tax={50,75,100,125,150},income={80,90,100,110,120},order={15,6,0,-6,-15};
+    int n=0,exemptCount=0;Set<Integer> taxesSeen=new HashSet<>();
+    int[] rawSilk=new int[8],rawSpice=new int[8],modSilk=new int[8],modSpice=new int[8];
+    StringBuilder csv=new StringBuilder("site,level,tax,exempt,foodProduced,foodConsumed,silk,spice\n");
+    for(String line:Files.readAllLines(out.resolve("sandbox8_construction.tsv"))){
+      String[] x=line.split("\t");CustomUnit u=found.get("tw3k_campaign_"+x[0]);check(u!=null,"missing "+x[0]);
+      int level=(int)value(u,"development"),f=(int)value(u,"snap_farm"),s=(int)value(u,"snap_support");
+      int taxLevel=(int)value(u,"appliedTaxLevel")-1;boolean exempt=value(u,"taxExempt")==1;
+      check(taxLevel>=0&&taxLevel<5,"bad tax level"); taxesSeen.add(taxLevel); if(exempt)exemptCount++;
+      int[] r=rules.get(x[1]+":"+level);check(r!=null,"missing source profile "+x[1]+":"+level);
+      int expected=exempt?0:((r[0]+(x[1].equals("city")?farm[f]:0))*(tax[taxLevel]+support[s])+r[1]*(100+support[s]))/100;
+      check(value(u,"foodProduced")==expected,"source food "+x[0]+" actual "+value(u,"foodProduced")+" expected "+expected);
+      check(value(u,"foodConsumed")==r[2],"source city consumption "+x[0]+" actual "+value(u,"foodConsumed")+" expected "+r[2]);
+      check(value(u,"taxPercent")== (exempt?0:income[taxLevel])&&value(u,"farmPercent")== (exempt?0:tax[taxLevel])&&value(u,"taxOrderEffect")== (exempt?25:order[taxLevel]),"tax table "+x[0]);
+      int silk=exempt?0:r[3]*income[taxLevel]/100, spice=exempt?0:r[4]*income[taxLevel]/100;
+      check(value(u,"tradeSilk")==silk&&value(u,"tradeSpice")==spice,"luxury income base "+x[0]);
+      check(value(u,"tradeSilkMod")==r[5]&&value(u,"tradeSpiceMod")==r[6],"luxury modifier "+x[0]);
+      int team=u.team.teamId;check(team>=0&&team<8,"unexpected economic owner");
+      rawSilk[team]+=silk;rawSpice[team]+=spice;modSilk[team]+=r[5];modSpice[team]+=r[6];
+      csv.append(x[0]+","+level+","+(taxLevel+1)+","+exempt+","+value(u,"foodProduced")+","+value(u,"foodConsumed")+","+value(u,"tradeSilk")+","+value(u,"tradeSpice")+"\n");
+      n++;
+    }
+    check(n==192,"food source count");
+    for(CustomUnit u:units)if(u.r().getUnitTypeDescriptionShort().startsWith("tw3k_campaign_faction_")){
+      int t=u.team.teamId;int expected=(rawSilk[t]*(100+modSilk[t])+rawSpice[t]*(100+modSpice[t]))/1000;
+      check(value(u,"tradeSilkRaw")==rawSilk[t]&&value(u,"tradeSpiceRaw")==rawSpice[t]&&value(u,"tradeSilkPercent")==modSilk[t]&&value(u,"tradeSpicePercent")==modSpice[t],"luxury source aggregation team "+t);
+      check(value(u,"tradeBonus")==expected,"separate faction silk/spice income team "+t);
+    }
+    if(allTaxes)check(taxesSeen.size()==5&&exemptCount>0,"not all five tax policies plus exemption exercised: "+taxesSeen+" exempt "+exemptCount);
+    Files.writeString(out.resolve("vanilla_economy_turn_"+(int)value(ctrl,"turn")+".csv"),csv.toString());
+    System.out.println("VANILLA_SOURCE_FOOD_PASS "+n+" sites at turn "+value(ctrl,"turn")+" taxes="+taxesSeen+" exempt="+exemptCount);
+  }
   public static void main(String[] args)throws Exception{
     Path out=Path.of(args[0]);boolean test=Boolean.getBoolean("sandbox.test");
     Thread boot=new Thread(()->DesktopMain.main(new String[]{"--headless","--ticks=18000","--no-steam"}));boot.setDaemon(true);boot.start();
@@ -212,6 +252,7 @@ public final class Sandbox8PlaytestProbe {
         for(CustomUnit u:units)check(!u.isDead,"live death "+u.r().getUnitTypeDescriptionShort());
         menuRegression(e,units,out,test,faction,ctrl);
         if(test){
+          verifyVanillaFood(units,out,ctrl,false);
           clickAction(e,faction,"sandboxMax");ticks(e,180);
           int maxed=0;for(String l:Files.readAllLines(out.resolve("sandbox8_construction.tsv"))){
             String[] x=l.split("\t");CustomUnit u=found.get("tw3k_campaign_"+x[0]);check(u!=null,"missing "+x[0]);
@@ -221,9 +262,19 @@ public final class Sandbox8PlaytestProbe {
           }
           check(maxed==192,"max count");check(!action(faction,"sandboxMax").canAfford(faction,false),"max request repeatable");
           int startTurn=(int)value(ctrl,"turn");
+          String[] taxes={"taxMinimal","taxLow","taxNormal","taxHigh","taxExtortionate"};
+          for(CustomUnit u:units){if(!u.r().getUnitTypeDescriptionShort().startsWith("tw3k_campaign_faction_"))continue;
+            e.playerTeam=u.team;String key=taxes[u.team.teamId%5]; if(available(u,key)){clickAction(e,u,key);ticks(e,8);}
+            check(value(u,"taxLevel")==u.team.teamId%5+1,"failed to set tax "+u.team.teamId);
+          }
+          CustomUnit exemptCity=units.stream().filter(u->u.r().getUnitTypeDescriptionShort().endsWith("_capital")&&available(u,"toggleTaxExempt")).findFirst().orElseThrow();
+          e.playerTeam=exemptCity.team;clickAction(e,exemptCity,"toggleTaxExempt");ticks(e,8);
+          check(value(exemptCity,"taxExempt")==1,"tax exemption not set");
+          e.playerTeam=faction.team;
           for(int turn=startTurn+1;turn<=startTurn+2;turn++){
             clickAction(e,faction,"sandboxNextTurn");ticks(e,480);
             check(value(ctrl,"turn")==turn&&value(ctrl,"phase")==0,"UI advance turn "+turn+" actual "+value(ctrl,"turn")+"/"+value(ctrl,"phase"));
+            verifyVanillaFood(units,out,ctrl,true);
           }
           System.out.println("SANDBOX_TEST_UI_PASS max all 192; two real queued UI end-turn commands");
         }else{
