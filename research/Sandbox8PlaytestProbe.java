@@ -9,6 +9,11 @@ import io.github.rwx.DesktopMain;
 import io.github.rwx.headless.HeadlessGameSession;
 import io.github.rwx.session.GameSession;
 import java.lang.reflect.*;
+import com.corrodinggames.rts.game.units.custom.hooks.CustomUnitDecalRenderer;
+import io.github.rwx.render.SkiaGraphicsEngine;
+import kotlin.Unit;
+import org.jetbrains.skia.*;
+import javax.imageio.ImageIO;
 import java.nio.file.*;
 import java.util.*;
 
@@ -34,6 +39,74 @@ public final class Sandbox8PlaytestProbe {
   }
   static void ticks(GameEngine e,int n)throws Exception{
     for(int i=0;i<n;i++){e.shouldSkipNextDraw=true;e.gameLoop(1f,16);}
+  }
+  static List<CustomUnit> menuUnits(){
+    List<CustomUnit> list=new ArrayList<>();
+    for(BaseUnit b:BaseUnit.bE)if(b instanceof CustomUnit u&&!u.isDead&&u.r().getUnitTypeDescriptionShort().startsWith("tw3k_ui_"))list.add(u);
+    list.sort(Comparator.comparing(u->u.r().getUnitTypeDescriptionShort()));
+    return list;
+  }
+  static CustomUnit card(List<CustomUnit> list,String kind){
+    return list.stream().filter(u->u.r().getUnitTypeDescriptionShort().equals("tw3k_ui_card_"+kind)).findFirst().orElseThrow();
+  }
+  static int renderMenu(GameEngine e,List<CustomUnit> list,Path output)throws Exception{
+    float x=list.stream().map(u->u.posX).min(Float::compare).orElseThrow();
+    float y=list.stream().map(u->u.posY).min(Float::compare).orElseThrow();
+    e.zoom=1;e.setViewpoint(x-110,y-105);
+    SkiaGraphicsEngine g=(SkiaGraphicsEngine)e.renderGraphicsEngine;
+    try(Surface s=(Surface)SettlementNameplateProbe.call(Surface.class,"makeRasterN32Premul",new Class<?>[]{int.class,int.class},480,460)){
+      s.getCanvas().clear(0xff202020);
+      g.render(s.getCanvas(),480,460,graphics->{
+        e.applyZoomTransform();
+        for(CustomUnit u:list)for(Object hook:u.unitConfig.onDestroyListeners.a())
+          if(hook instanceof CustomUnitDecalRenderer r)r.f(u,0f);
+        e.restoreZoomTransform();return Unit.INSTANCE;
+      });
+      try(Image img=s.makeImageSnapshot();Data data=img.encodeToData(EncodedImageFormat.PNG,100,0)){
+        check(data!=null,"menu PNG");Files.write(output,data.getBytes());
+      }
+    }
+    var im=ImageIO.read(output.toFile());int pixels=0;
+    for(int y0=0;y0<im.getHeight();y0++)for(int x0=0;x0<im.getWidth();x0++)if((im.getRGB(x0,y0)&0xffffff)!=0x202020)pixels++;
+    return pixels;
+  }
+  static void menuRegression(GameEngine e,List<CustomUnit> units,Path out,String mode)throws Exception{
+    CustomUnit city=null;
+    for(CustomUnit u:units){
+      if(!u.r().getUnitTypeDescriptionShort().endsWith("_capital"))continue;
+      if(action(u,"queueUpgrade").canAfford(u,false)&&action(u,"district_inn").canAfford(u,false)){city=u;break;}
+    }
+    check(city!=null,"no naturally affordable city and inn for real UI fixture");
+    e.playerTeam=city.team;PlayerTeam owner=city.team;
+    int initial=(int)value(city,"development");float before=value(city,"pending");check(before==0,"initial pending");
+    clickAction(e,city,"openCityCompact");ticks(e,40);
+    List<CustomUnit> list=menuUnits();check(list.size()==7&&value(city,"uiPanel")==1,"compact attachment count/state "+list.size());
+    check(!action(city,"openCityCompact").canAfford(city,false),"duplicate compact open allowed");
+    CustomUnit center=card(list,"center"),inn=card(list,"inn");
+    for(String kind:List.of("center","inn","farm","workshop","support","admin")){
+      CustomUnit child=card(list,kind);select(e,child,child.posX,child.posY);
+      check(child.team==owner,"attachment owner");
+    }
+    e.gameUI.clearSelection();
+    check(renderMenu(e,list,out.resolve(mode+"_menu_compact.png"))>10000,"owner decal render blank");
+    e.playerTeam=PlayerTeam.k((owner.teamId+1)%8);e.gameUI.clearSelection();
+    check(e.gameUI.findUnitAtPosition(center.posX,center.posY,true)!=center,"enemy can target hidden card");
+    check(renderMenu(e,list,out.resolve(mode+"_menu_enemy.png"))==0,"enemy UI decal leak");
+    e.playerTeam=owner;
+    clickAction(e,center,"upgrade");ticks(e,40);
+    check(value(city,"pending")==1&&value(city,"districtProject")==0&&value(city,"buildCost")>0,"center request did not use native reservation");
+    check(!action(center,"upgrade").canAfford(center,false),"duplicate card reserve");
+    clickAction(e,center,"cancel");ticks(e,40);
+    check(value(city,"pending")==0&&value(city,"buildCost")==0&&value(city,"development")==initial,"center cancel");
+    clickAction(e,inn,"upgrade");ticks(e,40);
+    check(value(city,"pending")==1&&value(city,"districtProject")==1&&value(city,"buildCost")>0,"inn request did not use native reservation");
+    clickAction(e,inn,"cancel");ticks(e,40);check(value(city,"pending")==0&&value(city,"buildCost")==0,"district cancel");
+    clickAction(e,inn,"close");ticks(e,40);check(menuUnits().isEmpty()&&value(city,"uiPanel")==0,"close leaked attachments");
+    clickAction(e,city,"openCityWide");ticks(e,40);list=menuUnits();check(list.size()==7&&value(city,"uiPanel")==2,"wide attach count");
+    check(renderMenu(e,list,out.resolve(mode+"_menu_wide.png"))>10000,"wide decal render blank");
+    clickAction(e,city,"closeCityPanel");ticks(e,40);check(menuUnits().isEmpty()&&value(city,"uiPanel")==0,"wide close leaked attachments");
+    e.gameUI.clearSelection();e.playerTeam=PlayerTeam.k(0);
+    System.out.println("DECAL_MENU_PLAYER_PASS six real cards, compact/wide, owner render, enemy privacy, primary/inn reserve/cancel, close cleanup");
   }
   public static void main(String[] args)throws Exception{
     Path out=Path.of(args[0]);boolean test=Boolean.getBoolean("sandbox.test");
@@ -78,6 +151,8 @@ public final class Sandbox8PlaytestProbe {
             if(e.gameUI.findUnitAtPosition(x,y,true)==u){e.gameUI.handleUnitSelectionClick(u);edge=u.isSelected;}
           }
           check(edge,"no selectable sprite area beyond previous radius "+id);
+          e.gameUI.clearSelection();
+          check(e.gameUI.findUnitAtPosition(u.posX+u.radius+21,u.posY,true)!=u,"oversized outer hit "+id);
           hitLog.append(id+","+u.team.teamId+","+u.radius+","+u.displayRadius+",1,1\n");hits++;
         }
         check(hits==209,"clickable object count "+hits);Files.writeString(out.resolve((test?"test":"normal")+"_player_hits.csv"),hitLog.toString());
@@ -90,6 +165,7 @@ public final class Sandbox8PlaytestProbe {
         check(value(faction,"initialized")==1,"faction not initialized through tick loop");
         for(int i=0;i<8;i++)check(!PlayerTeam.k(i).isTeamWipedOut&&!PlayerTeam.k(i).isTeamDefeatedTech,"live defeat "+i);
         for(CustomUnit u:units)check(!u.isDead,"live death "+u.r().getUnitTypeDescriptionShort());
+        menuRegression(e,units,out,test?"test":"normal");
         if(test){
           clickAction(e,faction,"sandboxMax");ticks(e,180);
           int maxed=0;for(String l:Files.readAllLines(out.resolve("sandbox8_construction.tsv"))){

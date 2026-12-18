@@ -224,24 +224,77 @@ def write_package(path,files):
 def source_files(directory):
     return {p.relative_to(directory).as_posix():p.read_bytes() for p in directory.rglob('*') if p.is_file()}
 
+def overlay_files(normal,test):
+    """Store only TEST additions/overrides, never full copies of common rules."""
+    delta={}
+    assert set(normal)<=set(test)
+    for path,data in test.items():
+        if normal.get(path)==data:continue
+        if path not in normal or not path.endswith(('.ini','.template')):
+            delta[path]=data;continue
+        old,new=parse(normal[path]),parse(data)
+        assert all(sec in new and set(f)<=set(new[sec]) for sec,f in old.items()),path
+        patch={}
+        for sec,f in new.items():
+            for k,v in f.items():
+                prior=old.get(sec,{}).get(k)
+                if prior==v:continue
+                if k=='copyFrom' and prior and v.endswith(','+prior):
+                    patch.setdefault(sec,{})['@prependCopyFrom']=v[:-len(prior)-1]
+                else:patch.setdefault(sec,{})[k]=v
+        delta[path]=dump(patch,'TEST-only additions; merged at packaging time')
+    assert apply_overlay(normal,delta)==test
+    return delta
+
+def apply_overlay(normal,overlay):
+    result=normal.copy()
+    for path,data in overlay.items():
+        if path not in normal or not path.endswith(('.ini','.template')):
+            result[path]=data;continue
+        base=parse(normal[path]);patch=parse(data)
+        for sec,f in patch.items():
+            target=base.setdefault(sec,{})
+            for k,v in f.items():
+                if k=='@prependCopyFrom':
+                    assert 'copyFrom' in target,path
+                    target['copyFrom']=v+','+target['copyFrom']
+                elif k=='@insertCopyFromBefore':
+                    insert,before=v.split('|',1);links=target['copyFrom'].split(',');assert before in links and insert not in links,path
+                    links.insert(links.index(before),insert);target['copyFrom']=','.join(links)
+                else:target[k]=v
+        result[path]=dump(base,'Shared campaign template' if path.endswith('.template') else 'Campaign unit: inherited rules, local data only')
+    return result
+
+def validate_source(files):
+    configs={p:parse(b) for p,b in files.items() if p.endswith(('.ini','.template'))}
+    names=set()
+    for path in configs:
+        if not path.endswith('.ini'):continue
+        effective=resolve(configs,path)
+        name=effective['core']['name'];assert name not in names,name;names.add(name)
+        for f in effective.values():
+            for k,v in f.items():
+                if v.startswith('ROOT:') and v.endswith('.png'):assert v[5:] in files,(path,v)
+    assert len(names) in (218,226),len(names)
+
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('directory',type=Path);ap.add_argument('--pack-source',type=Path);a=ap.parse_args()
     a.directory.mkdir(parents=True,exist_ok=True);stats={};versions={}
     if a.pack_source:
         normal=source_files(a.pack_source/'mod');overlay=source_files(a.pack_source/'test-overlay')
         assert normal and overlay and not any(p.endswith('.png') for p in overlay)
-        versions={'normal':normal,'test':{**normal,**overlay}}
+        versions={'normal':normal,'test':apply_overlay(normal,overlay)}
     else:
         for mode,n in NAMES.items():
             p=a.directory/n
             with zipfile.ZipFile(p) as z:assert z.testzip() is None;data={n:z.read(n) for n in z.namelist() if not n.endswith('/')}
             versions[mode],stats[mode]=organize(data)
         source=a.directory/'source'
-        for mode,version in versions.items():
+        for sub,version in [('mod',versions['normal']),('test-overlay',overlay_files(versions['normal'],versions['test']))]:
             for path,b in version.items():
-                if mode=='test' and versions['normal'].get(path)==b:continue
-                dest=source/('mod' if mode=='normal' else 'test-overlay')/path;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
+                dest=source/sub/path;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
     for mode,version in versions.items():
+        validate_source(version)
         p=a.directory/NAMES[mode];write_package(p,version)
         stats.setdefault(mode,{})['sha256']=hashlib.sha256(p.read_bytes()).hexdigest()
         print('MOD_LAYOUT_PASS',mode,stats[mode])
