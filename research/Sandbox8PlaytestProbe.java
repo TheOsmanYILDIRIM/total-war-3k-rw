@@ -193,7 +193,7 @@ public final class Sandbox8PlaytestProbe {
     Files.writeString(out.resolve("vanilla_economy_turn_"+(int)value(ctrl,"turn")+".csv"),csv.toString());
     System.out.println("VANILLA_SOURCE_FOOD_PASS "+n+" sites at turn "+value(ctrl,"turn")+" taxes="+taxesSeen+" exempt="+exemptCount);
   }
-  static int normalCorruption(int n){return Math.min(80,Math.max(0,n<=15?n-5:n<=45?2*n-20:n<=50?n+25:n/2+50));}
+  static double normalCorruption(int n){return Math.min(80,Math.max(0,n<=15?n-5:n<=45?2*n-20:n<=50?n+25:n/2.0+50));}
   static void verifyVanillaGDP(List<CustomUnit> units,Path out,CustomUnit ctrl)throws Exception{
     Map<String,int[]> rules=new HashMap<>();Map<String,CustomUnit> found=new HashMap<>();
     for(String line:Files.readAllLines(out.resolve("vanilla_gdp_reference.tsv"))){
@@ -210,15 +210,34 @@ public final class Sandbox8PlaytestProbe {
       int[] r=rules.get(x[1]+":"+lev);int cmod=rules.get("city:"+cl)[3];
       int ag=(int)((long)(r[0]+(city?farm[f]:0))*work*tax*(100+support[s]+admin[a])/100000000L);
       int ind=r[1]*tax*(100+wi[w]+admin[a])/100000, com=(r[2]+(city?inn[i]:0))*tax*(100+ic[i]+wc[w]+admin[a]+cmod)/100000;
-      int upkeep=(r[4]+(city?wu[w]+su[s]+au[a]:0))/10,cor=(ag+ind+com)*normalCorruption(count[u.team.teamId])/100;
+      int upkeep=(r[4]+(city?wu[w]+su[s]+au[a]:0))/10,cor=(int)((ag+ind+com)*normalCorruption(count[u.team.teamId])/100);
       check(value(u,"agriculture")==ag&&value(u,"industry")==ind&&value(u,"commerce")==com,"source GDP "+x[0]+" expected "+ag+"/"+ind+"/"+com+" got "+value(u,"agriculture")+"/"+value(u,"industry")+"/"+value(u,"commerce"));
       check(value(u,"upkeep")==upkeep&&value(u,"corruption")==cor&&value(u,"netIncome")==ag+ind+com-cor-upkeep,"GDP net "+x[0]+" expected "+cor+"/"+upkeep+" actual "+value(u,"corruption")+"/"+value(u,"upkeep"));
       csv.append(x[0]+","+u.team.teamId+","+lev+","+cl+","+tax+","+ag+","+ind+","+com+","+cor+","+upkeep+","+(ag+ind+com-cor-upkeep)+"\n");n++;
     }
     check(n==192,"GDP sites");
-    for(CustomUnit u:units)if(u.r().getUnitTypeDescriptionShort().startsWith("tw3k_campaign_faction_"))check(value(u,"tradeCorruption")==((int)value(u,"tradeBonus"))*normalCorruption(count[u.team.teamId])/100,"luxury corruption");
+    for(CustomUnit u:units)if(u.r().getUnitTypeDescriptionShort().startsWith("tw3k_campaign_faction_"))check(value(u,"tradeCorruption")==(int)(value(u,"tradeBonus")*normalCorruption(count[u.team.teamId])/100),"luxury corruption");
     Files.writeString(out.resolve("vanilla_gdp_turn_"+(int)value(ctrl,"turn")+".csv"),csv.toString());
     System.out.println("VANILLA_SOURCE_GDP_PASS "+n+" sites at turn "+value(ctrl,"turn"));
+  }
+  static double[] treasurySnapshot(List<CustomUnit> units){
+    var resource=com.corrodinggames.rts.game.units.custom.condition.resources.Resource.b("g_tw3k_treasury");check(resource!=null,"treasury resource missing");
+    double[] values=new double[8];int n=0;
+    for(CustomUnit u:units)if(u.r().getUnitTypeDescriptionShort().startsWith("tw3k_campaign_faction_")){values[u.team.teamId]=resource.a(u);n++;}
+    check(n==8,"treasury faction count");return values;
+  }
+  static void verifyTreasury(List<CustomUnit> units,Path out,CustomUnit ctrl,double[] before)throws Exception{
+    double[] after=treasurySnapshot(units),settlement=new double[8];
+    Map<String,CustomUnit> found=new HashMap<>();for(CustomUnit u:units)found.put(u.r().getUnitTypeDescriptionShort(),u);
+    for(String line:Files.readAllLines(out.resolve("sandbox8_construction.tsv"))){CustomUnit u=found.get("tw3k_campaign_"+line.split("\\t")[0]);check(u!=null,"ledger site");settlement[u.team.teamId]+=value(u,"netIncome");}
+    StringBuilder csv=new StringBuilder("team,opening,settlement,trade,background,staff,closing\n");
+    for(CustomUnit u:units)if(u.r().getUnitTypeDescriptionShort().startsWith("tw3k_campaign_faction_")){
+      int t=u.team.teamId;double trade=value(u,"tradeIncome"),staff=value(u,"staffExpense"),expected=before[t]+settlement[t]+trade+200-staff;
+      check(Math.abs(after[t]-expected)<0.001,"treasury ledger team "+t+" expected "+expected+" got "+after[t]);
+      csv.append(t+","+before[t]+","+settlement[t]+","+trade+",200,"+staff+","+after[t]+"\n");
+    }
+    Files.writeString(out.resolve("vanilla_treasury_turn_"+(int)value(ctrl,"turn")+".csv"),csv.toString());
+    System.out.println("VANILLA_TREASURY_PASS all eight factions, native treasury at turn "+value(ctrl,"turn"));
   }
   public static void main(String[] args)throws Exception{
     Path out=Path.of(args[0]);boolean test=Boolean.getBoolean("sandbox.test");
@@ -300,10 +319,12 @@ public final class Sandbox8PlaytestProbe {
           check(value(exemptCity,"taxExempt")==1,"tax exemption not set");
           e.playerTeam=faction.team;
           for(int turn=startTurn+1;turn<=startTurn+2;turn++){
+            double[] before=treasurySnapshot(units);
             clickAction(e,faction,"sandboxNextTurn");ticks(e,480);
             check(value(ctrl,"turn")==turn&&value(ctrl,"phase")==0,"UI advance turn "+turn+" actual "+value(ctrl,"turn")+"/"+value(ctrl,"phase"));
             verifyVanillaFood(units,out,ctrl,true);
             verifyVanillaGDP(units,out,ctrl);
+            verifyTreasury(units,out,ctrl,before);
           }
           System.out.println("SANDBOX_TEST_UI_PASS max all 192; two real queued UI end-turn commands");
         }else{

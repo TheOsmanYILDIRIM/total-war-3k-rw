@@ -76,7 +76,7 @@ jobs:
             (cd "$SESSION" && XDG_DATA_HOME="$SESSION/data" timeout 300 java -Xmx4g "-Dlaunch.dir=$SESSION" "-Drwx.assetsDir=$ASSETS" "-Dsandbox.test=$([ "$mode" = test ] && echo true || echo false)" -cp "$RUNNER_TEMP/classes:$CP" Sandbox8PlaytestProbe "$OUT") > "$OUT/$mode-player.log" 2>&1 || { tail -n 80 "$OUT/$mode-player.log"; exit 1; }
             grep SANDBOX_PLAYER_PASS "$OUT/$mode-player.log"
             grep DECAL_MENU_PLAYER_PASS "$OUT/$mode-player.log"
-            if [ "$mode" = test ]; then grep VANILLA_SOURCE_FOOD_PASS "$OUT/$mode-player.log"; grep VANILLA_SOURCE_GDP_PASS "$OUT/$mode-player.log"; grep SHARED_SLOT_TURN_PASS "$OUT/$mode-player.log"; grep SANDBOX_TEST_UI_PASS "$OUT/$mode-player.log"; fi
+            if [ "$mode" = test ]; then grep VANILLA_SOURCE_FOOD_PASS "$OUT/$mode-player.log"; grep VANILLA_SOURCE_GDP_PASS "$OUT/$mode-player.log"; grep VANILLA_TREASURY_PASS "$OUT/$mode-player.log"; grep SHARED_SLOT_TURN_PASS "$OUT/$mode-player.log"; grep SANDBOX_TEST_UI_PASS "$OUT/$mode-player.log"; fi
           done
           sha256sum evidence/playtest/*.rwmod
       - uses: actions/upload-artifact@v4
@@ -92,6 +92,7 @@ jobs:
             evidence/*_menu_*.png
             evidence/vanilla_economy_turn_*.csv
             evidence/vanilla_gdp_turn_*.csv
+            evidence/vanilla_treasury_turn_*.csv
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: success() && hashFiles('evidence/playtest/source/mod/mod-info.txt') != ''
