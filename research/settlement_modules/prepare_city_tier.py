@@ -20,13 +20,20 @@ def prepare(inputs, out, tier, source=ROOT/'build_models_v3.py', warm=ROOT/'warm
     for key in ('albedo','normals'):(out/key).symlink_to(inputs/key,target_is_directory=True)
     (out/'inputs/work').symlink_to(work,target_is_directory=True)
     g.save(out/'inputs/compact/ground.png');np.savez_compressed(out/'mesh/scene_mesh.npz',triangles=V,uv=UV,normals=N,material=M)
-    pl.update(canvas=list(g.size),pivot=pivot.tolist(),triangles=len(V),layout_version='tier-v1')
+    pl.update(canvas=list(g.size),pivot=pivot.tolist(),triangles=len(V),layout_version='tier-v2-civic')
     (out/'inputs/compact/render_manifest.json').write_text(json.dumps(pl,ensure_ascii=False,indent=2))
     # Each night lamp is a facade candidate derived from the new placement, not an old Lv4 position.
     buildings=[p for p in pl['placements'] if 'footprint' in p];polys=[Polygon(p['footprint']) for p in buildings];lights=[]
     for i,b in enumerate(buildings):
         if b['role']=='residential' and i%4:continue
-        t=math.radians(b['angle']);d=np.array([-math.sin(t),math.cos(t)]);c=np.array(b['center']);pos=c+d*(b['slot']['h']/2+.25)
+        t=math.radians(b['angle']);d=np.array([-math.sin(t),math.cos(t)]);c=np.array(b['center'])
+        local=getattr(ns['library'][b['asset']],'lanterns',None)
+        if local:
+            R=np.array([[math.cos(t),-math.sin(t)],[math.sin(t),math.cos(t)]])
+            for x,y,z in local:
+                xy=c+R@np.array([x,y])*b['scale'];lights.append({'position':[float(xy[0]),float(xy[1]),z*b['scale']],'radius':3.8,'power':.9})
+            continue
+        pos=c+d*(b['slot']['h']/2+.25)
         if any(poly.covers(Point(pos)) for poly in polys):continue
         lights.append({'position':[float(pos[0]),float(pos[1]),1.4*b['scale']],'radius':3.8,'power':.9})
     assert lights,'At least one unobstructed facade lamp is required'

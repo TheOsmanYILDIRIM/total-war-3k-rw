@@ -11,7 +11,7 @@ from shapely.ops import unary_union
 from shapely.prepared import prep
 
 SPECS=[(0,'Mezra',88,64,5),(1,'Küçük köy',116,86,10),(2,'Büyük köy',150,110,18),(3,'Kasaba',188,142,26),(4,'Büyük kasaba',232,174,37),(5,'Küçük şehir',275,205,53),(6,'Şehir',320,242,75),(7,'Büyük şehir',360,275,98),(8,'Metropol',405,310,128),(9,'Büyük metropol',455,350,166),(10,'Başkent Han',505,390,218),(10,'Başkent Wei',505,390,218)]
-KEYS=['thatch_a','thatch_b','home_a','home_b','granary','market','workshop','admin','barracks','ritual','palace','gate_house','tower_house']
+KEYS=['thatch_a','thatch_b','home_a','home_b','granary','market','workshop','admin','barracks','ritual','palace','gate_house','tower_house','garrison_court','military_court','palace_court','imperial_court','government_court','ritual_court']
 
 def load_library(source,work):
     # Use the same checked-in geometry functions, not a second model implementation.
@@ -22,12 +22,53 @@ def load_library(source,work):
         code=source.read_text().split('manifest=json.loads((a.compact',1)[0]
         exec(compile(code,str(source),'exec'),ns)
     finally:sys.argv=old;sys.path.pop(0)
+    add_civic_models(ns)
     return ns
+
+def add_civic_models(ns):
+    """Courtyard precincts built out of the V3 geometry library; front faces +Y."""
+    lib=ns['library'];Mesh=ns['Mesh']
+    def compound(key,w,d,main,ms,wing,ws,wall_h,military=False):
+        m=Mesh();x=w/2;y=d/2;opening=4.2 if military else 5.2
+        for xx in (-x+.38,x-.38):
+            m.box(xx,0,0,.65,d,.22,5);m.box(xx,0,.22,.48,d,wall_h,4);m.box(xx,0,.22+wall_h,.76,d,.19,9)
+        for xx,yy,ww in [(0,-y+.38,w),(-((x+opening/2)/2),y-.38,x-opening/2),((x+opening/2)/2,y-.38,x-opening/2)]:
+            m.box(xx,yy,0,ww,.65,.22,5);m.box(xx,yy,.22,ww,.48,wall_h,4);m.box(xx,yy,.22+wall_h,ww,.76,.19,9)
+        m.box(0,0,0,w-1.5,d-1.5,.075,4 if military else 5)
+        m.box(0,y*.28,.076,opening,d*.57,.045,5)
+        md=np.ptp(lib[main].arrays()[0],axis=(0,1))[1]*ms
+        m.append(lib[main],(0,-y+1+md/2,.08),0,ms)
+        ww,wd=np.ptp(lib[wing].arrays()[0],axis=(0,1))[:2]*ws
+        wing_y=max(y*.27,-y+1+md+ww/2+.55)
+        assert wing_y+ww/2<y-.8,(key,wing_y,ww,y)
+        for sign in (-1,1):m.append(lib[wing],(sign*(x-1-wd/2),wing_y,.08),90*sign,ws)
+        # Roofed gate with a continuous unobstructed opening underneath.
+        for xx in (-opening/2-.18,opening/2+.18):m.box(xx,y-.55,0,.46,.60,2.25,1 if military else 10)
+        m.append(lib['gate_house'],(0,y-.55,2.25),0,.65 if military else .78)
+        for sign in (-1,1):
+            xx=sign*opening*.85
+            if military:
+                for yy in (0,2.2):
+                    for dx in (-.7,.7):m.box(xx+dx,yy,.08,.19,.23,1.55,1)
+                    m.box(xx,yy,1.33,1.6,.18,.18,1)
+            else:
+                yy=max(1.6,-y+1+md+1)
+                m.box(xx,yy,.08,.85,.85,.22,5);m.box(xx,yy,.30,.32,.32,1.05,5);m.box(xx,yy,1.35,.66,.66,.25,5)
+        v=np.asarray(m.tri);lo=v.min((0,1));hi=v.max((0,1));offset=np.r_[(lo[:2]+hi[:2])/2,lo[2]];m.tri=list(v-offset)
+        m.lanterns=[(np.array([xx,y-.94,1.85])-offset).tolist() for xx in (-opening/2-.18,opening/2+.18)]
+        lib[key]=m
+    compound('garrison_court',29,25,'barracks',1.,'home_a',.78,1.8,True)
+    compound('military_court',37,30,'barracks',1.20,'barracks',.80,2.25,True)
+    compound('palace_court',39,34,'palace',1.24,'admin',.73,2.5)
+    compound('imperial_court',49,43,'palace',1.55,'ritual',.90,3.)
+    compound('government_court',30,25,'admin',1.10,'home_a',.78,1.8)
+    compound('ritual_court',29,26,'ritual',1.10,'home_a',.70,1.7)
 
 def plan(idx,lib):
     lv,name,w0,h0,target=SPECS[idx];rng=random.Random(6319+idx*137)
-    w,h=round(w0*.70,1),round(h0*.65,1);x,y=w/2,h/2
-    extent=box(-x,-y,x,y);roads=[];placements=[];occupied=[];fields=[];courts=[];blocks=[];ports=[];tower_points=[]
+    growth=1.12 if lv>=7 else 1.0
+    w,h=round(w0*.70*growth,1),round(h0*.65*growth,1);x,y=w/2,h/2
+    extent=box(-x,-y,x,y);roads=[];placements=[];occupied=[];fields=[];courts=[];blocks=[];ports=[];tower_points=[];precincts=[]
     def road(points,width,kind):
         ls=LineString(points);assert ls.length>0;roads.append({'points':[list(p) for p in points],'width':width,'kind':kind});return ls
     if lv<3:
@@ -97,6 +138,55 @@ def plan(idx,lib):
         for j,(y0,y1) in enumerate(zip(ys,ys[1:])):
             for i,(x0,x1) in enumerate(zip(xs,xs[1:])):
                 p=box(x0,y0,x1,y1);blocks.append((i,j,p))
+    if lv>=5:
+        sizes0={k:np.ptp(lib[k].arrays()[0],axis=(0,1))[:2] for k in KEYS}
+        arteries=unary_union([LineString(r['points']).buffer(r['width']/2+1,cap_style=2) for r in roads if r['kind']=='main'])
+        specs=[]
+        if lv>=8:
+            specs.append(('imperial_court' if lv==10 else 'palace_court','palace',(0,-b*.62) if idx==11 else (-a*.46,b*.42)))
+            if idx==10:specs.append(('palace_court','palace',(a*.48,b*.46)))
+        specs.append(('military_court' if lv>=7 else 'garrison_court','military',(-a*.62,-b*.58)))
+        if lv>=9:specs.append(('military_court','military',(a*.63,-b*.52)))
+        if lv>=6:specs.append(('government_court','administration',(a*.38,-b*.20)))
+        if lv>=8:specs.append(('ritual_court','ritual',(a*.62,b*.55)))
+        for asset,role,pref in specs:
+            candidates=[]
+            for angle in (0,90,180,270):
+                ww,hh=sizes0[asset][::1 if angle%180==0 else -1]
+                xx,yy=np.meshgrid(np.arange(-a+ww/2+8,a-ww/2-7,2),np.arange(-b+hh/2+8,b-hh/2-7,2));xx=xx.ravel();yy=yy.ravel()
+                ok=(abs(xx)+ww/2+1.6<a-6.1)&(abs(yy)+hh/2+1.6<b-6.1)
+                pad=(5.5 if lv<7 else 6.5)/2+1.8
+                for line in main_x:ok &= abs(xx-line)>ww/2+pad
+                for line in main_y:ok &= abs(yy-line)>hh/2+pad
+                for _,_,_,q,_ in precincts:
+                    lo,bot,hi,top=q.bounds
+                    ok &= (xx+ww/2+4<lo)|(xx-ww/2-4>hi)|(yy+hh/2+4<bot)|(yy-hh/2-4>top)
+                xx,yy=xx[ok],yy[ok]
+                if not len(xx):continue
+                t=math.radians(angle);front=np.array([-math.sin(t),math.cos(t)]);ex=xx+front[0]*sizes0[asset][1]/2;ey=yy+front[1]*sizes0[asset][1]/2
+                dist=np.minimum(np.min(abs(ex[:,None]-np.array(main_x)),axis=1),np.min(abs(ey[:,None]-np.array(main_y)),axis=1))
+                score=np.hypot(xx-pref[0],yy-pref[1])+.6*dist
+                for j in np.argsort(score)[:5]:
+                    cx,cy=float(xx[j]),float(yy[j]);q=box(cx-ww/2,cy-hh/2,cx+ww/2,cy+hh/2)
+                    if inside.covers(q.buffer(1.6)) and not arteries.intersects(q.buffer(.8)) and all(q.distance(v[3])>=4 for v in precincts):candidates.append((float(score[j]),cx,cy,angle,q))
+            assert candidates,(idx,asset,'no precinct')
+            _,cx,cy,ang,q=min(candidates,key=lambda c:c[0]);precincts.append((asset,(cx,cy),ang,q,role))
+        cuts=unary_union([q.buffer(2.,join_style=2) for _,_,_,q,_ in precincts]);new=[]
+        for rd in roads:
+            if rd['kind']!='lane':new.append(rd);continue
+            g=LineString(rd['points']).difference(cuts)
+            for seg in getattr(g,'geoms',[g]):
+                if seg.geom_type=='LineString' and seg.length>1:new.append(dict(rd,points=list(seg.coords)))
+        roads=new
+        from shapely.ops import nearest_points
+        for asset,c,ang,q,role in precincts:
+            t=math.radians(ang);front=np.array([-math.sin(t),math.cos(t)]);door=np.array(c)+front*(sizes0[asset][1]/2+1.6)
+            options=[]
+            for rd in roads:
+                line=LineString(rd['points']);pt=nearest_points(Point(door),line)[1];link=LineString([door,pt]);area=link.buffer(1.3,cap_style=2)
+                if link.length>.05 and not any(area.intersects(z) for _,_,_,z,_ in precincts):options.append((link.length,link))
+            assert options,(idx,asset,'access')
+            _,link=min(options,key=lambda p:p[0]);road(list(link.coords),1.4,'court_access')
     rp=unary_union([LineString(r['points']).buffer(r['width']/2,cap_style=2,join_style=2) for r in roads]);forbidden=rp.buffer(.45)
     if core is not None:
         forbidden=forbidden.union(core.boundary.buffer(3.1)).union(unary_union([box(px-4.35,py-4.35,px+4.35,py+4.35) for px,py in tower_points]))
@@ -146,23 +236,19 @@ def plan(idx,lib):
             for c,ang in opts:
                 if put(asset,c,ang,sc,zone,role):return True
         return False
-    if lv>=8:
-        # Han: two southern palace precincts at the capital; Wei: axial north court.
-        prefs=[(0,-b*.57)] if idx==11 else [(-a*.42,b*.43)]
-        if idx==10:prefs.append((a*.42,b*.40))
-        for pref in prefs:
-            assert civic('palace',inside,'palace',pref,1.02),(idx,'palace')
-            q=occupied[-1];court=q.buffer(2.1,join_style=2).intersection(inside).difference(forbidden)
-            courts.append(court);forbidden=forbidden.union(court);forbidden_prepared=prep(forbidden)
+    for asset,c,ang,q,role in precincts:
+        assert put(asset,c,ang,1.,inside,role),(idx,asset,'reserved footprint')
+        courts.append(q)
     civic_specs=[]
     if lv>=1:civic_specs.append(('granary',inside,'storage',(-x*.30,-y*.28),.83))
     if lv>=2:civic_specs.append(('market',inside,'commerce',(x*.22,y*.16),.9))
-    if lv>=3:civic_specs.append(('admin',inside,'administration',(a*.25,-b*.18),.9))
+    if 3<=lv<6:civic_specs.append(('admin',inside,'administration',(a*.25,-b*.18),.9))
     if lv>=4:civic_specs.extend([('workshop',outside,'industry',(a*.65,b+10),.8),('market',outside,'commerce',(ax,b+10),.8)])
-    if lv>=5:civic_specs.extend([('barracks',inside,'military',(-a*.55,-b*.56),.90),('granary',inside,'storage',(a*.58,b*.28),.86)])
-    if lv>=6:civic_specs.extend([('ritual',inside,'ritual',(-a*.44,b*.32),.91),('workshop',outside,'industry',(-a-9,ay),.85)])
-    if lv>=8:civic_specs.extend([('market',inside,'commerce',(a*.56,-b*.36),1.),('ritual',inside,'ritual',(a*.58,b*.6),.9),('workshop',inside,'industry',(a*.65,-b*.65),.88)])
-    if lv>=9:civic_specs.extend([('market',inside,'commerce',(-a*.55,b*.1),1.),('granary',inside,'storage',(-a*.6,-b*.52),.9),('barracks',inside,'military',(a*.60,-b*.5),.95)])
+    if lv>=5:civic_specs.extend([('granary',inside,'storage',(a*.58,b*.28),.86)])
+    if lv>=6:civic_specs.extend([('workshop',outside,'industry',(-a-9,ay),.85)])
+    if lv>=8:civic_specs.extend([('market',inside,'commerce',(a*.56,-b*.36),1.),('workshop',inside,'industry',(a*.65,-b*.65),.88)])
+    if lv>=9:civic_specs.extend([('market',inside,'commerce',(-a*.55,b*.1),1.),('granary',inside,'storage',(-a*.6,-b*.52),.9)])
+    if 6<=lv<8:civic_specs.append(('ritual',inside,'ritual',(-a*.44,b*.32),.91))
     for asset,zone,role,pref,sc in civic_specs:
         assert civic(asset,zone,role,pref,sc),(idx,asset,role)
     # Distribute residences among active frontage blocks, then densify selected streets.
