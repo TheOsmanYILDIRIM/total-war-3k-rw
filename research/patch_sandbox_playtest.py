@@ -90,11 +90,14 @@ def patch(files,test=False):
         s+="\n[hiddenAction_sandboxGrant]\nautoTrigger: if memory.initialized == 1 and not self.tags(includes='tw3k_sandbox_funded') and numberOfUnitsInAllTeams(withTag='tw3k_sandbox_max_requested') > 0\naddResources: tw3k_treasury=100000\ntemporarilyAddTags: tw3k_sandbox_funded\n"
         s=put(s,'core',**{'@memory sandboxStepRevision':'float'})
         req=field(sections(s)['action_endTurn'],'requireConditional');assert req.startswith('if ')
-        request="globalSearchForFirstUnit(withTag='tw3k_sandbox_step_requested',relation='any')"
-        step=planning+" and numberOfUnitsInAllTeams(withTag='tw3k_sandbox_step_requested') == 0 and numberOfUnitsInAllTeams(withTag='tw3k_city_initialized') == 192"
+        step=planning+" and numberOfUnitsInAllTeams(withTag='tw3k_sandbox_step_requested') == 0 and numberOfUnitsInAllTeams(withTag='tw3k_sandbox_step_applied') == 0 and numberOfUnitsInAllTeams(withTag='tw3k_city_initialized') == 192"
         s+='\n[action_sandboxNextTurn]\ntext: TEST | Advance all factions\nisActive: if '+step+'\nrequireConditional: if '+step+'\nbuildSpeed: 0s\nai_isDisabled: true\nallowMultipleInQueue: false\nsetUnitMemory: sandboxStepRevision=memory.applied+1\ntemporarilyAddTags: tw3k_sandbox_step_requested\n'
-        s+='\n[hiddenAction_sandboxReady]\nautoTrigger: '+req+' and '+request+' != nullUnit and '+request+".readUnitMemory('sandboxStepRevision',type='float') == memory.applied+1\nalsoTriggerAction: endTurn\n"
+        # Global tag includes the requesting faction itself. Each faction performs
+        # the canonical end-turn effects once, retaining its latch through resolution.
+        end=sections(s)['action_endTurn']
+        s+="\n[hiddenAction_sandboxReady]\nautoTrigger: "+req+" and numberOfUnitsInAllTeams(withTag='tw3k_sandbox_step_requested') > 0 and not self.tags(includes='tw3k_sandbox_step_applied')\nsetUnitMemory: "+field(end,'setUnitMemory')+"\naddResourcesWithLogic: "+field(end,'addResourcesWithLogic')+"\ntemporarilyAddTags: "+field(end,'temporarilyAddTags')+",tw3k_sandbox_step_applied\n"
         s+="\n[hiddenAction_sandboxClearStep]\nautoTrigger: if self.tags(includes='tw3k_sandbox_step_requested') and memory.applied >= memory.sandboxStepRevision\ntemporarilyRemoveTags: tw3k_sandbox_step_requested\n"
+        s+="\n[hiddenAction_sandboxRearm]\nautoTrigger: if self.tags(includes='tw3k_sandbox_step_applied') and numberOfUnitsInAllTeams(withTag='tw3k_sandbox_step_requested') == 0\ntemporarilyRemoveTags: tw3k_sandbox_step_applied\n"
         write('faction.ini',s)
     files['mod-info.txt']=('[mod]\ntitle: 3K V65 Sandbox8 '+('TEST' if test else 'Campaign')+'\nminVersion: 1.15\n').encode()
     return files,report
