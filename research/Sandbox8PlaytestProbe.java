@@ -49,16 +49,17 @@ public final class Sandbox8PlaytestProbe {
         try{GameEngine.isPCOrIOSVersion=true;mod.disabled=false;e.modManager.saveModSelection();e.modManager.applyMods(false,false);}
         finally{GameEngine.isPCOrIOSVersion=oldPc;}
         check(mod.firstError==null,"mod import "+mod.firstError);
-        PlayerTeam.resetTeamRegistry();for(int i=0;i<8;i++){var t=new GameTeam(i,true);t.assignedTeamColorIndex=i;}PlayerTeam.refreshTeamInstances();
-        e.playerTeam=PlayerTeam.k(0);e.tileMap=new TileMap();
-        try(var in=Files.newInputStream(out.resolve("Three_Kingdoms_V65_Sandbox8_Candidate.tmx"))){e.tileMap.loadMapFromStream(in,false);}
+        // Full skirmish loader initializes spatial index, command queue, pathing, map and eight teams.
+        e.currentMapPath=out.resolve("Three_Kingdoms_V65_Sandbox8_Candidate.tmx").toAbsolutePath().toString();
+        e.loadGame(true,com.corrodinggames.rts.gameFramework.GameMode.normal);
+        check(e.hasLoadedLevel,"full game load failed");
         e.tileMap.fogEnabled=false;
         List<CustomUnit> units=new ArrayList<>();Map<String,CustomUnit> found=new HashMap<>();
         for(BaseUnit b:BaseUnit.bE)if(b instanceof CustomUnit u&&!u.isDead){
           String id=u.r().getUnitTypeDescriptionShort();if(id.startsWith("tw3k_")){check(found.put(id,u)==null,"duplicate "+id);units.add(u);}
         }
         check(units.size()==210,"expected 210 spawns, got "+units.size());
-        e.isGameStarted=true;e.hasLoadedLevel=true;e.isStopped=false;e.isPaused=false;
+        e.isGameStarted=true;e.isStopped=false;e.isPaused=false;
         // Real defeat checks, not just manually invoked economy auto-trigger arrays.
         for(int j=0;j<35;j++)for(int i=0;i<8;i++)PlayerTeam.k(i).e(1f);
         for(int i=0;i<8;i++){PlayerTeam p=PlayerTeam.k(i);check(!p.isTeamWipedOut&&!p.isTeamDefeatedTech,"startup defeat "+i);}
