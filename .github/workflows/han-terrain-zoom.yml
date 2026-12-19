@@ -1,0 +1,117 @@
+name: Han terrain zoom regression (no rerender)
+on:
+  push:
+    branches: [research/han-lv4-review]
+    paths:
+      - '.github/workflows/han-terrain-zoom.yml'
+      - 'research/settlement_modules/han_terrain_mask.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: han-production-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 3343e6ec67d5f6e68f2b5f9c520b69a9f7ab8cc5
+          path: s03-source
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/skiko-native.jar
+          key: rwx-skiko-linux-x64-0.150.1-v1
+      - name: Fetch and verify upstream release
+        run: |
+          mkdir -p "$RUNNER_TEMP/rwx" evidence
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/rwx.deb" https://github.com/yomi2539/RWX/releases/download/v1.2.0/RWX-1.2.0-linux-x64.deb
+          echo "4f2ddf73e88cc7760404e7dca396c6327ae335b3679852445ed01a47fe052bb2  $RUNNER_TEMP/rwx.deb" | sha256sum -c
+          dpkg-deb -x "$RUNNER_TEMP/rwx.deb" "$RUNNER_TEMP/rwx"
+          find "$RUNNER_TEMP/rwx" -type f -name '*.jar' > "$RUNNER_TEMP/jars.txt"
+          test -s "$RUNNER_TEMP/jars.txt"
+          # The desktop package omits the Skiko classpath native JAR; restore its pinned upstream dependency.
+          part=org/jetbrains/skiko/skiko-awt-runtime-linux-x64/0.150.1/skiko-awt-runtime-linux-x64-0.150.1.jar
+          verified=0
+          for host in https://repo.maven.apache.org/maven2 https://repo1.maven.org/maven2 https://maven-central.storage-download.googleapis.com/maven2; do
+            if hash=$(curl -fsSL --connect-timeout 10 --max-time 20 "$host/$part.sha1" | tr -d '[:space:]') && [[ "$hash" =~ ^[a-fA-F0-9]{40}$ ]]; then
+              if [[ -f "$RUNNER_TEMP/skiko-native.jar" ]] && echo "$hash  $RUNNER_TEMP/skiko-native.jar" | sha1sum -c; then verified=1; break; fi
+              if curl -fsSL --connect-timeout 10 --max-time 60 "$host/$part" -o "$RUNNER_TEMP/skiko-native.jar" && echo "$hash  $RUNNER_TEMP/skiko-native.jar" | sha1sum -c; then verified=1; break; fi
+            fi
+          done
+          test "$verified" = 1
+          echo "$RUNNER_TEMP/skiko-native.jar" >> "$RUNNER_TEMP/jars.txt"
+      - name: Build separate campaign and TEST packages
+        run: |
+          python3 -m pip install Pillow==12.3.0 numpy==2.3.5 scipy==1.17.0
+          python3 research/settlement_modules/han_terrain_mask.py --source mod-source/mod
+          python3 research/build_v65_sandbox8_economy.py --s03 s03-source --output evidence --secondary
+          python3 research/patch_sandbox_playtest.py evidence/Three_Kingdoms_V65_Sandbox8_Districts.rwmod evidence/playtest
+          if [ ! -f mod-source/mod/templates/districts/slots.template ]; then
+            if [ ! -f /usr/share/fonts/truetype/lato/Lato-Bold.ttf ]; then sudo apt-get update && sudo apt-get install -y fonts-lato; fi
+            python3 research/shared_slots.py mod-source evidence/playtest/source
+            python3 research/organize_campaign.py evidence/playtest --pack-source evidence/playtest/source
+          else
+            python3 research/organize_campaign.py evidence/playtest --pack-source mod-source
+          fi
+          cp research/vanilla_economy_reference.tsv research/vanilla_gdp_reference.tsv evidence/
+          mkdir -p "$RUNNER_TEMP/classes"
+          CP=$(paste -sd: "$RUNNER_TEMP/jars.txt")
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('research/Sandbox8PlaytestProbe.java')
+          s=p.read_text()
+          needle='        menuRegression(e,units,out,test,faction,ctrl);'
+          assert s.count(needle)==1
+          p.write_text(s.replace(needle,'        HanDayNightProbe.checkRuntime(e,units,ctrl,out,test);\n'+needle))
+          PY
+          javac -cp "$CP" -d "$RUNNER_TEMP/classes" research/SettlementNameplateProbe.java research/Sandbox8DistrictProbe.java research/Sandbox8PlaytestProbe.java research/settlement_modules/HanDayNightProbe.java
+      - name: Native player-input regression
+        run: |
+          set -o pipefail
+          CP=$(paste -sd: "$RUNNER_TEMP/jars.txt")
+          ASSETS=$(find "$RUNNER_TEMP/rwx" -type d -name assets | head -n 1)
+          export LIBGL_ALWAYS_SOFTWARE=1
+          for mode in normal test; do
+            SESSION="$RUNNER_TEMP/playtest-$mode"
+            mkdir -p "$SESSION/mods/units/Sandbox8"
+            FILE=TW3K_V65_Mapless.rwmod
+            if [ "$mode" = test ]; then FILE=TW3K_V65_TEST_Mapless.rwmod; fi
+            python3 -m zipfile -e "evidence/playtest/$FILE" "$SESSION/mods/units/Sandbox8"
+            OUT="$GITHUB_WORKSPACE/evidence"
+            (cd "$SESSION" && XDG_DATA_HOME="$SESSION/data" timeout 600 java -Xmx4g "-Dlaunch.dir=$SESSION" "-Drwx.assetsDir=$ASSETS" "-Dsandbox.test=$([ "$mode" = test ] && echo true || echo false)" -cp "$RUNNER_TEMP/classes:$CP" Sandbox8PlaytestProbe "$OUT") > "$OUT/$mode-player.log" 2>&1 || { tail -n 80 "$OUT/$mode-player.log"; exit 1; }
+            grep HAN_DAYNIGHT_NATIVE_PASS "$OUT/$mode-player.log"
+            grep SANDBOX_PLAYER_PASS "$OUT/$mode-player.log"
+            grep DECAL_MENU_PLAYER_PASS "$OUT/$mode-player.log"
+            if [ "$mode" = test ]; then grep VANILLA_SOURCE_FOOD_PASS "$OUT/$mode-player.log"; grep VANILLA_SOURCE_GDP_PASS "$OUT/$mode-player.log"; grep VANILLA_TREASURY_PASS "$OUT/$mode-player.log"; grep SHARED_SLOT_TURN_PASS "$OUT/$mode-player.log"; grep SANDBOX_TEST_UI_PASS "$OUT/$mode-player.log"; fi
+          done
+          sha256sum evidence/playtest/*.rwmod
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: han-terrain-zoom-evidence
+          path: |
+            evidence/playtest/*.rwmod
+            evidence/playtest/layout_report.json
+            evidence/*-player.log
+            evidence/*_daynight_*.png
+          if-no-files-found: error
+          retention-days: 14
+      - name: Commit tested terrain fix only
+        if: success()
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/research/han-lv4-review | cut -f1)" = "$GITHUB_SHA"
+          git add mod-source/mod/units/controllers/controller.ini mod-source/mod/assets/ui/han_terrain_sector.png
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Fix terrain mask visibility across camera zoom levels'
+          git push origin HEAD:refs/heads/research/han-lv4-review

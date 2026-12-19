@@ -88,7 +88,9 @@ def install(tiers, source, commit, report):
             assert city[key]['frame']==CITY_FRAME.replace('${hanPhaseSeconds}',str(seconds)),(seconds,key)
         for frame,name,_,_ in colors:
             assert ctrl['decal_hanTerrain'+name.title()]['isVisible']==f"if ({CLOCK.replace('${hanPhaseSeconds}',str(seconds))}) == {frame}",(seconds,name)
-    report.write_text(json.dumps({'source_commit':commit,'phase_order':PHASES,'seconds_per_phase':SECONDS,'test_seconds_per_phase':TEST_SECONDS,'tiers':specs,'atlas_rgba_bytes':sum(x['atlas'][0]*x['atlas'][1]*4 for x in specs),'terrain':{'world_width':17840,'world_height':14040,'overlay_size':40000,'one_visible_overlay':True,'extra_units':0,'extra_auto_triggers':0,'limitation':'Device GPU cost and fog/culling outside tested campaign not certified'}},indent=2))
+    from han_terrain_mask import install as install_terrain_mask
+    install_terrain_mask(source)
+    report.write_text(json.dumps({'source_commit':commit,'phase_order':PHASES,'seconds_per_phase':SECONDS,'test_seconds_per_phase':TEST_SECONDS,'tiers':specs,'atlas_rgba_bytes':sum(x['atlas'][0]*x['atlas'][1]*4 for x in specs),'terrain':{'world_width':17840,'world_height':14040,'sector_size':2048,'sectors':63,'extra_units':0,'extra_auto_triggers':1,'limitation':'Device GPU cost and fog/culling outside tested campaign not certified'}},indent=2))
     print('HAN_RUNTIME_INSTALL_PASS 12 verified atlases, single existing controller')
 if __name__=='__main__':
     a=argparse.ArgumentParser(); a.add_argument('--tiers',type=Path,required=True);a.add_argument('--source',type=Path,required=True);a.add_argument('--commit',required=True);a.add_argument('--report',type=Path,required=True);v=a.parse_args();install(v.tiers,v.source,v.commit,v.report)
