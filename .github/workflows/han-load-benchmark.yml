@@ -24,7 +24,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/skiko-native.jar
-          key: rwx-skiko-linux-x64-0.150.1-v1
+          key: rwx-skiko-linux-x64-0.156.1-v1
       - name: Fetch and verify upstream release
         run: |
           mkdir -p "$RUNNER_TEMP/rwx" evidence
@@ -34,7 +34,7 @@ jobs:
           find "$RUNNER_TEMP/rwx" -type f -name '*.jar' > "$RUNNER_TEMP/jars.txt"
           test -s "$RUNNER_TEMP/jars.txt"
           # The desktop package omits the Skiko classpath native JAR; restore its pinned upstream dependency.
-          part=org/jetbrains/skiko/skiko-awt-runtime-linux-x64/0.150.1/skiko-awt-runtime-linux-x64-0.150.1.jar
+          part=org/jetbrains/skiko/skiko-awt-runtime-linux-x64/0.156.1/skiko-awt-runtime-linux-x64-0.156.1.jar
           verified=0
           for host in https://repo.maven.apache.org/maven2 https://repo1.maven.org/maven2 https://maven-central.storage-download.googleapis.com/maven2; do
             if hash=$(curl -fsSL --connect-timeout 10 --max-time 20 "$host/$part.sha1" | tr -d '[:space:]') && [[ "$hash" =~ ^[a-fA-F0-9]{40}$ ]]; then
@@ -79,7 +79,7 @@ jobs:
           for variant in baseline optimized; do
           for mode in normal test; do
             SESSION="$RUNNER_TEMP/playtest-$variant-$mode"
-            mkdir -p "$SESSION/mods/units/Sandbox8"
+            mkdir -p "$SESSION/data/rwx/mods/units/Sandbox8"
             FILE=TW3K_V65_Mapless.rwmod
             if [ "$mode" = test ]; then FILE=TW3K_V65_TEST_Mapless.rwmod; fi
             cp "evidence/playtest/$FILE" "evidence/$variant/$FILE"
@@ -92,7 +92,7 @@ jobs:
           print("HAN_DEFAULT_PACK_EQUIVALENCE_PASS")
           PY
             fi
-            python3 -m zipfile -e "evidence/$variant/$FILE" "$SESSION/mods/units/Sandbox8"
+            python3 -m zipfile -e "evidence/$variant/$FILE" "$SESSION/data/rwx/mods/units/Sandbox8"
             OUT="$GITHUB_WORKSPACE/evidence/$variant"
             cp evidence/vanilla_economy_reference.tsv evidence/vanilla_gdp_reference.tsv "$OUT/"
             python - "$OUT" <<'PY'
@@ -105,7 +105,7 @@ jobs:
               if p.is_dir():shutil.copytree(p,dest,dirs_exist_ok=True)
               else:shutil.copy2(p,dest)
           PY
-            (cd "$SESSION" && XDG_DATA_HOME="$SESSION/data" timeout 600 java -Xmx4g "-Dlaunch.dir=$SESSION" "-Drwx.assetsDir=$ASSETS" "-Dsandbox.test=$([ "$mode" = test ] && echo true || echo false)" -cp "$RUNNER_TEMP/classes:$CP" Sandbox8PlaytestProbe "$OUT") > "$OUT/$mode-player.log" 2>&1 || { tail -n 80 "$OUT/$mode-player.log"; exit 1; }
+            (cd "$SESSION" && XDG_DATA_HOME="$SESSION/data" timeout 600 java --enable-native-access=ALL-UNNAMED -Xmx4g "-Dlaunch.dir=$SESSION" "-Drwx.assetsDir=$ASSETS" "-Dsandbox.test=$([ "$mode" = test ] && echo true || echo false)" -cp "$RUNNER_TEMP/classes:$CP" Sandbox8PlaytestProbe "$OUT") > "$OUT/$mode-player.log" 2>&1 || { tail -n 80 "$OUT/$mode-player.log"; exit 1; }
             grep HAN_DAYNIGHT_NATIVE_PASS "$OUT/$mode-player.log"
             grep SANDBOX_PLAYER_PASS "$OUT/$mode-player.log"
             grep DECAL_MENU_PLAYER_PASS "$OUT/$mode-player.log"
