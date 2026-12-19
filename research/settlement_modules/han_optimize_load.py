@@ -135,8 +135,14 @@ def compile_presentation(files):
     return {'sites':len(sites),'original_decals':len(d)-1,'compiled_decals_by_kind':kind_counts,'digits_before':45,'digits_after':15}
 
 def compile_panel(files):
-    d=parse(files[PANEL]);card=parse(files[CARD]);slot='0'
-    for n in range(6,0,-1):slot=f"select(eventSource.tags(includes='tw3k_ui_slot_{n}'),{n},{slot})"
+    d=parse(files[PANEL]);card=parse(files[CARD])
+    slot="eventSource.readUnitMemory('uiSlotIndex',type='float')"
+    assert 'hiddenAction_hanSlotIdentity' not in card
+    card['core']['@memory uiSlotIndex']='float'
+    card['hiddenAction_hanSlotIdentity']={'autoTriggerOnEvent':'created','setUnitMemory':'uiSlotIndex=${slotIndex}'}
+    for n in range(1,7):
+        leaf=parse(files[f'units/ui/slot_{n}.ini'])['core']
+        assert leaf['@global slotIndex']==str(n) and leaf['tags']==f'tw3k_ui_card,tw3k_ui_slot_{n}'
     out={};removed=0
     for name,sec in d.items():
         m=re.fullmatch(r'hiddenAction_slot([1-6])_(build|upgrade|demolish)_([a-z]+)',name)
@@ -156,7 +162,7 @@ def compile_panel(files):
         proto=normalized(sec,1)
         for n in range(2,7):assert normalized(d[f'hiddenAction_slot{n}_{op}_{kind}'],n)==proto,(op,kind,n)
         new=proto.copy();new['autoTriggerOnEvent']=new['autoTriggerOnEvent'].replace('_SLOT','')
-        new['requireConditional']=new['requireConditional'].replace("eventSource.tags(includes='tw3k_ui_slot_SLOT')",f'({slot} > 0)').replace('SLOT',slot)
+        new['requireConditional']=new['requireConditional'].replace("eventSource.tags(includes='tw3k_ui_slot_SLOT')",f'({slot} >= 1 and {slot} <= 6)').replace('SLOT',slot)
         if op=='build':new['setUnitMemory']=new['setUnitMemory'].replace('SLOT',slot)
         out[f'hiddenAction_sharedSlot_{op}_{kind}']=new
         key=f'action_{op}_{kind}';assert card[key]['sendMessageWithTags']==f'tw3k_ui_{op}_{kind}_${{slotIndex}}'
