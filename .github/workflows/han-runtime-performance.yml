@@ -30,10 +30,14 @@ jobs:
         with:
           path: ${{ runner.temp }}/skiko-native.jar
           key: rwx-skiko-linux-x64-0.156.1-v1
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/rwx.deb
+          key: rwx-1.2.1-linux-x64-238b37b600f66d03
       - name: Fetch and verify upstream release
         run: |
           mkdir -p "$RUNNER_TEMP/rwx" evidence
-          curl --fail --location --retry 3 -o "$RUNNER_TEMP/rwx.deb" https://github.com/yomi2539/RWX/releases/download/v1.2.1/RWX-1.2.1-linux-x64.deb
+          if [ ! -f "$RUNNER_TEMP/rwx.deb" ]; then curl --fail --location --retry 3 -o "$RUNNER_TEMP/rwx.deb" https://github.com/yomi2539/RWX/releases/download/v1.2.1/RWX-1.2.1-linux-x64.deb; fi
           echo "238b37b600f66d03881f39de30c2792d2b9941dc294e61761de0179811e7aa8b  $RUNNER_TEMP/rwx.deb" | sha256sum -c
           dpkg-deb -x "$RUNNER_TEMP/rwx.deb" "$RUNNER_TEMP/rwx"
           find "$RUNNER_TEMP/rwx" -type f -name '*.jar' > "$RUNNER_TEMP/jars.txt"
@@ -195,6 +199,8 @@ jobs:
             evidence/runtime_benchmark.json
             evidence/baseline/*-player.log
             evidence/optimized/*-player.log
+            evidence/baseline/vanilla_*_turn_*.csv
+            evidence/optimized/vanilla_*_turn_*.csv
             evidence/optimized/*.rwmod
           if-no-files-found: error
           retention-days: 14

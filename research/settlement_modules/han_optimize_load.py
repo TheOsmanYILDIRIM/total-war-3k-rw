@@ -288,6 +288,16 @@ def runtime_compile(files):
     f['hiddenAction_hanPolicySnapshot']={
         'autoTrigger':"if memory.ready == 1 and memory.hanPolicyRevision != memory.readyRevision and self.customTarget1 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 1 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and memory.readyRevision == memory.applied+1",
         'setUnitMemory':'hanTerritoryCount='+COUNT+', '+', '.join(name+'='+expr.replace('memory.appliedTaxLevel','memory.taxLevel') for name,_,expr in POLICY.values())+', hanCorruption='+CORR.replace(COUNT,'memory.hanTerritoryCount')+', hanPolicyRevision=memory.readyRevision'}
+    # The ready command can prepare the same shared snapshot immediately. The
+    # phase-1 auto trigger remains a fallback for older saves already ready.
+    f['hiddenAction_hanPolicySnapshot']['requireConditional']='if memory.ready == 1 and memory.hanPolicyRevision != memory.readyRevision'
+    ready_actions=0
+    for sec,fields in f.items():
+        if fields.get('setUnitMemory')=='ready=1, readyRevision=memory.applied+1':
+            assert sec in ('action_endTurn','hiddenAction_sandboxReady'),sec
+            assert 'alsoTriggerAction' not in fields,sec
+            fields['alsoTriggerAction']='hanPolicySnapshot';ready_actions+=1
+    assert ready_actions in (1,2),ready_actions
     # Unit references are resolved once per economy snapshot (not permanent,
     # so changed ownership / absent capitals behave exactly as before).
     base=cfg['templates/base/capital.template'];base['core']['@memory hanRegionCapital']='unit'
