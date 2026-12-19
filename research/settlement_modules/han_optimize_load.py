@@ -382,9 +382,58 @@ def runtime_compile(files):
     return {'runtime_groups':groups_report,'idle_turn_checks_before':total_before,'idle_turn_checks_after':sum(map(len,groups.values())),'region_lookup_templates':lookup_count,'region_lookups_per_snapshot_before':13,'region_lookups_per_snapshot_after':1,'faction_policy_snapshots_per_turn':8,'automatic_trigger_defs_removed':trigger_defs,'fixed_slot_fields_folded':fixed}
 
 
+
+# No runtime table or per-frame cache: skip irrelevant prefix scans; preserve
+# the original ordered proportional allocation for the partial-supply case.
+FOOD_FAST_MARK='templates/mechanics/han_food_fast_marker.template'
+
+def food_fast_compile(files):
+    assert RUNTIME_MARK in files and FOOD_FAST_MARK not in files
+    orig=dict(files);pairs=0;sites=0;fields=0
+    # RW numeric unit context returns 0 for a missing unit; search once rather
+    # than search to test null and again to read the exact same unit.
+    pattern=re.compile(r"select\((globalSearchForFirstUnit\(withTag='tw3k_region_[a-zA-Z0-9_]+',relation='own'\))==nullUnit,0,\1\.readUnitMemory\('foodNeed',type='float'\)\)")
+    for name,b in orig.items():
+        if not SITE.fullmatch(name):continue
+        d=parse(b);v=d['core'].get('@global siteFoodprefix')
+        assert v is not None,name
+        q,n=pattern.subn(r"\1.readUnitMemory('foodNeed',type='float')",v)
+        assert q.count('globalSearchForFirstUnit(')==v.count('globalSearchForFirstUnit(')-n,name
+        if n:
+            d['core']['@global siteFoodprefix']=q;files[name]=dump(d)
+        pairs+=n;sites+=1
+    # Keep exact old arithmetic when ration is partial. Zero need or zero
+    # ration produces zero import regardless of prefix. With full supply
+    # and total <=4096, nonnegative integer needs/prefixes imply both
+    # integer products <= 2**24, so binary32 multiplication and quotient
+    # are exact. No rounding/order change for the current campaign domain.
+    ration="self.customTarget2.readUnitMemory('foodRation',type='float')"
+    need="self.customTarget2.readUnitMemory('foodNeedSnapshot',type='float')"
+    for name,b in orig.items():
+        if not name.startswith('templates/') or not name.endswith('.template'):continue
+        d=parse(b)
+        for section,sec in d.items():
+            if section!='hiddenAction_foodAllocate' or 'setUnitMemory' not in sec:continue
+            v=sec['setUnitMemory']
+            if not v.startswith('foodPrefix=${siteFoodprefix}, '):continue
+            prefix='select(memory.foodNeed == 0 or '+ration+' == 0 or ('+ration+' == '+need+' and '+need+' <= 4096),0,${siteFoodprefix})'
+            sec['setUnitMemory']=v.replace('foodPrefix=${siteFoodprefix}, ','foodPrefix='+prefix+', ',1)
+            files[name]=dump(d);fields+=1
+    # Prefix is scratch state, not a persisted gameplay output used elsewhere.
+    for name,b in files.items():
+        if not name.endswith(('.ini','.template')):continue
+        for section,sec in parse(b).items():
+            if section=='hiddenAction_foodAllocate':continue
+            assert all('memory.foodPrefix' not in v and "readUnitMemory('foodPrefix'" not in v for v in sec.values()),(name,section)
+    assert sites==192 and pairs>500 and fields==17,(sites,pairs,fields)
+    files[FOOD_FAST_MARK]=dump({'core':{}})
+    assert all(files[n]==v for n,v in orig.items() if not n.endswith(('.ini','.template')) or n.startswith('units/controllers/'))
+    return {'food_prefix_sites':sites,'redundant_food_searches_removed':pairs,'fast_allocate_templates':fields,'extra_runtime_memory':0}
+
+
 def optimize(files):
     assert MARK not in files,'already optimized'
-    orig=dict(files);stats={**compile_presentation(files),**compile_panel(files),**compile_districts(files),**factor_shared_calls(files),**runtime_compile(files)}
+    orig=dict(files);stats={**compile_presentation(files),**compile_panel(files),**compile_districts(files),**factor_shared_calls(files),**runtime_compile(files),**food_fast_compile(files)}
     assert all(files[n]==b for n,b in orig.items() if not n.endswith(('.ini','.template')))
     assert all(files[n]==b for n,b in orig.items() if n.startswith('units/controllers/'))
     stats['changed_files']=sum(files.get(n)!=b for n,b in orig.items());stats['new_files']=len(set(files)-set(orig));return stats
@@ -400,6 +449,7 @@ def patch(target):
         if MARK in orig:
             stats=factor_shared_calls(files)
             if RUNTIME_MARK not in files:stats.update(runtime_compile(files))
+            if FOOD_FAST_MARK not in files:stats.update(food_fast_compile(files))
             elif not stats['nested_bundles']:print('Zaten optimize edilmis.');return
         else:stats=optimize(files)
         fd,tmpname=tempfile.mkstemp(prefix='.han-load-',suffix='.tmp',dir=target.parent);os.close(fd);tmp=Path(tmpname)

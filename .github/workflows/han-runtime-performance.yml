@@ -1,7 +1,7 @@
-name: Han runtime performance regression
+name: Han food fast path benchmark
 on:
   push:
-    branches: [research/han-lv4-review]
+    branches: [research/han-food-fastpath]
     paths:
       - '.github/workflows/han-runtime-performance.yml'
       - 'research/settlement_modules/han_optimize_load.py'
@@ -66,7 +66,7 @@ jobs:
             python3 research/organize_campaign.py evidence/playtest --pack-source mod-source --no-load-optimize
           fi
           python3 research/organize_campaign.py "$RUNNER_TEMP/default-optimized" --pack-source mod-source
-          git fetch --no-tags --depth=1 origin 14f33668771e6af216f420894548c6552537f102
+          git fetch --no-tags --depth=1 origin eda988891d5efbdf2111cc7ca3ad6517eb2cdf27
           git show 14f33668771e6af216f420894548c6552537f102:research/settlement_modules/han_optimize_load.py > "$RUNNER_TEMP/previous_optimizer.py"
           cp research/vanilla_economy_reference.tsv research/vanilla_gdp_reference.tsv evidence/
           mkdir -p "$RUNNER_TEMP/classes"
@@ -79,6 +79,7 @@ jobs:
           assert s.count(needle)==1
           s=s.replace(needle,'        HanDayNightProbe.checkRuntime(e,units,ctrl,out,test);\n        idleBenchmark(e);\n'+needle)
           s=s.replace('ticks(e,480);','measuredTurn(e,ctrl,480);')
+          s=s.replace('          System.out.println("SANDBOX_TEST_UI_PASS', '          foodStress(e,units,out,faction,ctrl);\n          System.out.println("SANDBOX_TEST_UI_PASS')
           at='  static void check(boolean ok,String message)'
           assert s.count(at)==1
           methods='''  static long cpu(){return java.lang.management.ManagementFactory.getThreadMXBean().getCurrentThreadCpuTime();}
@@ -96,6 +97,39 @@ jobs:
                   done=i+1;System.out.println("HAN_TURN_CPU_NS "+(cpu()-t)+" ticks="+done+" revision="+value(ctrl,"turn"));
                 }
               }
+            }
+            static void foodStress(GameEngine e,List<CustomUnit> units,Path out,CustomUnit faction,CustomUnit ctrl)throws Exception{
+              var pool=com.corrodinggames.rts.game.units.custom.condition.resources.Resource.b("g_tw3k_food_pool");
+              check(pool!=null,"food pool resource missing");
+              List<CustomUnit> sites=new ArrayList<>(), factions=new ArrayList<>();
+              Set<String> ids=new HashSet<>();
+              for(String l:Files.readAllLines(out.resolve("sandbox8_construction.tsv")))ids.add("tw3k_campaign_"+l.split("\\\t")[0]);
+              for(CustomUnit u:units){String id=u.r().getUnitTypeDescriptionShort();if(ids.contains(id))sites.add(u);if(id.startsWith("tw3k_campaign_faction_"))factions.add(u);}
+              sites.sort(Comparator.comparing(u->u.r().getUnitTypeDescriptionShort()));
+              factions.sort(Comparator.comparingInt(u->u.team.teamId));
+              check(sites.size()==192&&factions.size()==8,"stress topology");
+              float[] demand=new float[8];for(CustomUnit u:sites)demand[u.team.teamId]+=value(u,"foodConsumed");
+              check(Arrays.stream(new int[]{(int)demand[0],(int)demand[1],(int)demand[2],(int)demand[3],(int)demand[4],(int)demand[5],(int)demand[6],(int)demand[7]}).allMatch(v->v>0),"missing demand");
+              StringBuilder csv=new StringBuilder("scenario,iteration,id,team,need,import,shortfall,population,support,order,netIncome\\n");
+              for(int scenario=0;scenario<3;scenario++)for(int iter=0;iter<9;iter++){
+                for(CustomUnit u:sites){SettlementNameplateProbe.seed(u,"taxExempt",1);SettlementNameplateProbe.seed(u,"food",0);}
+                for(CustomUnit u:factions){float need=demand[u.team.teamId];pool.a(u,scenario==0?0:scenario==1?(int)need/2:need);}
+                e.playerTeam=faction.team;float before=value(ctrl,"turn");
+                clickAction(e,faction,"sandboxNextTurn");
+                long start=cpu();int ticksToDone=0;
+                for(int i=0;i<480;i++){ticks(e,1);if(value(ctrl,"turn")==before+1&&value(ctrl,"phase")==0){ticksToDone=i+1;break;}}
+                long cost=cpu()-start;check(ticksToDone>0,"stress turn stalled");
+                ticks(e,40);
+                double[] imported=new double[8], needs=new double[8];
+                for(CustomUnit u:sites){int team=u.team.teamId;imported[team]+=value(u,"foodImport");needs[team]+=value(u,"foodNeed");
+                  csv.append(scenario+","+iter+","+u.r().getUnitTypeDescriptionShort()+","+team+","+value(u,"foodNeed")+","+value(u,"foodImport")+","+value(u,"foodShortfall")+","+value(u,"population")+","+value(u,"support")+","+value(u,"publicOrder")+","+value(u,"netIncome")+"\\n");
+                  check(value(u,"foodShortfall")==value(u,"foodNeed")-value(u,"foodImport"),"shortfall");
+                }
+                for(CustomUnit u:factions){int team=u.team.teamId;float ration=value(u,"foodRation"),need=value(u,"foodNeedSnapshot");check(need==needs[team]&&ration==imported[team],"food conservation "+scenario+" "+team+" "+ration+"/"+imported[team]);check(scenario==0?ration==0:scenario==1?ration>0&&ration<need:ration==need&&need>0,"stress scenario wrong "+scenario+" "+team);}
+                System.out.println("HAN_FOOD_STRESS_CPU "+scenario+" "+iter+" "+cost+" "+ticksToDone);
+              }
+              Files.writeString(out.resolve("vanilla_food_stress_turn_35.csv"),csv.toString());
+              System.out.println("HAN_FOOD_STRESS_PASS 27 actual turns; 192 sites; zero, partial, full ration");
             }
           '''
           p.write_text(s.replace(at,methods+at))
@@ -143,7 +177,7 @@ jobs:
             grep HAN_DAYNIGHT_NATIVE_PASS "$OUT/$mode-player.log"
             grep SANDBOX_PLAYER_PASS "$OUT/$mode-player.log"
             grep DECAL_MENU_PLAYER_PASS "$OUT/$mode-player.log"
-            if [ "$mode" = test ]; then grep VANILLA_SOURCE_FOOD_PASS "$OUT/$mode-player.log"; grep VANILLA_SOURCE_GDP_PASS "$OUT/$mode-player.log"; grep VANILLA_TREASURY_PASS "$OUT/$mode-player.log"; grep SHARED_SLOT_TURN_PASS "$OUT/$mode-player.log"; grep SANDBOX_TEST_UI_PASS "$OUT/$mode-player.log"; fi
+            if [ "$mode" = test ]; then grep HAN_FOOD_STRESS_PASS "$OUT/$mode-player.log"; grep VANILLA_SOURCE_FOOD_PASS "$OUT/$mode-player.log"; grep VANILLA_SOURCE_GDP_PASS "$OUT/$mode-player.log"; grep VANILLA_TREASURY_PASS "$OUT/$mode-player.log"; grep SHARED_SLOT_TURN_PASS "$OUT/$mode-player.log"; grep SANDBOX_TEST_UI_PASS "$OUT/$mode-player.log"; fi
           done
           done
           sha256sum evidence/{baseline,optimized}/*.rwmod
@@ -187,6 +221,12 @@ jobs:
           ledgers=list((root/"baseline").glob("vanilla_*_turn_*.csv"))
           assert len(ledgers)>=6,len(ledgers)
           for p in ledgers:assert p.read_bytes()==(root/"optimized"/p.name).read_bytes(),p.name
+          import statistics
+          for variant in ("baseline","optimized"):
+              log=(root/variant/"test-player.log").read_text()
+              rows=[tuple(map(int,x)) for x in re.findall(r"HAN_FOOD_STRESS_CPU (\d+) (\d+) (\d+) (\d+)",log)]
+              assert len(rows)==27,(variant,len(rows))
+              result[variant+"_food_stress"]={str(i):{"median_cpu_ns":statistics.median([cpu for scenario,iteration,cpu,ticks in rows if scenario==i and iteration>=2]),"ticks":[ticks for scenario,iteration,cpu,ticks in rows if scenario==i]} for i in range(3)}
           result["identical_economy_ledgers"]=len(ledgers)
           (root/"runtime_benchmark.json").write_text(json.dumps(result,indent=2))
           print("HAN_RUNTIME_PERF_PASS",json.dumps(result))
@@ -202,5 +242,6 @@ jobs:
             evidence/baseline/vanilla_*_turn_*.csv
             evidence/optimized/vanilla_*_turn_*.csv
             evidence/optimized/*.rwmod
+            research/settlement_modules/han_optimize_load.py
           if-no-files-found: error
           retention-days: 14
