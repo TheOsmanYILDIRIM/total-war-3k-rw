@@ -1,9 +1,5 @@
 name: Han load compiler benchmark (no rerender)
 on:
-  push:
-    branches: [research/han-lv4-review]
-    paths:
-      - '.github/workflows/han-load-benchmark.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -32,8 +28,8 @@ jobs:
       - name: Fetch and verify upstream release
         run: |
           mkdir -p "$RUNNER_TEMP/rwx" evidence
-          curl --fail --location --retry 3 -o "$RUNNER_TEMP/rwx.deb" https://github.com/yomi2539/RWX/releases/download/v1.2.0/RWX-1.2.0-linux-x64.deb
-          echo "4f2ddf73e88cc7760404e7dca396c6327ae335b3679852445ed01a47fe052bb2  $RUNNER_TEMP/rwx.deb" | sha256sum -c
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/rwx.deb" https://github.com/yomi2539/RWX/releases/download/v1.2.1/RWX-1.2.1-linux-x64.deb
+          echo "238b37b600f66d03881f39de30c2792d2b9941dc294e61761de0179811e7aa8b  $RUNNER_TEMP/rwx.deb" | sha256sum -c
           dpkg-deb -x "$RUNNER_TEMP/rwx.deb" "$RUNNER_TEMP/rwx"
           find "$RUNNER_TEMP/rwx" -type f -name '*.jar' > "$RUNNER_TEMP/jars.txt"
           test -s "$RUNNER_TEMP/jars.txt"
