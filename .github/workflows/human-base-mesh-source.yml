@@ -1,0 +1,35 @@
+name: Fetch original human base mesh
+on:
+  push:
+    branches: [assets/human-base-mesh-source]
+    paths: ['.github/workflows/human-base-mesh-source.yml']
+permissions:
+  contents: read
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Fetch official CC0 bundle and verify archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          file=output/human-base-meshes-bundle-v1.4.1.zip
+          for base in https://download.blender.org https://mirror.blender.org https://mirror.nju.edu.cn/blender; do
+            if curl --fail --location --retry 2 --connect-timeout 15 --max-time 90 "$base/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.4.1.zip" -o "$file" && test "$(stat -c%s "$file")" = 50643039 && unzip -tq "$file"; then
+              printf '%s\n' "$base/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.4.1.zip" > output/SOURCE.txt
+              break
+            fi
+            rm -f "$file"
+          done
+          test -s "$file"
+          (cd output && sha256sum human-base-meshes-bundle-v1.4.1.zip > SHA256SUMS)
+          unzip -l "$file"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: human-base-meshes-v1.4.1-original
+          path: output/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
