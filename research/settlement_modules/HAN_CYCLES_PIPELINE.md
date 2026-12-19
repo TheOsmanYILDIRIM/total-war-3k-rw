@@ -30,3 +30,15 @@ Isolated `research/han-resource-3d` candidate, based on verified runtime v2 (not
 
 ### Resource review V1 — verified render candidate
 Run [50502222313](https://github.com/TheOsmanYILDIRIM/total-war-3k-rw/actions/runs/50502222313) passed all 41 jobs at e3d031dbd65a603e2648ca46cb2fa470e12aeb07: 39 geometry preflights, 39 four-phase render jobs and aggregate review. Review artifact [17315074627](https://github.com/TheOsmanYILDIRIM/total-war-3k-rw/actions/runs/50502222313/artifacts/17315074627), 3,065,343 bytes; ZIP CRC and four contact sheets opened, manifest records 39 unique scene hashes and 156 RGBA renders. Individual model NPZ, layout, lanterns and four PNGs are separate run artifacts. First run 50501991810 exposed sub-ground animal legs and ore meshes; corrected ground coordinates and added full-library preflight. Visual review: mines and workshops within their families remain too similar at game scale; water is a rectangular basin preview, not map-aware shoreline. These are real 3D candidates, not approved replacements. No active game files changed; preserve verified runtime v2 and all city assets.
+
+## Approved livestock source library — 2026-12-19
+User approved the textured, rigged horse, cow, sheep and goat models and explicitly requested permanent Drive and GitHub archival for later use, not scene integration. Each GLB contains 21 joints and five static pose clips (neutral, head_down, look_left, step, tail_swing); source orientation is X forward, Z up. Use the included `bake_pose.py` to produce a textured static mesh per instance; requires NumPy and SciPy. No live game files changed. These approved animals supersede the rough procedural animal proposals only when a later scene revision explicitly imports them; all other resource compositions remain unapproved. Preview scripts may need the earlier textured-source directory; baking does not. Extreme joint angles may stretch locally. This is not an animation-cycle or IK rig.
+
+Exact approved archive: [Han_Animals_Rigged.zip on Drive](https://drive.google.com/file/d/13Lp6-wE6XksKX43x6t8zKP_lhjjj2AQm/view), 33,433,416 bytes, SHA-256 `e77be965434a986cd944ca612ecf6cfad2103e33cf343a8d3497e5647c2a245a`. ZIP CRC passed. Drive metadata returned matching SHA-256 and size. GitHub stores the exact same archive as 43 ordered binary chunks (42 x 786432 bytes + 403272 bytes) in the existing `han_inputs/animals-rigged-00.bin` through `animals-rigged-42.bin`; each Git blob SHA verified against local bytes. Separate filename prefix keeps existing city `part-*.bin` inputs untouched. Restore from `research/settlement_modules`:
+
+```sh
+cat han_inputs/animals-rigged-*.bin > /tmp/Han_Animals_Rigged.zip
+printf '%s  %s\n' e77be965434a986cd944ca612ecf6cfad2103e33cf343a8d3497e5647c2a245a /tmp/Han_Animals_Rigged.zip | sha256sum -c -
+unzip -t /tmp/Han_Animals_Rigged.zip
+```
+Archive contains the four GLBs, `rig_manifest.json`, `bake_pose.py`, `rig_animals.py`, `preview_poses.py`, README and three visual review PNGs. Do not treat this archival approval as approval of water basins, mine geometry, vegetation or full resource layouts.
