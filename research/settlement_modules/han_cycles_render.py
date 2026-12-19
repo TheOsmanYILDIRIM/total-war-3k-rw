@@ -8,12 +8,24 @@ from PIL import Image
 from han_material_calibrate import PROFILES, calibrate
 
 MAT=list(PROFILES)
-ROUGH=[.85,.76,.68,.96,.92,.88,.94,.78,.78,.62,.74,.90]
+LIGHTING_PROFILE='han-readable-v2'
+# Material-specific saturation, value, roughness and normal strength multipliers.
+# Values are scene-linear shader controls; the original texture images and UVs stay intact.
+SURFACES={
+ 'plaster':(.84,1.04,.87,1.0), 'timber':(1.08,1.12,.77,1.05),
+ 'roof_tile':(.78,1.13,.59,1.12), 'thatch':(1.18,1.15,.96,1.18),
+ 'rammed_earth':(.86,1.04,.92,1.0), 'stone':(.76,1.10,.86,1.08),
+ 'cloth':(1.03,1.08,.94,1.0), 'dark_wood':(1.04,1.18,.78,1.04),
+ 'wood_plank':(1.09,1.10,.79,1.08), 'roof_ridge':(.81,1.10,.62,1.06),
+ 'red_timber':(1.07,1.12,.75,1.0), 'furnace_clay':(1.04,1.06,.90,1.0),
+}
+SUN_ANGLE={'morning':5.,'noon':4.,'evening':6.,'night':8.}
+EXPOSURE={'morning':.35,'noon':.30,'evening':.35,'night':.50}
 PHASES={
- 'morning':((55,15,26),1.85,(1,.77,.48),.42,(.69,.82,1),(.99,.86,.69)),
- 'noon':((-48,30,58),2.45,(1,.93,.81),.50,(.76,.86,1),(1,1,1)),
- 'evening':((-60,-18,22),1.65,(1,.59,.29),.32,(.65,.76,1),(.83,.56,.40)),
- 'night':((20,-35,55),.12,(.48,.69,1),.075,(.38,.56,1),(.11,.19,.36)),
+ 'morning':((55,15,26),2.45,(1,.88,.72),.85,(.78,.89,1),(1,.94,.84)),
+ 'noon':((-48,30,58),3.10,(1,.98,.93),.78,(.85,.94,1),(1,1,1)),
+ 'evening':((-60,-18,22),2.30,(1,.76,.52),.76,(.70,.85,1),(.88,.76,.68)),
+ 'night':((20,-35,55),.48,(.58,.76,1),.40,(.48,.66,1),(.32,.46,.75)),
 }
 
 def unit(x):
@@ -27,7 +39,7 @@ def main(a):
     sc.cycles.max_bounces=8;sc.cycles.diffuse_bounces=4;sc.cycles.glossy_bounces=3;sc.cycles.transparent_max_bounces=8
     sc.cycles.seed=421;sc.render.threads_mode='AUTO';sc.render.film_transparent=True
     sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGBA';sc.render.image_settings.color_depth='8'
-    sc.view_settings.view_transform='Standard';sc.view_settings.look='None';sc.view_settings.exposure=0;sc.view_settings.gamma=1
+    sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=EXPOSURE[a.phase];sc.view_settings.gamma=1
     source=a.inputs/'inputs/compact/ground.png';ground=Image.open(source).convert('RGBA');W,H=ground.size
     layout=json.loads((source.parent/'render_manifest.json').read_text());tier=layout.get('id') if layout.get('layout_version') in ('tier-v1','tier-v2-civic') else None
     if tier is None:
@@ -46,10 +58,11 @@ def main(a):
     def material(name):
         mat=bpy.data.materials.new(name);mat.use_nodes=True;return mat,mat.node_tree.nodes,mat.node_tree.links
     for i,name in enumerate(MAT):
-        mat,nd,lk=material(name);bs=nd.get('Principled BSDF');bs.inputs['Roughness'].default_value=ROUGH[i];bs.inputs['Specular IOR Level'].default_value=.3
-        al=nd.new('ShaderNodeTexImage');al.image=bpy.data.images.load(str(a.inputs/'albedo'/f'{name}.png'));al.extension='REPEAT';al.interpolation='Linear';lk.new(al.outputs['Color'],bs.inputs['Base Color'])
+        mat,nd,lk=material(name);bs=nd.get('Principled BSDF');sat,val,rough,normal_gain=SURFACES[name];bs.inputs['Roughness'].default_value=rough;bs.inputs['Specular IOR Level'].default_value=.3
+        al=nd.new('ShaderNodeTexImage');al.image=bpy.data.images.load(str(a.inputs/'albedo'/f'{name}.png'));al.extension='REPEAT';al.interpolation='Linear'
+        color=nd.new('ShaderNodeHueSaturation');color.inputs['Saturation'].default_value=sat;color.inputs['Value'].default_value=val;lk.new(al.outputs['Color'],color.inputs['Color']);lk.new(color.outputs['Color'],bs.inputs['Base Color'])
         no=nd.new('ShaderNodeTexImage');no.image=bpy.data.images.load(str(a.inputs/'normals'/f'{name}.png'));no.image.colorspace_settings.name='Non-Color';no.extension='REPEAT';no.interpolation='Linear'
-        nm=nd.new('ShaderNodeNormalMap');nm.space='TANGENT';nm.uv_map='UVMap';nm.inputs['Strength'].default_value=PROFILES[name][1];lk.new(no.outputs['Color'],nm.inputs['Color']);lk.new(nm.outputs['Normal'],bs.inputs['Normal'])
+        nm=nd.new('ShaderNodeNormalMap');nm.space='TANGENT';nm.uv_map='UVMap';nm.inputs['Strength'].default_value=PROFILES[name][1]*normal_gain;lk.new(no.outputs['Color'],nm.inputs['Color']);lk.new(nm.outputs['Normal'],bs.inputs['Normal'])
         me.materials.append(mat)
     me.polygons.foreach_set('material_index',M.astype(np.int32));uv=me.uv_layers.new(name='UVMap');uv.data.foreach_set('uv',UV.astype(np.float32).ravel());me.update()
     # Preserve calibrated tangent orientation on each triangle, and one shared game pivot.
@@ -65,14 +78,14 @@ def main(a):
     # Back-project original ground UV coordinates onto a horizontal plane.
     bpy.ops.mesh.primitive_plane_add(size=800);plane=bpy.context.object;plane.name='Terrain / bounce / shadow receiver';plane.location.z=-.025
     gmat,nd,lk=material('Terrain');bs=nd.get('Principled BSDF');bs.inputs['Roughness'].default_value=.97;bs.inputs['Specular IOR Level'].default_value=.12
-    tex=nd.new('ShaderNodeTexImage');tex.image=bpy.data.images.load(str(source));tex.extension='CLIP';mix=nd.new('ShaderNodeMixRGB');mix.inputs[1].default_value=(.17,.20,.085,1);lk.new(tex.outputs['Alpha'],mix.inputs[0]);lk.new(tex.outputs['Color'],mix.inputs[2]);lk.new(mix.outputs[0],bs.inputs['Base Color']);plane.data.materials.append(gmat)
+    tex=nd.new('ShaderNodeTexImage');tex.image=bpy.data.images.load(str(source));tex.extension='CLIP';mix=nd.new('ShaderNodeMixRGB');mix.inputs[1].default_value=(.17,.20,.085,1);lk.new(tex.outputs['Alpha'],mix.inputs[0]);lk.new(tex.outputs['Color'],mix.inputs[2]);soil=nd.new('ShaderNodeHueSaturation');soil.inputs['Saturation'].default_value=.76;soil.inputs['Value'].default_value=1.03;lk.new(mix.outputs[0],soil.inputs['Color']);lk.new(soil.outputs['Color'],bs.inputs['Base Color']);plane.data.materials.append(gmat)
     for poly in plane.data.polygons:
         for j in poly.loop_indices:
             p=np.array(plane.data.vertices[plane.data.loops[j].vertex_index].co);p[2]=-.025
             plane.data.uv_layers.active.data[j].uv=((p@R*8+P[0])/W,1-(-p@U*8+P[1])/H)
     # Sun and sky physically illuminate the same scene. Values are artist-selected presets, not calibrated solar radiometry.
     direction,energy,scolor,ambient,wcolor,gain=PHASES[a.phase]
-    sun=bpy.data.lights.new('Sun','SUN');sun.energy=energy;sun.color=scolor;sun.angle=math.radians(5 if a.phase=='night' else 3)
+    sun=bpy.data.lights.new('Sun','SUN');sun.energy=energy;sun.color=scolor;sun.angle=math.radians(SUN_ANGLE[a.phase])
     so=bpy.data.objects.new('Sun',sun);sc.collection.objects.link(so);d=np.array(direction,float);d[1]*=-1;so.rotation_euler=(-Vector(d)).to_track_quat('-Z','Y').to_euler()
     world=bpy.data.worlds.new('Sky');world.use_nodes=True;world.node_tree.nodes.get('Background').inputs['Color'].default_value=(*wcolor,1);world.node_tree.nodes.get('Background').inputs['Strength'].default_value=ambient;sc.world=world
     lights=[]
@@ -80,7 +93,7 @@ def main(a):
         # Approved positions inferred from facade geometry in prior preview. Physically occluded point sources.
         meta=json.loads((a.inputs/'audit/daynight_manifest.json').read_text())
         for i,src in enumerate(meta['lights']):
-            l=bpy.data.lights.new(f'Lantern {i}','POINT');l.energy=115*src['power'];l.color=(1,.37,.085);l.shadow_soft_size=.18
+            l=bpy.data.lights.new(f'Lantern {i}','POINT');l.energy=155*src['power'];l.color=(1,.50,.19);l.shadow_soft_size=.25
             o=bpy.data.objects.new(l.name,l);sc.collection.objects.link(o);x,y,z0=src['position'];o.location=(x,-y,z0);lights.append(o)
             # Small visible emissive flame bead at each light position, not fire effects.
             bpy.ops.mesh.primitive_uv_sphere_add(segments=8,ring_count=4,radius=.115,location=o.location);bulb=bpy.context.object;bulb.name=f'Lantern emitter {i}';ma,ns,ls=material(bulb.name);b=ns.get('Principled BSDF');b.inputs['Base Color'].default_value=(1,.38,.06,1);b.inputs['Emission Color'].default_value=(1,.34,.06,1);b.inputs['Emission Strength'].default_value=5;bulb.data.materials.append(ma);lights.append(bulb)
@@ -101,7 +114,7 @@ def main(a):
     # Separate transparent shadow-catcher pass for external map terrain (black/color alpha).
     city.hide_render=False;plane.is_shadow_catcher=True;toggle_lights(True);render('shadow_catcher')
     # Retain provenance of actual settings and input.
-    (a.out/'manifest.json').write_text(json.dumps({'phase':a.phase,'tier_id':tier,'engine':'CYCLES','blender':bpy.app.version_string,'samples':a.samples,'resolution_percent':a.resolution,'canvas':[W,H],'pivot':P.tolist(),'camera':[60,10,0],'plan_light':direction,'mesh_sha256':hashlib.sha256((a.inputs/'mesh/scene_mesh.npz').read_bytes()).hexdigest(),'triangles':len(M),'materials':MAT,'lantern_count':sum(o.type=='LIGHT' for o in lights),'terrain_gain':gain,'source_commit':os.environ.get('GITHUB_SHA','local')},indent=2))
+    (a.out/'manifest.json').write_text(json.dumps({'phase':a.phase,'tier_id':tier,'engine':'CYCLES','blender':bpy.app.version_string,'samples':a.samples,'resolution_percent':a.resolution,'canvas':[W,H],'pivot':P.tolist(),'camera':[60,10,0],'plan_light':direction,'mesh_sha256':hashlib.sha256((a.inputs/'mesh/scene_mesh.npz').read_bytes()).hexdigest(),'triangles':len(M),'materials':MAT,'lantern_count':sum(o.type=='LIGHT' for o in lights),'terrain_gain':gain,'lighting_profile':LIGHTING_PROFILE,'view_transform':'AgX','look':'AgX - Medium High Contrast','exposure':EXPOSURE[a.phase],'sun_energy':energy,'sky_energy':ambient,'sun_angle_deg':SUN_ANGLE[a.phase],'source_commit':os.environ.get('GITHUB_SHA','local')},indent=2))
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--inputs',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--phase',choices=PHASES,required=True);p.add_argument('--samples',type=int,default=64);p.add_argument('--resolution',type=int,default=100);a=p.parse_args();assert 8<=a.samples<=512 and 25<=a.resolution<=200;main(a)
