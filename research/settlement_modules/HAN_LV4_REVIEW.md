@@ -88,3 +88,6 @@ Run 50487745586 succeeded at 7abd5beb0c8b8ba5d18f6d2c6b313435f00e1d9c; exact del
 
 ### Food fast-path experiment
 Separate branch; no runtime lookup table. Skip prefix work when zero need/ration or full supply with total <=4096 (integer product exactly representable in binary32). Partial ration retains original deterministic allocation and rounding, replacing duplicate same-unit searches with a single null-safe numeric read. No additional memory/units/timers. Compare against latest verified runtime v2, 27 real turns with zero/partial/full ration, exact per-site ledgers including actual imports, shortfall, population and support. Promote only with meaningful measured savings.
+
+
+Run 50495400643 failed before native measurement: singleton settlement leaves have literal food allocation, not a siteFoodprefix macro. Experimental compiler now handles both representations and retains the exact allocation tail. Benchmark baseline fetch/show both pin eda988891d5efbdf2111cc7ca3ad6517eb2cdf27 (runtime v2). Native and performance acceptance remain pending; no production promotion.

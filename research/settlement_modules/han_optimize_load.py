@@ -389,18 +389,37 @@ FOOD_FAST_MARK='templates/mechanics/han_food_fast_marker.template'
 
 def food_fast_compile(files):
     assert RUNTIME_MARK in files and FOOD_FAST_MARK not in files
-    orig=dict(files);pairs=0;sites=0;fields=0
+    orig=dict(files);pairs=0;sites=0;fields=0;inline=0;macros=0
     # RW numeric unit context returns 0 for a missing unit; search once rather
     # than search to test null and again to read the exact same unit.
     pattern=re.compile(r"select\((globalSearchForFirstUnit\(withTag='tw3k_region_[a-zA-Z0-9_]+',relation='own'\))==nullUnit,0,\1\.readUnitMemory\('foodNeed',type='float'\)\)")
+    def simplify(v,name):
+        q,n=pattern.subn(r"\1.readUnitMemory('foodNeed',type='float')",v)
+        assert q.count('globalSearchForFirstUnit(')==v.count('globalSearchForFirstUnit(')-n,name
+        return q,n
+    ration="self.customTarget2.readUnitMemory('foodRation',type='float')"
+    need="self.customTarget2.readUnitMemory('foodNeedSnapshot',type='float')"
+    def guarded(v):
+        return 'select(memory.foodNeed == 0 or '+ration+' == 0 or ('+ration+' == '+need+' and '+need+' <= 4096),0,'+v+')'
     for name,b in orig.items():
         if not SITE.fullmatch(name):continue
         d=parse(b);v=d['core'].get('@global siteFoodprefix')
-        assert v is not None,name
-        q,n=pattern.subn(r"\1.readUnitMemory('foodNeed',type='float')",v)
-        assert q.count('globalSearchForFirstUnit(')==v.count('globalSearchForFirstUnit(')-n,name
-        if n:
-            d['core']['@global siteFoodprefix']=q;files[name]=dump(d)
+        if v is not None:
+            q,n=simplify(v,name)
+            if n:
+                d['core']['@global siteFoodprefix']=q;files[name]=dump(d)
+            macros+=1
+        else:
+            # Singleton types (e.g. temple) retain their literal allocation
+            # rather than a factored siteFoodprefix macro.
+            sec=d['hiddenAction_foodAllocate']
+            v=sec['setUnitMemory']
+            assert v.startswith('foodPrefix=') and ', foodImport=' in v,name
+            p,tail=v[len('foodPrefix='):].split(', foodImport=',1)
+            assert '${' not in p,name
+            q,n=simplify(p,name)
+            sec['setUnitMemory']='foodPrefix='+guarded(q)+', foodImport='+tail
+            files[name]=dump(d);inline+=1
         pairs+=n;sites+=1
     # Keep exact old arithmetic when ration is partial. Zero need or zero
     # ration produces zero import regardless of prefix. With full supply
@@ -416,7 +435,7 @@ def food_fast_compile(files):
             if section!='hiddenAction_foodAllocate' or 'setUnitMemory' not in sec:continue
             v=sec['setUnitMemory']
             if not v.startswith('foodPrefix=${siteFoodprefix}, '):continue
-            prefix='select(memory.foodNeed == 0 or '+ration+' == 0 or ('+ration+' == '+need+' and '+need+' <= 4096),0,${siteFoodprefix})'
+            prefix=guarded('${siteFoodprefix}')
             sec['setUnitMemory']=v.replace('foodPrefix=${siteFoodprefix}, ','foodPrefix='+prefix+', ',1)
             files[name]=dump(d);fields+=1
     # Prefix is scratch state, not a persisted gameplay output used elsewhere.
@@ -425,10 +444,10 @@ def food_fast_compile(files):
         for section,sec in parse(b).items():
             if section=='hiddenAction_foodAllocate':continue
             assert all('memory.foodPrefix' not in v and "readUnitMemory('foodPrefix'" not in v for v in sec.values()),(name,section)
-    assert sites==192 and pairs>500 and fields==17,(sites,pairs,fields)
+    assert sites==192 and macros+inline==sites and inline>0 and pairs>500 and fields==17,(sites,pairs,fields,macros,inline)
     files[FOOD_FAST_MARK]=dump({'core':{}})
     assert all(files[n]==v for n,v in orig.items() if not n.endswith(('.ini','.template')) or n.startswith('units/controllers/'))
-    return {'food_prefix_sites':sites,'redundant_food_searches_removed':pairs,'fast_allocate_templates':fields,'extra_runtime_memory':0}
+    return {'food_prefix_sites':sites,'redundant_food_searches_removed':pairs,'fast_allocate_templates':fields,'inline_allocate_sites':inline,'extra_runtime_memory':0}
 
 
 def optimize(files):

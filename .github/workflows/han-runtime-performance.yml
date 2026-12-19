@@ -67,7 +67,7 @@ jobs:
           fi
           python3 research/organize_campaign.py "$RUNNER_TEMP/default-optimized" --pack-source mod-source
           git fetch --no-tags --depth=1 origin eda988891d5efbdf2111cc7ca3ad6517eb2cdf27
-          git show 14f33668771e6af216f420894548c6552537f102:research/settlement_modules/han_optimize_load.py > "$RUNNER_TEMP/previous_optimizer.py"
+          git show eda988891d5efbdf2111cc7ca3ad6517eb2cdf27:research/settlement_modules/han_optimize_load.py > "$RUNNER_TEMP/previous_optimizer.py"
           cp research/vanilla_economy_reference.tsv research/vanilla_gdp_reference.tsv evidence/
           mkdir -p "$RUNNER_TEMP/classes"
           CP=$(paste -sd: "$RUNNER_TEMP/jars.txt")
@@ -103,7 +103,7 @@ jobs:
               check(pool!=null,"food pool resource missing");
               List<CustomUnit> sites=new ArrayList<>(), factions=new ArrayList<>();
               Set<String> ids=new HashSet<>();
-              for(String l:Files.readAllLines(out.resolve("sandbox8_construction.tsv")))ids.add("tw3k_campaign_"+l.split("\\\t")[0]);
+              for(String l:Files.readAllLines(out.resolve("sandbox8_construction.tsv")))ids.add("tw3k_campaign_"+l.split(String.valueOf((char)9))[0]);
               for(CustomUnit u:units){String id=u.r().getUnitTypeDescriptionShort();if(ids.contains(id))sites.add(u);if(id.startsWith("tw3k_campaign_faction_"))factions.add(u);}
               sites.sort(Comparator.comparing(u->u.r().getUnitTypeDescriptionShort()));
               factions.sort(Comparator.comparingInt(u->u.team.teamId));
