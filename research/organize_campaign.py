@@ -278,7 +278,7 @@ def validate_source(files):
     assert len(names) in (218,226,227),len(names)
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('directory',type=Path);ap.add_argument('--pack-source',type=Path);a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('directory',type=Path);ap.add_argument('--pack-source',type=Path);ap.add_argument('--no-load-optimize',action='store_true',help='Produce reference package for load benchmark');a=ap.parse_args()
     a.directory.mkdir(parents=True,exist_ok=True);stats={};versions={}
     if a.pack_source:
         normal=source_files(a.pack_source/'mod');overlay=source_files(a.pack_source/'test-overlay')
@@ -294,6 +294,10 @@ def main():
             for path,b in version.items():
                 dest=source/sub/path;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
     for mode,version in versions.items():
+        # Preserve canonical source; compile only the distributed package.
+        if a.pack_source and not a.no_load_optimize and b'@global hanPhaseSeconds:' in version.get('templates/presentation/settlement.template',b''):
+            from settlement_modules.han_optimize_load import optimize, MARK
+            if MARK not in version:stats.setdefault(mode,{})['load_compiler']=optimize(version)
         validate_source(version)
         p=a.directory/NAMES[mode];write_package(p,version)
         stats.setdefault(mode,{})['sha256']=hashlib.sha256(p.read_bytes()).hexdigest()
