@@ -1,0 +1,98 @@
+name: Blender headless runtime
+on:
+  push:
+    branches: [assets/human-base-mesh-source]
+    paths: ['.github/workflows/blender-headless-runtime.yml']
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Fetch and verify official Linux Blender
+        run: |
+          set -euo pipefail
+          version=4.5.13
+          file=blender-${version}-linux-x64.tar.xz
+          curl -fL --retry 2 --connect-timeout 20 --max-time 300 "https://download.blender.org/release/Blender4.5/$file" -o "$file"
+          echo "da4e69b06b75b9e642d106496c50e7e240218b411d2f6e18271c1d1d819cef91  $file" | sha256sum -c -
+          tar -xJf "$file"
+          mkdir -p output
+          "./blender-${version}-linux-x64/blender" --background --factory-startup --python-expr "import bpy; print('BPY_RUNTIME_OK', bpy.app.version_string); bpy.ops.wm.save_as_mainfile(filepath='/tmp/runtime-test.blend')" | tee output/runtime.log
+          grep -q BPY_RUNTIME_OK output/runtime.log
+          test -s /tmp/runtime-test.blend
+          sha256sum "$file" > output/SHA256SUMS
+          split -b 48M -d -a 2 "$file" output/blender.part.
+          ls -lh output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blender-linux-part-00
+          path: output/blender.part.00
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blender-linux-part-01
+          path: output/blender.part.01
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blender-linux-part-02
+          path: output/blender.part.02
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blender-linux-part-03
+          path: output/blender.part.03
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blender-linux-part-04
+          path: output/blender.part.04
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blender-linux-part-05
+          path: output/blender.part.05
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blender-linux-part-06
+          path: output/blender.part.06
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blender-linux-part-07
+          path: output/blender.part.07
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blender-linux-part-08
+          path: output/blender.part.08
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blender-linux-verification
+          path: |
+            output/SHA256SUMS
+            output/runtime.log
+          if-no-files-found: error
+          retention-days: 14
