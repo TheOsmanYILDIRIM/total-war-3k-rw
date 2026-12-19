@@ -232,7 +232,7 @@ jobs:
           retention-days: 3
   publish:
     needs: native
-    if: github.ref == 'refs/heads/research/han-lv4-review'
+    if: ${{ always() && !cancelled() && needs.native.result == 'success' && github.ref == 'refs/heads/research/han-lv4-review' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write

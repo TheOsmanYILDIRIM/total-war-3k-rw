@@ -1,0 +1,89 @@
+name: Publish verified Han runtime
+on:
+  push:
+    branches: [research/han-lv4-review]
+    paths: ['.github/workflows/han-publish-verified.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: han-production-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/research/han-lv4-review'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify original native regression
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50471723070" | jq -e '.head_sha == "0583362c0d63e2b24227e557269951753fa0dfe4" and .status == "completed" and .conclusion == "success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50471723070/jobs?per_page=100" | jq -e '[.jobs[] | select(.name == "integrate / native" and .conclusion == "success")] | length == 1'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50471723070/artifacts?per_page=100" | jq -e '[.artifacts[] | select((.id == 17303445830 or .id == 17303147414) and .expired == false)] | length == 2'
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 50471723070
+          github-token: ${{ github.token }}
+          name: han-tested-runtime-source
+          path: tested-runtime
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 50471723070
+          github-token: ${{ github.token }}
+          name: han-runtime-evidence
+          path: tested-evidence
+      - name: Install exact tested assets and timing overrides
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib, zipfile, sys
+          sys.path.insert(0,'research')
+          from organize_campaign import parse
+          src=Path('tested-runtime')
+          ev=Path('tested-evidence')
+          expected={'TW3K_V65_Mapless.rwmod':'1d4099b4e0044f131cabf8067990c16ab7aff4fdbbb58396e23cd181ddb0f689','TW3K_V65_TEST_Mapless.rwmod':'2a18c31f5d5f61e666fb8f218031e891b3cf27b0f39d444f8510b67dca5ec1cc'}
+          mods={}
+          for name,sha in expected.items():
+              files=list(ev.rglob(name));assert len(files)==1
+              assert hashlib.sha256(files[0].read_bytes()).hexdigest()==sha
+              mods[name]=zipfile.ZipFile(files[0]);assert mods[name].testzip() is None
+          normal,test=mods.values()
+          paths=sorted((src/'mod/assets/settlements/han').glob('settlement_han_*.png'))
+          assert len(paths)==12
+          paths+=sorted((src/'mod/assets/ui').glob('han_terrain_*.png'))
+          assert len(paths)==16
+          configs=['templates/presentation/settlement.template','units/controllers/controller.ini']
+          paths += [src/'mod'/p for p in configs]
+          for p in paths:
+              rel=p.relative_to(src/'mod').as_posix()
+              data=p.read_bytes()
+              assert normal.read(rel)==data,rel
+              if rel.endswith('.png'):assert test.read(rel)==data,rel
+              else:
+                  n=parse(data);t=parse(test.read(rel))
+                  assert n['core']['@global hanPhaseSeconds']=='45'
+                  n['core']['@global hanPhaseSeconds']='10'
+                  assert n==t,rel
+                  patch=src/'test-overlay'/rel
+                  assert parse(patch.read_bytes())=={'core':{'@global hanPhaseSeconds':'10'}}
+                  dest=Path('mod-source/test-overlay')/rel
+                  dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(patch.read_bytes())
+              dest=Path('mod-source/mod')/rel
+              dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data)
+          print('VERIFIED_RUNTIME_INSTALL_PASS 12 atlases, 4 terrain textures, 45s normal/10s TEST')
+          PY
+      - name: Publish without rerendering or overwriting concurrent work
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/research/han-lv4-review | cut -f1)" = "$GITHUB_SHA"
+          git add mod-source/mod/assets/settlements/han mod-source/mod/assets/ui/han_terrain_*.png mod-source/mod/templates/presentation/settlement.template mod-source/mod/units/controllers/controller.ini mod-source/test-overlay/templates/presentation/settlement.template mod-source/test-overlay/units/controllers/controller.ini
+          git diff --cached --stat
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Integrate verified Han day-night assets with 10-second TEST phases'
+          git push origin HEAD:refs/heads/research/han-lv4-review
