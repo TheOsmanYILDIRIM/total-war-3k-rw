@@ -7,18 +7,21 @@ from PIL import Image
 import numpy as np
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from organize_campaign import parse, dump
+from organize_campaign import parse, dump, source_files, apply_overlay, resolve
 
 PHASES=('noon','evening','night','morning')
 SECONDS=45
-CITY_FRAME="int(select(self.customTarget1 == nullUnit, 0, self.customTarget1.timeAlive) / 45) % 4"
-CLOCK="int(self.timeAlive / 45) % 4"
+TEST_SECONDS=10
+CITY_FRAME="int(select(self.customTarget1 == nullUnit, 0, self.customTarget1.timeAlive) / ${hanPhaseSeconds}) % 4"
+CLOCK="int(self.timeAlive / ${hanPhaseSeconds}) % 4"
 def sha(b): return hashlib.sha256(b).hexdigest()
 
 def install(tiers, source, commit, report):
     template=source/'templates/presentation/settlement.template'
     controller=source/'units/controllers/controller.ini'
     td=parse(template.read_bytes()); cd=parse(controller.read_bytes())
+    td.setdefault('core',{})['@global hanPhaseSeconds']=str(SECONDS)
+    cd['core']['@global hanPhaseSeconds']=str(SECONDS)
     specs=[]; staged=[]
     for i in range(12):
         root=tiers/f'han-tier-{i}'; m=json.loads((root/'manifest.json').read_text())
@@ -59,14 +62,33 @@ def install(tiers, source, commit, report):
     colors=((1,'evening',(74,45,33,255),.23),(2,'night',(20,35,66,255),.52),(3,'morning',(170,132,91,255),.08))
     for frame,name,rgba,alpha in colors:
         sec='decal_hanTerrain'+name.title()
-        assert sec not in cd
+        # Replace only our own generated phase section on a later rebuild.
         cd[sec]={'layer':'shadow','alwaysStartDirAtZero':'true','alwaysStartHeightAtZero':'true','onlyOnNonPreview':'true','onlyWhileAlive':'true','teamColors':'false','image':f'ROOT:assets/ui/han_terrain_{name}.png','imageScale':'40000','alpha':str(alpha),'isVisible':f'if ({CLOCK}) == {frame}'}
     for dest,atlas in staged: atlas.save(dest,optimize=True)
     for _,name,rgba,_ in colors: Image.new('RGBA',(1,1),rgba).save(source/f'assets/ui/han_terrain_{name}.png')
     Image.new('RGBA',(2,2),(0,0,0,0)).save(source/'assets/ui/han_terrain_anchor.png')
     template.write_bytes(dump(td,'Shared campaign template; Han atlas frame uses controller simulation time'))
     controller.write_bytes(dump(cd,'Existing campaign controller; one visible terrain tint, no clock trigger'))
-    report.write_text(json.dumps({'source_commit':commit,'phase_order':PHASES,'seconds_per_phase':SECONDS,'tiers':specs,'atlas_rgba_bytes':sum(x['atlas'][0]*x['atlas'][1]*4 for x in specs),'terrain':{'world_width':17840,'world_height':14040,'overlay_size':40000,'one_visible_overlay':True,'extra_units':0,'extra_auto_triggers':0,'limitation':'Device GPU cost and fog/culling outside tested campaign not certified'}},indent=2))
+    # TEST differs only by the shared static phase length; normal stays at 45s.
+    overlay=source.parent/'test-overlay'
+    assert overlay.is_dir()
+    for f in (template,controller):
+        patch=overlay/f.relative_to(source)
+        patch.parent.mkdir(parents=True,exist_ok=True)
+        raw=parse(patch.read_bytes()) if patch.exists() else {}
+        raw.setdefault('core',{})['@global hanPhaseSeconds']=str(TEST_SECONDS)
+        patch.write_bytes(dump(raw,'TEST-only day/night phase interval'))
+    normal=source_files(source)
+    for files,seconds in ((normal,SECONDS),(apply_overlay(normal,source_files(overlay)),TEST_SECONDS)):
+        configs={k:parse(v) for k,v in files.items() if k.endswith(('.ini','.template'))}
+        city=resolve(configs,'units/cities/3k_main_chenjun_capital.ini')
+        ctrl=resolve(configs,'units/controllers/controller_sandbox8.ini')
+        for i in range(12):
+            key='decal_settlementPhysical'+('10_wei' if i==11 else str(i))
+            assert city[key]['frame']==CITY_FRAME.replace('${hanPhaseSeconds}',str(seconds)),(seconds,key)
+        for frame,name,_,_ in colors:
+            assert ctrl['decal_hanTerrain'+name.title()]['isVisible']==f"if ({CLOCK.replace('${hanPhaseSeconds}',str(seconds))}) == {frame}",(seconds,name)
+    report.write_text(json.dumps({'source_commit':commit,'phase_order':PHASES,'seconds_per_phase':SECONDS,'test_seconds_per_phase':TEST_SECONDS,'tiers':specs,'atlas_rgba_bytes':sum(x['atlas'][0]*x['atlas'][1]*4 for x in specs),'terrain':{'world_width':17840,'world_height':14040,'overlay_size':40000,'one_visible_overlay':True,'extra_units':0,'extra_auto_triggers':0,'limitation':'Device GPU cost and fog/culling outside tested campaign not certified'}},indent=2))
     print('HAN_RUNTIME_INSTALL_PASS 12 verified atlases, single existing controller')
 if __name__=='__main__':
     a=argparse.ArgumentParser(); a.add_argument('--tiers',type=Path,required=True);a.add_argument('--source',type=Path,required=True);a.add_argument('--commit',required=True);a.add_argument('--report',type=Path,required=True);v=a.parse_args();install(v.tiers,v.source,v.commit,v.report)

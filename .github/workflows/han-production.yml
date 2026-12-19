@@ -3,17 +3,43 @@ on:
   push:
     branches: [research/han-lv4-review]
     paths:
-      - '.github/workflows/han-production.yml'
-      - 'research/settlement_modules/install_han_runtime.py'
-      - 'research/settlement_modules/HanDayNightProbe.java'
+      - 'research/settlement_modules/han_cycles_render.py'
+      - 'research/settlement_modules/han_city_tiers.py'
+      - 'research/settlement_modules/prepare_city_tier.py'
+      - 'research/settlement_modules/prepare_scene.py'
+      - 'research/settlement_modules/build_models_v3.py'
+      - 'research/settlement_modules/compose_cycles.py'
+      - 'research/settlement_modules/pack_game.py'
+      - 'research/settlement_modules/han_inputs/**'
   workflow_dispatch:
+    inputs:
+      reuse_run_id:
+        description: 'Existing verified render run ID (empty = render all)'
+        type: string
+        default: ''
+      reuse_source_commit:
+        description: 'Exact source commit of the reused render run'
+        type: string
+        default: ''
+  workflow_call:
+    inputs:
+      reuse_run_id:
+        type: string
+        required: true
+      reuse_source_commit:
+        type: string
+        required: true
 permissions:
-  contents: read
+  contents: write
+  actions: read
 concurrency:
   group: han-production-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   render:
+    permissions:
+      contents: read
+    if: ${{ !inputs.reuse_run_id }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     strategy:
@@ -56,22 +82,57 @@ jobs:
           retention-days: 3
           if-no-files-found: error
   native:
+    permissions:
+      contents: read
+      actions: read
     needs: render
+    if: ${{ always() && !cancelled() && (needs.render.result == 'success' || (needs.render.result == 'skipped' && inputs.reuse_run_id != '')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - name: Verify original render provenance before reusing assets
+        if: ${{ inputs.reuse_run_id != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REUSE_RUN: ${{ inputs.reuse_run_id }}
+          REUSE_COMMIT: ${{ inputs.reuse_source_commit }}
+        run: |
+          set -euo pipefail
+          [[ "$REUSE_RUN" =~ ^[0-9]+$ ]]
+          [[ "$REUSE_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REUSE_RUN" > "$RUNNER_TEMP/reuse-run.json"
+          jq -e --arg sha "$REUSE_COMMIT" '.head_sha == $sha and .status == "completed"' "$RUNNER_TEMP/reuse-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REUSE_RUN/jobs?per_page=100" > "$RUNNER_TEMP/reuse-jobs.json"
+          jq -e '[.jobs[] | select(.name | startswith("render ("))] | length == 12 and all(.conclusion == "success")' "$RUNNER_TEMP/reuse-jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REUSE_RUN/artifacts?per_page=100" > "$RUNNER_TEMP/reuse-artifacts.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          a=json.loads((Path(os.environ['RUNNER_TEMP'])/'reuse-artifacts.json').read_text())['artifacts']
+          assert {x['name'] for x in a if not x['expired'] and x['name'].startswith('han-tier-')}=={f'han-tier-{i}' for i in range(12)}
+          PY
       - uses: actions/download-artifact@v4
+        if: ${{ inputs.reuse_run_id == '' }}
         with:
           pattern: han-tier-*
           path: ${{ runner.temp }}/han-tiers
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.reuse_run_id != '' }}
+        with:
+          pattern: han-tier-*
+          path: ${{ runner.temp }}/han-tiers
+          run-id: ${{ inputs.reuse_run_id }}
+          github-token: ${{ github.token }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - name: Install all twelve verified game atlases and terrain tint
+        env:
+          RENDER_COMMIT: ${{ inputs.reuse_source_commit || github.sha }}
         run: |
           python -m pip install Pillow==11.3.0 numpy==1.26.4
-          python research/settlement_modules/install_han_runtime.py --tiers "$RUNNER_TEMP/han-tiers" --source mod-source/mod --commit "$GITHUB_SHA" --report "$RUNNER_TEMP/han-runtime.json"
+          python research/settlement_modules/install_han_runtime.py --tiers "$RUNNER_TEMP/han-tiers" --source mod-source/mod --commit "$RENDER_COMMIT" --report "$RUNNER_TEMP/han-runtime.json"
           python research/organize_campaign.py "$RUNNER_TEMP/initial-pack" --pack-source mod-source
       - uses: actions/checkout@v4
         with:
@@ -166,7 +227,7 @@ jobs:
         if: success()
         with:
           name: han-tested-runtime-source
-          path: mod-source/mod/
+          path: mod-source/
           if-no-files-found: error
           retention-days: 3
   publish:
@@ -188,11 +249,14 @@ jobs:
           set -euo pipefail
           branch=research/han-lv4-review
           test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$GITHUB_SHA"
-          cp -a tested-runtime/assets/settlements/han/. mod-source/mod/assets/settlements/han/
-          cp -a tested-runtime/assets/ui/han_terrain_*.png mod-source/mod/assets/ui/
-          cp tested-runtime/templates/presentation/settlement.template mod-source/mod/templates/presentation/settlement.template
-          cp tested-runtime/units/controllers/controller.ini mod-source/mod/units/controllers/controller.ini
-          git add mod-source/mod/assets/settlements/han mod-source/mod/assets/ui/han_terrain_*.png mod-source/mod/templates/presentation/settlement.template mod-source/mod/units/controllers/controller.ini
+          cp -a tested-runtime/mod/assets/settlements/han/. mod-source/mod/assets/settlements/han/
+          cp -a tested-runtime/mod/assets/ui/han_terrain_*.png mod-source/mod/assets/ui/
+          cp tested-runtime/mod/templates/presentation/settlement.template mod-source/mod/templates/presentation/settlement.template
+          cp tested-runtime/mod/units/controllers/controller.ini mod-source/mod/units/controllers/controller.ini
+          mkdir -p mod-source/test-overlay/templates/presentation mod-source/test-overlay/units/controllers
+          cp tested-runtime/test-overlay/templates/presentation/settlement.template mod-source/test-overlay/templates/presentation/settlement.template
+          cp tested-runtime/test-overlay/units/controllers/controller.ini mod-source/test-overlay/units/controllers/controller.ini
+          git add mod-source/mod/assets/settlements/han mod-source/mod/assets/ui/han_terrain_*.png mod-source/mod/templates/presentation/settlement.template mod-source/mod/units/controllers/controller.ini mod-source/test-overlay/templates/presentation/settlement.template mod-source/test-overlay/units/controllers/controller.ini
           git diff --cached --stat
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

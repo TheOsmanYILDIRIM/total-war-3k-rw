@@ -1,0 +1,24 @@
+name: Han runtime integration (reuse completed render)
+on:
+  push:
+    branches: [research/han-lv4-review]
+    paths: ['.github/workflows/han-runtime-resume.yml']
+  workflow_dispatch:
+    inputs:
+      reuse_run_id:
+        description: 'Verified render run ID'
+        type: string
+        default: '50464917584'
+      reuse_source_commit:
+        description: 'Render source commit'
+        type: string
+        default: '01ff0ea9056faeca44adf0430f668a81413f87eb'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  integrate:
+    uses: ./.github/workflows/han-production.yml
+    with:
+      reuse_run_id: ${{ inputs.reuse_run_id || '50464917584' }}
+      reuse_source_commit: ${{ inputs.reuse_source_commit || '01ff0ea9056faeca44adf0430f668a81413f87eb' }}
