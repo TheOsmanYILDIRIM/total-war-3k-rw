@@ -1,0 +1,3 @@
+# TEST-only day/night phase interval
+[core]
+@global hanPhaseSeconds: 10

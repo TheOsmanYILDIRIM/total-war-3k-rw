@@ -1,4 +1,4 @@
-# Shared campaign template
+# Shared campaign template; Han atlas frame uses controller simulation time
 [decal_settlementPhysical0]
 layer: onTop
 order: 0
@@ -7,8 +7,13 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 teamColors: false
 image: ROOT:assets/settlements/han/settlement_han_00.png
-imageScale: 1
+imageScale: 0.5
 isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development < 1
+frame_width: 228
+frame_height: 196
+frame: int(select(self.customTarget1 == nullUnit, 0, self.customTarget1.timeAlive) / ${hanPhaseSeconds}) % 4
+xOffsetAbsolute: 0.0000
+yOffsetAbsolute: -3.7500
 
 [decal_settlementPhysical1]
 layer: onTop
@@ -18,8 +23,13 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 teamColors: false
 image: ROOT:assets/settlements/han/settlement_han_01.png
-imageScale: 1
+imageScale: 0.5
 isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 1 and memory.development < 2
+frame_width: 274
+frame_height: 232
+frame: int(select(self.customTarget1 == nullUnit, 0, self.customTarget1.timeAlive) / ${hanPhaseSeconds}) % 4
+xOffsetAbsolute: 0.2500
+yOffsetAbsolute: -3.7419
 
 [decal_settlementPhysical2]
 layer: onTop
@@ -29,8 +39,13 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 teamColors: false
 image: ROOT:assets/settlements/han/settlement_han_02.png
-imageScale: 1
+imageScale: 0.5
 isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 2 and memory.development < 3
+frame_width: 328
+frame_height: 274
+frame: int(select(self.customTarget1 == nullUnit, 0, self.customTarget1.timeAlive) / ${hanPhaseSeconds}) % 4
+xOffsetAbsolute: 0.2500
+yOffsetAbsolute: -3.5000
 
 [decal_settlementPhysical3]
 layer: onTop
@@ -40,8 +55,13 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 teamColors: false
 image: ROOT:assets/settlements/han/settlement_han_03.png
-imageScale: 1
+imageScale: 0.5
 isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 3 and memory.development < 4
+frame_width: 388
+frame_height: 326
+frame: int(select(self.customTarget1 == nullUnit, 0, self.customTarget1.timeAlive) / ${hanPhaseSeconds}) % 4
+xOffsetAbsolute: 0.0000
+yOffsetAbsolute: -3.7558
 
 [decal_settlementPhysical4]
 layer: onTop
@@ -51,8 +71,13 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 teamColors: false
 image: ROOT:assets/settlements/han/settlement_han_04.png
-imageScale: 1
+imageScale: 0.5
 isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 4 and memory.development < 5
+frame_width: 458
+frame_height: 380
+frame: int(select(self.customTarget1 == nullUnit, 0, self.customTarget1.timeAlive) / ${hanPhaseSeconds}) % 4
+xOffsetAbsolute: 0.0000
+yOffsetAbsolute: -3.7549
 
 [decal_settlementPhysical5]
 layer: onTop
@@ -62,8 +87,13 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 teamColors: false
 image: ROOT:assets/settlements/han/settlement_han_05.png
-imageScale: 1
+imageScale: 0.5
 isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 5 and memory.development < 6
+frame_width: 526
+frame_height: 432
+frame: int(select(self.customTarget1 == nullUnit, 0, self.customTarget1.timeAlive) / ${hanPhaseSeconds}) % 4
+xOffsetAbsolute: 0.0000
+yOffsetAbsolute: -3.7543
 
 [decal_settlementPhysical6]
 layer: onTop
@@ -73,8 +103,13 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 teamColors: false
 image: ROOT:assets/settlements/han/settlement_han_06.png
-imageScale: 1
+imageScale: 0.5
 isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 6 and memory.development < 7
+frame_width: 600
+frame_height: 492
+frame: int(select(self.customTarget1 == nullUnit, 0, self.customTarget1.timeAlive) / ${hanPhaseSeconds}) % 4
+xOffsetAbsolute: 0.2500
+yOffsetAbsolute: -3.7462
 
 [decal_settlementPhysical7]
 layer: onTop
@@ -84,8 +119,13 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 teamColors: false
 image: ROOT:assets/settlements/han/settlement_han_07.png
-imageScale: 1
+imageScale: 0.5
 isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 7 and memory.development < 8
+frame_width: 732
+frame_height: 602
+frame: int(select(self.customTarget1 == nullUnit, 0, self.customTarget1.timeAlive) / ${hanPhaseSeconds}) % 4
+xOffsetAbsolute: 0.0000
+yOffsetAbsolute: -3.7531
 
 [decal_settlementPhysical8]
 layer: onTop
@@ -95,8 +135,13 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 teamColors: false
 image: ROOT:assets/settlements/han/settlement_han_08.png
-imageScale: 1
+imageScale: 0.5
 isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 8 and memory.development < 9
+frame_width: 814
+frame_height: 666
+frame: int(select(self.customTarget1 == nullUnit, 0, self.customTarget1.timeAlive) / ${hanPhaseSeconds}) % 4
+xOffsetAbsolute: 0.0000
+yOffsetAbsolute: -3.7472
 
 [decal_settlementPhysical9]
 layer: onTop
@@ -106,8 +151,13 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 teamColors: false
 image: ROOT:assets/settlements/han/settlement_han_09.png
-imageScale: 1
+imageScale: 0.5
 isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 9 and memory.development < 10
+frame_width: 904
+frame_height: 740
+frame: int(select(self.customTarget1 == nullUnit, 0, self.customTarget1.timeAlive) / ${hanPhaseSeconds}) % 4
+xOffsetAbsolute: 0.0000
+yOffsetAbsolute: -3.7475
 
 [decal_settlementPhysical10]
 layer: onTop
@@ -117,8 +167,13 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 teamColors: false
 image: ROOT:assets/settlements/han/settlement_han_10.png
-imageScale: 1
+imageScale: 0.5
 isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 10 and memory.settlementwei != 1
+frame_width: 994
+frame_height: 814
+frame: int(select(self.customTarget1 == nullUnit, 0, self.customTarget1.timeAlive) / ${hanPhaseSeconds}) % 4
+xOffsetAbsolute: 0.0000
+yOffsetAbsolute: -3.7477
 
 [decal_settlementPhysical10_wei]
 layer: onTop
@@ -128,8 +183,13 @@ onlyOnNonPreview: true
 onlyWhileAlive: true
 teamColors: false
 image: ROOT:assets/settlements/han/settlement_han_10_wei.png
-imageScale: 1
+imageScale: 0.5
 isVisible: if (self.tags(includes='tw3k_kind_city') or self.tags(includes='tw3k_side_a') or self.tags(includes='tw3k_side_b')) and memory.development >= 10 and memory.settlementwei == 1
+frame_width: 994
+frame_height: 814
+frame: int(select(self.customTarget1 == nullUnit, 0, self.customTarget1.timeAlive) / ${hanPhaseSeconds}) % 4
+xOffsetAbsolute: 0.0000
+yOffsetAbsolute: -3.7477
 
 [decal_resource_farms_00]
 layer: onTop
@@ -1718,3 +1778,6 @@ frame_width: 12
 frame_height: 20
 frame: int(self.resource(type='tw3k_treasury') / 1) % 10
 imageScale: 0.5
+
+[core]
+@global hanPhaseSeconds: 45
