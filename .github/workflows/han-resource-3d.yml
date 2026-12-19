@@ -28,6 +28,7 @@ jobs:
           grep -v '^bpy==' research/settlement_modules/requirements-cycles.txt > "$RUNNER_TEMP/req.txt"
           python -m pip install -r "$RUNNER_TEMP/req.txt"
           python research/settlement_modules/prepare_scene.py --out "$RUNNER_TEMP/source"
+          python research/settlement_modules/han_resource_sites.py --inputs "$RUNNER_TEMP/source" --validate-all
           tar -chf "$RUNNER_TEMP/source.tar" -C "$RUNNER_TEMP/source" .
           cd "$RUNNER_TEMP"
           sha256sum source.tar > source.tar.sha256

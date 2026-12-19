@@ -49,7 +49,7 @@ def build(kind,lv,ns):
     assert (kind,lv) in SLOTS
     lib=ns['library']; Mesh=ns['Mesh']; m=Mesh(); roof=ns['roof'];rng=random.Random(3421+SLOTS.index((kind,lv))*73)
     mi={n:i+12 for i,n in enumerate(EXTRA)}
-    ns['REPEAT']=np.r_[ns['REPEAT'],[v[3] for v in EXTRA.values()]]
+    ns['REPEAT']=np.r_[ns['REPEAT'][:12],[v[3] for v in EXTRA.values()]]
     # The Mesh functions retain the globals of the loaded V3 module.
     assert Mesh.face.__globals__ is ns
     fields=[];roads=[];courts=[];lights=[];features=[];buildings=[]
@@ -122,7 +122,7 @@ def build(kind,lv,ns):
         L=1.28 if horse else 1.04;h=1.12 if horse else .80
         ellipsoid(x,y,h+.31,L,.43,.42,col)
         for xx in (-.65,.66):
-            for yy in (-.29,.29):cylinder([x+xx,y+yy,0],[x+xx*.96,y+yy,h+.1],.09,col,6,r2=.13)
+            for yy in (-.29,.29):cylinder([x+xx,y+yy,.012],[x+xx*.96,y+yy,h+.1],.09,col,6,r2=.13)
         cylinder([x+.67,y,h+.35],[x+L+.18,y,h+.93 if horse else h+.46],.27,col,7,r2=.19)
         ellipsoid(x+L+.28,y,h+.80 if horse else h+.41,.38,.23,.25,col,7)
         if horse:
@@ -151,7 +151,7 @@ def build(kind,lv,ns):
     def stack(x,y,mat=8,n=3):
         for i in range(n):b(x,y,.38*i,1.32,1.03,.34,mat)
     def rock(x,y,z,s,mat=5):
-        ellipsoid(x,y,z+.5*s,1.2*s,.8*s,.8*s,mat,7)
+        ellipsoid(x,y,z+.8*s,1.2*s,.8*s,.8*s,mat,7)
     def shed(x,y,ww,dd,mat=3):
         for xx in (-1,1):
             for yy in (-1,1):b(x+xx*(ww/2-.35),y+yy*(dd/2-.35),0,.25,.25,2.35,1)
@@ -278,7 +278,7 @@ def build(kind,lv,ns):
     assert len(V)>200 and np.isfinite(V).all() and np.isfinite(UV).all()
     assert np.max(abs(np.linalg.norm(N,axis=1)-1))<1e-5
     assert np.min(np.linalg.norm(np.cross(V[:,1]-V[:,0],V[:,2]-V[:,0]),axis=1))>1e-8
-    assert min(M)>=0 and max(M)<12+len(EXTRA) and abs(lo[2])<.001
+    assert min(M)>=0 and max(M)<12+len(EXTRA) and abs(lo[2])<.001,(kind,lv,lo.tolist(),int(min(M)),int(max(M)))
     assert lights and features
     if kind=='gate_pass':
         # No solid triangles inside lower central opening; roof above is allowed.
@@ -306,5 +306,11 @@ def prepare(inputs,out,kind,level):
     print('HAN_RESOURCE_MESH_PASS',plan['asset_id'],len(V),g.size,plan['features'],flush=True)
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--inputs',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=CHAINS+FIXED,required=True);p.add_argument('--level',type=int,default=0);a=p.parse_args()
-    prepare(a.inputs.resolve(),a.out.resolve(),a.kind,a.level)
+    p=argparse.ArgumentParser();p.add_argument('--inputs',type=Path,required=True);p.add_argument('--out',type=Path);p.add_argument('--kind',choices=CHAINS+FIXED);p.add_argument('--validate-all',action='store_true');p.add_argument('--level',type=int,default=0);a=p.parse_args()
+    if a.validate_all:
+        ns=load_library(ROOT/'build_models_v3.py',a.inputs.resolve()/'inputs/work')
+        for k,i in SLOTS:
+            pl,arrays,lights=build(k,i,ns);print('HAN_RESOURCE_PREFLIGHT_PASS',pl['asset_id'],pl['triangles'],flush=True)
+    else:
+        assert a.out and a.kind
+        prepare(a.inputs.resolve(),a.out.resolve(),a.kind,a.level)
