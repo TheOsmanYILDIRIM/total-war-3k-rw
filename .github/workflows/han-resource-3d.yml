@@ -1,0 +1,196 @@
+name: Han resource 3D library
+on:
+  push:
+    branches: [research/han-resource-3d]
+    paths:
+      - '.github/workflows/han-resource-3d.yml'
+      - 'research/settlement_modules/han_resource_sites.py'
+      - 'research/settlement_modules/han_cycles_render.py'
+      - 'research/settlement_modules/pack_game.py'
+      - 'research/settlement_modules/resource_review.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: han-resource-3d-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Prepare verified V3 geometry and material source
+        run: |
+          grep -v '^bpy==' research/settlement_modules/requirements-cycles.txt > "$RUNNER_TEMP/req.txt"
+          python -m pip install -r "$RUNNER_TEMP/req.txt"
+          python research/settlement_modules/prepare_scene.py --out "$RUNNER_TEMP/source"
+          tar -chf "$RUNNER_TEMP/source.tar" -C "$RUNNER_TEMP/source" .
+          cd "$RUNNER_TEMP"
+          sha256sum source.tar > source.tar.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: han-resource-source
+          path: |
+            ${{ runner.temp }}/source.tar
+            ${{ runner.temp }}/source.tar.sha256
+          retention-days: 1
+          if-no-files-found: error
+  render:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include:
+          - kind: farms
+            level: 0
+          - kind: farms
+            level: 1
+          - kind: farms
+            level: 2
+          - kind: farms
+            level: 3
+          - kind: farms
+            level: 4
+          - kind: farms
+            level: 5
+          - kind: livestock
+            level: 0
+          - kind: livestock
+            level: 1
+          - kind: livestock
+            level: 2
+          - kind: livestock
+            level: 3
+          - kind: livestock
+            level: 4
+          - kind: livestock
+            level: 5
+          - kind: horses
+            level: 0
+          - kind: horses
+            level: 1
+          - kind: horses
+            level: 2
+          - kind: horses
+            level: 3
+          - kind: horses
+            level: 4
+          - kind: horses
+            level: 5
+          - kind: fish
+            level: 0
+          - kind: fish
+            level: 1
+          - kind: fish
+            level: 2
+          - kind: fish
+            level: 3
+          - kind: fish
+            level: 4
+          - kind: fish
+            level: 5
+          - kind: lumber
+            level: 0
+          - kind: tea
+            level: 0
+          - kind: spice
+            level: 0
+          - kind: silk
+            level: 0
+          - kind: iron
+            level: 0
+          - kind: copper
+            level: 0
+          - kind: jade
+            level: 0
+          - kind: salt
+            level: 0
+          - kind: tools
+            level: 0
+          - kind: craftsmen_armour
+            level: 0
+          - kind: craftsmen_weapon
+            level: 0
+          - kind: craftsmen_mounts
+            level: 0
+          - kind: temple
+            level: 0
+          - kind: trade_port
+            level: 0
+          - kind: gate_pass
+            level: 0
+    env:
+      KIND: ${{ matrix.kind }}
+      LEVEL: ${{ matrix.level }}
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: research/settlement_modules/requirements-cycles.txt
+      - name: Install pinned Cycles renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libgl1 libegl1 libxi6 libxrender1 libxkbcommon0 libsm6
+          python -m pip install -r research/settlement_modules/requirements-cycles.txt
+          python -c 'import bpy; assert bpy.app.version[:2] == (4,5); print(bpy.app.version_string)'
+      - uses: actions/download-artifact@v4
+        with:
+          name: han-resource-source
+          path: ${{ runner.temp }}/archive
+      - name: Build one immutable resource scene
+        run: |
+          cd "$RUNNER_TEMP/archive"
+          sha256sum -c source.tar.sha256
+          mkdir "$RUNNER_TEMP/source"
+          tar -xf source.tar -C "$RUNNER_TEMP/source"
+          cd "$GITHUB_WORKSPACE"
+          python research/settlement_modules/han_resource_sites.py --inputs "$RUNNER_TEMP/source" --out "$RUNNER_TEMP/site" --kind "$KIND" --level "$LEVEL"
+      - name: Bake four real Cycles lighting phases
+        run: |
+          for phase in morning noon evening night; do
+            python research/settlement_modules/han_cycles_render.py --inputs "$RUNNER_TEMP/site" --out "$RUNNER_TEMP/raw/$phase" --phase "$phase" --samples 64 --resolution 50
+            python research/settlement_modules/compose_cycles.py --inputs "$RUNNER_TEMP/site" --render "$RUNNER_TEMP/raw/$phase"
+            python research/settlement_modules/pack_game.py phase "$RUNNER_TEMP/raw/$phase" "$RUNNER_TEMP/phases/$phase" --percent 25
+          done
+          python research/settlement_modules/pack_game.py assemble "$RUNNER_TEMP/phases" "$RUNNER_TEMP/final"
+          cp "$RUNNER_TEMP/site/mesh/scene_mesh.npz" "$RUNNER_TEMP/final/"
+          cp "$RUNNER_TEMP/site/inputs/compact/render_manifest.json" "$RUNNER_TEMP/final/layout.json"
+          cp "$RUNNER_TEMP/site/audit/daynight_manifest.json" "$RUNNER_TEMP/final/lanterns.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: han-resource-${{ matrix.kind }}-${{ matrix.level }}
+          path: ${{ runner.temp }}/final/
+          retention-days: 7
+          if-no-files-found: error
+  review:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==1.26.4 Pillow==11.3.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: han-resource-*
+          path: ${{ runner.temp }}/resources
+      - name: Verify every scene and build day/night review atlas
+        run: python research/settlement_modules/resource_review.py "$RUNNER_TEMP/resources" "$RUNNER_TEMP/review"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: han-resource-3d-review
+          path: ${{ runner.temp }}/review/
+          if-no-files-found: error
+          retention-days: 14

@@ -37,7 +37,7 @@ def pack_phase(root,out,percent=25,separate=False):
 def assemble(root,out):
     rows=[json.loads((root/p/'phase.json').read_text()) for p in PHASES]
     assert [m['phase'] for m in rows]==list(PHASES) and all(m['engine']=='CYCLES' for m in rows)
-    for k in ('mesh_sha256','camera','canvas','pivot','samples','resolution_percent','source_commit','triangles','materials','tier_id','lighting_profile','view_transform','look','export_canvas','export_pivot','export_percent','separate_shadows'):
+    for k in ('mesh_sha256','camera','canvas','pivot','samples','resolution_percent','source_commit','triangles','materials','tier_id','resource_kind','asset_id','lighting_profile','view_transform','look','export_canvas','export_pivot','export_percent','separate_shadows'):
         assert all(m.get(k)==rows[0].get(k) for m in rows),k
     assert len({tuple(m['plan_light']) for m in rows})==4
     assert len({m['outputs']['shadow.png'] for m in rows})==4
@@ -52,7 +52,7 @@ def assemble(root,out):
                 assert im.size==tuple(m['export_canvas']) and im.mode=='RGBA';im.verify()
             (out/n).write_bytes(f.read_bytes());files[n]=h
     m=rows[0]; result={k:m[k] for k in ('tier_id','source_commit','mesh_sha256','camera','triangles','samples','resolution_percent','export_percent','separate_shadows')}
-    result.update(lighting_profile=m.get('lighting_profile','legacy'),terrain_gain_by_phase={r['phase']:r['terrain_gain'] for r in rows},canvas=m['export_canvas'],pivot=m['export_pivot'],source_canvas=m['canvas'],source_pivot=m['pivot'],pixels_per_world_unit=[8*m['export_canvas'][i]/m['canvas'][i] for i in range(2)],phases=list(PHASES),draw_order=['shadow','city'] if m['separate_shadows'] else ['city_with_shadow'],outputs=files,validated=True)
+    result.update(resource_kind=m.get('resource_kind'),asset_id=m.get('asset_id'),lighting_profile=m.get('lighting_profile','legacy'),terrain_gain_by_phase={r['phase']:r['terrain_gain'] for r in rows},canvas=m['export_canvas'],pivot=m['export_pivot'],source_canvas=m['canvas'],source_pivot=m['pivot'],pixels_per_world_unit=[8*m['export_canvas'][i]/m['canvas'][i] for i in range(2)],phases=list(PHASES),draw_order=['shadow','city'] if m['separate_shadows'] else ['city_with_shadow'],outputs=files,validated=True)
     (out/'manifest.json').write_text(json.dumps(result,indent=2));print(f'Validated compact export: {len(files)} PNG, {result["canvas"]}, tier {result["tier_id"]}',flush=True)
 
 if __name__=='__main__':
