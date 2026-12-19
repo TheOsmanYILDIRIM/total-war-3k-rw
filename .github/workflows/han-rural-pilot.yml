@@ -37,10 +37,10 @@ jobs:
           wc -c "$RUNNER_TEMP/pilot.zip"
           sha256sum "$RUNNER_TEMP/pilot.zip"
           test "$(wc -c < "$RUNNER_TEMP/pilot.zip")" -eq 9106513
-          echo "1b536edb4981d165dc2eb6e5f5a04bd0fd2af29473be02e6c69841b9a330b36b  $RUNNER_TEMP/pilot.zip" | sha256sum -c -
+          python -c 'import hashlib,sys; p=sys.argv[1]; h=hashlib.sha256(open(p,"rb").read()).hexdigest(); assert h=="1b536edb4981d165dc2eb6e5f5a04bd0fd2af29473be02e6c69841b9a330b36b",h; print("Outer archive SHA256 verified:",h)' "$RUNNER_TEMP/pilot.zip"
           unzip -q "$RUNNER_TEMP/pilot.zip" -d "$RUNNER_TEMP/pilot-package"
           cd "$RUNNER_TEMP/pilot-package"
-          sha256sum -c research/han_cycles_pilot/input.sha256
+          python -c 'import hashlib,pathlib; expected,path=pathlib.Path("research/han_cycles_pilot/input.sha256").read_text().split(); actual=hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest(); assert actual==expected,(actual,expected); print("Inner archive SHA256 verified:",actual)'
           mkdir -p "$RUNNER_TEMP/han-pilot"
           unzip -q research/han_cycles_pilot/input.zip -d "$RUNNER_TEMP/han-pilot"
       - name: Install same Cycles version as city pipeline
