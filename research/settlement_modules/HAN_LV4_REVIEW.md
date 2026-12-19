@@ -91,3 +91,6 @@ Separate branch; no runtime lookup table. Skip prefix work when zero need/ration
 
 
 Run 50495400643 failed before native measurement: singleton settlement leaves have literal food allocation, not a siteFoodprefix macro. Experimental compiler now handles both representations and retains the exact allocation tail. Benchmark baseline fetch/show both pin eda988891d5efbdf2111cc7ca3ad6517eb2cdf27 (runtime v2). Native and performance acceptance remain pending; no production promotion.
+
+
+Run 50498284179 successfully compiled both packages: 192 sites, 672 redundant search expressions removed, 17 shared allocation templates and two singleton sites. Baseline native stress setup failed before candidate comparison; raw VariableScope keys are case-sensitive, whereas engine memory identifiers are normalized to lowercase. Seed taxexempt correctly and assert both site and faction seeds. Existing economy and render checks remain intact.
