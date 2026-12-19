@@ -1,0 +1,2 @@
+# Han rural Cycles pilot
+Exact conversation-delivered ZIP, split into 16 binary pieces for transport. SHA256: `1b536edb4981d165dc2eb6e5f5a04bd0fd2af29473be02e6c69841b9a330b36b`. Workflow reconstructs and checks both outer and inner archives before rendering. Noon architecture and jade, 64 samples, 4x supersampling, 12 px/unit, normal on/off. Technical verification is not visual approval. No game files changed.

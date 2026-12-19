@@ -1,0 +1,58 @@
+name: Han rural Cycles pilot
+on:
+  push:
+    branches: ['research/han-rural-pilot']
+    paths:
+      - '.github/workflows/han-rural-pilot.yml'
+      - 'research/han_cycles_pilot/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: han-rural-pilot-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        scene: [architecture, jade]
+    env:
+      SCENE: ${{ matrix.scene }}
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify and unpack exact approved pilot input
+        run: |
+          set -euo pipefail
+          cat research/han_cycles_pilot/parts/part-* > "$RUNNER_TEMP/pilot.zip"
+          echo "1b536edb4981d165dc2eb6e5f5a04bd0fd2af29473be02e6c69841b9a330b36b  $RUNNER_TEMP/pilot.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/pilot.zip" -d "$RUNNER_TEMP/pilot-package"
+          cd "$RUNNER_TEMP/pilot-package"
+          sha256sum -c research/han_cycles_pilot/input.sha256
+          mkdir -p "$RUNNER_TEMP/han-pilot"
+          unzip -q research/han_cycles_pilot/input.zip -d "$RUNNER_TEMP/han-pilot"
+      - name: Install same Cycles version as city pipeline
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libgl1 libegl1 libxi6 libxrender1 libxkbcommon0 libsm6
+          python -m pip install numpy==1.26.4 Pillow==11.3.0 bpy==4.5.3
+          python -c 'import bpy; assert bpy.app.version == (4,5,3); print(bpy.app.version_string)'
+      - name: Render and verify
+        run: |
+          cd "$RUNNER_TEMP/han-pilot"
+          python render_pilot.py -- --scene "$SCENE" --phase noon --samples 64 --ppu 12 --scale 4 --normals both
+          python downsample.py
+          python "$RUNNER_TEMP/pilot-package/research/han_cycles_pilot/verify_review.py" "$PWD/cycles/$SCENE/noon"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: han-rural-pilot-${{ matrix.scene }}-${{ github.sha }}
+          path: ${{ runner.temp }}/han-pilot/cycles/${{ matrix.scene }}/noon/
+          if-no-files-found: error
+          retention-days: 14
