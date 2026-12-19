@@ -2,7 +2,7 @@ name: Han runtime integration (reuse completed render)
 on:
   push:
     branches: [research/han-lv4-review]
-    paths: ['.github/workflows/han-runtime-resume.yml']
+    paths: ['.github/workflows/han-runtime-resume.yml', 'research/settlement_modules/HanDayNightProbe.java']
   workflow_dispatch:
     inputs:
       reuse_run_id:
