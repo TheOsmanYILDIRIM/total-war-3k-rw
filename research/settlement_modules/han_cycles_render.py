@@ -1,5 +1,5 @@
 """Blender 4.5 LTS / Cycles CPU offline city baker. Does not modify game assets."""
-import argparse, hashlib, json, math, os
+import argparse, hashlib, json, math, os, time
 from pathlib import Path
 import bpy
 import numpy as np
@@ -33,13 +33,18 @@ def unit(x):
 
 def main(a):
     a.out.mkdir(parents=True,exist_ok=True)
+    phases=list(PHASES) if a.phase=='all' else [a.phase]
+    started=time.perf_counter()
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc=bpy.context.scene; sc.render.engine='CYCLES'; sc.cycles.device='CPU';sc.cycles.samples=a.samples
-    sc.cycles.use_adaptive_sampling=True;sc.cycles.adaptive_threshold=.025;sc.cycles.use_denoising=True
+    sc.cycles.use_adaptive_sampling=True;sc.cycles.adaptive_threshold=.04 if a.runtime_fast else .025;sc.cycles.use_denoising=True
+    if a.runtime_fast:
+        sc.cycles.adaptive_min_samples=8
+        sc.render.use_persistent_data=True
     sc.cycles.max_bounces=8;sc.cycles.diffuse_bounces=4;sc.cycles.glossy_bounces=3;sc.cycles.transparent_max_bounces=8
     sc.cycles.seed=421;sc.render.threads_mode='AUTO';sc.render.film_transparent=True
     sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGBA';sc.render.image_settings.color_depth='8'
-    sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=EXPOSURE[a.phase];sc.view_settings.gamma=1
+    sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=EXPOSURE[phases[0]];sc.view_settings.gamma=1
     source=a.inputs/'inputs/compact/ground.png';ground=Image.open(source).convert('RGBA');W,H=ground.size
     layout=json.loads((source.parent/'render_manifest.json').read_text());tier=layout.get('id') if layout.get('layout_version') in ('tier-v1','tier-v2-civic') else None
     if tier is None:
@@ -84,12 +89,12 @@ def main(a):
             p=np.array(plane.data.vertices[plane.data.loops[j].vertex_index].co);p[2]=-.025
             plane.data.uv_layers.active.data[j].uv=((p@R*8+P[0])/W,1-(-p@U*8+P[1])/H)
     # Sun and sky physically illuminate the same scene. Values are artist-selected presets, not calibrated solar radiometry.
-    direction,energy,scolor,ambient,wcolor,gain=PHASES[a.phase]
-    sun=bpy.data.lights.new('Sun','SUN');sun.energy=energy;sun.color=scolor;sun.angle=math.radians(SUN_ANGLE[a.phase])
-    so=bpy.data.objects.new('Sun',sun);sc.collection.objects.link(so);d=np.array(direction,float);d[1]*=-1;so.rotation_euler=(-Vector(d)).to_track_quat('-Z','Y').to_euler()
-    world=bpy.data.worlds.new('Sky');world.use_nodes=True;world.node_tree.nodes.get('Background').inputs['Color'].default_value=(*wcolor,1);world.node_tree.nodes.get('Background').inputs['Strength'].default_value=ambient;sc.world=world
+    sun=bpy.data.lights.new('Sun','SUN')
+    so=bpy.data.objects.new('Sun',sun);sc.collection.objects.link(so)
+    world=bpy.data.worlds.new('Sky');world.use_nodes=True;sc.world=world
+    background=world.node_tree.nodes.get('Background')
     lights=[]
-    if a.phase=='night':
+    if 'night' in phases:
         # Approved positions inferred from facade geometry in prior preview. Physically occluded point sources.
         meta=json.loads((a.inputs/'audit/daynight_manifest.json').read_text())
         for i,src in enumerate(meta['lights']):
@@ -97,24 +102,53 @@ def main(a):
             o=bpy.data.objects.new(l.name,l);sc.collection.objects.link(o);x,y,z0=src['position'];o.location=(x,-y,z0);lights.append(o)
             # Small visible emissive flame bead at each light position, not fire effects.
             bpy.ops.mesh.primitive_uv_sphere_add(segments=8,ring_count=4,radius=.115,location=o.location);bulb=bpy.context.object;bulb.name=f'Lantern emitter {i}';ma,ns,ls=material(bulb.name);b=ns.get('Principled BSDF');b.inputs['Base Color'].default_value=(1,.38,.06,1);b.inputs['Emission Color'].default_value=(1,.34,.06,1);b.inputs['Emission Strength'].default_value=5;bulb.data.materials.append(ma);lights.append(bulb)
-    def render(name):
-        sc.render.filepath=str(a.out/f'{name}.png');bpy.ops.render.render(write_still=True);assert (a.out/f'{name}.png').stat().st_size>1000
-    def toggle_lights(on):
-        for ob in lights:ob.hide_render=not on
-    # Camera visibility is separate from shadow, diffuse and glossy visibility.
-    plane.visible_camera=False; city.visible_camera=True;toggle_lights(True);render('architecture')
-    if lights:
-        toggle_lights(False);render('architecture_unlit');toggle_lights(True)
-    # Full ground beauty including real contact shadows and reflected light. No architectural foreground.
-    plane.visible_camera=True;city.visible_camera=False
-    for ob in lights:
-        if ob.type=='MESH':ob.visible_camera=False
-    render('ground_with_occlusion')
-    city.hide_render=True;toggle_lights(False);render('ground_baseline')
-    # Separate transparent shadow-catcher pass for external map terrain (black/color alpha).
-    city.hide_render=False;plane.is_shadow_catcher=True;toggle_lights(True);render('shadow_catcher')
-    # Retain provenance of actual settings and input.
-    (a.out/'manifest.json').write_text(json.dumps({'phase':a.phase,'tier_id':tier,'engine':'CYCLES','blender':bpy.app.version_string,'samples':a.samples,'resolution_percent':a.resolution,'canvas':[W,H],'pivot':P.tolist(),'camera':[60,10,0],'plan_light':direction,'mesh_sha256':hashlib.sha256((a.inputs/'mesh/scene_mesh.npz').read_bytes()).hexdigest(),'triangles':len(M),'materials':MAT,'lantern_count':sum(o.type=='LIGHT' for o in lights),'terrain_gain':gain,'lighting_profile':LIGHTING_PROFILE,'view_transform':'AgX','look':'AgX - Medium High Contrast','exposure':EXPOSURE[a.phase],'sun_energy':energy,'sky_energy':ambient,'sun_angle_deg':SUN_ANGLE[a.phase],'source_commit':os.environ.get('GITHUB_SHA','local')},indent=2))
+    setup_seconds=time.perf_counter()-started
+    mesh_sha=hashlib.sha256((a.inputs/'mesh/scene_mesh.npz').read_bytes()).hexdigest()
+    total_passes=0
+    for phase in phases:
+        phase_started=time.perf_counter()
+        out=a.out/phase if a.phase=='all' else a.out
+        out.mkdir(parents=True,exist_ok=True)
+        direction,energy,scolor,ambient,wcolor,gain=PHASES[phase]
+        sc.view_settings.exposure=EXPOSURE[phase]
+        sun.energy=energy;sun.color=scolor;sun.angle=math.radians(SUN_ANGLE[phase])
+        d=np.array(direction,float);d[1]*=-1;so.rotation_euler=(-Vector(d)).to_track_quat('-Z','Y').to_euler()
+        background.inputs['Color'].default_value=(*wcolor,1);background.inputs['Strength'].default_value=ambient
+        night=phase=='night'
+        passes={}
+        def render(name):
+            nonlocal total_passes
+            t=time.perf_counter()
+            path=out/f'{name}.png'
+            sc.render.filepath=str(path);bpy.ops.render.render(write_still=True)
+            assert path.stat().st_size>1000,path
+            passes[name]={'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'seconds':time.perf_counter()-t}
+            total_passes+=1
+        def toggle_lights(on):
+            for ob in lights:ob.hide_render=not (on and night)
+        # Restore camera and lighting state explicitly for the next phase.
+        plane.is_shadow_catcher=False;plane.visible_camera=False
+        city.hide_render=False;city.visible_camera=True
+        for ob in lights:
+            if ob.type=='MESH':ob.visible_camera=True
+        toggle_lights(True);render('architecture')
+        # These two diagnostic passes do not contribute to the baked game sprite.
+        # Retain them for the full reference path only.
+        if night and not a.runtime_fast:
+            toggle_lights(False);render('architecture_unlit');toggle_lights(True)
+        plane.visible_camera=True;city.visible_camera=False
+        for ob in lights:
+            if ob.type=='MESH':ob.visible_camera=False
+        render('ground_with_occlusion')
+        if not a.runtime_fast:
+            city.hide_render=True;toggle_lights(False);render('ground_baseline')
+        city.hide_render=False;plane.is_shadow_catcher=True;toggle_lights(True);render('shadow_catcher')
+        meta={'phase':phase,'tier_id':tier,'engine':'CYCLES','blender':bpy.app.version_string,'samples':a.samples,'resolution_percent':a.resolution,'canvas':[W,H],'pivot':P.tolist(),'camera':[60,10,0],'plan_light':direction,'mesh_sha256':mesh_sha,'triangles':len(M),'materials':MAT,'lantern_count':sum(o.type=='LIGHT' for o in lights) if night else 0,'terrain_gain':gain,'lighting_profile':LIGHTING_PROFILE,'view_transform':'AgX','look':'AgX - Medium High Contrast','exposure':EXPOSURE[phase],'sun_energy':energy,'sky_energy':ambient,'sun_angle_deg':SUN_ANGLE[phase],'source_commit':os.environ.get('GITHUB_SHA','local'),'render_profile':'runtime-fast-v1' if a.runtime_fast else 'reference','adaptive_threshold':sc.cycles.adaptive_threshold,'passes':passes,'phase_seconds':time.perf_counter()-phase_started}
+        (out/'manifest.json').write_text(json.dumps(meta,indent=2))
+    if a.phase=='all':
+        (a.out/'timing.json').write_text(json.dumps({'setup_seconds':setup_seconds,'render_total_seconds':time.perf_counter()-started,'pass_count':total_passes},indent=2))
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--inputs',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--phase',choices=PHASES,required=True);p.add_argument('--samples',type=int,default=64);p.add_argument('--resolution',type=int,default=100);a=p.parse_args();assert 8<=a.samples<=512 and 25<=a.resolution<=200;main(a)
+    p=argparse.ArgumentParser();p.add_argument('--inputs',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--phase',choices=[*PHASES,'all'],required=True);p.add_argument('--samples',type=int,default=64);p.add_argument('--resolution',type=int,default=100);p.add_argument('--runtime-fast',action='store_true');a=p.parse_args();assert 8<=a.samples<=512 and 25<=a.resolution<=200
+    if a.runtime_fast:assert a.phase=='all' and a.samples==32 and a.resolution==50,'Validated fast profile is 32 samples, 50% internal resolution, all phases'
+    main(a)

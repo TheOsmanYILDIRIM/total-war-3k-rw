@@ -4,6 +4,13 @@ on:
     branches: [research/han-lv4-review]
     paths:
       - 'research/settlement_modules/han_cycles_render.py'
+      - 'research/settlement_modules/fast_game_render.py'
+      - 'research/settlement_modules/han_prepare_textures.py'
+      - 'research/settlement_modules/han_prepare_normals.py'
+      - 'research/settlement_modules/han_material_calibrate.py'
+      - 'research/settlement_modules/upgrade.py'
+      - 'research/settlement_modules/warm_terrain.webp'
+      - 'research/settlement_modules/requirements-cycles.txt'
       - 'research/settlement_modules/han_city_tiers.py'
       - 'research/settlement_modules/prepare_city_tier.py'
       - 'research/settlement_modules/prepare_scene.py'
@@ -54,27 +61,51 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          cache: pip
-          cache-dependency-path: research/settlement_modules/requirements-cycles.txt
-      - name: Install verified Cycles environment
+      - name: Compute content-addressed render key
+        id: render-key
+        run: |
+          key=$(python research/settlement_modules/fast_game_render.py key --tier "$TIER")
+          [[ "$key" =~ ^[0-9a-f]{64}$ ]]
+          echo "key=han-cycles-$key" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        id: render-cache
+        with:
+          path: ${{ runner.temp }}/han-render-cache
+          key: ${{ steps.render-key.outputs.key }}
+      - name: Validate cached PNGs and exact input fingerprint
+        id: validated-cache
+        run: |
+          python -m pip install Pillow==11.3.0
+          if [ "${{ steps.render-cache.outputs.cache-hit }}" = true ] && python research/settlement_modules/fast_game_render.py validate --tier "$TIER" --cache "$RUNNER_TEMP/han-render-cache"; then
+            echo 'hit=true' >> "$GITHUB_OUTPUT"
+          else
+            rm -rf "$RUNNER_TEMP/han-render-cache"
+            echo 'hit=false' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install Cycles only on cache miss
+        if: steps.validated-cache.outputs.hit != 'true'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends libgl1 libegl1 libxi6 libxrender1 libxkbcommon0 libsm6
           python -m pip install -r research/settlement_modules/requirements-cycles.txt
           python -c 'import bpy; assert bpy.app.version[:2] == (4,5); print(bpy.app.version_string)'
-      - name: Prepare approved city and render all phases
+      - name: Render all four phases in one persistent Cycles scene
+        if: steps.validated-cache.outputs.hit != 'true'
         run: |
           set -euo pipefail
           cd research/settlement_modules
-          python prepare_scene.py --out "$RUNNER_TEMP/han-base"
-          python prepare_city_tier.py --inputs "$RUNNER_TEMP/han-base" --out "$RUNNER_TEMP/han-tier" --tier "$TIER"
-          for phase in noon evening night morning; do
-            python han_cycles_render.py --inputs "$RUNNER_TEMP/han-tier" --out "$RUNNER_TEMP/render/$phase" --phase "$phase" --samples 64 --resolution 50
-            python compose_cycles.py --inputs "$RUNNER_TEMP/han-tier" --render "$RUNNER_TEMP/render/$phase"
-            python pack_game.py phase "$RUNNER_TEMP/render/$phase" "$RUNNER_TEMP/compact/$phase" --percent 25
-            rm -rf "$RUNNER_TEMP/render/$phase"
-          done
-          python pack_game.py assemble "$RUNNER_TEMP/compact" "$RUNNER_TEMP/game"
+          time python prepare_scene.py --out "$RUNNER_TEMP/han-base"
+          time python prepare_city_tier.py --inputs "$RUNNER_TEMP/han-base" --out "$RUNNER_TEMP/han-tier" --tier "$TIER"
+          time python han_cycles_render.py --inputs "$RUNNER_TEMP/han-tier" --out "$RUNNER_TEMP/render" --phase all --runtime-fast --samples 32 --resolution 50
+          time python fast_game_render.py pack --raw "$RUNNER_TEMP/render" --inputs "$RUNNER_TEMP/han-tier" --tier "$TIER" --out "$RUNNER_TEMP/han-render-cache"
+      - uses: actions/cache/save@v4
+        if: steps.validated-cache.outputs.hit != 'true' && steps.render-cache.outputs.cache-hit != 'true'
+        with:
+          path: ${{ runner.temp }}/han-render-cache
+          key: ${{ steps.render-key.outputs.key }}
+      - name: Verify and stage current-build manifest
+        run: |
+          python research/settlement_modules/fast_game_render.py stage --cache "$RUNNER_TEMP/han-render-cache" --out "$RUNNER_TEMP/game" --tier "$TIER" --commit "$GITHUB_SHA"
       - uses: actions/upload-artifact@v4
         with:
           name: han-tier-${{ matrix.tier }}

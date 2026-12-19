@@ -1,0 +1,121 @@
+name: Han fast Cycles benchmark
+on:
+  push:
+    branches: [research/han-fast-cycles]
+    paths:
+      - 'research/settlement_modules/han_cycles_render.py'
+      - 'research/settlement_modules/fast_game_render.py'
+      - '.github/workflows/han-fast-benchmark.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        tier: [0, 4, 11]
+    env:
+      TIER: ${{ matrix.tier }}
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compute content-addressed render key
+        id: render-key
+        run: |
+          key=$(python research/settlement_modules/fast_game_render.py key --tier "$TIER")
+          [[ "$key" =~ ^[0-9a-f]{64}$ ]]
+          echo "key=han-cycles-$key" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        id: render-cache
+        with:
+          path: ${{ runner.temp }}/han-render-cache
+          key: ${{ steps.render-key.outputs.key }}
+      - name: Validate cached PNGs and exact input fingerprint
+        id: validated-cache
+        run: |
+          python -m pip install Pillow==11.3.0
+          if [ "${{ steps.render-cache.outputs.cache-hit }}" = true ] && python research/settlement_modules/fast_game_render.py validate --tier "$TIER" --cache "$RUNNER_TEMP/han-render-cache"; then
+            echo 'hit=true' >> "$GITHUB_OUTPUT"
+          else
+            rm -rf "$RUNNER_TEMP/han-render-cache"
+            echo 'hit=false' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install Cycles only on cache miss
+        if: steps.validated-cache.outputs.hit != 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libgl1 libegl1 libxi6 libxrender1 libxkbcommon0 libsm6
+          python -m pip install -r research/settlement_modules/requirements-cycles.txt
+          python -c 'import bpy; assert bpy.app.version[:2] == (4,5); print(bpy.app.version_string)'
+      - name: Render all four phases in one persistent Cycles scene
+        if: steps.validated-cache.outputs.hit != 'true'
+        run: |
+          set -euo pipefail
+          cd research/settlement_modules
+          time python prepare_scene.py --out "$RUNNER_TEMP/han-base"
+          time python prepare_city_tier.py --inputs "$RUNNER_TEMP/han-base" --out "$RUNNER_TEMP/han-tier" --tier "$TIER"
+          time python han_cycles_render.py --inputs "$RUNNER_TEMP/han-tier" --out "$RUNNER_TEMP/render" --phase all --runtime-fast --samples 32 --resolution 50
+          time python fast_game_render.py pack --raw "$RUNNER_TEMP/render" --inputs "$RUNNER_TEMP/han-tier" --tier "$TIER" --out "$RUNNER_TEMP/han-render-cache"
+      - uses: actions/cache/save@v4
+        if: steps.validated-cache.outputs.hit != 'true' && steps.render-cache.outputs.cache-hit != 'true'
+        with:
+          path: ${{ runner.temp }}/han-render-cache
+          key: ${{ steps.render-key.outputs.key }}
+      - name: Verify and stage current-build manifest
+        run: |
+          python research/settlement_modules/fast_game_render.py stage --cache "$RUNNER_TEMP/han-render-cache" --out "$RUNNER_TEMP/game" --tier "$TIER" --commit "$GITHUB_SHA"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: han-tier-${{ matrix.tier }}
+          path: ${{ runner.temp }}/game/
+          retention-days: 3
+          if-no-files-found: error
+      - uses: actions/download-artifact@v4
+        with:
+          name: han-tier-${{ matrix.tier }}
+          run-id: 50464917584
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/reference
+      - name: Compare against original 64-sample production sprites
+        run: |
+          python -m pip install numpy==1.26.4
+          python research/settlement_modules/fast_game_render.py compare --reference "$RUNNER_TEMP/reference" --candidate "$RUNNER_TEMP/game" --tier "$TIER" --out "$RUNNER_TEMP/benchmark"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: han-fast-comparison-${{ matrix.tier }}
+          path: ${{ runner.temp }}/benchmark/
+          if-no-files-found: warn
+  warm-cache:
+    needs: render
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        tier: [0, 4, 11]
+    env:
+      TIER: ${{ matrix.tier }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - id: key
+        run: echo "key=han-cycles-$(python research/settlement_modules/fast_game_render.py key --tier "$TIER")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: ${{ runner.temp }}/han-render-cache
+          key: ${{ steps.key.outputs.key }}
+          fail-on-cache-miss: true
+      - run: |
+          test "${{ steps.cache.outputs.cache-hit }}" = true
+          python -m pip install Pillow==11.3.0
+          time python research/settlement_modules/fast_game_render.py stage --tier "$TIER" --cache "$RUNNER_TEMP/han-render-cache" --out "$RUNNER_TEMP/game" --commit "$GITHUB_SHA"
+          echo HAN_WARM_CACHE_PASS

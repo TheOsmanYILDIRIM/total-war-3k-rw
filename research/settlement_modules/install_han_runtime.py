@@ -25,8 +25,13 @@ def install(tiers, source, commit, report):
     specs=[]; staged=[]
     for i in range(12):
         root=tiers/f'han-tier-{i}'; m=json.loads((root/'manifest.json').read_text())
-        assert m['validated'] is True and m['tier_id']==i and m['source_commit']==commit and m['lighting_profile']=='han-readable-v2',m
-        assert not m['separate_shadows'] and m['samples']==64 and m['export_percent']==25
+        assert m['validated'] is True and m['tier_id']==i and m['lighting_profile']=='han-readable-v2',m
+        if m.get('render_profile')=='runtime-fast-v1':
+            from fast_game_render import validate_bundle
+            validate_bundle(root,i,commit)
+        else:
+            assert m['source_commit']==commit and m['samples']==64
+        assert not m['separate_shadows'] and m['export_percent']==25
         assert set(m['outputs'])=={p+'.png' for p in PHASES}
         ims=[]
         for p in PHASES:
