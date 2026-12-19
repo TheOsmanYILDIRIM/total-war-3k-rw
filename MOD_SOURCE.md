@@ -32,3 +32,6 @@ Harita levhalarında 2× atlas dokusu, 1/2 decal ölçeği; 192 isim ve rakamlar
 ## Yükleme derleyicisi
 
 Güncel Han kaynakları için standart `--pack-source` paketlemesi ortak görsel kodu yerleşim türüne göre derler; 45 sayı decal'ini 15'e, 90 slot işleyicisini 15'e indirir ve sabit gelişim ifadelerini sadeleştirir. Kanonik template'ler, 192 harita kimliği, harita, texture'lar, kontrolcü ve ekonomi verileri değiştirilmez. `--no-load-optimize` yalnız eski/karşılaştırma paketi üretmek içindir. Mevcut çalışan modlara `python research/settlement_modules/han_optimize_load.py /path/to/mod.rwmod` ile çevrimdışı yedekli patch uygulanabilir. Android onarımındaki kontrolcü içeriğine dokunmaz.
+
+### Ortak template zincirleri
+Paketleyici, aynı sıralı `copyFrom` listesini kullanan yerleşimlerin çağrılarını `templates/types/compiled_bundle_<kind>.template` altında birleştirir. 18 tekrar eden zincir, 193 ünite tanımında 386 doğrudan çağrıyı 193'e indirir. Her bundle önceki sıralı çağrıları aynen içerir. 227 ünite tanımının tüm etkin bölüm/anahtar/değer sırası ve kalıtım derinliği karşılaştırılır; en uzun zincir 3'ten 4'e çıkar (motor sınırı 10). Tek kullanımlı çağrılar gereksiz bundle oluşturmaz. Bu kaynak düzeni optimizasyonudur; motorun her üniteyi ayrı parse etmesini engellemez. Daha önce optimize edilmiş arşivlere aynı script yalnız bu ek dönüşümü uygular.

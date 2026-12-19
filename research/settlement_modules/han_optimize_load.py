@@ -193,9 +193,59 @@ def compile_districts(files):
     assert changes>50,changes
     return {'district_fields_folded':changes}
 
+NESTED_PREFIX='templates/types/compiled_bundle_'
+
+def factor_shared_calls(files):
+    """Group repeated *ordered* ROOT include lists; preserve effective key order.
+    No inlining or new runtime unit types. Verify every unit, not just changed leaves.
+    """
+    import posixpath
+    from collections import defaultdict
+    configs={n:parse(b) for n,b in files.items() if n.endswith(('.ini','.template'))}
+    def resolve_raw(table,path):
+        out={};maxdepth=0
+        def visit(n,stack):
+            nonlocal maxdepth
+            assert n in table and n not in stack,(n,stack)
+            depth=len(stack);maxdepth=max(maxdepth,depth);assert depth<=10,(n,depth)
+            d=table[n]
+            for sec,values in d.items():
+                dest=out.setdefault(sec,{})
+                for k,v in values.items():
+                    if k!='copyFrom':dest.setdefault(k,v)
+            for link in reversed(d.get('core',{}).get('copyFrom','').split(',')):
+                if not link.strip():continue
+                link=link.strip()
+                q=link[5:] if link.startswith('ROOT:') else posixpath.normpath(posixpath.join(posixpath.dirname(n),link))
+                visit(q,stack+(n,))
+        visit(path,())
+        return tuple((s,tuple(v.items())) for s,v in out.items()),maxdepth
+    units=[n for n in configs if n.endswith('.ini')]
+    before={n:resolve_raw(configs,n) for n in units}
+    groups=defaultdict(list)
+    for n,d in configs.items():
+        # Only move absolute includes on concrete leaves. Controller and UI files remain byte-identical.
+        if not (SITE.fullmatch(n) or n.startswith('units/legacy/')):continue
+        links=tuple(x.strip() for x in d.get('core',{}).get('copyFrom','').split(',') if x.strip())
+        if len(links)>1 and all(x.startswith('ROOT:templates/') for x in links):groups[links].append(n)
+    changed=0;bundles=0;direct_before=0;direct_after=0
+    for links,paths in sorted(groups.items()):
+        if len(paths)<2:continue
+        kind=re.fullmatch(r'ROOT:templates/presentation/settlement_compiled_([a-z_]+)\.template',links[0])
+        if not kind:continue
+        name=NESTED_PREFIX+kind[1]+'.template'
+        assert name not in files,name
+        configs[name]={'core':{'copyFrom':','.join(links)}};files[name]=dump(configs[name]);bundles+=1
+        for n in paths:
+            configs[n]['core']['copyFrom']='ROOT:'+name
+            files[n]=dump(configs[n]);changed+=1;direct_before+=len(links);direct_after+=1
+    after={n:resolve_raw(configs,n) for n in units}
+    for n in units:assert before[n][0]==after[n][0],('effective config or order changed',n)
+    return {'nested_bundles':bundles,'nested_leaves':changed,'leaf_calls_before':direct_before,'leaf_calls_after':direct_after,'effective_units_verified':len(units),'max_depth_before':max(x[1] for x in before.values()),'max_depth_after':max(x[1] for x in after.values())}
+
 def optimize(files):
     assert MARK not in files,'already optimized'
-    orig=dict(files);stats={**compile_presentation(files),**compile_panel(files),**compile_districts(files)}
+    orig=dict(files);stats={**compile_presentation(files),**compile_panel(files),**compile_districts(files),**factor_shared_calls(files)}
     assert all(files[n]==b for n,b in orig.items() if not n.endswith(('.ini','.template')))
     assert all(files[n]==b for n,b in orig.items() if n.startswith('units/controllers/'))
     stats['changed_files']=sum(files.get(n)!=b for n,b in orig.items());stats['new_files']=len(set(files)-set(orig));return stats
@@ -207,8 +257,11 @@ def patch(target):
     with zipfile.ZipFile(target) as z:
         assert len(z.namelist())==len(set(z.namelist())) and z.testzip() is None,'invalid ZIP'
         orig={i.filename:z.read(i) for i in z.infolist() if not i.is_dir()}
-        if MARK in orig:print('Zaten optimize edilmis.');return
-        files=dict(orig);stats=optimize(files)
+        files=dict(orig)
+        if MARK in orig:
+            stats=factor_shared_calls(files)
+            if not stats['nested_bundles']:print('Zaten optimize edilmis.');return
+        else:stats=optimize(files)
         fd,tmpname=tempfile.mkstemp(prefix='.han-load-',suffix='.tmp',dir=target.parent);os.close(fd);tmp=Path(tmpname)
         try:
             with zipfile.ZipFile(tmp,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as out:
