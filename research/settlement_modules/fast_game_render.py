@@ -50,7 +50,7 @@ def validate_bundle(root,tier,commit=None):
         with Image.open(f) as im:
             assert im.mode=='RGBA' and list(im.size)==m['canvas'] and im.getbbox()
             assert im.getchannel('A').getextrema()==(0,255)
-            im.verify()
+        with Image.open(f) as im:im.verify()
     assert isinstance(m['source_commit'],str) and m['source_commit']
     if commit is not None:assert m.get('build_commit')==commit
     return m
