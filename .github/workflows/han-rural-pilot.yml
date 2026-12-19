@@ -31,7 +31,12 @@ jobs:
       - name: Verify and unpack exact approved pilot input
         run: |
           set -euo pipefail
-          cat research/han_cycles_pilot/parts/part-* > "$RUNNER_TEMP/pilot.zip"
+          for i in $(seq -w 0 15); do
+            git cat-file blob "HEAD:research/han_cycles_pilot/parts/part-$i"
+          done > "$RUNNER_TEMP/pilot.zip"
+          wc -c "$RUNNER_TEMP/pilot.zip"
+          sha256sum "$RUNNER_TEMP/pilot.zip"
+          test "$(wc -c < "$RUNNER_TEMP/pilot.zip")" -eq 9106513
           echo "1b536edb4981d165dc2eb6e5f5a04bd0fd2af29473be02e6c69841b9a330b36b  $RUNNER_TEMP/pilot.zip" | sha256sum -c -
           unzip -q "$RUNNER_TEMP/pilot.zip" -d "$RUNNER_TEMP/pilot-package"
           cd "$RUNNER_TEMP/pilot-package"
