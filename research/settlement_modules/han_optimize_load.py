@@ -243,9 +243,138 @@ def factor_shared_calls(files):
     for n in units:assert before[n][0]==after[n][0],('effective config or order changed',n)
     return {'nested_bundles':bundles,'nested_leaves':changed,'leaf_calls_before':direct_before,'leaf_calls_after':direct_after,'effective_units_verified':len(units),'max_depth_before':max(x[1] for x in before.values()),'max_depth_after':max(x[1] for x in after.values())}
 
+# Runtime compiler: prepare faction policy once per turn, one region lookup,
+# one active-turn dispatcher per settlement. Keep original stage order.
+RUNTIME_MARK='templates/mechanics/han_runtime_marker.template'
+GUARD="memory.initialized == 1 and self.customTarget1 != nullUnit and self.customTarget2 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 1 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and self.customTarget2.readUnitMemory('ready',type='float') == 1 and self.customTarget2.readUnitMemory('readyRevision',type='float') == memory.applied+1"
+COUNT="numberOfUnitsInTeam(withTag='tw3k_city')"
+CORR=f'min(80,max(0,select({COUNT}<=15,{COUNT}-5,select({COUNT}<=45,2*{COUNT}-20,select({COUNT}<=50,{COUNT}+25,{COUNT}/2+50)))))'
+POLICY={
+ 'taxPercent':('hanTaxPercent',0,'select(memory.appliedTaxLevel==1,80,select(memory.appliedTaxLevel==2,90,select(memory.appliedTaxLevel==4,110,select(memory.appliedTaxLevel==5,120,100))))'),
+ 'farmPercent':('hanFarmPercent',0,'select(memory.appliedTaxLevel==1,50,select(memory.appliedTaxLevel==2,75,select(memory.appliedTaxLevel==4,125,select(memory.appliedTaxLevel==5,150,100))))'),
+ 'taxOrderEffect':('hanTaxOrder',25,'select(memory.appliedTaxLevel==1,15,select(memory.appliedTaxLevel==2,6,select(memory.appliedTaxLevel==4,-6,select(memory.appliedTaxLevel==5,-15,0))))')}
+
+def runtime_compile(files):
+    import posixpath
+    from collections import defaultdict
+    assert MARK in files and RUNTIME_MARK not in files
+    orig=dict(files)
+    cfg={n:parse(b) for n,b in files.items() if n.endswith(('.ini','.template'))}
+    def effective(n):
+        out={}
+        def visit(p,stack):
+            assert p not in stack and len(stack)<=10,p
+            d=cfg[p]
+            for sec,fields in d.items():
+                for k,v in fields.items():out.setdefault(sec,{}).setdefault(k,v)
+            for link in reversed(d.get('core',{}).get('copyFrom','').split(',')):
+                if link.strip():
+                    link=link.strip();visit(link[5:] if link.startswith('ROOT:') else posixpath.normpath(posixpath.join(posixpath.dirname(p),link)),stack+(p,))
+        visit(n,());return out
+    # Collect exact inherited order BEFORE removing triggers. Each group preserves
+    # stage order, including the distinct capital/resource order and legacy pilot.
+    groups=defaultdict(list)
+    for n in cfg:
+        if not n.endswith('.ini') or not (SITE.fullmatch(n) or n.startswith('units/legacy/')):continue
+        d=effective(n)
+        seq=tuple(s for s,f in d.items() if f.get('autoTrigger','').startswith('if '+GUARD+' and '))
+        if seq:groups[seq].append(n)
+    assert sorted(map(len,groups.values()))==[3,73,119],[(len(v),k) for k,v in groups.items()]
+    # Central faction policy is stamped for this exact turn, after phase 1.
+    faction='units/factions/faction.ini';f=cfg[faction]
+    assert 'hiddenAction_hanPolicySnapshot' not in f
+    for key in ['hanPolicyRevision','hanTerritoryCount','hanTaxPercent','hanFarmPercent','hanTaxOrder','hanCorruption']:
+        f['core']['@memory '+key]='float'
+    f['hiddenAction_hanPolicySnapshot']={
+        'autoTrigger':"if memory.ready == 1 and memory.hanPolicyRevision != memory.readyRevision and self.customTarget1 != nullUnit and self.customTarget1.readUnitMemory('phase',type='float') == 1 and self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and memory.readyRevision == memory.applied+1",
+        'setUnitMemory':'hanTerritoryCount='+COUNT+', '+', '.join(name+'='+expr.replace('memory.appliedTaxLevel','memory.taxLevel') for name,_,expr in POLICY.values())+', hanCorruption='+CORR.replace(COUNT,'memory.hanTerritoryCount')+', hanPolicyRevision=memory.readyRevision'}
+    # Unit references are resolved once per economy snapshot (not permanent,
+    # so changed ownership / absent capitals behave exactly as before).
+    base=cfg['templates/base/capital.template'];base['core']['@memory hanRegionCapital']='unit'
+    snapshot_count=0;corruption_count=0;lookup_count=0;trigger_defs=0
+    for n,d in cfg.items():
+        if not n.startswith('templates/'):continue
+        for sec,fields in d.items():
+            cond=fields.get('autoTrigger','')
+            if cond.startswith('if '+GUARD+' and '):
+                assert 'requireConditional' not in fields,(n,sec)
+                # A post action can increment applied during the same dispatch.
+                # Recheck revision before each subaction; other shared predicates
+                # cannot change during a single synchronous action chain.
+                suffix=cond[len('if '+GUARD+' and '):]
+                fields.pop('autoTrigger');fields['requireConditional']="if self.customTarget1.readUnitMemory('turn',type='float') == memory.applied and "+suffix
+                trigger_defs+=1
+            if sec=='hiddenAction_economySnapshot' and 'setUnitMemory' in fields:
+                v=fields['setUnitMemory']
+                needle="globalSearchForFirstUnit(withTag='tw3k_region_${siteCommandery}',relation='own')"
+                if needle in v:
+                    assert v.count(needle)==13,(n,v.count(needle))
+                    v='hanRegionCapital='+needle+', '+v.replace(needle,'memory.hanRegionCapital');lookup_count+=1
+                for key,(name,exempt,expr) in POLICY.items():
+                    old=f'{key}=select(memory.taxExempt==1,{exempt},{expr})'
+                    assert v.count(old)==1,(n,key)
+                    v=v.replace(old,f"{key}=select(memory.taxExempt==1,{exempt},self.customTarget2.readUnitMemory('{name}',type='float'))")
+                fields['setUnitMemory']=v;snapshot_count+=1
+            if sec=='hiddenAction_economyCalculate' and 'setUnitMemory' in fields:
+                v=fields['setUnitMemory']
+                if CORR in v:
+                    assert v.count(CORR)==1
+                    fields['setUnitMemory']=v.replace(CORR,"self.customTarget2.readUnitMemory('hanCorruption',type='float')");corruption_count+=1
+    # Trade uses the same faction-owned coefficient. Settlement pilot's original
+    # fixed 10% corruption is intentionally not changed.
+    trade=f['hiddenAction_foodPlan']['setUnitMemory']
+    assert trade.count(CORR)==1
+    f['hiddenAction_foodPlan']['setUnitMemory']=trade.replace(CORR,'memory.hanCorruption')
+    # Each group uses one dispatcher; attach through existing concrete type
+    # template or compiled bundle. Keep all unit IDs and no extra unit spawns.
+    groups_report={};total_before=0
+    for seq,paths in groups.items():
+        label='city' if len(paths)==73 else 'resources' if len(paths)==119 else 'legacy'
+        actions=','.join(x[len('hiddenAction_'):] for x in seq)
+        new=f'templates/mechanics/han_turn_{label}.template'
+        cfg[new]={'hiddenAction_hanTurnDispatch':{
+            'autoTrigger':"if "+GUARD+" and self.customTarget2.readUnitMemory('hanPolicyRevision',type='float') == memory.applied+1 and (memory.econStage != 4 or self.customTarget2.readUnitMemory('foodRevision',type='float') == memory.applied+1)",
+            'alsoTriggerAction':actions}}
+        attached=set()
+        for path in paths:
+            d=cfg[path];links=d['core']['copyFrom']
+            if links.startswith('ROOT:'+NESTED_PREFIX) and ',' not in links:
+                target=links[5:]
+                if target in attached:continue
+                attached.add(target);d=cfg[target];links=d['core']['copyFrom']
+            d['core']['copyFrom']='ROOT:'+new+','+links
+        total_before+=len(seq)*len(paths);groups_report[label]={'units':len(paths),'old_turn_triggers':len(seq),'new_turn_triggers':1}
+    fixed=0
+    for name,fields in cfg[CARD].items():
+        m=re.fullmatch(r'action_build_([a-z]+)',name)
+        if not m:continue
+        key=m[1];var=f"parent.readUnitMemory('district_{key}',type='float')"
+        assert all(var+' == 0' in fields[k] for k in ('isVisible','isActive','requireConditional')),(name,fields)
+        def cond(q):
+            hit=re.fullmatch(re.escape(var)+r'\s*(<|<=|>|>=|==|!=)\s*(\d+)',q.strip())
+            if not hit:return None
+            v=int(hit[2]);return {'<':0<v,'<=':0<=v,'>':0>v,'>=':0>=v,'==':0==v,'!=':0!=v}[hit[1]]
+        for k in ('text','isActive','requireConditional','isVisible'):
+            old=fields[k];fields[k]=fold(old,cond);fixed+=old!=fields[k]
+    assert fixed>=5,fixed
+    cfg[RUNTIME_MARK]={'core':{}}
+    # Verify dispatcher presence and absence of old automatic turn triggers.
+    for seq,paths in groups.items():
+        for path in paths:
+            d=effective(path)
+            assert 'autoTrigger' in d['hiddenAction_hanTurnDispatch']
+            assert all('autoTrigger' not in d[s] and 'requireConditional' in d[s] for s in seq),path
+    assert lookup_count==16 and corruption_count==17 and snapshot_count==18,(lookup_count,corruption_count,snapshot_count)
+    for n,d in cfg.items():
+        # Preserve unchanged canonical INIs and exact bytes for Android repair.
+        if n not in orig or d!=parse(orig[n]):files[n]=dump(d)
+    assert all(files[n]==v for n,v in orig.items() if not n.endswith(('.ini','.template')) or n.startswith('units/controllers/'))
+    return {'runtime_groups':groups_report,'idle_turn_checks_before':total_before,'idle_turn_checks_after':sum(map(len,groups.values())),'region_lookup_templates':lookup_count,'region_lookups_per_snapshot_before':13,'region_lookups_per_snapshot_after':1,'faction_policy_snapshots_per_turn':8,'automatic_trigger_defs_removed':trigger_defs,'fixed_slot_fields_folded':fixed}
+
+
 def optimize(files):
     assert MARK not in files,'already optimized'
-    orig=dict(files);stats={**compile_presentation(files),**compile_panel(files),**compile_districts(files),**factor_shared_calls(files)}
+    orig=dict(files);stats={**compile_presentation(files),**compile_panel(files),**compile_districts(files),**factor_shared_calls(files),**runtime_compile(files)}
     assert all(files[n]==b for n,b in orig.items() if not n.endswith(('.ini','.template')))
     assert all(files[n]==b for n,b in orig.items() if n.startswith('units/controllers/'))
     stats['changed_files']=sum(files.get(n)!=b for n,b in orig.items());stats['new_files']=len(set(files)-set(orig));return stats
@@ -260,7 +389,8 @@ def patch(target):
         files=dict(orig)
         if MARK in orig:
             stats=factor_shared_calls(files)
-            if not stats['nested_bundles']:print('Zaten optimize edilmis.');return
+            if RUNTIME_MARK not in files:stats.update(runtime_compile(files))
+            elif not stats['nested_bundles']:print('Zaten optimize edilmis.');return
         else:stats=optimize(files)
         fd,tmpname=tempfile.mkstemp(prefix='.han-load-',suffix='.tmp',dir=target.parent);os.close(fd);tmp=Path(tmpname)
         try:

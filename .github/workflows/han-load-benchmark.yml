@@ -4,7 +4,6 @@ on:
     branches: [research/han-lv4-review]
     paths:
       - '.github/workflows/han-load-benchmark.yml'
-      - 'research/settlement_modules/han_optimize_load.py'
   workflow_dispatch:
 permissions:
   contents: read

@@ -1,0 +1,200 @@
+name: Han runtime performance regression
+on:
+  push:
+    branches: [research/han-lv4-review]
+    paths:
+      - '.github/workflows/han-runtime-performance.yml'
+      - 'research/settlement_modules/han_optimize_load.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: han-runtime-perf-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 3343e6ec67d5f6e68f2b5f9c520b69a9f7ab8cc5
+          path: s03-source
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/skiko-native.jar
+          key: rwx-skiko-linux-x64-0.150.1-v1
+      - name: Fetch and verify upstream release
+        run: |
+          mkdir -p "$RUNNER_TEMP/rwx" evidence
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/rwx.deb" https://github.com/yomi2539/RWX/releases/download/v1.2.0/RWX-1.2.0-linux-x64.deb
+          echo "4f2ddf73e88cc7760404e7dca396c6327ae335b3679852445ed01a47fe052bb2  $RUNNER_TEMP/rwx.deb" | sha256sum -c
+          dpkg-deb -x "$RUNNER_TEMP/rwx.deb" "$RUNNER_TEMP/rwx"
+          find "$RUNNER_TEMP/rwx" -type f -name '*.jar' > "$RUNNER_TEMP/jars.txt"
+          test -s "$RUNNER_TEMP/jars.txt"
+          # The desktop package omits the Skiko classpath native JAR; restore its pinned upstream dependency.
+          part=org/jetbrains/skiko/skiko-awt-runtime-linux-x64/0.150.1/skiko-awt-runtime-linux-x64-0.150.1.jar
+          verified=0
+          for host in https://repo.maven.apache.org/maven2 https://repo1.maven.org/maven2 https://maven-central.storage-download.googleapis.com/maven2; do
+            if hash=$(curl -fsSL --connect-timeout 10 --max-time 20 "$host/$part.sha1" | tr -d '[:space:]') && [[ "$hash" =~ ^[a-fA-F0-9]{40}$ ]]; then
+              if [[ -f "$RUNNER_TEMP/skiko-native.jar" ]] && echo "$hash  $RUNNER_TEMP/skiko-native.jar" | sha1sum -c; then verified=1; break; fi
+              if curl -fsSL --connect-timeout 10 --max-time 60 "$host/$part" -o "$RUNNER_TEMP/skiko-native.jar" && echo "$hash  $RUNNER_TEMP/skiko-native.jar" | sha1sum -c; then verified=1; break; fi
+            fi
+          done
+          test "$verified" = 1
+          echo "$RUNNER_TEMP/skiko-native.jar" >> "$RUNNER_TEMP/jars.txt"
+      - name: Build separate campaign and TEST packages
+        run: |
+          python3 -m pip install Pillow==12.3.0 numpy==2.3.5 scipy==1.17.0
+          python3 research/build_v65_sandbox8_economy.py --s03 s03-source --output evidence --secondary
+          python3 research/patch_sandbox_playtest.py evidence/Three_Kingdoms_V65_Sandbox8_Districts.rwmod evidence/playtest
+          if [ ! -f mod-source/mod/templates/districts/slots.template ]; then
+            if [ ! -f /usr/share/fonts/truetype/lato/Lato-Bold.ttf ]; then sudo apt-get update && sudo apt-get install -y fonts-lato; fi
+            python3 research/shared_slots.py mod-source evidence/playtest/source
+            python3 research/organize_campaign.py evidence/playtest --pack-source evidence/playtest/source --no-load-optimize
+          else
+            python3 research/organize_campaign.py evidence/playtest --pack-source mod-source --no-load-optimize
+          fi
+          python3 research/organize_campaign.py "$RUNNER_TEMP/default-optimized" --pack-source mod-source
+          git fetch --no-tags --depth=1 origin 14f33668771e6af216f420894548c6552537f102
+          git show 14f33668771e6af216f420894548c6552537f102:research/settlement_modules/han_optimize_load.py > "$RUNNER_TEMP/previous_optimizer.py"
+          cp research/vanilla_economy_reference.tsv research/vanilla_gdp_reference.tsv evidence/
+          mkdir -p "$RUNNER_TEMP/classes"
+          CP=$(paste -sd: "$RUNNER_TEMP/jars.txt")
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('research/Sandbox8PlaytestProbe.java')
+          s=p.read_text()
+          needle='        menuRegression(e,units,out,test,faction,ctrl);'
+          assert s.count(needle)==1
+          s=s.replace(needle,'        HanDayNightProbe.checkRuntime(e,units,ctrl,out,test);\n        idleBenchmark(e);\n'+needle)
+          s=s.replace('ticks(e,480);','measuredTurn(e,ctrl,480);')
+          at='  static void check(boolean ok,String message)'
+          assert s.count(at)==1
+          methods='''  static long cpu(){return java.lang.management.ManagementFactory.getThreadMXBean().getCurrentThreadCpuTime();}
+            static void idleBenchmark(GameEngine e)throws Exception{
+              ticks(e,600);long[] samples=new long[5];
+              for(int i=0;i<samples.length;i++){long t=cpu();ticks(e,600);samples[i]=cpu()-t;}
+              Arrays.sort(samples);
+              System.out.println("HAN_IDLE_CPU_NS "+samples[2]+" samples="+Arrays.toString(samples)+" ticks=600");
+            }
+            static void measuredTurn(GameEngine e,CustomUnit ctrl,int n)throws Exception{
+              float before=value(ctrl,"turn");long t=cpu();int done=0;
+              for(int i=0;i<n;i++){
+                ticks(e,1);
+                if(done==0&&value(ctrl,"turn")>before&&value(ctrl,"phase")==0){
+                  done=i+1;System.out.println("HAN_TURN_CPU_NS "+(cpu()-t)+" ticks="+done+" revision="+value(ctrl,"turn"));
+                }
+              }
+            }
+          '''
+          p.write_text(s.replace(at,methods+at))
+          PY
+          javac -cp "$CP" -d "$RUNNER_TEMP/classes" research/SettlementNameplateProbe.java research/Sandbox8DistrictProbe.java research/Sandbox8PlaytestProbe.java research/settlement_modules/HanDayNightProbe.java
+      - name: Native player-input regression and load profile
+        run: |
+          set -o pipefail
+          CP=$(paste -sd: "$RUNNER_TEMP/jars.txt")
+          ASSETS=$(find "$RUNNER_TEMP/rwx" -type d -name assets | head -n 1)
+          export LIBGL_ALWAYS_SOFTWARE=1
+          mkdir -p evidence/baseline evidence/optimized
+          for variant in baseline optimized; do
+          for mode in normal test; do
+            SESSION="$RUNNER_TEMP/playtest-$variant-$mode"
+            mkdir -p "$SESSION/mods/units/Sandbox8"
+            FILE=TW3K_V65_Mapless.rwmod
+            if [ "$mode" = test ]; then FILE=TW3K_V65_TEST_Mapless.rwmod; fi
+            cp "evidence/playtest/$FILE" "evidence/$variant/$FILE"
+            if [ "$variant" = baseline ]; then
+              python3 "$RUNNER_TEMP/previous_optimizer.py" "evidence/$variant/$FILE"
+            else
+              python3 research/settlement_modules/han_optimize_load.py "evidence/$variant/$FILE"
+              python3 - "evidence/$variant/$FILE" "$RUNNER_TEMP/default-optimized/$FILE" <<'PY'
+          import zipfile,sys
+          with zipfile.ZipFile(sys.argv[1]) as a, zipfile.ZipFile(sys.argv[2]) as b:
+              assert {n:a.read(n) for n in a.namelist() if not n.endswith("/")} == {n:b.read(n) for n in b.namelist() if not n.endswith("/")}
+          print("HAN_DEFAULT_PACK_EQUIVALENCE_PASS")
+          PY
+            fi
+            python3 -m zipfile -e "evidence/$variant/$FILE" "$SESSION/mods/units/Sandbox8"
+            OUT="$GITHUB_WORKSPACE/evidence/$variant"
+            cp evidence/vanilla_economy_reference.tsv evidence/vanilla_gdp_reference.tsv "$OUT/"
+            python - "$OUT" <<'PY'
+          import shutil,sys
+          from pathlib import Path
+          out=Path(sys.argv[1])
+          for p in Path("evidence").iterdir():
+              if p.name in ("baseline","optimized","playtest"):continue
+              dest=out/p.name
+              if p.is_dir():shutil.copytree(p,dest,dirs_exist_ok=True)
+              else:shutil.copy2(p,dest)
+          PY
+            (cd "$SESSION" && XDG_DATA_HOME="$SESSION/data" timeout 600 java -Xmx4g "-Dlaunch.dir=$SESSION" "-Drwx.assetsDir=$ASSETS" "-Dsandbox.test=$([ "$mode" = test ] && echo true || echo false)" -cp "$RUNNER_TEMP/classes:$CP" Sandbox8PlaytestProbe "$OUT") > "$OUT/$mode-player.log" 2>&1 || { tail -n 80 "$OUT/$mode-player.log"; exit 1; }
+            grep HAN_DAYNIGHT_NATIVE_PASS "$OUT/$mode-player.log"
+            grep SANDBOX_PLAYER_PASS "$OUT/$mode-player.log"
+            grep DECAL_MENU_PLAYER_PASS "$OUT/$mode-player.log"
+            if [ "$mode" = test ]; then grep VANILLA_SOURCE_FOOD_PASS "$OUT/$mode-player.log"; grep VANILLA_SOURCE_GDP_PASS "$OUT/$mode-player.log"; grep VANILLA_TREASURY_PASS "$OUT/$mode-player.log"; grep SHARED_SLOT_TURN_PASS "$OUT/$mode-player.log"; grep SANDBOX_TEST_UI_PASS "$OUT/$mode-player.log"; fi
+          done
+          done
+          sha256sum evidence/{baseline,optimized}/*.rwmod
+      - name: Compare idle CPU, turn latency, exact economy and unchanged native renders
+        run: |
+          python - <<'PY'
+          import json,re
+          from pathlib import Path
+          from PIL import Image,ImageChops
+          root=Path("evidence")
+          def profile(path):
+              s=path.read_text()
+              blocks=s.split("==Timing==")
+              assert len(blocks)>=2,path
+              rows={k:float(v) for k,v in re.findall(r"\b(unitParse|actionParse|imageLoad|iniParse|iniSetup|imageLoadOrGet):\s*([0-9.]+)ms",blocks[-1])}
+              assert all(k in rows for k in ("unitParse","actionParse","imageLoad")),rows
+              return rows
+          result={}
+          for mode in ("normal","test"):
+              before=profile(root/"baseline"/(mode+"-player.log"))
+              after=profile(root/"optimized"/(mode+"-player.log"))
+              # Runtime optimization is compared against already load-optimized baseline.
+              def runtime(variant):
+                  s=(root/variant/(mode+"-player.log")).read_text()
+                  idle=re.findall(r"HAN_IDLE_CPU_NS (\d+)",s);assert len(idle)==1,(variant,mode)
+                  turns=[{"cpu_ns":int(a),"ticks":int(b),"revision":float(c)} for a,b,c in re.findall(r"HAN_TURN_CPU_NS (\d+) ticks=(\d+) revision=([0-9.]+)",s)]
+                  return {"idle_600_ticks_cpu_ns":int(idle[0]),"turns":turns}
+              rb,ra=runtime("baseline"),runtime("optimized")
+              assert len(rb["turns"])==len(ra["turns"]),(mode,rb,ra)
+              if mode=="test":assert len(ra["turns"])>=2
+              compared=0
+              for p in sorted((root/"baseline").glob(mode+"_daynight_*.png")):
+                  q=root/"optimized"/p.name
+                  assert q.is_file(),q
+                  a=Image.open(p).convert("RGBA");b=Image.open(q).convert("RGBA")
+                  assert a.size==b.size,p.name
+                  assert ImageChops.difference(a,b).convert("RGB").getbbox() is None,p.name
+                  compared+=1
+              assert compared>=90,compared
+              result[mode]={"before_ms":before,"after_ms":after,"load_speedup":before["unitParse"]/after["unitParse"],"idle_cpu_speedup":rb["idle_600_ticks_cpu_ns"]/ra["idle_600_ticks_cpu_ns"],"runtime_before":rb,"runtime_after":ra,"identical_daynight_images":compared}
+          ledgers=list((root/"baseline").glob("vanilla_*_turn_*.csv"))
+          assert len(ledgers)>=6,len(ledgers)
+          for p in ledgers:assert p.read_bytes()==(root/"optimized"/p.name).read_bytes(),p.name
+          result["identical_economy_ledgers"]=len(ledgers)
+          (root/"runtime_benchmark.json").write_text(json.dumps(result,indent=2))
+          print("HAN_RUNTIME_PERF_PASS",json.dumps(result))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: han-runtime-performance
+          path: |
+            evidence/runtime_benchmark.json
+            evidence/baseline/*-player.log
+            evidence/optimized/*-player.log
+            evidence/optimized/*.rwmod
+          if-no-files-found: error
+          retention-days: 14
