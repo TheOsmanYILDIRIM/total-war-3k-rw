@@ -1,4 +1,3 @@
-
 name: Han production city atlas and mapless game
 on:
   push:
@@ -150,7 +149,7 @@ jobs:
             if [ "$mode" = test ]; then grep VANILLA_SOURCE_FOOD_PASS "$OUT/$mode-player.log"; grep VANILLA_SOURCE_GDP_PASS "$OUT/$mode-player.log"; grep VANILLA_TREASURY_PASS "$OUT/$mode-player.log"; grep SHARED_SLOT_TURN_PASS "$OUT/$mode-player.log"; grep SANDBOX_TEST_UI_PASS "$OUT/$mode-player.log"; fi
           done
           sha256sum evidence/playtest/*.rwmod
-- uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: han-runtime-evidence
