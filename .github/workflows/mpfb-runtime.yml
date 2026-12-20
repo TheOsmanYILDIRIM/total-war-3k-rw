@@ -30,10 +30,14 @@ jobs:
           import bpy, sys, pathlib, json, math
           from mathutils import Vector
           root = pathlib.Path.cwd()
-          sys.path.insert(0, str(root/'work/mpfb2/src'))
-          import mpfb
-          mpfb.register()
-          from mpfb.services.humanservice import HumanService
+          import addon_utils, importlib, shutil
+          repo = bpy.context.preferences.extensions.repos.local
+          dst = pathlib.Path(repo.directory)/'mpfb'
+          shutil.copytree(root/'work/mpfb2/src/mpfb', dst, dirs_exist_ok=True)
+          bpy.ops.preferences.addon_enable(module='bl_ext.'+repo.module+'.mpfb')
+          module='bl_ext.'+repo.module+'.mpfb'
+          assert module in bpy.context.preferences.addons
+          HumanService=importlib.import_module(module+'.services.humanservice').HumanService
           bpy.ops.object.select_all(action='SELECT')
           bpy.ops.object.delete(use_global=False)
           info=HumanService._create_default_human_info_dict()
