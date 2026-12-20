@@ -1,0 +1,43 @@
+name: PPF CPU evaluation dependency fetch
+on:
+  push:
+    branches: [research/garment-fit-benchmark]
+    paths: ['.github/workflows/garment-ppf-deps.yml']
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download official releases and inspect
+        run: |
+          set -euo pipefail
+          mkdir -p out runtime
+          curl -fL --retry 2 https://github.com/st-tech/ppf-contact-solver/releases/download/addon-2026-12-19-1413/ppf_contact_solver_2026_12_19_1413.zip -o out/ppf-addon.zip
+          curl -fL --retry 2 https://github.com/st-tech/ppf-contact-solver/releases/download/2026-12-19-14-14/ppf-contact-solver-2026-12-19-14-14-linux-x86_64.tar.gz -o /tmp/ppf.tar.gz
+          tar -xzf /tmp/ppf.tar.gz -C runtime
+          find runtime -name ppf-contact-solver -type f
+          unzip -p out/ppf-addon.zip '*blender_manifest.toml' | tee out/manifest.txt
+          find runtime -maxdepth 4 -type d > out/tree.txt
+          du -h -d 3 runtime | sort -h | tail -50 > out/sizes.txt
+          find runtime -type f -name 'ppf-contact-solver' -exec file {} \; > out/binaries.txt
+          sha256sum out/ppf-addon.zip /tmp/ppf.tar.gz > out/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ppf-inspection
+          path: out/
+          retention-days: 3
+      - name: Package CPU-only runtime
+        run: |
+          set -euo pipefail
+          find runtime -type d \( -name cuda -o -name rocm -o -name metal \) -prune -exec rm -rf {} +
+          tar -czf /tmp/ppf-cpu.tar.gz -C runtime .
+          mkdir -p chunks
+          sha256sum /tmp/ppf-cpu.tar.gz > chunks/sha256.txt
+          split -b 40M -d /tmp/ppf-cpu.tar.gz chunks/ppf.part.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ppf-cpu-parts
+          path: chunks/
+          retention-days: 3
