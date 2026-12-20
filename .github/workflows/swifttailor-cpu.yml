@@ -43,6 +43,7 @@ jobs:
         working-directory: st
         env:
           CUDA_VISIBLE_DEVICES: ''
+          HYDRA_FULL_ERROR: '1'
           OMP_NUM_THREADS: '4'
           MKL_NUM_THREADS: '4'
         run: |
@@ -57,7 +58,7 @@ jobs:
           p.write_text(s.replace(old,'input_dict = dict_to_cuda(input_dict) if next(model.parameters()).is_cuda else dict_to_cpu(input_dict)'))
           PY
           git diff > ../evidence/cpu.patch
-          timeout 600 python scripts/run_e2e.py 'input_text=A heavy ankle-length Chinese Han dynasty cross-collar wrap robe, thick lined fabric, full sleeves gathered at narrow cuffs, overlapping front panels and a flared long skirt, cinched at waist. No armor.' precision=bf16 2>&1 | tee ../evidence/inference.log
+          timeout 600 python scripts/run_e2e.py 'input_text="A heavy ankle-length Chinese Han dynasty cross-collar wrap robe, thick lined fabric, full sleeves gathered at narrow cuffs, overlapping front panels and a flared long skirt, cinched at waist. No armor."' precision=bf16 2>&1 | tee ../evidence/inference.log
           python - <<'PY'
           from pathlib import Path
           import json
