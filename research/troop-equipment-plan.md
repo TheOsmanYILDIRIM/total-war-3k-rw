@@ -1,6 +1,6 @@
 # TW3K — Modüler asker ve ekipman üretim planı
 
-Tarih: 2026-12-20. Durum: plan / referans araştırması; hazır mesh indirme, uyarlama ve üretim onayı bekliyor. Kampanya senaryosu veya mevcut oyun dengesi bu planla değiştirilmez.
+Tarih: 2026-12-20. Durum: 0 A.D. ekipman kütüphanesi V1 üretim adayı hazır; insan kıyafeti/zırhı, rig montajı ve birlik reçeteleri açık. Kampanya senaryosu veya mevcut oyun dengesi bu planla değiştirilmez.
 
 ## Kapsam ve kaynak verisi
 - Wei roster: 65 benzersiz asker/kuşatma birimi (32 general hariç); 65 kart görseli ve liste istatistikleri. 37 ayrıntı sayfası doğrulandı, 28 erişilemedi. Başlık/binek kimlikleri doğrulanmadı.
@@ -37,7 +37,7 @@ ID'ler yalnız üretim planı etiketleridir; resmi oyun ID'leri değildir. 41, h
 | [0 A.D. Han Mangonel](https://commons.wikimedia.org/wiki/File:0_A.D._han_mangonel.stl) | Mancınık | Lisans, doku, hareketli parçalar ve ölçek kontrolü. |
 | Mevcut lider kütüphanesi (Drive: WEAPON_TYPES_SOURCE ve Trust_of_God_SOURCE) | Jian, Dao, mızrak, renk varyantları | İlk tercih; özel kahraman süslerini standart askerlerde sadeleştir. |
 
-Hazır kaynakların yaklaşık 30/41 parçayı karşılayabileceği önceki tahmindir; hiçbir hazır mesh indirilmiş, açılmış veya üretime kabul edilmiş sayılmaz. Fantastik/Ming zırhları, heykel taramaları ve yanlış kargı biçimleri elenir. Sade kıyafetler ve kartta ayırt edici kalkanlar gerektiğinde özgün modellenir. Lisans metni, yazar, kaynak URL ve değişiklik notu her alınan varlığa eşlenir; CC BY-SA türevlerine aynı lisansın gerektirdiği koşullar uygulanır.
+Hazır kaynakların yaklaşık 30/41 parçayı karşılayabileceği önceki tahmindir; bu tahmin ilk araştırma aşamasına aittir; 0 A.D. V1 için güncel kanıtlar aşağıdadır. Fantastik/Ming zırhları, heykel taramaları ve yanlış kargı biçimleri elenir. Sade kıyafetler ve kartta ayırt edici kalkanlar gerektiğinde özgün modellenir. Lisans metni, yazar, kaynak URL ve değişiklik notu her alınan varlığa eşlenir; CC BY-SA türevlerine aynı lisansın gerektirdiği koşullar uygulanır.
 
 ## Uygulama ve doğrulama
 1. Referans kartları ve resmi paftalarla hazır kaynak mesh'lerini Blender'da aynı ışık, ölçek ve 75° ortografik kamera altında karşılaştır; görünür silüet uyumu olmayanı ele.
@@ -51,3 +51,13 @@ Hazır kaynakların yaklaşık 30/41 parçayı karşılayabileceği önceki tahm
 - `Wei_Asker_Ayrintilari.zip` — 65 görsel, 7 sınıf atlası, CSV/JSON, ortak ekipman tablosu, eksik sayfa listesi, çevrimdışı HTML.
 - `TW3K_Troop_References.zip` — 175 katalog kaydı, 234 birlik görseli, 25 resmi pafta ve görsel atlaslar.
 - `TW3K_Troop_Reference_Catalog.json` — GitHub'a taşınabilir, orijinal açıklama metni ve resim baytları içermeyen türetilmiş katalog; arşiv SHA-256'ları burada tutulur.
+
+
+## 0 A.D. üretim adayı V1 — 2026-12-20
+
+- Kaynak inceleme: [Osman Drive — 73 mesh ve 36 karşılaştırma](https://drive.google.com/file/d/1QaA9nV4mNoteKsLbxnQ7gh8JWTYPsJp8/view). Kaynak revizyonu `61a3b9507d974084e6badb88a0826bd89a6d5b8b`, Wildfire Games CC BY-SA 3.0.
+- Üretim: [TW3K_0AD_Modular_Library_v1_SOURCE.zip](https://drive.google.com/file/d/1FyBUoMXcg_fWJjtVfuAmq4qRxgQwsvDF/view), 32.569.298 bayt, SHA-256 `307e0f14054dc4c8506753c617b7848537b4ef88e408684f2d614ea1a0bb3fa9` Drive metadata ile eşleşti.
+- 27 Blender koleksiyon varlığı: 10 silah/varyant, 4 başlık, 5 kalkan, 3 aksesuar, 3 hayvan, 2 kuşatma aracı. Kısa Ji ve cirit kaynak mesh datablock'unu paylaşır; at zırhları ve fil platformu alt koleksiyonlardır. Bu sayı 41 ana modül bütçesinin tamamlandığı anlamına gelmez.
+- Ji ucu, balta, miğfer sorgucu, kalkan silüet/dokuları, arbalet şarjörü, sadak, fil platformu ve iki kuşatma aracı uyarlandı. Atın yele/kuyruk/dizgin/eyer örtüsü ve alternatif zırhları tek 86 kemikli rigde; fil 79, kaplan 41 kemikli native rigde. Fil eyeri 81 yüzey örneğine göre oturtuldu.
+- Blender 4.5.13 gerçek yeniden açma: 27/27 koleksiyon, bağlı kemik/mesh kontrolleri; seçili hayvan pozlarında gerçek vertex hareketi, MPFB başlık statik fit önizlemesi, 75° eş ölçekli render. Kaynak arşivi, üretim Python kodları, manifest, doğrulama JSON'ları ve görseller pakette. Oyun içi test ve tam animasyon/retarget yapılmadı.
+- Açık: ağır fil zırhı ve at zırhının son görsel uyumu, insan el/kalkan/kemer montajı ve poz çakışmaları, Guandao/Gouliandao, üfleme borusu, Juggernaut, mevcut lider Jian/Dao aktarımı, MPFB kıyafet/zırh modülleri ve tam 175 birlik reçeteleri. Kuşatma geometrileri görsel üretim adaylarıdır; hareket uyumu ve mekanik işlev test edilmedi. Sonraki pilot: mevcut MPFB ve ekipmanlarla Sabre Militia, Ji Militia ve Archer Militia.
