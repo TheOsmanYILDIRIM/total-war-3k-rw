@@ -1,0 +1,184 @@
+{
+  "archive": "Han_Daglar_V10_Atlas_Agaclar.zip",
+  "bytes": 19861062,
+  "sha256": "3b5debf1bd09b03a9a70ce872378264d2b7ed18bb83f7e5c0e19909b31e9b36c",
+  "files": 93,
+  "parts": [
+    {
+      "name": "part-00",
+      "git_blob_sha1": "a17cc9ae9d1261e359919ee01c0802ebcb26c96b",
+      "bytes": 576000
+    },
+    {
+      "name": "part-01",
+      "git_blob_sha1": "9cd8a283dd1b349527b6464c821c6aa3f4099bd4",
+      "bytes": 576000
+    },
+    {
+      "name": "part-02",
+      "git_blob_sha1": "820a1478e69974938658cc2d301ec530739cb6ae",
+      "bytes": 576000
+    },
+    {
+      "name": "part-03",
+      "git_blob_sha1": "00610951d25dd659ef14a1d7af5089f8b96ec8b3",
+      "bytes": 576000
+    },
+    {
+      "name": "part-04",
+      "git_blob_sha1": "4d4b6e902859ebc8763b82cc76aa6069856e5224",
+      "bytes": 576000
+    },
+    {
+      "name": "part-05",
+      "git_blob_sha1": "3ea6c6611ddb4bbc7ebed89d0b09c0a4ff62cbc8",
+      "bytes": 576000
+    },
+    {
+      "name": "part-06",
+      "git_blob_sha1": "a28da4b6510e6ff10675e8781a3e3c40e55e0079",
+      "bytes": 576000
+    },
+    {
+      "name": "part-07",
+      "git_blob_sha1": "4d6579af5c0fdbb7e17f2c8ce8869949fe0a6553",
+      "bytes": 576000
+    },
+    {
+      "name": "part-08",
+      "git_blob_sha1": "8093fb94ec718693b7adda01ac080eeac6c34e9e",
+      "bytes": 576000
+    },
+    {
+      "name": "part-09",
+      "git_blob_sha1": "d27c1fe421996e1c4c4f34ed0ed2bee35adfd6b8",
+      "bytes": 576000
+    },
+    {
+      "name": "part-10",
+      "git_blob_sha1": "18d8bad89b47edf25f8e5c595f2bf07cf8dea77e",
+      "bytes": 576000
+    },
+    {
+      "name": "part-11",
+      "git_blob_sha1": "3439c3f3652f18ed7f21d07cf2016af5652a84a5",
+      "bytes": 576000
+    },
+    {
+      "name": "part-12",
+      "git_blob_sha1": "ea6c3a436c2656981f441fe63226b4ec744cd8fe",
+      "bytes": 576000
+    },
+    {
+      "name": "part-13",
+      "git_blob_sha1": "70d7842e9c59ba9dae3b8b7285c7776ffdb1fd4f",
+      "bytes": 576000
+    },
+    {
+      "name": "part-14",
+      "git_blob_sha1": "aebea5a7fc2b0cc07cee1b068f775cb7f1c1bf0f",
+      "bytes": 576000
+    },
+    {
+      "name": "part-15",
+      "git_blob_sha1": "7c747c01147bda55c433ef3a6fae56003541c0b7",
+      "bytes": 576000
+    },
+    {
+      "name": "part-16",
+      "git_blob_sha1": "886c0a961e3d4ba1adcd4566fd41f20940c478d3",
+      "bytes": 576000
+    },
+    {
+      "name": "part-17",
+      "git_blob_sha1": "c44d4ded6b1de245f6ff068374532f13e3c323d0",
+      "bytes": 576000
+    },
+    {
+      "name": "part-18",
+      "git_blob_sha1": "e0bc745ea24aa9ab5c9ef148b12cf20ac2659449",
+      "bytes": 576000
+    },
+    {
+      "name": "part-19",
+      "git_blob_sha1": "0fe286a9a7d153bc59f0bcb5a436922dc329308f",
+      "bytes": 576000
+    },
+    {
+      "name": "part-20",
+      "git_blob_sha1": "037395bf62374b693fb65f9cea4a69e0013af13d",
+      "bytes": 576000
+    },
+    {
+      "name": "part-21",
+      "git_blob_sha1": "447fbd0447bac79702a26bd0b44e5f15b1bfe63d",
+      "bytes": 576000
+    },
+    {
+      "name": "part-22",
+      "git_blob_sha1": "fe24efe1440808f0685c624a4ba79f3388830438",
+      "bytes": 576000
+    },
+    {
+      "name": "part-23",
+      "git_blob_sha1": "ad2b24eda372e2dca151ad9470f264baf00c2767",
+      "bytes": 576000
+    },
+    {
+      "name": "part-24",
+      "git_blob_sha1": "ae7f86701001ac290f98c40f7b89defb59e1c2a7",
+      "bytes": 576000
+    },
+    {
+      "name": "part-25",
+      "git_blob_sha1": "529c1092b5a42280d00a52e3574ed32f2b905a7a",
+      "bytes": 576000
+    },
+    {
+      "name": "part-26",
+      "git_blob_sha1": "12365208fed75bfcb520c9cc36128ed98d31645e",
+      "bytes": 576000
+    },
+    {
+      "name": "part-27",
+      "git_blob_sha1": "e4c4ac6461d2a4465cafdceee7aa608fa8bcc204",
+      "bytes": 576000
+    },
+    {
+      "name": "part-28",
+      "git_blob_sha1": "e24e745cb45fde6b2db70c964367eca0b51d46f0",
+      "bytes": 576000
+    },
+    {
+      "name": "part-29",
+      "git_blob_sha1": "03afedd4315c4e8a61e13283367db1024aa09736",
+      "bytes": 576000
+    },
+    {
+      "name": "part-30",
+      "git_blob_sha1": "41b2ee6af60f2ec9654b924b99c1baacb71cf0a9",
+      "bytes": 576000
+    },
+    {
+      "name": "part-31",
+      "git_blob_sha1": "1ba43b616d9f19b405202d0e1de5a4a0ee9acb3a",
+      "bytes": 576000
+    },
+    {
+      "name": "part-32",
+      "git_blob_sha1": "3696626363916c799ca70b862a957d561ecbde4a",
+      "bytes": 576000
+    },
+    {
+      "name": "part-33",
+      "git_blob_sha1": "2967f042c3fb9a34759fc25bbe21c4c4c335cafe",
+      "bytes": 576000
+    },
+    {
+      "name": "part-34",
+      "git_blob_sha1": "b2c3abb4fc6a4e51d5ef32d0fec906bcf0c775a2",
+      "bytes": 277062
+    }
+  ],
+  "status": "User visually approved V10; local software preview, Cycles validation pending; no game integration."
+}
