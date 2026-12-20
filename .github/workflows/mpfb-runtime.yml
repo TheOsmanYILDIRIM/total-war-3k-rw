@@ -16,8 +16,8 @@ jobs:
           mkdir -p output work
           git clone --depth 1 --branch v2.0.18 https://github.com/makehumancommunity/mpfb2.git work/mpfb2
           git -C work/mpfb2 rev-parse HEAD > output/MPFB_COMMIT.txt
-          test "$(git -C work/mpfb2 rev-parse HEAD^{tree})" = d0a32e57a7f915cb2f2b95410e2117648c7bbb7e
-          (cd work/mpfb2/src && zip -qr ../../../output/mpfb-2.0.18.zip mpfb)
+          test "$(git -C work/mpfb2 rev-parse HEAD)" = d0a32e57a7f915cb2f2b95410e2117648c7bbb7e
+          (cd work/mpfb2/src && zip -qr ../../output/mpfb-2.0.18.zip mpfb)
           unzip -tq output/mpfb-2.0.18.zip
           curl -fL --retry 2 --max-time 300 https://download.blender.org/release/Blender4.5/blender-4.5.13-linux-x64.tar.xz -o work/blender.tar.xz
           echo "da4e69b06b75b9e642d106496c50e7e240218b411d2f6e18271c1d1d819cef91  work/blender.tar.xz" | sha256sum -c -
