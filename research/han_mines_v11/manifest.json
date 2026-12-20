@@ -1,0 +1,139 @@
+{
+  "archive": "Han_Madenler_V11_Render_Input.zip",
+  "bytes": 13857376,
+  "sha256": "f6d5ca2784bec913b38e41d118703ed244a3fa0f06fbad4173c6fce80a1e3444",
+  "files": 203,
+  "parts": [
+    {
+      "name": "part-00",
+      "git_blob_sha1": "a8e274ced070f7a9297413864a91117e15fb4ee4",
+      "bytes": 576000
+    },
+    {
+      "name": "part-01",
+      "git_blob_sha1": "d0f4e502794b3a41c65f9557ca46da728d753fbb",
+      "bytes": 576000
+    },
+    {
+      "name": "part-02",
+      "git_blob_sha1": "4046baf191c4acb13819c435287a9a62074ddbe0",
+      "bytes": 576000
+    },
+    {
+      "name": "part-03",
+      "git_blob_sha1": "f4c49d4224b08b341843dadf667a99628180714c",
+      "bytes": 576000
+    },
+    {
+      "name": "part-04",
+      "git_blob_sha1": "1c34ca084a4bfe0aa5cd57c7c3dde387ad97e696",
+      "bytes": 576000
+    },
+    {
+      "name": "part-05",
+      "git_blob_sha1": "0db76340ebd1086519f68fb86fc764294e8dbeb4",
+      "bytes": 576000
+    },
+    {
+      "name": "part-06",
+      "git_blob_sha1": "dd416538a43443f0ee0e64a74f41e419ef33c8cd",
+      "bytes": 576000
+    },
+    {
+      "name": "part-07",
+      "git_blob_sha1": "48e1c42a60c1ae86f917733c4397e8b561166740",
+      "bytes": 576000
+    },
+    {
+      "name": "part-08",
+      "git_blob_sha1": "09a057da2aad1283f22280020c9a6f0432ac8980",
+      "bytes": 576000
+    },
+    {
+      "name": "part-09",
+      "git_blob_sha1": "d9118b1f03ec2278584598931b39ccfd3cb7c974",
+      "bytes": 576000
+    },
+    {
+      "name": "part-10",
+      "git_blob_sha1": "6a6f2251c42e6020ac962157ae42acdef8f2c9c0",
+      "bytes": 576000
+    },
+    {
+      "name": "part-11",
+      "git_blob_sha1": "066fb517f8cf691d7d0edd9d20f950d2132ca614",
+      "bytes": 576000
+    },
+    {
+      "name": "part-12",
+      "git_blob_sha1": "ab93b92e1b291e9e0f4289ef3bf0817750ed8557",
+      "bytes": 576000
+    },
+    {
+      "name": "part-13",
+      "git_blob_sha1": "dbb253187e8be2a01a9039006eb7035e286bda7e",
+      "bytes": 576000
+    },
+    {
+      "name": "part-14",
+      "git_blob_sha1": "a38dae9b473402100ebac3e398f1612473eda573",
+      "bytes": 576000
+    },
+    {
+      "name": "part-15",
+      "git_blob_sha1": "d8e01a5884c8371dfc9d9471cd2ebed91ff3296d",
+      "bytes": 576000
+    },
+    {
+      "name": "part-16",
+      "git_blob_sha1": "82dd20f501ad944850aa93e627c4a74036401b8a",
+      "bytes": 576000
+    },
+    {
+      "name": "part-17",
+      "git_blob_sha1": "f2df9b4bd6614b51c8f5ebc603f27cf9ef533c7e",
+      "bytes": 576000
+    },
+    {
+      "name": "part-18",
+      "git_blob_sha1": "937c1c3ac8a2571099753631f7db6ee78d6da66b",
+      "bytes": 576000
+    },
+    {
+      "name": "part-19",
+      "git_blob_sha1": "cdc9535b5548fd91d62f178cf9a0242858991dcb",
+      "bytes": 576000
+    },
+    {
+      "name": "part-20",
+      "git_blob_sha1": "dc9b0475dee934a3d981766989f33bea3690184c",
+      "bytes": 576000
+    },
+    {
+      "name": "part-21",
+      "git_blob_sha1": "7ed6297e63aef122c79ac6be4874af6932f3ac51",
+      "bytes": 576000
+    },
+    {
+      "name": "part-22",
+      "git_blob_sha1": "49f7eec9b74497947a53b6f0403d36ca43ee13b9",
+      "bytes": 576000
+    },
+    {
+      "name": "part-23",
+      "git_blob_sha1": "56f697413c4b35dcf0d3c15f4fe046ecdb687495",
+      "bytes": 576000
+    },
+    {
+      "name": "part-24",
+      "git_blob_sha1": "4e24744f1dd54bc48db8ede6534ae0933e51988a",
+      "bytes": 33376
+    }
+  ],
+  "full_source": {
+    "url": "https://drive.google.com/file/d/12WB6mLgUA_YkrZV3RNwdL6ak8XtzWEub/view",
+    "sha256": "4c88e10cb1971fdc77893b6b27edf148c823ffd3d22ff26c164eaf066518830d"
+  },
+  "dependency_commit": "ea049f126ad1c287bc502c0c01a1fe703031cc45",
+  "approval": "User approved V11 visual design; Cycles and map placement gates outstanding"
+}

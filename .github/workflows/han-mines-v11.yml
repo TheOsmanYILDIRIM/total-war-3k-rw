@@ -1,0 +1,50 @@
+name: Han V11 mines Cycles integration gate
+on:
+  push:
+    branches: ['research/han-mines-v11']
+    paths: ['research/han_mines_v11/**','.github/workflows/han-mines-v11.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        mine: [jade, iron, copper, salt]
+    env:
+      MINE: ${{ matrix.mine }}
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Restore approved V10 and V11 input
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/han"
+          python research/han_mountains_v10/restore.py --output "$RUNNER_TEMP/v10.zip" --extract "$RUNNER_TEMP/han"
+          python research/han_mines_v11/restore.py "$RUNNER_TEMP/han"
+      - name: Install city Cycles version
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libgl1 libegl1 libxi6 libxrender1 libxkbcommon0 libsm6
+          python -m pip install numpy==1.26.4 Pillow==11.3.0 bpy==4.5.3
+          python -c 'import bpy; assert bpy.app.version==(4,5,3)'
+      - name: Render approved mine and produce placement report
+        run: |
+          set -euo pipefail
+          python "$RUNNER_TEMP/han/maden_v11/render_cycles.py" -- --mine "$MINE" --phase noon --samples 64 --ppu 12 --ss 4
+          python research/han_mines_v11/review.py "$GITHUB_WORKSPACE" "$RUNNER_TEMP/han" "$MINE" noon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: han-v11-${{ matrix.mine }}-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/han/maden_v11/cycles/${{ matrix.mine }}/
+            ${{ runner.temp }}/han/review/${{ matrix.mine }}/
+          if-no-files-found: error
+          retention-days: 14
