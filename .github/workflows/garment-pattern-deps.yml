@@ -1,0 +1,27 @@
+name: Garment pattern tools fetch
+on:
+  push:
+    branches: [research/garment-fit-benchmark]
+    paths: ['.github/workflows/garment-pattern-deps.yml']
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: |
+          set -euo pipefail
+          mkdir deps
+          git clone --depth 1 https://github.com/MarcelloMorettoni/opensew-2.git /tmp/opensew
+          git clone --depth 1 https://github.com/git-infinianti/Blender-Design-Studio.git /tmp/bds
+          git -C /tmp/opensew rev-parse HEAD > deps/opensew.commit
+          git -C /tmp/bds rev-parse HEAD > deps/bds.commit
+          git -C /tmp/opensew archive --format=zip -o "$PWD/deps/opensew.zip" HEAD
+          git -C /tmp/bds archive --format=zip -o "$PWD/deps/bds.zip" HEAD
+          sha256sum deps/*.zip > deps/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: garment-pattern-deps
+          path: deps/
+          retention-days: 3
