@@ -1,0 +1,29 @@
+name: Garment fit dependency fetch
+on:
+  push:
+    branches: [research/garment-fit-benchmark]
+    paths: ['.github/workflows/garment-fit-deps.yml']
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Fetch public addon sources
+        run: |
+          set -euo pipefail
+          mkdir -p deps
+          git clone --depth 1 https://github.com/VRC-Staples/Elastic-Clothing-Fit.git /tmp/elastic
+          git clone --depth 1 https://github.com/0doxes0/ClothingFit.git /tmp/clothingfit
+          git -C /tmp/elastic rev-parse HEAD > deps/elastic.commit
+          git -C /tmp/clothingfit rev-parse HEAD > deps/clothingfit.commit
+          git -C /tmp/elastic archive --format=zip -o "$PWD/deps/elastic.zip" HEAD
+          git -C /tmp/clothingfit archive --format=zip -o "$PWD/deps/clothingfit.zip" HEAD
+          sha256sum deps/*.zip > deps/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: garment-fit-deps
+          path: deps/
+          if-no-files-found: error
+          retention-days: 3
