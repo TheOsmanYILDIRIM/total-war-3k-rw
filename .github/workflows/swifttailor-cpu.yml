@@ -1,0 +1,81 @@
+name: SwiftTailor CPU feasibility
+on:
+  push:
+    branches: [research/garment-fit-benchmark]
+    paths: ['.github/workflows/swifttailor-cpu.yml']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Prepare upstream CPU trial
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git clone https://github.com/Qualcomm-AI-research/garment-gen.git st
+          cd st
+          git checkout 59ff6cbd99ee649a1a2cb026c002eebe7ac3f0ff
+          git rev-parse HEAD > ../evidence/source-sha.txt
+          free -h | tee ../evidence/memory.txt
+          df -h . | tee ../evidence/disk.txt
+          python -m pip install --no-cache-dir torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+          sed -E '/^--extra-index-url|^torch==|^torchvision==|^torchaudio==|^triton==|^nvidia-|^deepspeed==|^nvitop==|^nvidia-ml-py==|^ipykernel==|^ipython==/d' requirements.txt > /tmp/st-cpu-requirements.txt
+          python -m pip install --no-cache-dir -r /tmp/st-cpu-requirements.txt
+          git clone --depth 1 https://github.com/maria-korosteleva/GarmentCode.git
+          python -m pip install --no-deps -e ./GarmentCode -e .
+          export PYTHONPATH="$PWD/src:$PWD/GarmentCode"
+          python -c 'import torch; print(torch.__version__, torch.cuda.is_available()); from swifttailor.patternmaker.inference import generate_specs; from swifttailor.garmentsewer.pipeline import load_model; print("imports OK")' | tee ../evidence/imports.txt
+      - name: Fetch official weights without duplicate archive storage
+        working-directory: st
+        run: |
+          set -euo pipefail
+          { for part in weights.tar.part-0{0..4}; do curl -fLsS --retry 2 "https://github.com/Qualcomm-AI-research/garment-gen/releases/download/v1.0.0/$part" -o /tmp/st-part; cat /tmp/st-part; rm /tmp/st-part; done; } | tar -xf -
+          test -s weights/patternmaker/model.safetensors
+          test -s weights/garmentsewer/dpt.pt
+          bash scripts/download_weights.sh
+          du -h -d 2 weights | tee ../evidence/weights.txt
+      - name: Run CPU adapted text to mesh
+        working-directory: st
+        env:
+          CUDA_VISIBLE_DEVICES: ''
+          OMP_NUM_THREADS: '4'
+          MKL_NUM_THREADS: '4'
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$PWD/src:$PWD/GarmentCode"
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('src/swifttailor/patternmaker/inference.py')
+          s=p.read_text()
+          old='input_dict = dict_to_cuda(input_dict)'
+          assert s.count(old)==1
+          p.write_text(s.replace(old,'input_dict = dict_to_cuda(input_dict) if next(model.parameters()).is_cuda else dict_to_cpu(input_dict)'))
+          PY
+          git diff > ../evidence/cpu.patch
+          timeout 600 python scripts/run_e2e.py 'input_text=A heavy ankle-length Chinese Han dynasty cross-collar wrap robe, thick lined fabric, full sleeves gathered at narrow cuffs, overlapping front panels and a flared long skirt, cinched at waist. No armor.' precision=bf16 2>&1 | tee ../evidence/inference.log
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          specs=list(Path('output/e2e').rglob('*_specification.json'))
+          meshes=list(Path('output/e2e').rglob('*.obj'))
+          assert specs and meshes, (specs,meshes)
+          import trimesh
+          for p in specs: json.loads(p.read_text())
+          for p in meshes:
+              m=trimesh.load(p,force='mesh',process=False)
+              assert len(m.vertices)>0 and len(m.faces)>0
+              print(p,len(m.vertices),len(m.faces))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: swifttailor-cpu-evidence
+          path: |
+            evidence/
+            st/output/e2e/
+          retention-days: 3
