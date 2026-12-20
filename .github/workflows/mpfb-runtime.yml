@@ -1,0 +1,95 @@
+name: MPFB source and rig verification
+on:
+  push:
+    branches: [assets/human-base-mesh-source]
+    paths: ['.github/workflows/mpfb-runtime.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Acquire pinned MPFB source and Blender
+        run: |
+          set -euxo pipefail
+          mkdir -p output work
+          git clone --depth 1 --branch v2.0.18 https://github.com/makehumancommunity/mpfb2.git work/mpfb2
+          git -C work/mpfb2 rev-parse HEAD > output/MPFB_COMMIT.txt
+          test "$(git -C work/mpfb2 rev-parse HEAD^{tree})" = d0a32e57a7f915cb2f2b95410e2117648c7bbb7e
+          (cd work/mpfb2/src && zip -qr ../../../output/mpfb-2.0.18.zip mpfb)
+          unzip -tq output/mpfb-2.0.18.zip
+          curl -fL --retry 2 --max-time 300 https://download.blender.org/release/Blender4.5/blender-4.5.13-linux-x64.tar.xz -o work/blender.tar.xz
+          echo "da4e69b06b75b9e642d106496c50e7e240218b411d2f6e18271c1d1d819cef91  work/blender.tar.xz" | sha256sum -c -
+          tar -xJf work/blender.tar.xz -C work
+      - name: Generate weighted Asian male and test actual deformation
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cat > work/check.py <<'PY'
+          import bpy, sys, pathlib, json, math
+          from mathutils import Vector
+          root = pathlib.Path.cwd()
+          sys.path.insert(0, str(root/'work/mpfb2/src'))
+          import mpfb
+          mpfb.register()
+          from mpfb.services.humanservice import HumanService
+          bpy.ops.object.select_all(action='SELECT')
+          bpy.ops.object.delete(use_global=False)
+          info=HumanService._create_default_human_info_dict()
+          info['name']='TW3K_Asian_Male'
+          info['phenotype'].update(gender=1.0, age=0.5, weight=0.5, muscle=0.5, height=0.5, proportions=0.5, race={'asian':1.0,'african':0.0,'caucasian':0.0})
+          info['rig']='default'
+          body=HumanService.deserialize_from_dict(info,HumanService.get_default_deserialization_settings())
+          assert body and body.type=='MESH'
+          rig=body.parent
+          assert rig and rig.type=='ARMATURE'
+          assert any(m.type=='ARMATURE' and m.object==rig for m in body.modifiers)
+          bones=[b.name for b in rig.data.bones]
+          fingers=[n for n in bones if any(s in n.lower() for s in ('finger','thumb','index','pinky','ring','middle'))]
+          assert len(fingers)>=20, bones
+          deform={b.name for b in rig.data.bones if b.use_deform}
+          groups={g.index for g in body.vertex_groups if g.name in deform}
+          weighted=sum(any(g.group in groups and g.weight>0 for g in v.groups) for v in body.data.vertices)
+          assert weighted>1000
+          bpy.context.view_layer.update()
+          def coords():
+              dg=bpy.context.evaluated_depsgraph_get()
+              obj=body.evaluated_get(dg)
+              mesh=obj.to_mesh()
+              out=[v.co.copy() for v in mesh.vertices]
+              obj.to_mesh_clear()
+              return out
+          before=coords()
+          candidates=[b for b in rig.pose.bones if 'lowerarm' in b.name.lower() or 'forearm' in b.name.lower()]
+          assert candidates, bones
+          bone=candidates[0]
+          bone.rotation_mode='XYZ'
+          bone.rotation_euler.x=0
+          bone.keyframe_insert(data_path='rotation_euler',frame=1)
+          bone.rotation_euler.x=math.radians(35)
+          bone.keyframe_insert(data_path='rotation_euler',frame=15)
+          bpy.context.scene.frame_set(15)
+          bpy.context.view_layer.update()
+          after=coords()
+          moved=sum((a-b).length>1e-5 for a,b in zip(before,after))
+          assert moved>20, moved
+          bpy.context.scene.frame_set(1)
+          bpy.ops.wm.save_as_mainfile(filepath=str(root/'output/TW3K_Asian_Male_rigged.blend'))
+          report=dict(blender=bpy.app.version_string,bones=len(bones),finger_bones=fingers,vertices=len(body.data.vertices),weighted_vertices=weighted,animated_bone=bone.name,moved_vertices=moved,phenotype=info['phenotype'])
+          (root/'output/verification.json').write_text(json.dumps(report,indent=2))
+          print('RIG_TEST_OK',report,flush=True)
+          PY
+          cp work/check.py output/create_and_test.py
+          work/blender-4.5.13-linux-x64/blender -b --factory-startup --python-exit-code 1 --python work/check.py | tee output/test.log
+          grep -q RIG_TEST_OK output/test.log
+          work/blender-4.5.13-linux-x64/blender -b output/TW3K_Asian_Male_rigged.blend --python-exit-code 1 --python-expr "import bpy; assert any(o.type=='ARMATURE' for o in bpy.data.objects); print('REOPEN_OK')" | tee output/reopen.log
+          grep -q REOPEN_OK output/reopen.log
+          (cd output && sha256sum mpfb-2.0.18.zip TW3K_Asian_Male_rigged.blend > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mpfb-source-and-rig
+          path: output/
+          if-no-files-found: error
+          retention-days: 14
